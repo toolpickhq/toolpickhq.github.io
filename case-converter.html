@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Converter | ToolPick</title>
+<meta name="description" content="Switch text between upper, lower, title and sentence case, then copy it. Nothing is uploaded, no sign-up.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+#tp-case-converter{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-accent-dark:var(--accent-hover);
+  --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-case-converter *,#tp-case-converter *::before,#tp-case-converter *::after{box-sizing:border-box}
+#tp-case-converter p{margin:0 0 1rem}
+#tp-case-converter .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-case-converter label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-case-converter textarea{
+  width:100%;min-height:180px;resize:vertical;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.7rem .8rem;line-height:1.6;
+}
+#tp-case-converter :is(button,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-case-converter .tp-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem;margin:1rem 0 0}
+#tp-case-converter .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55rem 1rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-case-converter .tp-btn:hover{background:var(--tp-soft)}
+#tp-case-converter .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-case-converter .tp-btn--primary:hover{background:var(--tp-accent-dark)}
+#tp-case-converter .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-case-converter .tp-status{font-size:.9rem;color:var(--tp-muted);margin:.9rem 0 0;min-height:1.5em}
+@media (max-width:520px){
+    #tp-case-converter .tp-panel{padding:1rem}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Case Converter</span></li>
+      </ol>
+    </nav>
+
+    <h1>Case Converter</h1>
+    <p class="page-head__lede">Switch any text between UPPERCASE, lowercase, Title Case and Sentence case in one click. Made for headlines, captions and emails that need tidying.</p>
+  </div>
+
+  <div class="container">
+    <div id="tp-case-converter">
+
+      <div class="tp-panel">
+        <label for="tp-cc-text">Your text</label>
+        <textarea id="tp-cc-text" rows="8" spellcheck="false" placeholder="Paste or type your text here..."></textarea>
+        <p class="tp-help">The buttons change the text in the box. Press Copy when it looks right.</p>
+
+        <div class="tp-actions">
+          <button class="tp-btn" id="tp-cc-upper" type="button">UPPERCASE</button>
+          <button class="tp-btn" id="tp-cc-lower" type="button">lowercase</button>
+          <button class="tp-btn" id="tp-cc-title" type="button">Title Case</button>
+          <button class="tp-btn" id="tp-cc-sentence" type="button">Sentence case</button>
+        </div>
+
+        <div class="tp-actions">
+          <button class="tp-btn tp-btn--primary" id="tp-cc-copy" type="button">Copy text</button>
+          <button class="tp-btn" id="tp-cc-clear" type="button">Clear</button>
+        </div>
+
+        <p class="tp-status" id="tp-cc-status" role="status" aria-live="polite">Ready when you are.</p>
+      </div>
+
+  
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste your text into the box.</li>
+    <li>Press UPPERCASE, lowercase, Title Case or Sentence case. The text changes in place.</li>
+    <li>Press <strong>Copy text</strong> and paste it wherever you need it.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. Your text is converted on your own device and never leaves it. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="image-compressor.html">Image Compressor
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="qr-code-generator.html">QR Code Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="password-generator.html">Password Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-case-converter');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var textEl = root.querySelector('#tp-cc-text'),
+      statusEl = root.querySelector('#tp-cc-status');
+
+  var SMALL = { a: 1, an: 1, and: 1, as: 1, at: 1, but: 1, by: 1, for: 1, if: 1, in: 1, nor: 1,
+                of: 1, on: 1, or: 1, per: 1, the: 1, to: 1, via: 1, vs: 1 };
+
+  function capitalizeFirstLetter(word) {
+    var i = word.search(/[a-z\u00c0-\u024f]/i);
+    if (i < 0) return word;
+    return word.slice(0, i) + word.charAt(i).toUpperCase() + word.slice(i + 1);
+  }
+
+  function toTitleCase(text) {
+    var parts = text.split(/(\s+)/);
+    var wordIndexes = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].trim() !== '') wordIndexes.push(i);
+    }
+    for (var k = 0; k < wordIndexes.length; k++) {
+      var idx = wordIndexes[k];
+      var word = parts[idx];
+      var lower = word.toLowerCase();
+      var bare = lower.replace(/[^a-z]/g, '');
+      var previous = k > 0 ? parts[wordIndexes[k - 1]].trim() : '';
+      var afterBreak = previous !== '' && /[:!?\u2014]$/.test(previous);
+      var isEdge = k === 0 || k === wordIndexes.length - 1;
+      if (!isEdge && SMALL[bare] && !afterBreak) {
+        parts[idx] = lower;
+      } else {
+        parts[idx] = capitalizeFirstLetter(lower);
+      }
+    }
+    return parts.join('');
+  }
+
+  function toSentenceCase(text) {
+    var lower = text.toLowerCase();
+    var out = '';
+    var atStart = true;
+    for (var i = 0; i < lower.length; i++) {
+      var ch = lower.charAt(i);
+      if (atStart && /[a-z\u00c0-\u024f]/.test(ch)) {
+        out += ch.toUpperCase();
+        atStart = false;
+        continue;
+      }
+      out += ch;
+      if (/[.!?\n]/.test(ch)) {
+        atStart = true;
+      } else if (!/\s/.test(ch) && /[a-z0-9\u00c0-\u024f]/i.test(ch)) {
+        atStart = false;
+      }
+    }
+    return out.replace(/\bi\b/g, 'I');
+  }
+
+  function apply(fn, label) {
+    var value = textEl.value;
+    if (!value.trim()) {
+      statusEl.textContent = 'Type or paste some text first.';
+      textEl.focus();
+      return;
+    }
+    textEl.value = fn(value);
+    statusEl.textContent = 'Converted to ' + label + '.';
+    textEl.focus();
+  }
+
+  root.querySelector('#tp-cc-upper').addEventListener('click', function () {
+    apply(function (t) { return t.toUpperCase(); }, 'UPPERCASE');
+  });
+  root.querySelector('#tp-cc-lower').addEventListener('click', function () {
+    apply(function (t) { return t.toLowerCase(); }, 'lowercase');
+  });
+  root.querySelector('#tp-cc-title').addEventListener('click', function () {
+    apply(toTitleCase, 'Title Case');
+  });
+  root.querySelector('#tp-cc-sentence').addEventListener('click', function () {
+    apply(toSentenceCase, 'Sentence case');
+  });
+
+  root.querySelector('#tp-cc-copy').addEventListener('click', function () {
+    var value = textEl.value;
+    if (!value) {
+      statusEl.textContent = 'There is nothing to copy yet.';
+      return;
+    }
+    function ok() { statusEl.textContent = 'Copied to your clipboard.'; }
+    function fail() {
+      textEl.focus();
+      textEl.select();
+      statusEl.textContent = 'Copying is blocked here. The text is selected, so press Ctrl+C or Cmd+C.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(ok, fail);
+    } else {
+      fail();
+    }
+  });
+
+  root.querySelector('#tp-cc-clear').addEventListener('click', function () {
+    textEl.value = '';
+    textEl.focus();
+    statusEl.textContent = 'Text cleared.';
+  });
+})();
+</script>
+
+</body>
+</html>
