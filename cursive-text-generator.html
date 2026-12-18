@@ -89,7 +89,7 @@
         <textarea id="tp-ct-text" rows="3" spellcheck="false" placeholder="Type a name, a caption or a whole sentence...">Hello world</textarea>
 
         <div class="tp-row">
-          <button class="tp-btn" id="tp-ct-copy-all" type="button">Copy first style</button>
+          <button class="tp-btn" id="tp-ct-copy-all" type="button">Copy cursive</button>
           <button class="tp-btn" id="tp-ct-clear" type="button">Clear</button>
         </div>
 
@@ -181,7 +181,7 @@
                     0x1D542,0x1D543,0x1D544,0x2115,0x1D546,0x2119,0x211A,0x211D,0x1D54A,0x1D54B,
                     0x1D54C,0x1D54D,0x1D54E,0x1D54F,0x1D550,0x2124];
   var SMALL_CAP = [0x1D00,0x0299,0x1D04,0x1D05,0x1D07,0xA730,0x0262,0x029C,0x1D09,0x02B2,
-                   0x1D0B,0x029F,0x1D0D,0x0274,0x1D0F,0x1D18,0x0261,0x0280,0xA731,0x1D1B,
+                   0x1D0B,0x029F,0x1D0D,0x0274,0x1D0F,0x1D18,0x01EB,0x0280,0xA731,0x1D1B,
                    0x1D1C,0x1D20,0x1D21,0x0078,0x028F,0x1D22];
 
   function build(caps, lowerStart) {
@@ -193,13 +193,22 @@
     return map;
   }
 
+  // The script lowercase block also has holes: e, g and o live at their old code points.
+  function scriptMap() {
+    var m = build(SCRIPT_CAP, 0x1D4B6);
+    m['e'] = 0x212F;
+    m['g'] = 0x210A;
+    m['o'] = 0x2134;
+    return m;
+  }
+
   var MAPS = [
-    { name: 'Cursive', map: build(SCRIPT_CAP, 0x1D4B6) },
+    { name: 'Cursive', map: scriptMap() },
     { name: 'Bold cursive', map: build((function () {
         var a = []; for (var i = 0; i < 26; i++) a.push(0x1D4D0 + i); return a;
       })(), 0x1D4EA) },
     { name: 'Gothic', map: build(FRAKTUR_CAP, 0x1D51E) },
-    { name: 'Outline style', map: build(DOUBLE_CAP, 0x1D552) },
+    { name: 'Double-struck', map: build(DOUBLE_CAP, 0x1D552) },
     { name: 'Small caps', map: build(SMALL_CAP, 0) },
     { name: 'Wide', map: build((function () {
         var a = []; for (var i = 0; i < 26; i++) a.push(0xFF21 + i); return a;
