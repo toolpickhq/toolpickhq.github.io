@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ToolPick — free browser tools</title>
-<meta name="description" content="ToolPick — free browser tools: compress images, make QR codes, count words, convert text case and generate passwords. Nothing is uploaded, no sign-up, no tracking.">
+<meta name="description" content="ToolPick — free browser tools: compress and resize images, convert WebP to PNG, make QR codes, count words, convert cursive text, spin a wheel and work out percentages. Nothing is uploaded, no sign-up, no tracking.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
@@ -44,12 +44,10 @@
   <section id="tools" class="container section" aria-labelledby="tools-heading">
     <div class="section-head">
       <h2 id="tools-heading" class="section-title">Tools</h2>
-      <p class="section-meta">5 tools · all free</p>
+      <p class="section-meta">10 tools · all free</p>
     </div>
 
     <ul class="tool-grid">
-
-      <!-- Swap these hrefs for the real page paths once the tool pages ship. -->
       <li>
         <a class="tool-card" href="image-compressor.html" aria-labelledby="card-image">
           <span class="tool-card__icon">
@@ -135,6 +133,88 @@
         </a>
       </li>
 
+      <li>
+        <a class="tool-card" href="cursive-text-generator.html" aria-labelledby="card-cursive">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <text x="1" y="18" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" font-weight="600" fill="currentColor">Ab</text>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-cursive">Cursive Text Generator</h3>
+          <span class="tool-card__desc">Turn plain text into cursive and other Unicode styles you can copy anywhere.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="tool-card" href="spin-the-wheel.html" aria-labelledby="card-wheel">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.6"/>
+              <path d="M12 3.4v3.2M20.6 12h-3.2M12 20.6v-3.2M3.4 12h3.2"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-wheel">Spin the Wheel</h3>
+          <span class="tool-card__desc">Put your options on a wheel and let it pick one for you.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="tool-card" href="webp-to-png.html" aria-labelledby="card-webp">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="8" height="14" rx="2"/>
+              <path d="M13 12h6M16.5 8.5 20 12l-3.5 3.5"/>
+              <path d="M5.5 8.5h3M5.5 12h3M5.5 15.5h2"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-webp">WebP to PNG</h3>
+          <span class="tool-card__desc">Convert WebP images to PNG files that open anywhere, without uploading them.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="tool-card" href="image-resizer.html" aria-labelledby="card-resize">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <path d="M8 9.5h8v5H8z"/>
+              <path d="M8 4v3M16 17v3M3 9.5h3M18 14.5h3"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-resize">Image Resizer</h3>
+          <span class="tool-card__desc">Change an image's width and height and save a smaller copy.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+      <li>
+        <a class="tool-card" href="percentage-calculator.html" aria-labelledby="card-percent">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M18.5 5.5 5.5 18.5"/>
+              <circle cx="7.5" cy="7.5" r="2.6"/>
+              <circle cx="16.5" cy="16.5" r="2.6"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-percent">Percentage Calculator</h3>
+          <span class="tool-card__desc">Work out a percentage of a number, a share of a total, or a change.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
     </ul>
   </section>
 

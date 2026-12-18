@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin the Wheel | ToolPick</title>
+<meta name="description" content="A free random wheel picker. Type your options, spin, and let the wheel choose. Runs in your browser, nothing is uploaded, no sign-up.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+#tp-wheel{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); max-width:none; margin:0; padding:0;
+}
+#tp-wheel *,#tp-wheel *::before,#tp-wheel *::after{box-sizing:border-box}
+#tp-wheel .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-wheel .tp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.5rem;align-items:start}
+#tp-wheel label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-wheel textarea{
+  width:100%;min-height:190px;resize:vertical;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.7rem .8rem;line-height:1.6;
+}
+#tp-wheel :is(button,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-wheel .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.1rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-wheel .tp-btn:hover{background:var(--tp-soft)}
+#tp-wheel .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:#fff}
+#tp-wheel .tp-btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+#tp-wheel .tp-btn[disabled]{opacity:.6;cursor:progress}
+#tp-wheel .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-wheel .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.5rem 0 0}
+#tp-wheel .tp-stage{display:flex;flex-direction:column;align-items:center;gap:.9rem}
+#tp-wheel .tp-canvas-wrap{position:relative;width:100%;max-width:340px;aspect-ratio:1/1}
+#tp-wheel canvas{width:100%;height:100%;display:block}
+#tp-wheel .tp-result{font-size:1.05rem;text-align:center;min-height:2.6em;margin:0}
+#tp-wheel .tp-result b{font-size:1.5rem;display:block;line-height:1.3;word-break:break-word}
+#tp-wheel .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0;text-align:center;min-height:1.2em}
+@media (max-width:760px){
+  #tp-wheel .tp-layout{grid-template-columns:minmax(0,1fr)}
+  #tp-wheel .tp-panel{padding:1rem}
+  #tp-wheel textarea{min-height:140px}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Spin the Wheel</span></li>
+      </ol>
+    </nav>
+
+    <h1>Spin the Wheel</h1>
+    <p class="page-head__lede">Put your options on a wheel and let it decide. Good for picking a place to eat, splitting a chore or settling an argument fairly.</p>
+  </div>
+
+  <div class="container">
+    <div id="tp-wheel">
+
+      <div class="tp-panel">
+        <div class="tp-layout">
+          <div>
+            <label for="tp-sw-list">Options, one per line</label>
+            <textarea id="tp-sw-list" rows="8" spellcheck="false">Pizza
+Sushi
+Burgers
+Tacos
+Salad
+Curry</textarea>
+            <div class="tp-row">
+              <button class="tp-btn tp-btn--primary" id="tp-sw-spin" type="button">Spin the wheel</button>
+              <button class="tp-btn" id="tp-sw-reset" type="button">Reset list</button>
+            </div>
+            <p class="tp-help">Two options minimum. Long entries are shortened on the wheel but kept in full in the result.</p>
+          </div>
+
+          <div class="tp-stage">
+            <div class="tp-canvas-wrap">
+              <canvas id="tp-sw-canvas" width="340" height="340" role="img" aria-label="Wheel of options"></canvas>
+            </div>
+            <p class="tp-result" id="tp-sw-result" role="status" aria-live="polite">Press Spin to pick one.</p>
+            <p class="tp-status" id="tp-sw-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Type your options in the box, one per line. Six are there to start with; change or delete them.</li>
+        <li>Press <strong>Spin the wheel</strong> and wait for it to stop. The winner appears under the wheel.</li>
+        <li>Press <strong>Reset list</strong> to go back to the starting options.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. Your list stays on your own device, the wheel is drawn on a canvas in this page, and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="password-generator.html">Password Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="qr-code-generator.html">QR Code Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-wheel');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var listEl = root.querySelector('#tp-sw-list'),
+      canvas = root.querySelector('#tp-sw-canvas'),
+      spinBtn = root.querySelector('#tp-sw-spin'),
+      resetBtn = root.querySelector('#tp-sw-reset'),
+      resultEl = root.querySelector('#tp-sw-result'),
+      statusEl = root.querySelector('#tp-sw-status');
+
+  var DEFAULT_LIST = 'Pizza\nSushi\nBurgers\nTacos\nSalad\nCurry';
+  var COLORS = ['#1a4ed8', '#0ea5e9', '#14b8a6', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#0f766e'];
+  var ctx = canvas.getContext('2d');
+  var rotation = 0;      // degrees, current wheel angle
+  var spinning = false;
+  var lastWinner = null;
+
+  function options() {
+    var lines = listEl.value.split('\n');
+    var out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var t = lines[i].replace(/\s+$/, '').replace(/^\s+/, '');
+      if (t) out.push(t);
+    }
+    return out;
+  }
+
+  function sizeCanvas() {
+    var wrap = canvas.parentNode;
+    var css = Math.max(220, Math.min(340, Math.round(wrap.clientWidth || 320)));
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(css * dpr);
+    canvas.height = Math.round(css * dpr);
+    canvas.style.width = css + 'px';
+    canvas.style.height = css + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(css);
+  }
+
+  function shortLabel(text, count) {
+    var max = count > 14 ? 10 : (count > 9 ? 14 : 18);
+    return text.length > max ? text.slice(0, max - 1) + '…' : text;
+  }
+
+  function draw(css) {
+    var opts = options();
+    var size = css || canvas.clientWidth || 320;
+    var cx = size / 2, cy = size / 2;
+    var radius = size / 2 - 6;
+    ctx.clearRect(0, 0, size, size);
+
+    if (opts.length === 0) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = '#e5e7eb';
+      ctx.fill();
+      return;
+    }
+
+    var seg = (Math.PI * 2) / opts.length;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotation * Math.PI / 180);
+
+    for (var i = 0; i < opts.length; i++) {
+      var start = -Math.PI / 2 + i * seg;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, start, start + seg);
+      ctx.closePath();
+      ctx.fillStyle = COLORS[i % COLORS.length];
+      ctx.fill();
+
+      if (opts.length > 1) {
+        ctx.save();
+        ctx.rotate(start + seg / 2);
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        var fs = Math.max(10, Math.min(16, Math.round(size / 24)));
+        ctx.font = '600 ' + fs + 'px system-ui, -apple-system, Segoe UI, Roboto, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(shortLabel(opts[i], opts.length), radius - 10, 0);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+
+    // hub
+    ctx.beginPath();
+    ctx.arc(cx, cy, Math.max(14, size * 0.06), 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.stroke();
+
+    // pointer at the top
+    ctx.beginPath();
+    ctx.moveTo(cx, 4);
+    ctx.lineTo(cx - 9, -10 + 18);
+    ctx.lineTo(cx + 9, 8);
+    ctx.closePath();
+    ctx.fillStyle = '#111827';
+    ctx.fill();
+  }
+
+  function normalize(deg) {
+    var d = deg % 360;
+    return d < 0 ? d + 360 : d;
+  }
+
+  function spin() {
+    if (spinning) return;
+    var opts = options();
+    if (opts.length < 2) {
+      resultEl.textContent = 'Add at least two options to spin.';
+      statusEl.textContent = '';
+      return;
+    }
+
+    spinning = true;
+    spinBtn.disabled = true;
+    resultEl.textContent = 'Spinning…';
+    statusEl.textContent = '';
+
+    var winner = Math.floor(Math.random() * opts.length);
+    var segDeg = 360 / opts.length;
+    var need = normalize(360 - ((winner * segDeg + segDeg / 2) % 360));
+    var current = normalize(rotation);
+    var delta = normalize(need - current);
+    var turns = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 0 : 4;
+    var total = delta + turns * 360;
+    var duration = turns === 0 ? 250 : 4200;
+    var from = rotation;
+    var t0 = null;
+
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      rotation = from + total * eased;
+      draw();
+      if (p < 1) {
+        window.requestAnimationFrame(frame);
+      } else {
+        rotation = normalize(from + total);
+        draw();
+        spinning = false;
+        spinBtn.disabled = false;
+        lastWinner = opts[winner];
+        resultEl.innerHTML = '';
+        var lead = document.createElement('span');
+        lead.textContent = 'The wheel picked';
+        var strong = document.createElement('b');
+        strong.textContent = lastWinner;
+        resultEl.appendChild(lead);
+        resultEl.appendChild(strong);
+        statusEl.textContent = opts.length + ' options on the wheel.';
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  listEl.addEventListener('input', function () {
+    if (!spinning) {
+      resultEl.textContent = 'Press Spin to pick one.';
+      draw();
+    }
+  });
+  spinBtn.addEventListener('click', spin);
+  resetBtn.addEventListener('click', function () {
+    if (spinning) return;
+    listEl.value = DEFAULT_LIST;
+    resultEl.textContent = 'Press Spin to pick one.';
+    statusEl.textContent = 'List reset.';
+    draw();
+  });
+  window.addEventListener('resize', function () { sizeCanvas(); });
+
+  sizeCanvas();
+  statusEl.textContent = options().length + ' options on the wheel.';
+})();
+</script>
+
+</body>
+</html>

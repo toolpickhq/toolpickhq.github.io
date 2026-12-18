@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Calculator | ToolPick</title>
+<meta name="description" content="Work out a percentage of a number, what share one number is of another, and the percentage change between two numbers. Free, in your browser.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+#tp-percent{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); max-width:none; margin:0; padding:0;
+}
+#tp-percent *,#tp-percent *::before,#tp-percent *::after{box-sizing:border-box}
+#tp-percent .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-percent .tp-block + .tp-block{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--tp-line)}
+#tp-percent .tp-q{font-weight:600;margin:0 0 .7rem;font-size:1rem}
+#tp-percent .tp-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1rem}
+#tp-percent label{font-size:.9rem;color:var(--tp-muted)}
+#tp-percent input[type=number]{
+  width:8.5rem;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.5rem .6rem;min-height:44px;font-variant-numeric:tabular-nums;
+}
+#tp-percent :is(input,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-percent .tp-out{
+  display:block;margin-top:.8rem;background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem;
+  font-size:1.05rem;line-height:1.5;
+}
+#tp-percent .tp-out b{font-size:1.45rem;font-variant-numeric:tabular-nums}
+#tp-percent .tp-note{font-size:.82rem;color:var(--tp-muted);margin:.45rem 0 0}
+@media (max-width:520px){
+  #tp-percent .tp-panel{padding:1rem}
+  #tp-percent input[type=number]{width:6.5rem}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Percentage Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Percentage Calculator</h1>
+    <p class="page-head__lede">Three quick sums in one place: a percentage of a number, one number as a share of another, and the percentage change between two values.</p>
+  </div>
+
+  <div class="container">
+    <div id="tp-percent">
+
+      <div class="tp-panel">
+
+        <div class="tp-block">
+          <p class="tp-q">What is <span aria-hidden="true">X%</span> of <span aria-hidden="true">Y</span>?</p>
+          <div class="tp-line">
+            <label for="tp-pc-a1">Percent</label>
+            <input type="number" id="tp-pc-a1" value="15" step="any" inputmode="decimal" aria-label="Percent">
+            <span>% of</span>
+            <input type="number" id="tp-pc-a2" value="200" step="any" inputmode="decimal" aria-label="Total">
+          </div>
+          <output class="tp-out" id="tp-pc-out1" aria-live="polite">30</output>
+        </div>
+
+        <div class="tp-block">
+          <p class="tp-q">A number is what percent of a total?</p>
+          <div class="tp-line">
+            <label for="tp-pc-b1">Number</label>
+            <input type="number" id="tp-pc-b1" value="50" step="any" inputmode="decimal" aria-label="Number">
+            <span>out of</span>
+            <input type="number" id="tp-pc-b2" value="200" step="any" inputmode="decimal" aria-label="Total">
+          </div>
+          <output class="tp-out" id="tp-pc-out2" aria-live="polite">25%</output>
+        </div>
+
+        <div class="tp-block">
+          <p class="tp-q">Percentage change from one number to another</p>
+          <div class="tp-line">
+            <label for="tp-pc-c1">From</label>
+            <input type="number" id="tp-pc-c1" value="120" step="any" inputmode="decimal" aria-label="Starting number">
+            <span>to</span>
+            <input type="number" id="tp-pc-c2" value="150" step="any" inputmode="decimal" aria-label="Ending number">
+          </div>
+          <output class="tp-out" id="tp-pc-out3" aria-live="polite">+25%</output>
+          <p class="tp-note">A rise is shown with a plus sign, a fall with a minus sign.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Each block answers one question. Type your numbers in the boxes and the answer updates as you go.</li>
+        <li>Use the first block for a discount or a tip base: 15% of 200 is 30.</li>
+        <li>Use the second block for a share of a total, and the third for the change between two numbers, such as a price going from 120 to 150.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. The numbers are worked out on your own device with plain arithmetic and are never sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="password-generator.html">Password Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="case-converter.html">Case Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-resizer.html">Image Resizer
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-percent');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  function num(el) {
+    var v = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(v) ? v : null;
+  }
+
+  function round(v, places) {
+    var f = Math.pow(10, places);
+    var r = Math.round(v * f) / f;
+    return String(r);
+  }
+
+  var a1 = root.querySelector('#tp-pc-a1'), a2 = root.querySelector('#tp-pc-a2'),
+      b1 = root.querySelector('#tp-pc-b1'), b2 = root.querySelector('#tp-pc-b2'),
+      c1 = root.querySelector('#tp-pc-c1'), c2 = root.querySelector('#tp-pc-c2'),
+      o1 = root.querySelector('#tp-pc-out1'), o2 = root.querySelector('#tp-pc-out2'),
+      o3 = root.querySelector('#tp-pc-out3');
+
+  function setOut(el, value, suffix, lead) {
+    el.innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = lead + ' ';
+    var b = document.createElement('b');
+    b.textContent = value + suffix;
+    el.appendChild(span);
+    el.appendChild(b);
+  }
+
+  function update1() {
+    var p = num(a1), t = num(a2);
+    if (p === null || t === null) { o1.textContent = 'Enter both numbers.'; return; }
+    setOut(o1, round(p * t / 100, 4), '', p + '% of ' + t + ' is');
+  }
+
+  function update2() {
+    var n = num(b1), t = num(b2);
+    if (n === null || t === null) { o2.textContent = 'Enter both numbers.'; return; }
+    if (t === 0) { o2.textContent = 'The total cannot be zero.'; return; }
+    setOut(o2, round(n / t * 100, 2), '%', n + ' is this share of ' + t + ':');
+  }
+
+  function update3() {
+    var from = num(c1), to = num(c2);
+    if (from === null || to === null) { o3.textContent = 'Enter both numbers.'; return; }
+    if (from === 0) { o3.textContent = 'The starting number cannot be zero.'; return; }
+    var change = (to - from) / Math.abs(from) * 100;
+    var word = change > 0 ? 'an increase of ' : (change < 0 ? 'a decrease of ' : 'no change, ');
+    var shown = (change > 0 ? '+' : '') + round(change, 2) + '%';
+    o3.innerHTML = '';
+    var lead = document.createElement('span');
+    lead.textContent = 'From ' + from + ' to ' + to + ' is ' + word;
+    var b = document.createElement('b');
+    b.textContent = shown;
+    o3.appendChild(lead);
+    o3.appendChild(b);
+  }
+
+  [a1, a2].forEach(function (el) { el.addEventListener('input', update1); });
+  [b1, b2].forEach(function (el) { el.addEventListener('input', update2); });
+  [c1, c2].forEach(function (el) { el.addEventListener('input', update3); });
+
+  update1(); update2(); update3();
+})();
+</script>
+
+</body>
+</html>
