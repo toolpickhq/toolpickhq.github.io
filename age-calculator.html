@@ -10,6 +10,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
 <link rel="canonical" href="https://toolpickhq.github.io/age-calculator.html">
+<meta property="og:title" content="Age Calculator | ToolPick">
+<meta property="og:description" content="Work out an exact age in years, months and days from any date of birth, plus total days, weeks, the weekday you were born and the days to your next birthday.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/age-calculator.html">
+<meta property="og:site_name" content="ToolPick">
 <style>
 #tp-age{
   --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
@@ -47,6 +52,9 @@
   #tp-age .tp-dates{grid-template-columns:1fr}
   #tp-age .tp-headline{font-size:1.15rem}
 }
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
 </style>
 </head>
 <body class="page-tool" id="top">
@@ -89,6 +97,10 @@
   </div>
 
   <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
     <div id="tp-age">
 
       <div class="tp-panel">
@@ -455,6 +467,24 @@
       }
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Age Calculator",
+  "url": "https://toolpickhq.github.io/age-calculator.html",
+  "description": "Work out an exact age in years, months and days from any date of birth, plus total days, weeks, the weekday you were born and the days to your next birthday.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
 }
 </script>
 </body>
