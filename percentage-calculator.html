@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/percentage-calculator.html">
 <style>
 #tp-percent{
   --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
@@ -20,7 +21,7 @@
 #tp-percent .tp-q{font-weight:600;margin:0 0 .7rem;font-size:1rem}
 #tp-percent .tp-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1rem}
 #tp-percent label{font-size:.9rem;color:var(--tp-muted)}
-#tp-percent input[type=number]{
+#tp-percent input[type=text]{
   width:8.5rem;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
   border-radius:10px;padding:.5rem .6rem;min-height:44px;font-variant-numeric:tabular-nums;
 }
@@ -33,7 +34,7 @@
 #tp-percent .tp-note{font-size:.82rem;color:var(--tp-muted);margin:.45rem 0 0}
 @media (max-width:520px){
   #tp-percent .tp-panel{padding:1rem}
-  #tp-percent input[type=number]{width:6.5rem}
+  #tp-percent input[type=text]{width:6.5rem}
 }
 </style>
 </head>
@@ -85,9 +86,9 @@
           <p class="tp-q">What is <span aria-hidden="true">X%</span> of <span aria-hidden="true">Y</span>?</p>
           <div class="tp-line">
             <label for="tp-pc-a1">Percent</label>
-            <input type="number" id="tp-pc-a1" value="15" step="any" inputmode="decimal" aria-label="Percent">
+            <input type="text" id="tp-pc-a1" value="15" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Percent">
             <span>% of</span>
-            <input type="number" id="tp-pc-a2" value="200" step="any" inputmode="decimal" aria-label="Total">
+            <input type="text" id="tp-pc-a2" value="200" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Total">
           </div>
           <output class="tp-out" id="tp-pc-out1" aria-live="polite">30</output>
         </div>
@@ -96,9 +97,9 @@
           <p class="tp-q">A number is what percent of a total?</p>
           <div class="tp-line">
             <label for="tp-pc-b1">Number</label>
-            <input type="number" id="tp-pc-b1" value="50" step="any" inputmode="decimal" aria-label="Number">
+            <input type="text" id="tp-pc-b1" value="50" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Number">
             <span>out of</span>
-            <input type="number" id="tp-pc-b2" value="200" step="any" inputmode="decimal" aria-label="Total">
+            <input type="text" id="tp-pc-b2" value="200" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Total">
           </div>
           <output class="tp-out" id="tp-pc-out2" aria-live="polite">25%</output>
         </div>
@@ -107,9 +108,9 @@
           <p class="tp-q">Percentage change from one number to another</p>
           <div class="tp-line">
             <label for="tp-pc-c1">From</label>
-            <input type="number" id="tp-pc-c1" value="120" step="any" inputmode="decimal" aria-label="Starting number">
+            <input type="text" id="tp-pc-c1" value="120" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Starting number">
             <span>to</span>
-            <input type="number" id="tp-pc-c2" value="150" step="any" inputmode="decimal" aria-label="Ending number">
+            <input type="text" id="tp-pc-c2" value="150" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ending number">
           </div>
           <output class="tp-out" id="tp-pc-out3" aria-live="polite">+25%</output>
           <p class="tp-note">A rise is shown with a plus sign, a fall with a minus sign.</p>
@@ -182,8 +183,19 @@
   if (!root || root.getAttribute('data-tp-ready')) return;
   root.setAttribute('data-tp-ready', '1');
 
+  // Accept Arabic-Indic and Eastern Arabic digits, the Arabic decimal
+  // separator, and thousands separators, so a phone keyboard can be used.
+  function normalize(raw) {
+    var s = String(raw);
+    s = s.replace(/[٠-٩]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); });
+    s = s.replace(/[۰-۹]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); });
+    s = s.replace(/٫/g, '.').replace(/٬/g, '');
+    s = s.replace(/[\s,]/g, '');
+    return s;
+  }
+
   function num(el) {
-    var v = parseFloat(String(el.value).replace(',', '.'));
+    var v = parseFloat(normalize(el.value));
     return isFinite(v) ? v : null;
   }
 
