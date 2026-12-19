@@ -133,6 +133,47 @@ Curry</textarea>
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when a group cannot decide, or when a choice does not really matter and you want it made fairly: where to eat, who goes first, which chore gets picked. Everyone can see the wheel and the result.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Options go in one per line, and the wheel redraws as you edit the list.</li>
+        <li>Two options is the minimum, and the wheel stays readable up to about twelve.</li>
+        <li>The winner is chosen at random before the wheel starts, and the animation lands on that choice rather than deciding it.</li>
+        <li>Reset list puts the six starter options back, and the last result stays on screen until the next spin ends.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Is the result really random?</h3>
+      <p>Yes. The winner is picked at random before the wheel starts moving, and the spin is the animation that lands on that choice. Every option has the same chance, and the wheel does not favour the top or the bottom of the list.</p>
+      <h3>How many options can I add?</h3>
+      <p>Two is the minimum. The wheel stays readable up to about twelve. Long labels are shortened on the wheel itself, but the full text is what appears in the result underneath.</p>
+      <h3>Can I change the list after a spin?</h3>
+      <p>Yes, the list is yours to edit at any time. Change the text and press Spin again. The previous result stays on screen until the next spin finishes, so a screenshot still matches the wheel you had.</p>
+      <h3>Can I use it for a raffle or a draw?</h3>
+      <p>It picks one of the names you type, with the same chance for each. For a public draw, record the screen so the list and the result appear in the same take, and delete a name after it wins if you are drawing several prizes.</p>
+      <h3>Does it remember my list?</h3>
+      <p>No. The list lives in the page and goes when you close the tab, and Reset list puts the six starter options back. Nothing is saved and nothing is sent anywhere.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -363,5 +404,53 @@ Curry</textarea>
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the result really random?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The winner is picked at random before the wheel starts moving, and the spin is the animation that lands on that choice. Every option has the same chance, and the wheel does not favour the top or the bottom of the list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many options can I add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two is the minimum. The wheel stays readable up to about twelve. Long labels are shortened on the wheel itself, but the full text is what appears in the result underneath."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the list after a spin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the list is yours to edit at any time. Change the text and press Spin again. The previous result stays on screen until the next spin finishes, so a screenshot still matches the wheel you had."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for a raffle or a draw?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It picks one of the names you type, with the same chance for each. For a public draw, record the screen so the list and the result appear in the same take, and delete a name after it wins if you are drawing several prizes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it remember my list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The list lives in the page and goes when you close the tab, and Reset list puts the six starter options back. Nothing is saved and nothing is sent anywhere."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

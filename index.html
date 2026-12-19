@@ -237,6 +237,42 @@
     </ul>
   </section>
 
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Eleven tools, one page each, with no dashboard to learn and no menu inside a tool.</li>
+        <li>Nothing is uploaded: every tool runs in the tab you already have open.</li>
+        <li>No account, no cookie and no analytics on any page.</li>
+        <li>Each page loads its own small stylesheet and script, so a tool keeps working with the network off once it is open.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Are the tools free?</h3>
+      <p>Yes, all of them, with no account, no trial and no daily limit. The pages are static files, so there is no server doing the work and nothing to pay for each use.</p>
+      <h3>Do my files or text get uploaded?</h3>
+      <p>No. Every tool runs in your browser, so a photo you compress or a document you convert stays on your device. There is no upload step and no server to upload to.</p>
+      <h3>Do I need to install anything?</h3>
+      <p>No. Each tool is a page you open in the browser you already have. Nothing is added to your computer or phone.</p>
+      <h3>Does it work offline?</h3>
+      <p>Once a tool page has loaded, yes. The pages carry their own stylesheet and script, so the tool keeps working with the network off, as long as you do not close the tab.</p>
+      <h3>Is there tracking or advertising?</h3>
+      <p>No analytics, no advertising, no third-party requests. GitHub Pages serves the files and, like any host, logs ordinary request data such as an IP address.</p>
+      <h3>Can I use these tools on a phone?</h3>
+      <p>Yes. Every page is built for a small screen: the tool sits under the title, the buttons are sized for a thumb, and nothing scrolls sideways at phone width.</p>
+      <h3>Why is there one page per tool?</h3>
+      <p>Because a page that does one thing loads faster and is easier to find. There is no dashboard to learn and no menu to hunt through once you are inside a tool.</p>
+    </div>
+  </section>
+
   <section id="about" class="container section" aria-labelledby="about-heading">
     <div class="section-head">
       <h2 id="about-heading" class="section-title">About</h2>
@@ -260,5 +296,69 @@
   </div>
 </footer>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are the tools free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, all of them, with no account, no trial and no daily limit. The pages are static files, so there is no server doing the work and nothing to pay for each use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my files or text get uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every tool runs in your browser, so a photo you compress or a document you convert stays on your device. There is no upload step and no server to upload to."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each tool is a page you open in the browser you already have. Nothing is added to your computer or phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once a tool page has loaded, yes. The pages carry their own stylesheet and script, so the tool keeps working with the network off, as long as you do not close the tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there tracking or advertising?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No analytics, no advertising, no third-party requests. GitHub Pages serves the files and, like any host, logs ordinary request data such as an IP address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these tools on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every page is built for a small screen: the tool sits under the title, the buttons are sized for a thumb, and nothing scrolls sideways at phone width."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there one page per tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a page that does one thing loads faster and is easier to find. There is no dashboard to learn and no menu to hunt through once you are inside a tool."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

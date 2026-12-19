@@ -117,6 +117,49 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when a WebP file will not open in the app you need: an older editor, a print shop, a form that only accepts PNG, or a slide deck that refuses WebP.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Several files at once, each with its own row, size before and after, and download button.</li>
+        <li>The percentage next to each file shows whether the PNG grew or shrank compared with the original.</li>
+        <li>Transparency is kept, because PNG has an alpha channel and the canvas keeps it.</li>
+        <li>A file that is not an image is named in the status line instead of failing without a word.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Why does the PNG come out bigger?</h3>
+      <p>WebP compresses photos far harder than PNG, which has no lossy setting at all. A 5 KB WebP photo can become a 100 KB PNG with the same pixels. The page shows both sizes before you download, so you can decide whether that matters.</p>
+      <h3>Does the conversion lose quality?</h3>
+      <p>No. The image is decoded once and saved as PNG without further compression, so what you get is what the WebP contained. It cannot bring back detail the original WebP had already thrown away.</p>
+      <h3>Can I convert several files at once?</h3>
+      <p>Yes. Pick as many as you like in one go and each one gets its own row and its own download button. They are converted one after another in the tab, so a big batch takes a moment.</p>
+      <h3>Is transparency kept?</h3>
+      <p>Yes. PNG supports transparency, so a WebP with a transparent background keeps it in the PNG.</p>
+      <h3>Can I edit the PNG afterwards?</h3>
+      <p>Yes. The result is an ordinary PNG, so any editor opens it and you can crop, resize, annotate or print it like any other image. Nothing about the conversion locks the file.</p>
+      <h3>Are my images uploaded?</h3>
+      <p>No. Each file is read from your device, drawn on a canvas and encoded inside the page. Nothing is sent anywhere, and the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -276,5 +319,61 @@
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does the PNG come out bigger?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WebP compresses photos far harder than PNG, which has no lossy setting at all. A 5 KB WebP photo can become a 100 KB PNG with the same pixels. The page shows both sizes before you download, so you can decide whether that matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the conversion lose quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The image is decoded once and saved as PNG without further compression, so what you get is what the WebP contained. It cannot bring back detail the original WebP had already thrown away."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert several files at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick as many as you like in one go and each one gets its own row and its own download button. They are converted one after another in the tab, so a big batch takes a moment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is transparency kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. PNG supports transparency, so a WebP with a transparent background keeps it in the PNG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit the PNG afterwards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The result is an ordinary PNG, so any editor opens it and you can crop, resize, annotate or print it like any other image. Nothing about the conversion locks the file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my images uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each file is read from your device, drawn on a canvas and encoded inside the page. Nothing is sent anywhere, and the tool keeps working with the network switched off."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

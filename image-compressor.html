@@ -157,6 +157,47 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it before you email a photo, upload one to a form with a size limit, or put one on a page that has to load fast. It is also the quick way to shrink a phone photo that is too big to attach.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>A quality slider from 0 to 100 with the current value shown while you drag it.</li>
+        <li>Maximum width presets of 1920, 1280 and 800 pixels, so a phone photo can be scaled for email in one step.</li>
+        <li>Output as JPG, WebP or PNG, with PNG ignoring the quality setting because it is lossless.</li>
+        <li>Before, after and the percentage saved are shown side by side, and if the new file comes out bigger the download keeps your original instead.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What quality should I choose?</h3>
+      <p>70 to 80 suits most photos and is where the slider starts. Below 60 you begin to see blocky patches in skies and on skin. Above 90 the file barely shrinks. Try 75, look at the result, and go lower only if the file is still too big.</p>
+      <h3>Why is my PNG not getting smaller?</h3>
+      <p>PNG is lossless, so the quality slider does not apply to it and the file often stays the same size or grows. Use JPG or WebP for photos. Keep PNG for screenshots, logos and anything with flat colour and sharp text.</p>
+      <h3>Does it change the photo on my device?</h3>
+      <p>No. The tool reads the file, draws a new version on a canvas and offers that as a download. The original stays exactly as it was, and nothing is uploaded.</p>
+      <h3>What does Maximum width do?</h3>
+      <p>It caps how wide the saved image is. Pick 1920 for a full HD screen, 1280 for a web page or 800 for a small attachment, and the height follows the shape of the photo. Choosing the original width keeps the size you started with.</p>
+      <h3>Is the location data kept?</h3>
+      <p>No. The saved copy is redrawn from the pixels, so camera details such as GPS position, camera model and the date taken are dropped. That is usually what you want before a photo goes somewhere public.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -357,5 +398,53 @@
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What quality should I choose?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "70 to 80 suits most photos and is where the slider starts. Below 60 you begin to see blocky patches in skies and on skin. Above 90 the file barely shrinks. Try 75, look at the result, and go lower only if the file is still too big."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my PNG not getting smaller?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG is lossless, so the quality slider does not apply to it and the file often stays the same size or grows. Use JPG or WebP for photos. Keep PNG for screenshots, logos and anything with flat colour and sharp text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it change the photo on my device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The tool reads the file, draws a new version on a canvas and offers that as a download. The original stays exactly as it was, and nothing is uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Maximum width do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It caps how wide the saved image is. Pick 1920 for a full HD screen, 1280 for a web page or 800 for a small attachment, and the height follows the shape of the photo. Choosing the original width keeps the size you started with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the location data kept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The saved copy is redrawn from the pixels, so camera details such as GPS position, camera model and the date taken are dropped. That is usually what you want before a photo goes somewhere public."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

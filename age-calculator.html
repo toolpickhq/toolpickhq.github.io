@@ -161,6 +161,47 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it for a form that asks for an exact age, for a birthday countdown, or to settle the years, months and days question without counting on your fingers.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Age in years, months and days, followed by total months, weeks and days lived.</li>
+        <li>The weekday you were born on, worked out from the date itself.</li>
+        <li>A countdown to the next birthday that says so when it is today or tomorrow.</li>
+        <li>A second date box, so you can work out an age on any day, with Use today to put it back.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How is the age counted?</h3>
+      <p>Whole years first, then whole months, then the days left over. From 15 May 1990 to 19 December 2026 that gives 36 years, 7 months and 4 days, which is the same convention most age forms and calculators use.</p>
+      <h3>What about a 29 February birthday?</h3>
+      <p>In a year with no 29 February the birthday is counted on 1 March. So someone born on 29 February 2000 turns 26 on 1 March 2026, and the countdown says tomorrow on 28 February.</p>
+      <h3>Why is the total in days more than years times 365?</h3>
+      <p>Because leap years add a day. The total counts real calendar days, so it includes every 29 February between the two dates, which is why it comes out slightly higher than 365 days for each year.</p>
+      <h3>Can I work out an age on another date?</h3>
+      <p>Yes. Change the second date to the day you care about, such as a school start date or the date of an event. Use today puts it back to the current date taken from your device clock.</p>
+      <h3>Does it store my date of birth?</h3>
+      <p>No. The dates stay in the page, the sum happens on your device, and nothing is sent or saved. Close the tab and they are gone.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -368,5 +409,53 @@
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the age counted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Whole years first, then whole months, then the days left over. From 15 May 1990 to 19 December 2026 that gives 36 years, 7 months and 4 days, which is the same convention most age forms and calculators use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about a 29 February birthday?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a year with no 29 February the birthday is counted on 1 March. So someone born on 29 February 2000 turns 26 on 1 March 2026, and the countdown says tomorrow on 28 February."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the total in days more than years times 365?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because leap years add a day. The total counts real calendar days, so it includes every 29 February between the two dates, which is why it comes out slightly higher than 365 days for each year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I work out an age on another date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Change the second date to the day you care about, such as a school start date or the date of an event. Use today puts it back to the current date taken from your device clock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it store my date of birth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The dates stay in the page, the sum happens on your device, and nothing is sent or saved. Close the tab and they are gone."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

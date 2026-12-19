@@ -166,6 +166,47 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when a form demands an exact pixel size, when a photo is too large for a slide, or when you need a smaller copy without touching the original file.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Width and height boxes with a lock that keeps the original shape while you type.</li>
+        <li>JPEG, PNG or WebP output, with a white background added for JPEG so transparency does not turn black.</li>
+        <li>The original and the resized copy sit side by side with their pixel size and file size.</li>
+        <li>The download is named with the new dimensions, such as photo-320x240.jpg, so copies stay apart.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How do I stop the photo from stretching?</h3>
+      <p>Leave Keep the original shape ticked. Type a width and the height follows, or type a height and the width follows. Untick it only when you deliberately want a different shape, such as a square version of a landscape photo.</p>
+      <h3>Which format should I save as?</h3>
+      <p>JPEG for photos, because it is small and every app opens it. PNG for screenshots, logos and anything with transparency. WebP makes the smallest file of the three, but not every older app accepts it.</p>
+      <h3>What happens to the quality?</h3>
+      <p>The image is redrawn at the new size with smoothing on, then saved at high quality. Shrinking usually looks fine. Making an image much larger looks soft, because the pixels were never there to begin with.</p>
+      <h3>Does it crop the image?</h3>
+      <p>No. The whole picture is scaled to the size you type, so the shape changes only if you unlock it. To cut a piece out of a photo you want a crop tool instead.</p>
+      <h3>Is my photo uploaded?</h3>
+      <p>No. It is read from your device and redrawn on a canvas inside this page. The file you picked stays as it is, and the resized copy is a separate download.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -326,5 +367,53 @@
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I stop the photo from stretching?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Leave Keep the original shape ticked. Type a width and the height follows, or type a height and the width follows. Untick it only when you deliberately want a different shape, such as a square version of a landscape photo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which format should I save as?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPEG for photos, because it is small and every app opens it. PNG for screenshots, logos and anything with transparency. WebP makes the smallest file of the three, but not every older app accepts it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The image is redrawn at the new size with smoothing on, then saved at high quality. Shrinking usually looks fine. Making an image much larger looks soft, because the pixels were never there to begin with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it crop the image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The whole picture is scaled to the size you type, so the shape changes only if you unlock it. To cut a piece out of a photo you want a crop tool instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my photo uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is read from your device and redrawn on a canvas inside this page. The file you picked stays as it is, and the resized copy is a separate download."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

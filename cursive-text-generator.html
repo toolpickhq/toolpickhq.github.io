@@ -115,6 +115,47 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when plain letters look flat: a bio, a caption, a post title, or a name on a poster. The style travels inside the text itself, so you do not need to install a font or ask anyone else to.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Six styles in one list, each with its own Copy button, and all of them update as you type.</li>
+        <li>Nothing to install: the style is made of Unicode characters, so it travels inside the text itself.</li>
+        <li>Numbers, punctuation and accents are left alone, so links, prices and dates stay readable.</li>
+        <li>The button at the top copies the cursive row in one press when you are in a hurry.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Do I need to install a font?</h3>
+      <p>No. The tool swaps each letter for a different Unicode character that already looks like cursive, so the style is part of the text rather than part of the font. Paste it into a post, a document or a message and it keeps the look, as long as the app can draw those characters.</p>
+      <h3>Why do some letters show as empty boxes somewhere else?</h3>
+      <p>Because the style lives in the characters, the app you paste into needs a font that includes them. Most phones and recent computers do. Older Android builds, older Windows installs and a few apps show a box instead.</p>
+      <h3>Will search or a screen reader read it normally?</h3>
+      <p>No. A screen reader may read the characters one at a time, and a search box will not match the plain spelling. Keep a plain copy of anything that has to be found, tagged or read aloud, such as a name on a document or a hashtag.</p>
+      <h3>Which styles are there?</h3>
+      <p>Six: cursive, bold cursive, gothic, double-struck, small caps and wide. Each row has its own Copy button, and the button at the top copies the cursive row. All six update as you type.</p>
+      <h3>Does it work for Arabic, Greek or Cyrillic?</h3>
+      <p>No. Only the Latin letters A to Z and a to z are swapped. Numbers, punctuation, accents and other scripts pass through exactly as you typed them, so a mixed line stays readable in the parts that have no cursive form.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -303,5 +344,53 @@
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to install a font?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The tool swaps each letter for a different Unicode character that already looks like cursive, so the style is part of the text rather than part of the font. Paste it into a post, a document or a message and it keeps the look, as long as the app can draw those characters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some letters show as empty boxes somewhere else?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the style lives in the characters, the app you paste into needs a font that includes them. Most phones and recent computers do. Older Android builds, older Windows installs and a few apps show a box instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will search or a screen reader read it normally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A screen reader may read the characters one at a time, and a search box will not match the plain spelling. Keep a plain copy of anything that has to be found, tagged or read aloud, such as a name on a document or a hashtag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which styles are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Six: cursive, bold cursive, gothic, double-struck, small caps and wide. Each row has its own Copy button, and the button at the top copies the cursive row. All six update as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for Arabic, Greek or Cyrillic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only the Latin letters A to Z and a to z are swapped. Numbers, punctuation, accents and other scripts pass through exactly as you typed them, so a mixed line stays readable in the parts that have no cursive form."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

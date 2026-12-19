@@ -136,6 +136,47 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it for a link you want to hand over without typing: a menu, a form, a poster, a business card or a slide. Save the PNG and print it, or drop it into a document.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>The code redraws as you type, so a mistyped address is visible before you save anything.</li>
+        <li>Three PNG sizes: 256 pixels for a screen, 512 for a card or flyer, 1024 for a poster.</li>
+        <li>Error correction is fixed at medium, which lets a scanner rebuild the code when part of it is scuffed or covered.</li>
+        <li>Download PNG saves exactly the code on screen, with no watermark and no expiry date.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Which size should I pick?</h3>
+      <p>256 px is enough for a screen or a slide. 512 px is a good default for a card or a flyer. 1024 px is for posters and anything read from a distance, and it still scans when printed large.</p>
+      <h3>Will it work with any phone camera?</h3>
+      <p>Yes. The code follows the standard QR format and a recent iPhone or Android camera reads it with no app. Older phones may need a scanner app from the store.</p>
+      <h3>What if my link is long?</h3>
+      <p>Longer text means more squares packed into the same space, so the code gets denser. If a long address will be printed small, shorten it first, or choose 512 px or 1024 px so each square stays big enough to read.</p>
+      <h3>Does the code still work if it gets damaged?</h3>
+      <p>Error correction is set to medium, which lets a scanner rebuild the code when part of it is dirty, folded or covered by a small logo. Keep any cover under about a quarter of the code.</p>
+      <h3>Is my text sent to a server?</h3>
+      <p>No. The code is drawn on a canvas inside this page. The link or text you type never leaves your device, and the PNG is made from that canvas.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -287,5 +328,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which size should I pick?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "256 px is enough for a screen or a slide. 512 px is a good default for a card or a flyer. 1024 px is for posters and anything read from a distance, and it still scans when printed large."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it work with any phone camera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The code follows the standard QR format and a recent iPhone or Android camera reads it with no app. Older phones may need a scanner app from the store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my link is long?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Longer text means more squares packed into the same space, so the code gets denser. If a long address will be printed small, shorten it first, or choose 512 px or 1024 px so each square stays big enough to read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the code still work if it gets damaged?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Error correction is set to medium, which lets a scanner rebuild the code when part of it is dirty, folded or covered by a small logo. Keep any cover under about a quarter of the code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The code is drawn on a canvas inside this page. The link or text you type never leaves your device, and the PNG is made from that canvas."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

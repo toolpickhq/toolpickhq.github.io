@@ -89,6 +89,42 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Static pages on GitHub Pages, with no server doing the work and no database behind them.</li>
+        <li>One stylesheet and one script per page, loaded from the same place as the page itself.</li>
+        <li>No third-party requests, which is why there is no cookie banner to dismiss.</li>
+        <li>Tools that make a new file for you to download rather than changing the one you picked.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Who runs ToolPick?</h3>
+      <p>One person, without a company behind it. The site is a set of small tools for jobs that come up every week, kept plain on purpose.</p>
+      <h3>How can it be free?</h3>
+      <p>Every tool runs in your browser, so there is no server doing the work, and the pages are static files on GitHub Pages. That costs almost nothing at this size, which is why there is no paywall and no advert.</p>
+      <h3>What do you keep about me?</h3>
+      <p>Nothing. There is no account, no cookie and no analytics. What you type or pick stays in the page, and GitHub Pages logs the ordinary request data any host keeps.</p>
+      <h3>Why are there no accounts or a newsletter?</h3>
+      <p>Because none of the tools need to know who you are. An account would only add a password to forget and a database to leak.</p>
+      <h3>How do I know a tool will not break my file?</h3>
+      <p>The tools read your file and make a new one for you to download. The original is never changed, so if a result is not right you still have the file you started with.</p>
+      <h3>Can I use the tools at work?</h3>
+      <p>Yes. There is nothing to license and nothing to install, and the pages are plain HTML, so they open in any modern browser including a locked-down work machine.</p>
+      <h3>Do you keep backups of my files?</h3>
+      <p>No, because no file ever reaches a server here. Keep your own copy of anything you convert, the same way you would with any tool that works offline.</p>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -102,5 +138,69 @@
   </div>
 </footer>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who runs ToolPick?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One person, without a company behind it. The site is a set of small tools for jobs that come up every week, kept plain on purpose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can it be free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every tool runs in your browser, so there is no server doing the work, and the pages are static files on GitHub Pages. That costs almost nothing at this size, which is why there is no paywall and no advert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do you keep about me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing. There is no account, no cookie and no analytics. What you type or pick stays in the page, and GitHub Pages logs the ordinary request data any host keeps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are there no accounts or a newsletter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because none of the tools need to know who you are. An account would only add a password to forget and a database to leak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know a tool will not break my file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tools read your file and make a new one for you to download. The original is never changed, so if a result is not right you still have the file you started with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the tools at work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is nothing to license and nothing to install, and the pages are plain HTML, so they open in any modern browser including a locked-down work machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you keep backups of my files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, because no file ever reaches a server here. Keep your own copy of anything you convert, the same way you would with any tool that works offline."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>

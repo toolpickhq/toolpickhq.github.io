@@ -135,6 +135,47 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it for the three percentage sums that come up most: a discount or a tip, a share of a total, and the change between two numbers such as a price going up.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Three separate sums on one page, each answering its own question rather than sharing one box.</li>
+        <li>Every result updates as you type, so there is no Calculate button to press.</li>
+        <li>Arabic-Indic digits and thousands separators are accepted, which helps on a phone keyboard set to Arabic.</li>
+        <li>A zero total or a zero starting number gets a plain message instead of infinity or an error.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Which box do I use for a discount?</h3>
+      <p>The first one. Put the discount in the percent box and the price in the second box: 15 percent of 200 is 30, so the price after the discount is 170. The second block answers a different question, which is what share one number is of another.</p>
+      <h3>Why does the change show a minus sign?</h3>
+      <p>A fall is shown as a negative number. Going from 150 down to 120 is a decrease of 20 percent, which appears as -20 percent. A rise gets a plus sign, so the direction is never ambiguous.</p>
+      <h3>Can I type Arabic or other digits?</h3>
+      <p>The boxes accept Arabic-Indic digits such as 15 written in Arabic as well as the usual 0 to 9, and commas in large numbers are ignored. That makes it usable on a phone keyboard set to Arabic.</p>
+      <h3>What happens with zero?</h3>
+      <p>Dividing by zero has no answer, so the tool says the total cannot be zero instead of printing infinity. The same applies to a change that starts from zero.</p>
+      <h3>Does it round the result?</h3>
+      <p>A share or a change is rounded to two decimals, and a plain percentage of a number keeps up to four, so a third of a percent shows as 33.3333 rather than a long string of digits.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="privacy">
     <div class="section-head">
       <h2 id="privacy" class="section-title">Privacy</h2>
@@ -259,5 +300,53 @@
 })();
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which box do I use for a discount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first one. Put the discount in the percent box and the price in the second box: 15 percent of 200 is 30, so the price after the discount is 170. The second block answers a different question, which is what share one number is of another."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the change show a minus sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fall is shown as a negative number. Going from 150 down to 120 is a decrease of 20 percent, which appears as -20 percent. A rise gets a plus sign, so the direction is never ambiguous."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I type Arabic or other digits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The boxes accept Arabic-Indic digits such as 15 written in Arabic as well as the usual 0 to 9, and commas in large numbers are ignored. That makes it usable on a phone keyboard set to Arabic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens with zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dividing by zero has no answer, so the tool says the total cannot be zero instead of printing infinity. The same applies to a change that starts from zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it round the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A share or a change is rounded to two decimals, and a plain percentage of a number keeps up to four, so a third of a percent shows as 33.3333 rather than a long string of digits."
+      }
+    }
+  ]
+}
+</script>
 </body>
 </html>
