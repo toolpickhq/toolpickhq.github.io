@@ -321,7 +321,7 @@
     var parts = [];
     if (a.y) parts.push(plural(a.y, 'year', 'years'));
     if (a.m) parts.push(plural(a.m, 'month', 'months'));
-    parts.push(plural(a.d, 'day', 'days'));
+    if (a.d || !parts.length) parts.push(plural(a.d, 'day', 'days'));
     var headline = parts.length > 1
       ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1]
       : parts[0];
