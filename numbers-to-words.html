@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbers to Words | ToolPick</title>
+<meta name="description" content="Write any number out in English words, for a cheque, an invoice or a document that spells amounts out.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/numbers-to-words.html">
+<meta property="og:title" content="Numbers to Words | ToolPick">
+<meta property="og:description" content="Write any number out in English words, for a cheque, an invoice or a document that spells amounts out.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/numbers-to-words.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-ntw{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-ntw *,#tp-ntw *::before,#tp-ntw *::after{box-sizing:border-box}
+#tp-ntw p{margin:0 0 1rem}
+#tp-ntw .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-ntw .tp-panel + .tp-panel{margin-top:1rem}
+#tp-ntw label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-ntw :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-ntw textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-ntw :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-ntw .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-ntw .tp-btn:hover{background:var(--tp-soft)}
+#tp-ntw .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-ntw .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-ntw .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-ntw .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-ntw .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-ntw .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-ntw .tp-field{margin:0 0 .9rem}
+#tp-ntw .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-ntw .tp-check input{width:auto;min-height:0;margin:0}
+#tp-ntw .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-ntw .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-ntw .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-ntw .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-ntw .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-ntw .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-ntw .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-ntw .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-ntw .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-ntw .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-ntw .tp-table th,#tp-ntw .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-ntw .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-ntw .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-ntw .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-ntw .tp-bad{color:#b3261e}
+#tp-ntw .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-ntw .tp-panel{padding:1rem}
+  #tp-ntw .tp-grid{grid-template-columns:1fr}
+  #tp-ntw .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Numbers to Words</span></li>
+      </ol>
+    </nav>
+
+    <h1>Numbers to Words</h1>
+    <p class="page-head__lede">Turn a number into the words you would write on a cheque or an invoice. Handles decimals, very large numbers, and the "and" that British and American usage disagree about.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-ntw">
+      <div class="tp-panel">
+        <label for="tp-ntw-in">Number</label>
+        <input type="text" id="tp-ntw-in" value="1250.75" inputmode="decimal" spellcheck="false" autocomplete="off">
+        <p class="tp-help">Digits only, with an optional minus sign and decimal point. Commas as thousands separators are fine.</p>
+
+        <label class="tp-check" style="margin-top:.8rem"><input type="checkbox" id="tp-ntw-and" checked> Use "and" between hundreds and tens (British style)</label>
+        <label class="tp-check"><input type="checkbox" id="tp-ntw-cap"> Start with a capital letter</label>
+        <label class="tp-check"><input type="checkbox" id="tp-ntw-money"> Read it as money (dollars and cents)</label>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-ntw-copy" type="button">Copy words</button>
+          <button class="tp-btn" id="tp-ntw-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-ntw-status" role="status" aria-live="polite">The words update as you type.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-ntw-out">In words</label>
+        <div class="tp-out" id="tp-ntw-out" style="min-height:auto;font-size:1.05rem"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-ntw-digits">0</b><span>Digits</span></div>
+          <div class="tp-stat"><b id="tp-ntw-words">0</b><span>Words</span></div>
+          <div class="tp-stat"><b id="tp-ntw-letters">0</b><span>Letters</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type or paste the number. The words appear below as you type, with commas in the number allowed.</li>
+    <li>Switch on <strong>Read it as money</strong> for an invoice or a cheque, and <strong>Use "and"</strong> off for the American style that leaves it out.</li>
+    <li>Press <strong>Copy words</strong> and paste the result into the document.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when a cheque or an invoice needs the amount written out as well as in figures, when a contract spells out a figure, or when a number has to appear in words in running text.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Spells out whole numbers up to eighteen digits, with the correct scale words: thousand, million, billion, trillion and quadrillion.</li>
+        <li>Handles decimals by reading the digits after the point one at a time, the way they are spoken out loud.</li>
+        <li>A money mode that gives dollars and cents, or "no cents" when the amount is whole.</li>
+        <li>British and American styles: with "and" after the hundreds, or without it.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How is a decimal read?</h3>
+      <p>Digit by digit after "point", so 12.75 is "twelve point seven five". That is how the number is spoken and how it is usually written out in text.</p>
+      <h3>How large a number can it handle?</h3>
+      <p>Eighteen digits, which reaches the quadrillions. Beyond that the scale words run out, and the tool says so rather than inventing one.</p>
+      <h3>Does it handle negative numbers?</h3>
+      <p>Yes. A minus sign at the front gives "minus" before the words.</p>
+      <h3>Is my number sent anywhere?</h3>
+      <p>No. The conversion happens in your browser and nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="words-to-number.html">Words to Number
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="invoice-generator.html">Invoice Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-ntw');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var ONES = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var TENS = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  var SCALE = ['','thousand','million','billion','trillion','quadrillion'];
+
+  var inputEl = root.querySelector('#tp-ntw-in'),
+      andEl = root.querySelector('#tp-ntw-and'),
+      capEl = root.querySelector('#tp-ntw-cap'),
+      moneyEl = root.querySelector('#tp-ntw-money'),
+      outEl = root.querySelector('#tp-ntw-out'),
+      statusEl = root.querySelector('#tp-ntw-status'),
+      digitsEl = root.querySelector('#tp-ntw-digits'),
+      wordsEl = root.querySelector('#tp-ntw-words'),
+      lettersEl = root.querySelector('#tp-ntw-letters');
+
+  function under1000(n) {
+    var parts = [];
+    if (n >= 100) {
+      parts.push(ONES[Math.floor(n / 100)] + ' hundred');
+      n = n % 100;
+      if (n && andEl.checked) parts.push('and');
+    }
+    if (n >= 20) {
+      var t = TENS[Math.floor(n / 10)];
+      var o = n % 10;
+      parts.push(o ? t + '-' + ONES[o] : t);
+    } else if (n > 0) {
+      parts.push(ONES[n]);
+    }
+    return parts.join(' ');
+  }
+
+  function integerWords(numStr) {
+    var s = numStr.replace(/^0+(?=\d)/, '');
+    if (s === '0') return 'zero';
+    var groups = [];
+    while (s.length > 0) {
+      groups.unshift(s.slice(-3));
+      s = s.slice(0, -3);
+    }
+    if (groups.length > SCALE.length) return null;
+    var out = [];
+    for (var i = 0; i < groups.length; i++) {
+      var n = parseInt(groups[i], 10);
+      if (!n) continue;
+      var scale = SCALE[groups.length - 1 - i];
+      var chunk = under1000(n);
+      out.push(scale ? chunk + ' ' + scale : chunk);
+    }
+    return out.join(' ');
+  }
+
+  function convert() {
+    var raw = inputEl.value.replace(/,/g, '').trim();
+    if (!raw) {
+      outEl.textContent = '';
+      digitsEl.textContent = '0';
+      wordsEl.textContent = '0';
+      lettersEl.textContent = '0';
+      statusEl.textContent = 'Type a number to see it in words.';
+      return;
+    }
+    var m = raw.match(/^(-)?(\d*)(?:\.(\d+))?$/);
+    if (!m || (m[2] === '' && m[3] === undefined)) {
+      outEl.textContent = 'That is not a number.';
+      statusEl.textContent = 'Use digits, an optional minus sign and one decimal point.';
+      return;
+    }
+    var neg = !!m[1];
+    var whole = m[2] || '0';
+    var frac = m[3] || '';
+    if (whole.replace(/^0+/, '').length > 18) {
+      outEl.textContent = 'That number is too large to spell out.';
+      statusEl.textContent = 'Up to eighteen digits is supported.';
+      return;
+    }
+
+    var words;
+    if (moneyEl.checked) {
+      var cents = frac ? parseInt((frac + '00').slice(0, 2), 10) : 0;
+      var dollars = parseInt(whole, 10);
+      words = integerWords(String(dollars)) + (dollars === 1 ? ' dollar' : ' dollars');
+      if (cents) words += ' and ' + integerWords(String(cents)) + (cents === 1 ? ' cent' : ' cents');
+      else words += ' and no cents';
+    } else {
+      words = integerWords(whole);
+      if (frac) {
+        var digitWords = frac.split('').map(function (d) { return ONES[parseInt(d, 10)]; }).join(' ');
+        words += ' point ' + digitWords;
+      }
+    }
+    if (neg) words = 'minus ' + words;
+    if (capEl.checked) words = words.charAt(0).toUpperCase() + words.slice(1);
+
+    outEl.textContent = words;
+    digitsEl.textContent = raw.replace(/[^0-9]/g, '').length;
+    wordsEl.textContent = words.split(/\s+/).length;
+    lettersEl.textContent = words.replace(/[^A-Za-z]/g, '').length;
+    statusEl.textContent = 'Ready.';
+  }
+
+  function copyWords() {
+    function ok() { statusEl.textContent = 'Words copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the words and copy them by hand.'; }
+    if (!outEl.textContent) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.textContent).then(ok, fail);
+    } else { fail(); }
+  }
+
+  inputEl.addEventListener('input', convert);
+  andEl.addEventListener('change', convert);
+  capEl.addEventListener('change', convert);
+  moneyEl.addEventListener('change', convert);
+  root.querySelector('#tp-ntw-copy').addEventListener('click', copyWords);
+  root.querySelector('#tp-ntw-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    convert();
+    inputEl.focus();
+  });
+  convert();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a decimal read?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Digit by digit after \"point\", so 12.75 is \"twelve point seven five\". That is how the number is spoken and how it is usually written out in text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How large a number can it handle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Eighteen digits, which reaches the quadrillions. Beyond that the scale words run out, and the tool says so rather than inventing one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle negative numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A minus sign at the front gives \"minus\" before the words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my number sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion happens in your browser and nothing is uploaded."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Numbers to Words",
+  "url": "https://toolpickhq.github.io/numbers-to-words.html",
+  "description": "Write any number out in English words, for a cheque, an invoice or a document that spells amounts out.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

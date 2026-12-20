@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Line Breaks | ToolPick</title>
+<meta name="description" content="Join wrapped lines into one paragraph, or turn line breaks into spaces, commas or your own separator.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/remove-line-breaks.html">
+<meta property="og:title" content="Remove Line Breaks | ToolPick">
+<meta property="og:description" content="Join wrapped lines into one paragraph, or turn line breaks into spaces, commas or your own separator.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/remove-line-breaks.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-rlb{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-rlb *,#tp-rlb *::before,#tp-rlb *::after{box-sizing:border-box}
+#tp-rlb p{margin:0 0 1rem}
+#tp-rlb .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-rlb .tp-panel + .tp-panel{margin-top:1rem}
+#tp-rlb label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-rlb :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-rlb textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-rlb :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-rlb .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-rlb .tp-btn:hover{background:var(--tp-soft)}
+#tp-rlb .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-rlb .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-rlb .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-rlb .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-rlb .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-rlb .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-rlb .tp-field{margin:0 0 .9rem}
+#tp-rlb .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-rlb .tp-check input{width:auto;min-height:0;margin:0}
+#tp-rlb .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-rlb .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-rlb .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-rlb .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-rlb .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-rlb .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-rlb .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-rlb .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-rlb .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-rlb .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-rlb .tp-table th,#tp-rlb .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-rlb .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-rlb .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-rlb .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-rlb .tp-bad{color:#b3261e}
+#tp-rlb .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-rlb .tp-panel{padding:1rem}
+  #tp-rlb .tp-grid{grid-template-columns:1fr}
+  #tp-rlb .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Remove Line Breaks</span></li>
+      </ol>
+    </nav>
+
+    <h1>Remove Line Breaks</h1>
+    <p class="page-head__lede">Text copied out of a PDF or an email arrives broken into short lines. Paste it here to join it back into paragraphs, with the separator you choose.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-rlb">
+      <div class="tp-panel">
+        <label for="tp-rlb-in">Text with line breaks</label>
+        <textarea id="tp-rlb-in" rows="8" spellcheck="false" placeholder="Paste the text with its wrapped lines..."></textarea>
+
+        <div class="tp-grid" style="margin-top:1rem">
+          <div class="tp-field">
+            <label for="tp-rlb-mode">Join lines with</label>
+            <select id="tp-rlb-mode">
+              <option value="space">A space</option>
+              <option value="none">Nothing</option>
+              <option value="comma">A comma and a space</option>
+              <option value="semicolon">A semicolon and a space</option>
+              <option value="custom">Something else</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-rlb-custom">Your separator</label>
+            <input type="text" id="tp-rlb-custom" value=" | " spellcheck="false" autocomplete="off" disabled>
+          </div>
+        </div>
+
+        <label class="tp-check"><input type="checkbox" id="tp-rlb-keep" checked> Keep blank lines as paragraph breaks</label>
+        <label class="tp-check"><input type="checkbox" id="tp-rlb-hyphen"> Join words split with a hyphen at the line end</label>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-rlb-run" type="button">Remove line breaks</button>
+          <button class="tp-btn" id="tp-rlb-copy" type="button">Copy result</button>
+          <button class="tp-btn" id="tp-rlb-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-rlb-status" role="status" aria-live="polite">Paste text and press the button.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-rlb-out">Joined text</label>
+        <div class="tp-out" id="tp-rlb-out" aria-live="polite"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-rlb-lines">0</b><span>Lines in</span></div>
+          <div class="tp-stat"><b id="tp-rlb-chars">0</b><span>Characters out</span></div>
+          <div class="tp-stat"><b id="tp-rlb-words">0</b><span>Words</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste the broken text into the box. Every line break is shown joined in the result below as you paste.</li>
+    <li>Choose what the line breaks should become: a space for a normal paragraph, nothing for a broken word, or a comma for a list.</li>
+    <li>Leave <strong>Keep blank lines as paragraph breaks</strong> on if the text has real paragraphs, then press <strong>Copy result</strong>.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when text from a PDF, a terminal window or an email turns one sentence into eight short lines, and you need a single paragraph to paste into a document, a form or a spreadsheet cell.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Joins lines with a space, with nothing, with a comma, a semicolon, or a separator you type yourself.</li>
+        <li>Keeps blank lines as paragraph breaks, so a multi-paragraph document keeps its shape instead of becoming one wall of text.</li>
+        <li>Repairs words that were split with a hyphen at the end of a line, such as "inter- national".</li>
+        <li>Collapses the double spaces the join can leave behind, and reports how many lines went in and how many characters came out.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What is the difference between one line break and two?</h3>
+      <p>A single break is where the page wrapped a sentence, and joining it with a space restores the sentence. Two breaks in a row are a paragraph boundary, which is why they are kept when "Keep blank lines" is on.</p>
+      <h3>Will it remove all blank lines?</h3>
+      <p>Only if you turn the option off. With it off, every break including the blank ones is replaced by your separator.</p>
+      <h3>Does it work on Windows line endings?</h3>
+      <p>Yes. Windows (CRLF), old Mac (CR) and Unix (LF) line endings are all recognised and normalised before the join.</p>
+      <h3>Is the text uploaded?</h3>
+      <p>No. It is processed in your browser and never leaves the page.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="whitespace-cleaner.html">Whitespace Cleaner
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="text-to-list.html">Text to List Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-rlb');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var inputEl = root.querySelector('#tp-rlb-in'),
+      outEl = root.querySelector('#tp-rlb-out'),
+      modeEl = root.querySelector('#tp-rlb-mode'),
+      customEl = root.querySelector('#tp-rlb-custom'),
+      keepEl = root.querySelector('#tp-rlb-keep'),
+      hyphenEl = root.querySelector('#tp-rlb-hyphen'),
+      statusEl = root.querySelector('#tp-rlb-status'),
+      linesEl = root.querySelector('#tp-rlb-lines'),
+      charsEl = root.querySelector('#tp-rlb-chars'),
+      wordsEl = root.querySelector('#tp-rlb-words');
+
+  function sep() {
+    var m = modeEl.value;
+    if (m === 'space') return ' ';
+    if (m === 'none') return '';
+    if (m === 'comma') return ', ';
+    if (m === 'semicolon') return '; ';
+    return customEl.value;
+  }
+
+  function join(text) {
+    var s = text.replace(/\r\n?/g, '\n');
+    var blocks = keepEl.checked ? s.split(/\n[ \t]*\n+/) : [s];
+    var out = [];
+    for (var b = 0; b < blocks.length; b++) {
+      var lines = blocks[b].split('\n');
+      var parts = [];
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].replace(/^[ \t]+|[ \t]+$/g, '');
+        if (!line) continue;
+        if (hyphenEl.checked && i > 0) {
+          var prev = parts.length ? parts.pop() : '';
+          if (/\w-$/.test(prev) && /^[a-z]/.test(line)) {
+            parts.push(prev.slice(0, -1) + line);
+            continue;
+          }
+          if (prev) parts.push(prev);
+        }
+        parts.push(line);
+      }
+      out.push(parts.join(sep()));
+    }
+    return out.join('\n\n').replace(/ {2,}/g, ' ').trim();
+  }
+
+  function run() {
+    var src = inputEl.value;
+    var res = join(src);
+    outEl.textContent = res;
+    linesEl.textContent = src ? src.replace(/\r\n?/g, '\n').split('\n').length : 0;
+    charsEl.textContent = res.length;
+    wordsEl.textContent = res ? res.split(/\s+/).length : 0;
+    statusEl.textContent = src.trim() ? 'Joined into ' + (keepEl.checked && /\n\n/.test(res) ? (res.split(/\n\n/).length + ' paragraphs') : 'one block') + '.' : 'Nothing to join yet.';
+  }
+
+  function copyOut() {
+    function ok() { statusEl.textContent = 'Result copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result and copy it by hand.'; }
+    if (!outEl.textContent) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.textContent).then(ok, fail);
+    } else { fail(); }
+  }
+
+  modeEl.addEventListener('change', function () {
+    customEl.disabled = modeEl.value !== 'custom';
+    run();
+  });
+  customEl.addEventListener('input', run);
+  keepEl.addEventListener('change', run);
+  hyphenEl.addEventListener('change', run);
+  inputEl.addEventListener('input', run);
+  root.querySelector('#tp-rlb-run').addEventListener('click', run);
+  root.querySelector('#tp-rlb-copy').addEventListener('click', copyOut);
+  root.querySelector('#tp-rlb-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    run();
+    inputEl.focus();
+  });
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between one line break and two?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A single break is where the page wrapped a sentence, and joining it with a space restores the sentence. Two breaks in a row are a paragraph boundary, which is why they are kept when \"Keep blank lines\" is on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it remove all blank lines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you turn the option off. With it off, every break including the blank ones is replaced by your separator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on Windows line endings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Windows (CRLF), old Mac (CR) and Unix (LF) line endings are all recognised and normalised before the join."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is processed in your browser and never leaves the page."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Remove Line Breaks",
+  "url": "https://toolpickhq.github.io/remove-line-breaks.html",
+  "description": "Join wrapped lines into one paragraph, or turn line breaks into spaces, commas or your own separator.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

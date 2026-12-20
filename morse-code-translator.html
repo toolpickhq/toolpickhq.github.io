@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morse Code Translator | ToolPick</title>
+<meta name="description" content="Translate text into Morse code and Morse code back into text, with the standard ITU alphabet.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/morse-code-translator.html">
+<meta property="og:title" content="Morse Code Translator | ToolPick">
+<meta property="og:description" content="Translate text into Morse code and Morse code back into text, with the standard ITU alphabet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/morse-code-translator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-mor{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-mor *,#tp-mor *::before,#tp-mor *::after{box-sizing:border-box}
+#tp-mor p{margin:0 0 1rem}
+#tp-mor .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-mor .tp-panel + .tp-panel{margin-top:1rem}
+#tp-mor label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-mor :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-mor textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-mor :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-mor .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-mor .tp-btn:hover{background:var(--tp-soft)}
+#tp-mor .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-mor .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-mor .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-mor .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-mor .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-mor .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-mor .tp-field{margin:0 0 .9rem}
+#tp-mor .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-mor .tp-check input{width:auto;min-height:0;margin:0}
+#tp-mor .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-mor .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-mor .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-mor .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-mor .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-mor .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-mor .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-mor .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-mor .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-mor .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-mor .tp-table th,#tp-mor .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-mor .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-mor .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-mor .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-mor .tp-bad{color:#b3261e}
+#tp-mor .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-mor .tp-panel{padding:1rem}
+  #tp-mor .tp-grid{grid-template-columns:1fr}
+  #tp-mor .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Morse Code Translator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Morse Code Translator</h1>
+    <p class="page-head__lede">Turn text into dots and dashes, or paste Morse code and read it back. Uses the standard international alphabet, with numbers and common punctuation.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-mor">
+      <div class="tp-panel">
+        <div class="tp-tabs" role="group" aria-label="Direction">
+          <button class="tp-tab" type="button" data-mode="encode" aria-pressed="true">Text to Morse</button>
+          <button class="tp-tab" type="button" data-mode="decode" aria-pressed="false">Morse to text</button>
+        </div>
+
+        <label for="tp-mor-in" id="tp-mor-label">Text</label>
+        <textarea id="tp-mor-in" rows="6" spellcheck="false" placeholder="Type the text to translate...">SOS help</textarea>
+
+        <div class="tp-grid" style="margin-top:1rem">
+          <div class="tp-field">
+            <label for="tp-mor-letter">Between letters</label>
+            <input type="text" id="tp-mor-letter" value=" " spellcheck="false" autocomplete="off">
+          </div>
+          <div class="tp-field">
+            <label for="tp-mor-word">Between words</label>
+            <input type="text" id="tp-mor-word" value=" / " spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-mor-copy" type="button">Copy result</button>
+          <button class="tp-btn" id="tp-mor-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-mor-status" role="status" aria-live="polite">The translation updates as you type.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-mor-out">Result</label>
+        <div class="tp-out" id="tp-mor-out" aria-live="polite" style="font-size:1.05rem;letter-spacing:.04em"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-mor-chars">0</b><span>Characters in</span></div>
+          <div class="tp-stat"><b id="tp-mor-outlen">0</b><span>Characters out</span></div>
+          <div class="tp-stat"><b id="tp-mor-unknown">0</b><span>Not in the alphabet</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type your text and it becomes dots and dashes as you type. Letters are separated by a space and words by a slash.</li>
+    <li>To read Morse, switch to the second tab and paste the code. Use a space between letters and a slash between words.</li>
+    <li>Change the separators if the code you have uses different ones, then press <strong>Copy result</strong>.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it to learn the alphabet, to decode a message from a puzzle or a film, to make a prop or a card that carries a hidden message, or to write SOS the way it is meant to be written.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Both directions, with the full international alphabet: letters, numbers, and the punctuation people actually use.</li>
+        <li>Adjustable separators, so code written with slashes, double spaces or commas still decodes.</li>
+        <li>Counts the characters that are not in the alphabet instead of silently dropping them.</li>
+        <li>Works with the standard three-space word gap and with a slash, whichever your source uses.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What is SOS in Morse?</h3>
+      <p>Three dots, three dashes, three dots: ... --- ... . It was chosen because it is easy to recognise and does not spell a word, not because it stands for anything.</p>
+      <h3>How are letters and words separated?</h3>
+      <p>Letters by a space, words by a slash or three spaces. This page writes a slash and a space, and reads either when decoding.</p>
+      <h3>What about accented letters or other scripts?</h3>
+      <p>They are not in the international Morse alphabet, so they are counted as untranslated rather than guessed at. Write the plain Latin letters instead.</p>
+      <h3>Is my text uploaded?</h3>
+      <p>No. The translation happens in your browser.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="base64-encoder.html">Base64 Encoder and Decoder
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="reverse-text.html">Reverse Text
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="palindrome-checker.html">Palindrome Checker
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-mor');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var TABLE = {
+    A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---',
+    K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-',
+    U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..',
+    '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+    '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+    '.': '.-.-.-', ',': '--..--', '?': '..--..', "'": '.----.', '!': '-.-.--', '/': '-..-.', '(': '-.--.',
+    ')': '-.--.-', '&': '.-...', ':': '---...', ';': '-.-.-.', '=': '-...-', '+': '.-.-.', '-': '-....-',
+    '_': '..--.-', '"': '.-..-.', '$': '...-..-', '@': '.--.-.'
+  };
+  var REVERSE = {};
+  for (var k in TABLE) if (Object.prototype.hasOwnProperty.call(TABLE, k)) REVERSE[TABLE[k]] = k;
+
+  var inputEl = root.querySelector('#tp-mor-in'),
+      outEl = root.querySelector('#tp-mor-out'),
+      letterEl = root.querySelector('#tp-mor-letter'),
+      wordEl = root.querySelector('#tp-mor-word'),
+      labelEl = root.querySelector('#tp-mor-label'),
+      statusEl = root.querySelector('#tp-mor-status'),
+      charsEl = root.querySelector('#tp-mor-chars'),
+      outLenEl = root.querySelector('#tp-mor-outlen'),
+      unknownEl = root.querySelector('#tp-mor-unknown'),
+      tabs = root.querySelectorAll('.tp-tab');
+
+  var mode = 'encode';
+
+  function encode(text) {
+    var unknown = 0;
+    var out = [];
+    var words = text.toUpperCase().split(/\s+/);
+    for (var w = 0; w < words.length; w++) {
+      if (!words[w]) continue;
+      var letters = [];
+      for (var i = 0; i < words[w].length; i++) {
+        var c = words[w].charAt(i);
+        if (TABLE[c]) letters.push(TABLE[c]);
+        else unknown++;
+      }
+      if (letters.length) out.push(letters.join(letterEl.value));
+    }
+    return { text: out.join(wordEl.value), unknown: unknown };
+  }
+
+  function decode(text) {
+    var unknown = 0;
+    var out = [];
+    var words = text.trim().split(/\s*\/\s*|\s{3,}/);
+    for (var w = 0; w < words.length; w++) {
+      if (!words[w].trim()) continue;
+      var codes = words[w].trim().split(/\s+/);
+      var letters = '';
+      for (var i = 0; i < codes.length; i++) {
+        var code = codes[i].replace(/[^.-]/g, '');
+        if (!code) continue;
+        if (REVERSE[code]) letters += REVERSE[code];
+        else { letters += '?'; unknown++; }
+      }
+      if (letters) out.push(letters);
+    }
+    return { text: out.join(' '), unknown: unknown };
+  }
+
+  function convert() {
+    var src = inputEl.value;
+    charsEl.textContent = src.length;
+    if (!src.trim()) {
+      outEl.textContent = '';
+      outLenEl.textContent = '0';
+      unknownEl.textContent = '0';
+      statusEl.textContent = 'The translation updates as you type.';
+      return;
+    }
+    var r = mode === 'encode' ? encode(src) : decode(src);
+    outEl.textContent = r.text;
+    outLenEl.textContent = r.text.length;
+    unknownEl.textContent = r.unknown;
+    statusEl.textContent = r.unknown
+      ? r.unknown + ' character' + (r.unknown === 1 ? '' : 's') + ' could not be translated and were skipped or marked with ?.'
+      : (mode === 'encode' ? 'Translated to Morse code.' : 'Translated back to text.');
+  }
+
+  function copyOut() {
+    function ok() { statusEl.textContent = 'Result copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result and copy it by hand.'; }
+    if (!outEl.textContent) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.textContent).then(ok, fail);
+    } else { fail(); }
+  }
+
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function (event) {
+      var btn = event.currentTarget;
+      mode = btn.getAttribute('data-mode');
+      for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-pressed', tabs[i] === btn ? 'true' : 'false');
+      labelEl.textContent = mode === 'encode' ? 'Text' : 'Morse code';
+      inputEl.setAttribute('placeholder', mode === 'encode' ? 'Type the text to translate...' : 'Paste Morse code, with / between words...');
+      convert();
+    });
+  }
+
+  inputEl.addEventListener('input', convert);
+  letterEl.addEventListener('input', convert);
+  wordEl.addEventListener('input', convert);
+  root.querySelector('#tp-mor-copy').addEventListener('click', copyOut);
+  root.querySelector('#tp-mor-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    convert();
+    inputEl.focus();
+  });
+  convert();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is SOS in Morse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three dots, three dashes, three dots: ... --- ... . It was chosen because it is easy to recognise and does not spell a word, not because it stands for anything."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are letters and words separated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Letters by a space, words by a slash or three spaces. This page writes a slash and a space, and reads either when decoding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about accented letters or other scripts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are not in the international Morse alphabet, so they are counted as untranslated rather than guessed at. Write the plain Latin letters instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The translation happens in your browser."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Morse Code Translator",
+  "url": "https://toolpickhq.github.io/morse-code-translator.html",
+  "description": "Translate text into Morse code and Morse code back into text, with the standard ITU alphabet.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anagram Finder | ToolPick</title>
+<meta name="description" content="Find which words in your list are anagrams of each other, and which words can be made from a set of letters.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/anagram-finder.html">
+<meta property="og:title" content="Anagram Finder | ToolPick">
+<meta property="og:description" content="Find which words in your list are anagrams of each other, and which words can be made from a set of letters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/anagram-finder.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-anf{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-anf *,#tp-anf *::before,#tp-anf *::after{box-sizing:border-box}
+#tp-anf p{margin:0 0 1rem}
+#tp-anf .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-anf .tp-panel + .tp-panel{margin-top:1rem}
+#tp-anf label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-anf :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-anf textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-anf :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-anf .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-anf .tp-btn:hover{background:var(--tp-soft)}
+#tp-anf .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-anf .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-anf .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-anf .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-anf .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-anf .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-anf .tp-field{margin:0 0 .9rem}
+#tp-anf .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-anf .tp-check input{width:auto;min-height:0;margin:0}
+#tp-anf .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-anf .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-anf .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-anf .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-anf .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-anf .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-anf .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-anf .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-anf .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-anf .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-anf .tp-table th,#tp-anf .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-anf .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-anf .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-anf .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-anf .tp-bad{color:#b3261e}
+#tp-anf .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-anf .tp-panel{padding:1rem}
+  #tp-anf .tp-grid{grid-template-columns:1fr}
+  #tp-anf .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Anagram Finder</span></li>
+      </ol>
+    </nav>
+
+    <h1>Anagram Finder</h1>
+    <p class="page-head__lede">Paste a list of words and see which ones use exactly the same letters: the anagram groups hidden in it. It also finds every word in the list that can be made from a set of letters you give it.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-anf">
+      <div class="tp-panel">
+        <div class="tp-tabs" role="group" aria-label="Mode">
+          <button class="tp-tab" type="button" data-mode="groups" aria-pressed="true">Group the anagrams in my list</button>
+          <button class="tp-tab" type="button" data-mode="from" aria-pressed="false">Words I can make from these letters</button>
+        </div>
+
+        <label for="tp-anf-in">Your words, one per line or separated by commas</label>
+        <textarea id="tp-anf-in" rows="8" spellcheck="false" placeholder="listen&#10;silent&#10;enlist&#10;tinsel&#10;google"></textarea>
+
+        <div class="tp-field" id="tp-anf-letters-wrap" style="margin-top:.9rem;display:none">
+          <label for="tp-anf-letters">Letters you have</label>
+          <input type="text" id="tp-anf-letters" placeholder="e.g. aelstin" spellcheck="false" autocomplete="off">
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-anf-run" type="button">Find anagrams</button>
+          <button class="tp-btn" id="tp-anf-copy" type="button">Copy result</button>
+          <button class="tp-btn" id="tp-anf-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-anf-status" role="status" aria-live="polite">Paste a word list to begin. Only the words you paste are searched, not a dictionary.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-anf-out">Result</label>
+        <div class="tp-out" id="tp-anf-out" aria-live="polite"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-anf-words">0</b><span>Words read</span></div>
+          <div class="tp-stat"><b id="tp-anf-groups">0</b><span>Groups found</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste your list of words, one per line. Groups of words that use the same letters are listed at once.</li>
+    <li>For a word game, switch to the second mode and type the letters you have; the tool lists which of your words can be made from them.</li>
+    <li>Press <strong>Copy result</strong> to keep the list.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it for a word puzzle or a crossword, to check whether two words are anagrams, to find the best play from a rack of letters, or to spot a pair of names that read as each other.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Groups every set of words in your list that uses exactly the same letters, ignoring case, spaces and punctuation.</li>
+        <li>A second mode that finds which of your words can be built from a set of letters, longest first.</li>
+        <li>Works with any alphabet, accents included, and does not need a dictionary or a network request.</li>
+        <li>Reports how many words were read and how many groups were found.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Why does it only use the words I paste?</h3>
+      <p>A full dictionary would have to be downloaded, which would mean a request to a server. Instead the tool works on the words you give it: paste a word list, and it finds the anagrams inside it.</p>
+      <h3>Does it find every possible anagram of a word?</h3>
+      <p>Only the ones in your list. Put a word list in the top box, then use the second mode with your letters, and every word in the list that fits is shown.</p>
+      <h3>Are spaces and punctuation ignored?</h3>
+      <p>Yes. "dormitory" and "dirty room" are reported as anagrams of each other, because only the letters are compared.</p>
+      <h3>Is my list uploaded?</h3>
+      <p>No. The comparison happens in your browser.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="word-frequency-counter.html">Word Frequency Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="reverse-text.html">Reverse Text
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="palindrome-checker.html">Palindrome Checker
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-anf');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var inputEl = root.querySelector('#tp-anf-in'),
+      outEl = root.querySelector('#tp-anf-out'),
+      lettersWrap = root.querySelector('#tp-anf-letters-wrap'),
+      lettersEl = root.querySelector('#tp-anf-letters'),
+      statusEl = root.querySelector('#tp-anf-status'),
+      wordsEl = root.querySelector('#tp-anf-words'),
+      groupsEl = root.querySelector('#tp-anf-groups'),
+      tabs = root.querySelectorAll('.tp-tab');
+
+  var mode = 'groups';
+  var lastResult = '';
+
+  function key(w) {
+    return w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '').split('').sort().join('');
+  }
+
+  function readWords() {
+    var parts = inputEl.value.split(/[\n,;]+/);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var w = parts[i].replace(/^\s+|\s+$/g, '');
+      if (w) out.push(w);
+    }
+    return out;
+  }
+
+  function groupAnagrams() {
+    var list = readWords();
+    var map = {};
+    var order = [];
+    for (var i = 0; i < list.length; i++) {
+      var k = key(list[i]);
+      if (!k) continue;
+      if (!map[k]) { map[k] = []; order.push(k); }
+      map[k].push(list[i]);
+    }
+    var lines = [];
+    var groups = 0;
+    for (var j = 0; j < order.length; j++) {
+      var group = map[order[j]];
+      if (group.length > 1) {
+        groups++;
+        lines.push(group.join(', '));
+      }
+    }
+    wordsEl.textContent = list.length;
+    groupsEl.textContent = groups;
+    lastResult = lines.join('\n');
+    outEl.textContent = lines.length ? lines.join('\n') : 'No two words in the list use the same letters.';
+    statusEl.textContent = lines.length ? groups + ' group' + (groups === 1 ? '' : 's') + ' of anagrams in ' + list.length + ' words.' : 'No anagram groups in ' + list.length + ' words.';
+  }
+
+  function fromLetters() {
+    var pool = key(lettersEl.value);
+    var list = readWords();
+    var found = [];
+    var counts = {};
+    var i;
+    for (i = 0; i < pool.length; i++) counts[pool[i]] = (counts[pool[i]] || 0) + 1;
+
+    for (i = 0; i < list.length; i++) {
+      var k = key(list[i]);
+      if (!k || k.length > pool.length) continue;
+      var need = {};
+      var ok = true;
+      for (var c = 0; c < k.length; c++) {
+        need[k[c]] = (need[k[c]] || 0) + 1;
+        if (need[k[c]] > (counts[k[c]] || 0)) { ok = false; break; }
+      }
+      if (ok) found.push(list[i]);
+    }
+    found.sort(function (a, b) { return b.length - a.length || (a < b ? -1 : 1); });
+
+    wordsEl.textContent = list.length;
+    groupsEl.textContent = found.length;
+    lastResult = found.join('\n');
+    outEl.textContent = found.length ? found.join('\n') : 'No word in the list can be made from those letters.';
+    statusEl.textContent = found.length ? found.length + ' word' + (found.length === 1 ? '' : 's') + ' can be made from ' + pool.length + ' letters.' : 'None of the ' + list.length + ' words can be made from those letters.';
+  }
+
+  function run() {
+    if (mode === 'groups') groupAnagrams();
+    else fromLetters();
+  }
+
+  function copyOut() {
+    function ok() { statusEl.textContent = 'Result copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result and copy it by hand.'; }
+    if (!lastResult) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastResult).then(ok, fail);
+    } else { fail(); }
+  }
+
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function (event) {
+      var btn = event.currentTarget;
+      mode = btn.getAttribute('data-mode');
+      for (var i = 0; i < tabs.length; i++) tabs[i].setAttribute('aria-pressed', tabs[i] === btn ? 'true' : 'false');
+      lettersWrap.style.display = mode === 'from' ? '' : 'none';
+      run();
+    });
+  }
+
+  inputEl.addEventListener('input', run);
+  lettersEl.addEventListener('input', run);
+  root.querySelector('#tp-anf-run').addEventListener('click', run);
+  root.querySelector('#tp-anf-copy').addEventListener('click', copyOut);
+  root.querySelector('#tp-anf-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    lettersEl.value = '';
+    run();
+    inputEl.focus();
+  });
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does it only use the words I paste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A full dictionary would have to be downloaded, which would mean a request to a server. Instead the tool works on the words you give it: paste a word list, and it finds the anagrams inside it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it find every possible anagram of a word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the ones in your list. Put a word list in the top box, then use the second mode with your letters, and every word in the list that fits is shown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are spaces and punctuation ignored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. \"dormitory\" and \"dirty room\" are reported as anagrams of each other, because only the letters are compared."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my list uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The comparison happens in your browser."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Anagram Finder",
+  "url": "https://toolpickhq.github.io/anagram-finder.html",
+  "description": "Find which words in your list are anagrams of each other, and which words can be made from a set of letters.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

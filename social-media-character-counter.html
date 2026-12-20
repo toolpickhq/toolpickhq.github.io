@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media Character Counter | ToolPick</title>
+<meta name="description" content="Count characters against the limit for X, Instagram, LinkedIn, TikTok, SMS, YouTube and SEO titles, and see how many are left.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/social-media-character-counter.html">
+<meta property="og:title" content="Social Media Character Counter | ToolPick">
+<meta property="og:description" content="Count characters against the limit for X, Instagram, LinkedIn, TikTok, SMS, YouTube and SEO titles, and see how many are left.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/social-media-character-counter.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-scc{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-scc *,#tp-scc *::before,#tp-scc *::after{box-sizing:border-box}
+#tp-scc p{margin:0 0 1rem}
+#tp-scc .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-scc .tp-panel + .tp-panel{margin-top:1rem}
+#tp-scc label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-scc :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-scc textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-scc :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-scc .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-scc .tp-btn:hover{background:var(--tp-soft)}
+#tp-scc .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-scc .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-scc .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-scc .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-scc .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-scc .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-scc .tp-field{margin:0 0 .9rem}
+#tp-scc .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-scc .tp-check input{width:auto;min-height:0;margin:0}
+#tp-scc .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-scc .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-scc .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-scc .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-scc .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-scc .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-scc .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-scc .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-scc .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-scc .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-scc .tp-table th,#tp-scc .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-scc .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-scc .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-scc .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-scc .tp-bad{color:#b3261e}
+#tp-scc .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-scc .tp-panel{padding:1rem}
+  #tp-scc .tp-grid{grid-template-columns:1fr}
+  #tp-scc .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+#tp-scc .tp-table td.st{white-space:nowrap;font-weight:600}
+#tp-scc .tp-table tr.over td{background:rgba(179,38,30,.06)}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Social Media Character Counter</span></li>
+      </ol>
+    </nav>
+
+    <h1>Social Media Character Counter</h1>
+    <p class="page-head__lede">Paste a post and see its length against the limit for every platform at once: X, Instagram, LinkedIn, Facebook, TikTok, YouTube, SMS and search snippets. Each row tells you how much room is left or how far over you are.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-scc">
+      <div class="tp-panel">
+        <label for="tp-scc-text">Your post</label>
+        <textarea id="tp-scc-text" rows="7" spellcheck="true" placeholder="Paste or type the post you are writing..."></textarea>
+
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-scc-chars">0</b><span>Characters</span></div>
+          <div class="tp-stat"><b id="tp-scc-chars-ns">0</b><span>No spaces</span></div>
+          <div class="tp-stat"><b id="tp-scc-words">0</b><span>Words</span></div>
+          <div class="tp-stat"><b id="tp-scc-lines">0</b><span>Lines</span></div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-scc-copy" type="button">Copy text</button>
+          <button class="tp-btn" id="tp-scc-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-scc-status" role="status" aria-live="polite">Limits are the current published ones; X counts a link as 23 characters, which this counter does not adjust for.</p>
+      </div>
+
+      <div class="tp-panel">
+        <p class="tp-help" style="margin:0 0 .6rem">Where the text fits right now</p>
+        <div class="tp-scroll">
+          <table class="tp-table">
+            <thead>
+              <tr><th>Platform or field</th><th class="num">Limit</th><th class="num">Left</th><th>Status</th></tr>
+            </thead>
+            <tbody id="tp-scc-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type or paste your post into the box. The four numbers at the top and the table update on every keystroke.</li>
+    <li>Find the platform you are posting to. The <strong>Left</strong> column is the room you still have; a red row means you are over.</li>
+    <li>Trim the text until the rows you care about are green, then press <strong>Copy text</strong> and paste it into the platform.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it before you publish: a caption that gets cut off, a meta description that Google truncates, or a post that will not send because it is one character too long. It saves you posting, seeing the cut-off version and editing it afterwards.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Four live counts: characters, characters without spaces, words and lines. Characters are counted as people see them, so an emoji counts once, not twice.</li>
+        <li>Fourteen limits in one table, covering X, Instagram, LinkedIn, Facebook, TikTok, YouTube, SMS, WhatsApp and the SEO title and meta description lengths.</li>
+        <li>Each row shows the limit, the room left, and whether the text fits, fits with little room to spare, or is over by a set number of characters.</li>
+        <li>A one-line summary names the platforms you are over, so you do not have to read the whole table.</li>
+        <li>Copy text puts the post on your clipboard unchanged, with its line breaks intact.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How are characters counted?</h3>
+      <p>The way the platform counts them: by code point, so a single emoji is one character and a flag or an emoji with a skin tone is two. Line breaks count as characters, which is why a post with blank lines runs out of room sooner than it looks.</p>
+      <h3>Why does X show a different count for my link?</h3>
+      <p>X replaces every link with a fixed 23-character placeholder whatever the real length. This counter measures the text as typed, so a post with a long link reads higher here than on X. Shorten the text elsewhere or check the number in the composer before posting.</p>
+      <h3>Are these limits up to date?</h3>
+      <p>They are the published limits at the time of writing. Platforms change them, and some limits differ by account type or subscription, so treat a borderline result as a warning rather than a guarantee.</p>
+      <h3>Is my post uploaded anywhere?</h3>
+      <p>No. The counting happens in the page as you type and nothing is sent anywhere. There is no account, no cookie and no analytics, so closing the tab throws the text away.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="whitespace-cleaner.html">Whitespace Cleaner
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="case-converter.html">Case Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-scc');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var LIMITS = [
+    { name: 'X (Twitter) post', limit: 280 },
+    { name: 'X post, Premium', limit: 25000 },
+    { name: 'Instagram caption', limit: 2200 },
+    { name: 'Instagram bio', limit: 150 },
+    { name: 'LinkedIn post', limit: 3000 },
+    { name: 'LinkedIn headline', limit: 220 },
+    { name: 'Facebook post', limit: 63206 },
+    { name: 'TikTok caption', limit: 2200 },
+    { name: 'YouTube title', limit: 100 },
+    { name: 'YouTube description', limit: 5000 },
+    { name: 'SMS, one message', limit: 160 },
+    { name: 'WhatsApp status', limit: 700 },
+    { name: 'Meta description', limit: 160 },
+    { name: 'SEO title tag', limit: 60 }
+  ];
+
+  var textEl = root.querySelector('#tp-scc-text'),
+      charsEl = root.querySelector('#tp-scc-chars'),
+      charsNsEl = root.querySelector('#tp-scc-chars-ns'),
+      wordsEl = root.querySelector('#tp-scc-words'),
+      linesEl = root.querySelector('#tp-scc-lines'),
+      rowsEl = root.querySelector('#tp-scc-rows'),
+      statusEl = root.querySelector('#tp-scc-status'),
+      copyBtn = root.querySelector('#tp-scc-copy'),
+      clearBtn = root.querySelector('#tp-scc-clear');
+
+  function len(s) {
+    if (window.Array && Array.from) return Array.from(s).length;
+    return s.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '_').length;
+  }
+
+  function buildRows() {
+    var html = '';
+    for (var i = 0; i < LIMITS.length; i++) {
+      html += '<tr data-limit="' + LIMITS[i].limit + '"><td>' + LIMITS[i].name + '</td>' +
+              '<td class="num">' + LIMITS[i].limit + '</td>' +
+              '<td class="num" data-left>0</td><td class="st" data-state>Fits</td></tr>';
+    }
+    rowsEl.innerHTML = html;
+  }
+
+  function update() {
+    var text = textEl.value;
+    var chars = len(text);
+    var noSpace = len(text.replace(/\s/g, ''));
+    var trimmed = text.trim();
+    var words = trimmed ? trimmed.split(/\s+/).length : 0;
+    var lines = trimmed ? trimmed.split(/\n/).length : 0;
+
+    charsEl.textContent = chars;
+    charsNsEl.textContent = noSpace;
+    wordsEl.textContent = words;
+    linesEl.textContent = lines;
+
+    var rows = rowsEl.querySelectorAll('tr');
+    var fitting = 0;
+    var over = [];
+    for (var i = 0; i < rows.length; i++) {
+      var limit = LIMITS[i].limit;
+      var left = limit - chars;
+      var leftCell = rows[i].querySelector('[data-left]');
+      var stateCell = rows[i].querySelector('[data-state]');
+      leftCell.textContent = left >= 0 ? left : '-' + Math.abs(left);
+      if (left >= 0) {
+        rows[i].className = '';
+        stateCell.textContent = left <= limit * 0.1 ? 'Fits, near limit' : 'Fits';
+        stateCell.style.color = left <= limit * 0.1 ? '' : 'var(--ok,#0f7a3d)';
+        fitting++;
+      } else {
+        rows[i].className = 'over';
+        stateCell.textContent = 'Over by ' + Math.abs(left);
+        stateCell.style.color = '#b3261e';
+        over.push(LIMITS[i].name + ' by ' + Math.abs(left));
+      }
+    }
+
+    if (chars === 0) {
+      statusEl.textContent = 'Limits are the current published ones; X counts a link as 23 characters, which this counter does not adjust for.';
+    } else if (over.length === 0) {
+      statusEl.textContent = 'Fits all ' + fitting + ' limits.';
+    } else {
+      statusEl.textContent = 'Over ' + over.length + ' of ' + rows.length + ': ' + over.slice(0, 4).join(', ') + (over.length > 4 ? ' and more.' : '.');
+    }
+  }
+
+  function copyText() {
+    function ok() { statusEl.textContent = 'Text copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the text and copy it by hand.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textEl.value).then(ok, fail);
+    } else { fail(); }
+  }
+
+  buildRows();
+  textEl.addEventListener('input', update);
+  copyBtn.addEventListener('click', copyText);
+  clearBtn.addEventListener('click', function () {
+    textEl.value = '';
+    update();
+    textEl.focus();
+    statusEl.textContent = 'Cleared.';
+  });
+  update();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How are characters counted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The way the platform counts them: by code point, so a single emoji is one character and a flag or an emoji with a skin tone is two. Line breaks count as characters, which is why a post with blank lines runs out of room sooner than it looks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does X show a different count for my link?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "X replaces every link with a fixed 23-character placeholder whatever the real length. This counter measures the text as typed, so a post with a long link reads higher here than on X. Shorten the text elsewhere or check the number in the composer before posting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are these limits up to date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are the published limits at the time of writing. Platforms change them, and some limits differ by account type or subscription, so treat a borderline result as a warning rather than a guarantee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my post uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The counting happens in the page as you type and nothing is sent anywhere. There is no account, no cookie and no analytics, so closing the tab throws the text away."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Social Media Character Counter",
+  "url": "https://toolpickhq.github.io/social-media-character-counter.html",
+  "description": "Count characters against the limit for X, Instagram, LinkedIn, TikTok, SMS, YouTube and SEO titles, and see how many are left.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

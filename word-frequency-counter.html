@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Frequency Counter | ToolPick</title>
+<meta name="description" content="See which words a text uses most, with counts, percentages and an optional stop-word filter.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/word-frequency-counter.html">
+<meta property="og:title" content="Word Frequency Counter | ToolPick">
+<meta property="og:description" content="See which words a text uses most, with counts, percentages and an optional stop-word filter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/word-frequency-counter.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-wfc{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-wfc *,#tp-wfc *::before,#tp-wfc *::after{box-sizing:border-box}
+#tp-wfc p{margin:0 0 1rem}
+#tp-wfc .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-wfc .tp-panel + .tp-panel{margin-top:1rem}
+#tp-wfc label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-wfc :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-wfc textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-wfc :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-wfc .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-wfc .tp-btn:hover{background:var(--tp-soft)}
+#tp-wfc .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-wfc .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-wfc .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-wfc .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-wfc .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-wfc .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-wfc .tp-field{margin:0 0 .9rem}
+#tp-wfc .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-wfc .tp-check input{width:auto;min-height:0;margin:0}
+#tp-wfc .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-wfc .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-wfc .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-wfc .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-wfc .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-wfc .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-wfc .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-wfc .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-wfc .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-wfc .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-wfc .tp-table th,#tp-wfc .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-wfc .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-wfc .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-wfc .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-wfc .tp-bad{color:#b3261e}
+#tp-wfc .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-wfc .tp-panel{padding:1rem}
+  #tp-wfc .tp-grid{grid-template-columns:1fr}
+  #tp-wfc .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Word Frequency Counter</span></li>
+      </ol>
+    </nav>
+
+    <h1>Word Frequency Counter</h1>
+    <p class="page-head__lede">Paste an article, a transcript or a page of notes and see which words carry it: every word with its count and its share of the total, sorted by how often it appears.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-wfc">
+      <div class="tp-panel">
+        <label for="tp-wfc-in">Your text</label>
+        <textarea id="tp-wfc-in" rows="9" spellcheck="false" placeholder="Paste the text to analyse..."></textarea>
+
+        <div class="tp-grid" style="margin-top:1rem">
+          <div>
+            <label class="tp-check"><input type="checkbox" id="tp-wfc-ci" checked> Count "The" and "the" as one word</label>
+            <label class="tp-check"><input type="checkbox" id="tp-wfc-stop"> Skip common words (the, and, of, to, a...)</label>
+            <label class="tp-check"><input type="checkbox" id="tp-wfc-stem"> Fold plurals and -ing forms into one word</label>
+          </div>
+          <div class="tp-field">
+            <label for="tp-wfc-min">Shortest word to count</label>
+            <input type="number" id="tp-wfc-min" value="1" min="1" max="20" step="1">
+          </div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-wfc-copy" type="button">Copy table</button>
+          <button class="tp-btn" id="tp-wfc-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-wfc-status" role="status" aria-live="polite">The table updates as you type.</p>
+      </div>
+
+      <div class="tp-panel">
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-wfc-words">0</b><span>Words</span></div>
+          <div class="tp-stat"><b id="tp-wfc-unique">0</b><span>Different words</span></div>
+          <div class="tp-stat"><b id="tp-wfc-top">-</b><span>Most used</span></div>
+          <div class="tp-stat"><b id="tp-wfc-ratio">0%</b><span>Variety</span></div>
+        </div>
+        <div class="tp-scroll" style="margin-top:1rem">
+          <table class="tp-table">
+            <thead><tr><th>Word</th><th class="num">Count</th><th class="num">Share</th></tr></thead>
+            <tbody id="tp-wfc-rows"><tr><td colspan="3">Paste some text to see the words.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste the text into the box. The table fills in as you paste, most used word first.</li>
+    <li>Turn on <strong>Skip common words</strong> to hide "the", "and" and the rest, so the words that carry meaning come to the top.</li>
+    <li>Use <strong>Shortest word to count</strong> to drop one-letter words, and <strong>Copy table</strong> to take the result into a spreadsheet.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it to check whether a page repeats a keyword too often, to see what a long transcript is really about, to find the words a learner keeps using, or to catch a name spelled two ways in the same document.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Counts every word, sorts by frequency, and shows each word as a percentage of the total.</li>
+        <li>Optional stop-word filter with a built-in list of around 120 common English words.</li>
+        <li>Optional folding of plurals and -ing forms, so "report", "reports" and "reporting" are counted as one word.</li>
+        <li>Counts words and different words, shows the most used word, and reports the variety ratio: how many distinct words there are for every hundred used.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What is the variety ratio?</h3>
+      <p>Different words divided by total words, as a percentage. A long text with a low number repeats itself; a technical document usually has a higher one.</p>
+      <h3>How does the plural folding work?</h3>
+      <p>It is a simple rule set: a trailing "s", "es", "ed" or "ing" is removed when the word is long enough to survive it, and "-ies" becomes "-y". It is a rough grouping, not a dictionary, so an irregular word may not fold.</p>
+      <h3>Does it count hyphenated words and apostrophes?</h3>
+      <p>Yes. "well-known" counts as one word, and so does "don't", which is how word processors count them.</p>
+      <h3>Is my text uploaded?</h3>
+      <p>No. Everything is counted in your browser and nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="readability-checker.html">Readability Checker
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="anagram-finder.html">Anagram Finder
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-wfc');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var STOP = ('a about above after again against all am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your yours yourself yourselves').split(' ');
+
+  var inputEl = root.querySelector('#tp-wfc-in'),
+      ciEl = root.querySelector('#tp-wfc-ci'),
+      stopEl = root.querySelector('#tp-wfc-stop'),
+      stemEl = root.querySelector('#tp-wfc-stem'),
+      minEl = root.querySelector('#tp-wfc-min'),
+      statusEl = root.querySelector('#tp-wfc-status'),
+      wordsEl = root.querySelector('#tp-wfc-words'),
+      uniqueEl = root.querySelector('#tp-wfc-unique'),
+      topEl = root.querySelector('#tp-wfc-top'),
+      ratioEl = root.querySelector('#tp-wfc-ratio'),
+      rowsEl = root.querySelector('#tp-wfc-rows');
+
+  var stopSet = {};
+  for (var s = 0; s < STOP.length; s++) stopSet[STOP[s]] = 1;
+
+  function fold(w) {
+    if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (w.length > 4 && /(ches|shes|xes|sses)$/.test(w)) return w.slice(0, -2);
+    if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+    if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+    if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
+    return w;
+  }
+
+  function analyse() {
+    var text = inputEl.value;
+    var tokens = text.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019-]*/gu) || [];
+    if (!ciEl.checked) tokens = text.match(/[\p{L}\p{N}][\p{L}\p{N}'\u2019-]*/gu) || [];
+
+    var minLen = parseInt(minEl.value, 10);
+    if (isNaN(minLen) || minLen < 1) minLen = 1;
+
+    var counts = {};
+    var total = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var word = tokens[i].replace(/^['-]+|['-]+$/g, '');
+      if (word.length < minLen) continue;
+      var key = ciEl.checked ? word.toLowerCase() : word;
+      if (stopEl.checked && stopSet[key.toLowerCase()]) continue;
+      if (stemEl.checked) key = fold(key.toLowerCase());
+      counts[key] = (counts[key] || 0) + 1;
+      total++;
+    }
+
+    var list = [];
+    for (var k in counts) if (Object.prototype.hasOwnProperty.call(counts, k)) list.push([k, counts[k]]);
+    list.sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+
+    wordsEl.textContent = total;
+    uniqueEl.textContent = list.length;
+    topEl.textContent = list.length ? list[0][0] : '-';
+    ratioEl.textContent = total ? Math.round((list.length / total) * 100) + '%' : '0%';
+
+    var html = '';
+    var limit = Math.min(list.length, 200);
+    for (var j = 0; j < limit; j++) {
+      var share = total ? (list[j][1] / total) * 100 : 0;
+      var label = list[j][0].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      html += '<tr><td>' + label + '</td><td class="num">' + list[j][1] + '</td><td class="num">' + share.toFixed(1) + '%</td></tr>';
+    }
+    rowsEl.innerHTML = html || '<tr><td colspan="3">No words to count yet.</td></tr>';
+    statusEl.textContent = list.length ? (list.length > 200 ? 'Showing the top 200 of ' + list.length + ' words.' : list.length + ' different words.') : 'No words to count yet.';
+  }
+
+  function copyTable() {
+    var lines = ['Word\tCount\tShare'];
+    var rows = rowsEl.querySelectorAll('tr');
+    for (var i = 0; i < rows.length; i++) {
+      var cells = rows[i].querySelectorAll('td');
+      if (cells.length === 3) lines.push(cells[0].textContent + '\t' + cells[1].textContent + '\t' + cells[2].textContent);
+    }
+    function ok() { statusEl.textContent = 'Table copied as tab-separated text.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lines.join('\n')).then(ok, fail);
+    } else { fail(); }
+  }
+
+  inputEl.addEventListener('input', analyse);
+  ciEl.addEventListener('change', analyse);
+  stopEl.addEventListener('change', analyse);
+  stemEl.addEventListener('change', analyse);
+  minEl.addEventListener('input', analyse);
+  root.querySelector('#tp-wfc-copy').addEventListener('click', copyTable);
+  root.querySelector('#tp-wfc-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    analyse();
+    inputEl.focus();
+  });
+  analyse();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the variety ratio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Different words divided by total words, as a percentage. A long text with a low number repeats itself; a technical document usually has a higher one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the plural folding work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a simple rule set: a trailing \"s\", \"es\", \"ed\" or \"ing\" is removed when the word is long enough to survive it, and \"-ies\" becomes \"-y\". It is a rough grouping, not a dictionary, so an irregular word may not fold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it count hyphenated words and apostrophes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. \"well-known\" counts as one word, and so does \"don't\", which is how word processors count them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything is counted in your browser and nothing is sent anywhere."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Word Frequency Counter",
+  "url": "https://toolpickhq.github.io/word-frequency-counter.html",
+  "description": "See which words a text uses most, with counts, percentages and an optional stop-word filter.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

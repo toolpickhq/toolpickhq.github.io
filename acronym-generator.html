@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acronym Generator | ToolPick</title>
+<meta name="description" content="Make an acronym from a phrase, choose which words to include, and get a short, pronounceable name.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/acronym-generator.html">
+<meta property="og:title" content="Acronym Generator | ToolPick">
+<meta property="og:description" content="Make an acronym from a phrase, choose which words to include, and get a short, pronounceable name.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/acronym-generator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-acr{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-acr *,#tp-acr *::before,#tp-acr *::after{box-sizing:border-box}
+#tp-acr p{margin:0 0 1rem}
+#tp-acr .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-acr .tp-panel + .tp-panel{margin-top:1rem}
+#tp-acr label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-acr :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-acr textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-acr :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-acr .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-acr .tp-btn:hover{background:var(--tp-soft)}
+#tp-acr .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-acr .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-acr .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-acr .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-acr .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-acr .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-acr .tp-field{margin:0 0 .9rem}
+#tp-acr .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-acr .tp-check input{width:auto;min-height:0;margin:0}
+#tp-acr .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-acr .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-acr .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-acr .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-acr .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-acr .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-acr .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-acr .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-acr .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-acr .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-acr .tp-table th,#tp-acr .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-acr .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-acr .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-acr .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-acr .tp-bad{color:#b3261e}
+#tp-acr .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-acr .tp-panel{padding:1rem}
+  #tp-acr .tp-grid{grid-template-columns:1fr}
+  #tp-acr .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Acronym Generator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Acronym Generator</h1>
+    <p class="page-head__lede">Turn a phrase into an acronym: every word's first letter, with the small words droppable so the result is short enough to say out loud.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-acr">
+      <div class="tp-panel">
+        <label for="tp-acr-in">Phrase or project name</label>
+        <input type="text" id="tp-acr-in" value="Central Office for Research and Development" spellcheck="false" autocomplete="off">
+
+        <label class="tp-check" style="margin-top:.8rem"><input type="checkbox" id="tp-acr-skip" checked> Leave out small words (of, for, and, the, in...)</label>
+        <label class="tp-check"><input type="checkbox" id="tp-acr-upper" checked> Capitals</label>
+        <label class="tp-check"><input type="checkbox" id="tp-acr-vowel"> Add a vowel when the acronym cannot be said</label>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-acr-copy" type="button">Copy acronym</button>
+          <button class="tp-btn" id="tp-acr-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-acr-status" role="status" aria-live="polite">The acronym updates as you type.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-acr-out">Acronym</label>
+        <div class="tp-out" id="tp-acr-out" style="min-height:auto;font-size:1.6rem;letter-spacing:.08em"></div>
+        <p class="tp-help" id="tp-acr-say"></p>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-acr-letters">0</b><span>Letters</span></div>
+          <div class="tp-stat"><b id="tp-acr-words">0</b><span>Words used</span></div>
+        </div>
+      </div>
+
+      <div class="tp-panel">
+        <p class="tp-help" style="margin:0 0 .6rem">Words in your phrase: untick any you do not want to include</p>
+        <div id="tp-acr-list" class="tp-row" style="gap:.35rem"></div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type the phrase. The acronym appears below, built from the first letter of each word.</li>
+    <li>Untick any word in the list at the bottom that should not be in the acronym, or leave "small words" on to drop them automatically.</li>
+    <li>Press <strong>Copy acronym</strong> when the letters look right.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it to name a project, a committee, an internal system or an event, or to check what a phrase already spells before you commit to it.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Builds an acronym from the first letter of each word, with a switch to leave out small words such as "of" and "for".</li>
+        <li>A tick list of every word in the phrase, so one word can be dropped without retyping the phrase.</li>
+        <li>Tells you whether the result can be said as a word or has to be spelled out, which is usually the difference between a name that sticks and one that does not.</li>
+        <li>Optional vowel insertion for consonants-only results, so "CRD" can become "CaRD".</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What is the difference between an acronym and an initialism?</h3>
+      <p>An acronym is said as a word, like NASA. An initialism is said letter by letter, like FBI. The tool tells you which one you have made.</p>
+      <h3>Can I use the first two letters of a word?</h3>
+      <p>Not directly. The acronym takes one letter per word. For a different result, edit the phrase so the word you want shortened sits differently, or untick words until the letters read well.</p>
+      <h3>Why does my acronym have no vowels?</h3>
+      <p>Because the words you chose begin with consonants. Turn on "Add a vowel" for a pronounceable version, or pick different words.</p>
+      <h3>Is my phrase sent anywhere?</h3>
+      <p>No. Everything happens in your browser.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="slug-generator.html">Slug Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="anagram-finder.html">Anagram Finder
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-frequency-counter.html">Word Frequency Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-acr');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var SKIP = 'a an the of for and or to in on at by with from as is are be it its this that these those your our'.split(' ');
+
+  var inputEl = root.querySelector('#tp-acr-in'),
+      skipEl = root.querySelector('#tp-acr-skip'),
+      upperEl = root.querySelector('#tp-acr-upper'),
+      vowelEl = root.querySelector('#tp-acr-vowel'),
+      outEl = root.querySelector('#tp-acr-out'),
+      sayEl = root.querySelector('#tp-acr-say'),
+      statusEl = root.querySelector('#tp-acr-status'),
+      lettersEl = root.querySelector('#tp-acr-letters'),
+      wordsEl = root.querySelector('#tp-acr-words'),
+      listEl = root.querySelector('#tp-acr-list');
+
+  var excluded = {};
+
+  function words() {
+    return inputEl.value.split(/\s+/).filter(function (w) { return /[\p{L}\p{N}]/u.test(w); });
+  }
+
+  function buildList() {
+    var ws = words();
+    var html = '';
+    for (var i = 0; i < ws.length; i++) {
+      var w = ws[i];
+      var key = w.toLowerCase();
+      var autoSkip = skipEl.checked && SKIP.indexOf(key) !== -1;
+      var checked = !autoSkip && !excluded[key];
+      html += '<label class="tp-check" style="margin:0;padding:.3rem .55rem;border:1px solid var(--tp-line);border-radius:999px;font-size:.85rem">' +
+              '<input type="checkbox" data-word="' + key.replace(/"/g, '&quot;') + '"' + (checked ? ' checked' : '') + '> ' +
+              w.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</label>';
+    }
+    listEl.innerHTML = html || '<span class="tp-help">Type a phrase first.</span>';
+    var boxes = listEl.querySelectorAll('input[type=checkbox]');
+    for (var b = 0; b < boxes.length; b++) {
+      boxes[b].addEventListener('change', function (event) {
+        var key = event.target.getAttribute('data-word');
+        if (event.target.checked) delete excluded[key];
+        else excluded[key] = 1;
+        render();
+      });
+    }
+  }
+
+  function render() {
+    var ws = words();
+    var picked = [];
+    for (var i = 0; i < ws.length; i++) {
+      var key = ws[i].toLowerCase();
+      var autoSkip = skipEl.checked && SKIP.indexOf(key) !== -1;
+      if (autoSkip || excluded[key]) continue;
+      picked.push(ws[i]);
+    }
+    var letters = picked.map(function (w) {
+      var m = w.match(/[\p{L}\p{N}]/u);
+      return m ? m[0] : '';
+    }).join('');
+
+    var out = letters;
+    var inserted = false;
+    if (vowelEl.checked && letters.length > 2 && !/[AEIOUaeiou]/.test(letters)) {
+      out = letters.charAt(0) + 'a' + letters.slice(1);
+      inserted = true;
+    }
+    if (upperEl.checked) {
+      out = inserted
+        ? out.charAt(0).toUpperCase() + 'a' + out.slice(2).toUpperCase()
+        : out.toUpperCase();
+    }
+
+    outEl.textContent = out || '(nothing to shorten yet)';
+    lettersEl.textContent = letters.length;
+    wordsEl.textContent = picked.length;
+    var sayable = /[AEIOUaeiou]/i.test(out);
+    sayEl.textContent = out ? (sayable ? 'Readable as a word.' : 'No vowel in it, so it reads as letters rather than a word.') : '';
+    statusEl.textContent = out ? 'Ready. ' + letters.length + ' letters from ' + picked.length + ' words.' : 'Type a phrase to make an acronym.';
+  }
+
+  function copyOut() {
+    var text = outEl.textContent;
+    function ok() { statusEl.textContent = 'Acronym copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the acronym and copy it by hand.'; }
+    if (!text || text.charAt(0) === '(') { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fail);
+    } else { fail(); }
+  }
+
+  inputEl.addEventListener('input', function () { buildList(); render(); });
+  skipEl.addEventListener('change', function () { buildList(); render(); });
+  upperEl.addEventListener('change', render);
+  vowelEl.addEventListener('change', render);
+  root.querySelector('#tp-acr-copy').addEventListener('click', copyOut);
+  root.querySelector('#tp-acr-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    excluded = {};
+    buildList();
+    render();
+    inputEl.focus();
+  });
+
+  buildList();
+  render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between an acronym and an initialism?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An acronym is said as a word, like NASA. An initialism is said letter by letter, like FBI. The tool tells you which one you have made."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the first two letters of a word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. The acronym takes one letter per word. For a different result, edit the phrase so the word you want shortened sits differently, or untick words until the letters read well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my acronym have no vowels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the words you chose begin with consonants. Turn on \"Add a vowel\" for a pronounceable version, or pick different words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my phrase sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything happens in your browser."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Acronym Generator",
+  "url": "https://toolpickhq.github.io/acronym-generator.html",
+  "description": "Make an acronym from a phrase, choose which words to include, and get a short, pronounceable name.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

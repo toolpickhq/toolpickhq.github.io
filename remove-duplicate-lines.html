@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Duplicate Lines | ToolPick</title>
+<meta name="description" content="Strip repeated lines from a list, keeping the first of each, and see which values were repeated and how often.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/remove-duplicate-lines.html">
+<meta property="og:title" content="Remove Duplicate Lines | ToolPick">
+<meta property="og:description" content="Strip repeated lines from a list, keeping the first of each, and see which values were repeated and how often.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/remove-duplicate-lines.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-rdl{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-rdl *,#tp-rdl *::before,#tp-rdl *::after{box-sizing:border-box}
+#tp-rdl p{margin:0 0 1rem}
+#tp-rdl .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-rdl .tp-panel + .tp-panel{margin-top:1rem}
+#tp-rdl label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-rdl :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-rdl textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-rdl :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-rdl .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-rdl .tp-btn:hover{background:var(--tp-soft)}
+#tp-rdl .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-rdl .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-rdl .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-rdl .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-rdl .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-rdl .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-rdl .tp-field{margin:0 0 .9rem}
+#tp-rdl .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-rdl .tp-check input{width:auto;min-height:0;margin:0}
+#tp-rdl .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-rdl .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-rdl .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-rdl .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-rdl .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-rdl .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-rdl .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-rdl .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-rdl .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-rdl .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-rdl .tp-table th,#tp-rdl .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-rdl .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-rdl .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-rdl .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-rdl .tp-bad{color:#b3261e}
+#tp-rdl .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-rdl .tp-panel{padding:1rem}
+  #tp-rdl .tp-grid{grid-template-columns:1fr}
+  #tp-rdl .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Remove Duplicate Lines</span></li>
+      </ol>
+    </nav>
+
+    <h1>Remove Duplicate Lines</h1>
+    <p class="page-head__lede">Paste a list and keep only the unique lines. Repeats can be matched exactly, ignoring capital letters, or ignoring spaces, and a table shows what was repeated.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-rdl">
+      <div class="tp-panel">
+        <label for="tp-rdl-in">Your list, one item per line</label>
+        <textarea id="tp-rdl-in" rows="9" spellcheck="false" placeholder="ahmed@example.com&#10;sara@example.com&#10;ahmed@example.com"></textarea>
+
+        <label class="tp-check" style="margin-top:1rem"><input type="checkbox" id="tp-rdl-ci"> Treat lines that differ only in capital letters as duplicates</label>
+        <label class="tp-check"><input type="checkbox" id="tp-rdl-trim" checked> Ignore spaces at the start and end of a line</label>
+        <label class="tp-check"><input type="checkbox" id="tp-rdl-empty" checked> Drop empty lines</label>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-rdl-run" type="button">Remove duplicates</button>
+          <button class="tp-btn" id="tp-rdl-copy" type="button">Copy result</button>
+          <button class="tp-btn" id="tp-rdl-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-rdl-status" role="status" aria-live="polite">Paste a list to begin.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-rdl-out">Unique lines</label>
+        <div class="tp-out" id="tp-rdl-out" aria-live="polite"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-rdl-in-n">0</b><span>Lines in</span></div>
+          <div class="tp-stat"><b id="tp-rdl-out-n">0</b><span>Unique</span></div>
+          <div class="tp-stat"><b id="tp-rdl-removed">0</b><span>Removed</span></div>
+        </div>
+      </div>
+
+      <div class="tp-panel">
+        <p class="tp-help" style="margin:0 0 .6rem">Values that appeared more than once</p>
+        <div class="tp-scroll">
+          <table class="tp-table">
+            <thead><tr><th>Value</th><th class="num">Times</th></tr></thead>
+            <tbody id="tp-rdl-dups"><tr><td colspan="2">None yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste the list into the box. The unique lines appear below it straight away, in the order they first appeared.</li>
+    <li>Turn on "differ only in capital letters" if the same address or tag was typed in different cases.</li>
+    <li>Read the table at the bottom to see which values were repeated, then press <strong>Copy result</strong>.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it on an email list before a mail merge, on a set of tags, on a list of URLs gathered from several exports, or on a shopping list where the same thing was added twice. It also shows you what was duplicated, which a plain "unique" filter hides.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Keeps the first occurrence of each line and preserves the original order, so the list still reads the way you built it.</li>
+        <li>Case-insensitive matching for lists where the same value was typed with different capital letters.</li>
+        <li>Optional trimming of spaces, which catches duplicates that look identical on screen but differ by a trailing space.</li>
+        <li>A table of every value that appeared more than once, with its count, and totals for lines in, unique and removed.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Which copy does it keep?</h3>
+      <p>The first one. Later copies are dropped, and the line is written back exactly as the first copy appeared.</p>
+      <h3>Can it find near-duplicates, like a typo?</h3>
+      <p>No. It matches whole lines, so "ahmed@example.com" and "ahmed@exmaple.com" are different values. Use Sort Lines to bring similar entries together, or scan the list by eye.</p>
+      <h3>Does it work with commas and numbers?</h3>
+      <p>Yes. A line is whatever sits between two line breaks, so a whole CSV row or a phone number is treated as one value and compared as text.</p>
+      <h3>Is the list uploaded?</h3>
+      <p>No. The comparison happens in your browser, nothing is sent anywhere, and there is no account.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="sort-lines.html">Sort Lines
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="text-to-list.html">Text to List Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="find-and-replace.html">Find and Replace
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-rdl');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var inputEl = root.querySelector('#tp-rdl-in'),
+      outEl = root.querySelector('#tp-rdl-out'),
+      ciEl = root.querySelector('#tp-rdl-ci'),
+      trimEl = root.querySelector('#tp-rdl-trim'),
+      emptyEl = root.querySelector('#tp-rdl-empty'),
+      statusEl = root.querySelector('#tp-rdl-status'),
+      inNEl = root.querySelector('#tp-rdl-in-n'),
+      outNEl = root.querySelector('#tp-rdl-out-n'),
+      removedEl = root.querySelector('#tp-rdl-removed'),
+      dupsEl = root.querySelector('#tp-rdl-dups');
+
+  function run() {
+    var raw = inputEl.value.replace(/\r\n?/g, '\n').split('\n');
+    inNEl.textContent = raw.length;
+
+    var seen = {};
+    var counts = {};
+    var order = [];
+    var kept = [];
+    var removed = 0;
+
+    for (var i = 0; i < raw.length; i++) {
+      var line = trimEl.checked ? raw[i].replace(/^\s+|\s+$/g, '') : raw[i];
+      if (emptyEl.checked && !line.trim()) continue;
+      var key = ciEl.checked ? line.toLowerCase() : line;
+      if (Object.prototype.hasOwnProperty.call(seen, key)) {
+        counts[key]++;
+        removed++;
+        continue;
+      }
+      seen[key] = 1;
+      counts[key] = 1;
+      order.push(key);
+      kept.push(line);
+    }
+
+    outEl.textContent = kept.join('\n');
+    outNEl.textContent = kept.length;
+    removedEl.textContent = removed;
+
+    var rows = '';
+    var shown = 0;
+    for (var j = 0; j < order.length; j++) {
+      var k = order[j];
+      if (counts[k] > 1) {
+        var label = k.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        rows += '<tr><td>' + label + '</td><td class="num">' + counts[k] + '</td></tr>';
+        shown++;
+      }
+    }
+    dupsEl.innerHTML = shown ? rows : '<tr><td colspan="2">No repeated values.</td></tr>';
+    statusEl.textContent = kept.length ? kept.length + ' unique lines, ' + removed + ' removed.' : 'Nothing to check yet.';
+  }
+
+  function copyOut() {
+    function ok() { statusEl.textContent = 'Result copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result and copy it by hand.'; }
+    if (!outEl.textContent) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.textContent).then(ok, fail);
+    } else { fail(); }
+  }
+
+  ciEl.addEventListener('change', run);
+  trimEl.addEventListener('change', run);
+  emptyEl.addEventListener('change', run);
+  inputEl.addEventListener('input', run);
+  root.querySelector('#tp-rdl-run').addEventListener('click', run);
+  root.querySelector('#tp-rdl-copy').addEventListener('click', copyOut);
+  root.querySelector('#tp-rdl-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    run();
+    inputEl.focus();
+  });
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which copy does it keep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first one. Later copies are dropped, and the line is written back exactly as the first copy appeared."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it find near-duplicates, like a typo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It matches whole lines, so \"ahmed@example.com\" and \"ahmed@exmaple.com\" are different values. Use Sort Lines to bring similar entries together, or scan the list by eye."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with commas and numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A line is whatever sits between two line breaks, so a whole CSV row or a phone number is treated as one value and compared as text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the list uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The comparison happens in your browser, nothing is sent anywhere, and there is no account."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Remove Duplicate Lines",
+  "url": "https://toolpickhq.github.io/remove-duplicate-lines.html",
+  "description": "Strip repeated lines from a list, keeping the first of each, and see which values were repeated and how often.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

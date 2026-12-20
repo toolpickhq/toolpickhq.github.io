@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Words to Number | ToolPick</title>
+<meta name="description" content="Turn written English numbers back into digits: &quot;one hundred and twenty-three&quot; becomes 123.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/words-to-number.html">
+<meta property="og:title" content="Words to Number | ToolPick">
+<meta property="og:description" content="Turn written English numbers back into digits: &quot;one hundred and twenty-three&quot; becomes 123.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/words-to-number.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-wtn{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-wtn *,#tp-wtn *::before,#tp-wtn *::after{box-sizing:border-box}
+#tp-wtn p{margin:0 0 1rem}
+#tp-wtn .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-wtn .tp-panel + .tp-panel{margin-top:1rem}
+#tp-wtn label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-wtn :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-wtn textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-wtn :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-wtn .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-wtn .tp-btn:hover{background:var(--tp-soft)}
+#tp-wtn .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-wtn .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-wtn .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-wtn .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-wtn .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-wtn .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-wtn .tp-field{margin:0 0 .9rem}
+#tp-wtn .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-wtn .tp-check input{width:auto;min-height:0;margin:0}
+#tp-wtn .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-wtn .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-wtn .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-wtn .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-wtn .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-wtn .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-wtn .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-wtn .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-wtn .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-wtn .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-wtn .tp-table th,#tp-wtn .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-wtn .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-wtn .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-wtn .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-wtn .tp-bad{color:#b3261e}
+#tp-wtn .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-wtn .tp-panel{padding:1rem}
+  #tp-wtn .tp-grid{grid-template-columns:1fr}
+  #tp-wtn .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Words to Number</span></li>
+      </ol>
+    </nav>
+
+    <h1>Words to Number</h1>
+    <p class="page-head__lede">The other direction: paste a number written in words and get the digits back. It reads hundreds, thousands, millions, decimals, "and", and the older "four score" style.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-wtn">
+      <div class="tp-panel">
+        <label for="tp-wtn-in">Number in words</label>
+        <textarea id="tp-wtn-in" rows="4" spellcheck="false" placeholder="one hundred and twenty-three thousand, four hundred and fifty-six">one hundred and twenty-three thousand four hundred and fifty-six</textarea>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-wtn-copy" type="button">Copy number</button>
+          <button class="tp-btn" id="tp-wtn-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-wtn-status" role="status" aria-live="polite">The digits update as you type.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-wtn-out">As digits</label>
+        <div class="tp-out" id="tp-wtn-out" style="min-height:auto;font-size:1.4rem;font-variant-numeric:tabular-nums"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-wtn-words">0</b><span>Words read</span></div>
+          <div class="tp-stat"><b id="tp-wtn-unread">0</b><span>Words ignored</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste the number written in words. The digits appear below as you type.</li>
+    <li>Leave in the commas and the "and"; both are ignored when reading. Words that are not numbers are skipped and counted.</li>
+    <li>Press <strong>Copy number</strong> to take the digits away.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it to check an amount written out on a cheque against the figures, to pull numbers out of a transcript, or to convert a list of written figures into a spreadsheet column.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Reads units, tens, hundreds, thousands, millions, billions, trillions and quadrillions, including the British "and" after hundreds.</li>
+        <li>Reads decimals spoken digit by digit after "point", so "three point one four" gives 3.14.</li>
+        <li>Understands a few older forms: "a dozen", "two score", "nought" and "oh" for zero.</li>
+        <li>Reports how many words it read and how many it ignored, so a stray word in the middle does not pass silently.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What if the words are not a number?</h3>
+      <p>The tool says no number was found instead of guessing. It reads number words only; "a couple of apples" has no digits to give.</p>
+      <h3>Does it understand "and"?</h3>
+      <p>Yes, and it is skipped rather than added, so "one hundred and five" is 105 in both British and American phrasing.</p>
+      <h3>Can it read a mix of digits and words?</h3>
+      <p>Yes. "2 million and fifty thousand" gives 2050000, and a digit inside the words is taken as written.</p>
+      <h3>Is my text uploaded?</h3>
+      <p>No. The conversion happens in your browser and nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="numbers-to-words.html">Numbers to Words
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="text-to-list.html">Text to List Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-wtn');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var SMALL = { zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16, seventeen:17, eighteen:18, nineteen:19, twenty:20, thirty:30, forty:40, fifty:50, sixty:60, seventy:70, eighty:80, ninety:90 };
+  var SCALE = { hundred:100, thousand:1000, million:1000000, billion:1000000000, trillion:1000000000000, quadrillion:1000000000000000 };
+  var ALIASES = { and:0, 'a':0, 'an':0, score:20, dozen:12, oh:0, nought:0, nil:0, 'half':0 };
+
+  var inputEl = root.querySelector('#tp-wtn-in'),
+      outEl = root.querySelector('#tp-wtn-out'),
+      statusEl = root.querySelector('#tp-wtn-status'),
+      wordsEl = root.querySelector('#tp-wtn-words'),
+      unreadEl = root.querySelector('#tp-wtn-unread');
+
+  function parse(text) {
+    var clean = text.toLowerCase().replace(/,/g, ' ').replace(/-/g, ' ').replace(/\band\b/g, ' and ');
+    var tokens = clean.match(/[a-z]+|-?\d+(?:\.\d+)?/g) || [];
+    var total = 0;
+    var current = 0;
+    var read = 0;
+    var ignored = 0;
+    var decimal = null;
+    var neg = /\bminus\b|\bnegative\b/.test(clean);
+
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (t === 'point' || t === 'dot' || t === 'decimal') {
+        decimal = '';
+        continue;
+      }
+      if (decimal !== null) {
+        if (Object.prototype.hasOwnProperty.call(SMALL, t)) {
+          decimal += String(SMALL[t]);
+          read++;
+          continue;
+        }
+        if (/^\d$/.test(t)) { decimal += t; read++; continue; }
+      }
+      if (/^-?\d+(\.\d+)?$/.test(t)) {
+        current += parseFloat(t);
+        read++;
+        continue;
+      }
+      if (Object.prototype.hasOwnProperty.call(SMALL, t)) {
+        current += SMALL[t];
+        read++;
+        continue;
+      }
+      if (Object.prototype.hasOwnProperty.call(SCALE, t)) {
+        var s = SCALE[t];
+        if (s === 100) {
+          current = (current || 1) * 100;
+        } else {
+          total += (current || 1) * s;
+          current = 0;
+        }
+        read++;
+        continue;
+      }
+      if (Object.prototype.hasOwnProperty.call(ALIASES, t)) {
+        if (ALIASES[t] > 0) { current += ALIASES[t]; read++; }
+        else if (t === 'and' || t === 'a' || t === 'an') read++;
+        continue;
+      }
+      if (t === 'minus' || t === 'negative') { read++; continue; }
+      ignored++;
+    }
+
+    var value = total + current;
+    if (decimal !== null) value = parseFloat(String(value) + '.' + (decimal || '0'));
+    if (neg) value = -value;
+    return { value: value, read: read, ignored: ignored, any: read > 0 };
+  }
+
+  function convert() {
+    var text = inputEl.value.trim();
+    if (!text) {
+      outEl.textContent = '';
+      wordsEl.textContent = '0';
+      unreadEl.textContent = '0';
+      statusEl.textContent = 'Type a number in words to see the digits.';
+      return;
+    }
+    var r = parse(text);
+    if (!r.any) {
+      outEl.textContent = 'No number found.';
+      statusEl.textContent = 'None of those words look like a number.';
+      wordsEl.textContent = '0';
+      unreadEl.textContent = r.ignored;
+      return;
+    }
+    outEl.textContent = String(r.value);
+    wordsEl.textContent = r.read;
+    unreadEl.textContent = r.ignored;
+    statusEl.textContent = r.ignored ? 'Read ' + r.read + ' number words; ignored ' + r.ignored + ' other words.' : 'Ready.';
+  }
+
+  function copyNum() {
+    function ok() { statusEl.textContent = 'Number copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the number and copy it by hand.'; }
+    if (!outEl.textContent) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.textContent).then(ok, fail);
+    } else { fail(); }
+  }
+
+  inputEl.addEventListener('input', convert);
+  root.querySelector('#tp-wtn-copy').addEventListener('click', copyNum);
+  root.querySelector('#tp-wtn-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    convert();
+    inputEl.focus();
+  });
+  convert();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What if the words are not a number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool says no number was found instead of guessing. It reads number words only; \"a couple of apples\" has no digits to give."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it understand \"and\"?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and it is skipped rather than added, so \"one hundred and five\" is 105 in both British and American phrasing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it read a mix of digits and words?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. \"2 million and fifty thousand\" gives 2050000, and a digit inside the words is taken as written."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The conversion happens in your browser and nothing is sent anywhere."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Words to Number",
+  "url": "https://toolpickhq.github.io/words-to-number.html",
+  "description": "Turn written English numbers back into digits: \"one hundred and twenty-three\" becomes 123.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

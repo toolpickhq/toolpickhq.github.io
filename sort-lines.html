@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort Lines | ToolPick</title>
+<meta name="description" content="Sort a list alphabetically, numerically, by length or in reverse, with options to drop duplicates and trim spaces.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/sort-lines.html">
+<meta property="og:title" content="Sort Lines | ToolPick">
+<meta property="og:description" content="Sort a list alphabetically, numerically, by length or in reverse, with options to drop duplicates and trim spaces.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/sort-lines.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-srt{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-srt *,#tp-srt *::before,#tp-srt *::after{box-sizing:border-box}
+#tp-srt p{margin:0 0 1rem}
+#tp-srt .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-srt .tp-panel + .tp-panel{margin-top:1rem}
+#tp-srt label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-srt :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-srt textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-srt :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-srt .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-srt .tp-btn:hover{background:var(--tp-soft)}
+#tp-srt .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-srt .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-srt .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-srt .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-srt .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-srt .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-srt .tp-field{margin:0 0 .9rem}
+#tp-srt .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-srt .tp-check input{width:auto;min-height:0;margin:0}
+#tp-srt .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-srt .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-srt .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-srt .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-srt .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-srt .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-srt .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-srt .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-srt .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-srt .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-srt .tp-table th,#tp-srt .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-srt .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-srt .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-srt .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-srt .tp-bad{color:#b3261e}
+#tp-srt .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-srt .tp-panel{padding:1rem}
+  #tp-srt .tp-grid{grid-template-columns:1fr}
+  #tp-srt .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Sort Lines</span></li>
+      </ol>
+    </nav>
+
+    <h1>Sort Lines</h1>
+    <p class="page-head__lede">Paste a list and put it in order: A to Z, Z to A, shortest first, or by number. Duplicates and stray spaces can be cleared in the same pass.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-srt">
+      <div class="tp-panel">
+        <label for="tp-srt-in">Your list, one item per line</label>
+        <textarea id="tp-srt-in" rows="9" spellcheck="false" placeholder="banana&#10;Apple&#10;cherry&#10;apple"></textarea>
+
+        <div class="tp-grid" style="margin-top:1rem">
+          <div class="tp-field">
+            <label for="tp-srt-mode">Order</label>
+            <select id="tp-srt-mode">
+              <option value="az">A to Z</option>
+              <option value="za">Z to A</option>
+              <option value="num-asc">Numbers, smallest first</option>
+              <option value="num-desc">Numbers, largest first</option>
+              <option value="len-asc">Shortest line first</option>
+              <option value="len-desc">Longest line first</option>
+              <option value="reverse">Reverse the current order</option>
+              <option value="shuffle">Random order</option>
+            </select>
+          </div>
+          <div>
+            <label class="tp-check"><input type="checkbox" id="tp-srt-ci" checked> Ignore capital letters when sorting</label>
+            <label class="tp-check"><input type="checkbox" id="tp-srt-uniq"> Remove duplicate lines</label>
+            <label class="tp-check"><input type="checkbox" id="tp-srt-trim" checked> Trim spaces and drop empty lines</label>
+          </div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-srt-run" type="button">Sort</button>
+          <button class="tp-btn" id="tp-srt-copy" type="button">Copy result</button>
+          <button class="tp-btn" id="tp-srt-use" type="button">Use result as input</button>
+          <button class="tp-btn" id="tp-srt-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-srt-status" role="status" aria-live="polite">Paste a list, then press Sort.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-srt-out">Sorted list</label>
+        <div class="tp-out" id="tp-srt-out" aria-live="polite"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-srt-in-n">0</b><span>Lines in</span></div>
+          <div class="tp-stat"><b id="tp-srt-out-n">0</b><span>Lines out</span></div>
+          <div class="tp-stat"><b id="tp-srt-removed">0</b><span>Duplicates removed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste your list into the box, one item per line. It sorts as you paste, using the order selected.</li>
+    <li>Pick the order you want, then turn on <strong>Remove duplicate lines</strong> if the list has repeats.</li>
+    <li>Press <strong>Copy result</strong> to take the sorted list away.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it to alphabetise a guest list, put a price column in order, sort a set of filenames or tags, or turn a shuffled export into something readable. It is quicker than a spreadsheet when all you have is a block of text.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Eight orders: A to Z, Z to A, numbers ascending or descending, shortest or longest line first, plain reversal and a random shuffle.</li>
+        <li>Sorting ignores capital letters when you want it to, and reads numbers properly, so "item 2" comes before "item 10".</li>
+        <li>Removes duplicate lines in the same pass, ignoring case if you asked it to, and counts how many it dropped.</li>
+        <li>Trims leading and trailing spaces and drops empty lines, which is usually what a pasted list needs first.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Why does "item 10" come before "item 2" in some sorters?</h3>
+      <p>Those tools compare text character by character, so "1" comes before "2". This one compares numbers inside the text, so "item 2" sorts before "item 10" as you would expect.</p>
+      <h3>Does sorting keep my original capitalisation?</h3>
+      <p>Yes. Ignoring case only affects the comparison; each line is written back exactly as it was, apart from trimming when that option is on.</p>
+      <h3>Can I sort by a column?</h3>
+      <p>Not directly. Put the column you want to sort by at the start of each line, sort, then use Find and Replace or Text to List to move it back.</p>
+      <h3>Is the list sent anywhere?</h3>
+      <p>No. Sorting happens in the page, in your browser, with no upload and no account.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="remove-duplicate-lines.html">Remove Duplicate Lines
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="text-to-list.html">Text to List Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="whitespace-cleaner.html">Whitespace Cleaner
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-srt');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var inputEl = root.querySelector('#tp-srt-in'),
+      outEl = root.querySelector('#tp-srt-out'),
+      modeEl = root.querySelector('#tp-srt-mode'),
+      ciEl = root.querySelector('#tp-srt-ci'),
+      uniqEl = root.querySelector('#tp-srt-uniq'),
+      trimEl = root.querySelector('#tp-srt-trim'),
+      statusEl = root.querySelector('#tp-srt-status'),
+      inNEl = root.querySelector('#tp-srt-in-n'),
+      outNEl = root.querySelector('#tp-srt-out-n'),
+      removedEl = root.querySelector('#tp-srt-removed');
+
+  function numOf(line) {
+    var m = line.match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+
+  function sort() {
+    var raw = inputEl.value.replace(/\r\n?/g, '\n').split('\n');
+    var lines = [];
+    var i;
+    for (i = 0; i < raw.length; i++) {
+      var line = trimEl.checked ? raw[i].replace(/^\s+|\s+$/g, '') : raw[i];
+      if (trimEl.checked && !line) continue;
+      lines.push(line);
+    }
+    inNEl.textContent = raw.length;
+
+    var removed = 0;
+    if (uniqEl.checked) {
+      var seen = {};
+      var kept = [];
+      for (i = 0; i < lines.length; i++) {
+        var key = ciEl.checked ? lines[i].toLowerCase() : lines[i];
+        if (Object.prototype.hasOwnProperty.call(seen, key)) { removed++; continue; }
+        seen[key] = 1;
+        kept.push(lines[i]);
+      }
+      lines = kept;
+    }
+
+    var mode = modeEl.value;
+    var collator = null;
+    try {
+      collator = new Intl.Collator(undefined, { sensitivity: ciEl.checked ? 'accent' : 'variant', numeric: true });
+    } catch (e) { collator = null; }
+
+    function cmpText(a, b) {
+      if (collator) return collator.compare(a, b);
+      var x = ciEl.checked ? a.toLowerCase() : a;
+      var y = ciEl.checked ? b.toLowerCase() : b;
+      return x < y ? -1 : x > y ? 1 : 0;
+    }
+    function cmpNum(a, b) {
+      var x = numOf(a), y = numOf(b);
+      if (isNaN(x) && isNaN(y)) return cmpText(a, b);
+      if (isNaN(x)) return 1;
+      if (isNaN(y)) return -1;
+      return x - y;
+    }
+
+    if (mode === 'az') lines.sort(cmpText);
+    else if (mode === 'za') lines.sort(function (a, b) { return cmpText(b, a); });
+    else if (mode === 'num-asc') lines.sort(cmpNum);
+    else if (mode === 'num-desc') lines.sort(function (a, b) { return cmpNum(b, a); });
+    else if (mode === 'len-asc') lines.sort(function (a, b) { return a.length - b.length || cmpText(a, b); });
+    else if (mode === 'len-desc') lines.sort(function (a, b) { return b.length - a.length || cmpText(a, b); });
+    else if (mode === 'reverse') lines.reverse();
+    else if (mode === 'shuffle') {
+      for (i = lines.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = lines[i]; lines[i] = lines[j]; lines[j] = t;
+      }
+    }
+
+    var result = lines.join('\n');
+    outEl.textContent = result;
+    outNEl.textContent = lines.length;
+    removedEl.textContent = removed;
+    statusEl.textContent = lines.length ? 'Sorted ' + lines.length + ' lines.' : 'Nothing to sort yet.';
+  }
+
+  function copyOut() {
+    function ok() { statusEl.textContent = 'Result copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result and copy it by hand.'; }
+    if (!outEl.textContent) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.textContent).then(ok, fail);
+    } else { fail(); }
+  }
+
+  modeEl.addEventListener('change', sort);
+  ciEl.addEventListener('change', sort);
+  uniqEl.addEventListener('change', sort);
+  trimEl.addEventListener('change', sort);
+  inputEl.addEventListener('input', sort);
+  root.querySelector('#tp-srt-run').addEventListener('click', sort);
+  root.querySelector('#tp-srt-copy').addEventListener('click', copyOut);
+  root.querySelector('#tp-srt-use').addEventListener('click', function () {
+    inputEl.value = outEl.textContent;
+    sort();
+    inputEl.focus();
+  });
+  root.querySelector('#tp-srt-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    sort();
+    inputEl.focus();
+  });
+  sort();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does \"item 10\" come before \"item 2\" in some sorters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Those tools compare text character by character, so \"1\" comes before \"2\". This one compares numbers inside the text, so \"item 2\" sorts before \"item 10\" as you would expect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does sorting keep my original capitalisation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Ignoring case only affects the comparison; each line is written back exactly as it was, apart from trimming when that option is on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sort by a column?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. Put the column you want to sort by at the start of each line, sort, then use Find and Replace or Text to List to move it back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the list sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sorting happens in the page, in your browser, with no upload and no account."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sort Lines",
+  "url": "https://toolpickhq.github.io/sort-lines.html",
+  "description": "Sort a list alphabetically, numerically, by length or in reverse, with options to drop duplicates and trim spaces.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

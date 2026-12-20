@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Compare | ToolPick</title>
+<meta name="description" content="Compare two versions of a text and see exactly which lines were added, removed or left unchanged.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/text-compare.html">
+<meta property="og:title" content="Text Compare | ToolPick">
+<meta property="og:description" content="Compare two versions of a text and see exactly which lines were added, removed or left unchanged.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/text-compare.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-cmp{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-cmp *,#tp-cmp *::before,#tp-cmp *::after{box-sizing:border-box}
+#tp-cmp p{margin:0 0 1rem}
+#tp-cmp .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-cmp .tp-panel + .tp-panel{margin-top:1rem}
+#tp-cmp label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-cmp :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-cmp textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-cmp :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-cmp .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-cmp .tp-btn:hover{background:var(--tp-soft)}
+#tp-cmp .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-cmp .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-cmp .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-cmp .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-cmp .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-cmp .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-cmp .tp-field{margin:0 0 .9rem}
+#tp-cmp .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-cmp .tp-check input{width:auto;min-height:0;margin:0}
+#tp-cmp .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-cmp .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-cmp .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-cmp .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-cmp .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-cmp .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-cmp .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-cmp .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-cmp .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-cmp .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-cmp .tp-table th,#tp-cmp .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-cmp .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-cmp .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-cmp .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-cmp .tp-bad{color:#b3261e}
+#tp-cmp .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-cmp .tp-panel{padding:1rem}
+  #tp-cmp .tp-grid{grid-template-columns:1fr}
+  #tp-cmp .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+#tp-cmp .tp-table td{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;overflow-wrap:anywhere}
+#tp-cmp .tp-table tr.add td{background:rgba(15,122,61,.09)}
+#tp-cmp .tp-table tr.del td{background:rgba(179,38,30,.09)}
+#tp-cmp .tp-table tr.add td:last-child::before{content:"+ ";color:#0f7a3d;font-weight:700}
+#tp-cmp .tp-table tr.del td:nth-child(2)::before{content:"- ";color:#b3261e;font-weight:700}
+#tp-cmp .tp-table td.num{color:var(--tp-muted);width:1%;white-space:nowrap}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Text Compare</span></li>
+      </ol>
+    </nav>
+
+    <h1>Text Compare</h1>
+    <p class="page-head__lede">Paste an old version and a new one, and see line by line what was added, what was removed and what stayed the same.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-cmp">
+      <div class="tp-panel">
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-cmp-a">Original</label>
+            <textarea id="tp-cmp-a" rows="9" spellcheck="false" placeholder="Paste the old version here..."></textarea>
+          </div>
+          <div class="tp-field">
+            <label for="tp-cmp-b">Changed version</label>
+            <textarea id="tp-cmp-b" rows="9" spellcheck="false" placeholder="Paste the new version here..."></textarea>
+          </div>
+        </div>
+
+        <label class="tp-check"><input type="checkbox" id="tp-cmp-ci"> Ignore capital letters</label>
+        <label class="tp-check"><input type="checkbox" id="tp-cmp-ws" checked> Ignore extra spaces at the ends of lines</label>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-cmp-run" type="button">Compare</button>
+          <button class="tp-btn" id="tp-cmp-swap" type="button">Swap sides</button>
+          <button class="tp-btn" id="tp-cmp-clear" type="button">Clear both</button>
+        </div>
+        <p class="tp-status" id="tp-cmp-status" role="status" aria-live="polite">Paste both versions, then press Compare.</p>
+      </div>
+
+      <div class="tp-panel">
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-cmp-same">0</b><span>Unchanged</span></div>
+          <div class="tp-stat"><b id="tp-cmp-add">0</b><span>Added</span></div>
+          <div class="tp-stat"><b id="tp-cmp-del">0</b><span>Removed</span></div>
+          <div class="tp-stat"><b id="tp-cmp-sim">0%</b><span>Same</span></div>
+        </div>
+        <div class="tp-scroll" style="margin-top:1rem;max-height:520px">
+          <table class="tp-table" id="tp-cmp-table">
+            <thead><tr><th class="num">#</th><th>Original</th><th>Changed</th></tr></thead>
+            <tbody id="tp-cmp-rows"><tr><td colspan="3">Nothing compared yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste the original text on the left and the changed version on the right. The comparison runs as you paste.</li>
+    <li>Read the coloured rows: red on the left means a line was removed, green on the right means a line was added, plain rows are unchanged.</li>
+    <li>Press <strong>Swap sides</strong> if you pasted them the other way round.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it to check what actually changed between two drafts of a contract, a policy or an article, or to see what a colleague edited before you accept their version.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Line-by-line comparison with added lines marked in green, removed lines in red, and unchanged lines left plain.</li>
+        <li>Counts of added, removed and unchanged lines, plus a percentage showing how much of the two texts matches.</li>
+        <li>Options to ignore capital letters and to ignore spaces at the ends of lines, so reformatting does not show up as a change.</li>
+        <li>Swap sides and clear, so a comparison can be turned around without re-pasting.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Does it compare words inside a line?</h3>
+      <p>No. It compares whole lines, which is what matters when reviewing an edited document. If a line changed at all it shows as one removed line and one added line.</p>
+      <h3>Why does a line show as changed when it looks the same?</h3>
+      <p>Usually an invisible difference: a trailing space, a non-breaking space, or a capital letter. Turn on both ignore options, or run the text through the Whitespace Cleaner first.</p>
+      <h3>Is there a size limit?</h3>
+      <p>No fixed limit. Very large documents, tens of thousands of lines, will be slow because the comparison is done in the page.</p>
+      <h3>Is my text uploaded?</h3>
+      <p>No. Both versions stay in your browser and nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="whitespace-cleaner.html">Whitespace Cleaner
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="find-and-replace.html">Find and Replace
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="remove-duplicate-lines.html">Remove Duplicate Lines
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-cmp');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var aEl = root.querySelector('#tp-cmp-a'),
+      bEl = root.querySelector('#tp-cmp-b'),
+      ciEl = root.querySelector('#tp-cmp-ci'),
+      wsEl = root.querySelector('#tp-cmp-ws'),
+      statusEl = root.querySelector('#tp-cmp-status'),
+      rowsEl = root.querySelector('#tp-cmp-rows'),
+      sameEl = root.querySelector('#tp-cmp-same'),
+      addEl = root.querySelector('#tp-cmp-add'),
+      delEl = root.querySelector('#tp-cmp-del'),
+      simEl = root.querySelector('#tp-cmp-sim');
+
+  function prep(text) {
+    var lines = text.replace(/\r\n?/g, '\n').split('\n');
+    return lines.map(function (line) {
+      var l = wsEl.checked ? line.replace(/^\s+|\s+$/g, '') : line;
+      return l;
+    });
+  }
+
+  function key(line) {
+    return ciEl.checked ? line.toLowerCase() : line;
+  }
+
+  // Longest common subsequence over lines, then walk both lists to build a diff.
+  function diff(a, b) {
+    var n = a.length, m = b.length;
+    var dp = [];
+    var i, j;
+    for (i = 0; i <= n; i++) {
+      dp.push(new Array(m + 1).fill(0));
+    }
+    for (i = n - 1; i >= 0; i--) {
+      for (j = m - 1; j >= 0; j--) {
+        dp[i][j] = key(a[i]) === key(b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    var out = [];
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (key(a[i]) === key(b[j])) {
+        out.push({ type: 'same', a: a[i], b: b[j], an: i + 1, bn: j + 1 });
+        i++; j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        out.push({ type: 'del', a: a[i], b: '', an: i + 1, bn: '' });
+        i++;
+      } else {
+        out.push({ type: 'add', a: '', b: b[j], an: '', bn: j + 1 });
+        j++;
+      }
+    }
+    while (i < n) { out.push({ type: 'del', a: a[i], b: '', an: i + 1, bn: '' }); i++; }
+    while (j < m) { out.push({ type: 'add', a: '', b: b[j], an: '', bn: j + 1 }); j++; }
+    return out;
+  }
+
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function compare() {
+    var a = prep(aEl.value);
+    var b = prep(bEl.value);
+    if (!aEl.value && !bEl.value) {
+      rowsEl.innerHTML = '<tr><td colspan="3">Nothing compared yet.</td></tr>';
+      sameEl.textContent = addEl.textContent = delEl.textContent = '0';
+      simEl.textContent = '0%';
+      statusEl.textContent = 'Paste both versions, then press Compare.';
+      return;
+    }
+
+    var d = diff(a, b);
+    var same = 0, add = 0, del = 0;
+    var html = '';
+    for (var i = 0; i < d.length; i++) {
+      var row = d[i];
+      if (row.type === 'same') same++;
+      else if (row.type === 'add') add++;
+      else del++;
+      if (row.type === 'same' && d.length > 400 && i % 1 === 0) {
+        // keep unchanged rows, they are the context
+      }
+      html += '<tr class="' + row.type + '"><td class="num">' + (row.an || row.bn || '') + '</td><td>' + esc(row.a) + '</td><td>' + esc(row.b) + '</td></tr>';
+    }
+    rowsEl.innerHTML = html;
+    sameEl.textContent = same;
+    addEl.textContent = add;
+    delEl.textContent = del;
+    var total = Math.max(a.length, b.length) || 1;
+    simEl.textContent = Math.round((same / total) * 100) + '%';
+    statusEl.textContent = (add + del) === 0 ? 'The two texts are identical line for line.' : add + ' lines added, ' + del + ' removed, ' + same + ' unchanged.';
+  }
+
+  root.querySelector('#tp-cmp-run').addEventListener('click', compare);
+  root.querySelector('#tp-cmp-swap').addEventListener('click', function () {
+    var t = aEl.value;
+    aEl.value = bEl.value;
+    bEl.value = t;
+    compare();
+  });
+  root.querySelector('#tp-cmp-clear').addEventListener('click', function () {
+    aEl.value = '';
+    bEl.value = '';
+    compare();
+    aEl.focus();
+  });
+  ciEl.addEventListener('change', compare);
+  wsEl.addEventListener('change', compare);
+  aEl.addEventListener('input', compare);
+  bEl.addEventListener('input', compare);
+  compare();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it compare words inside a line?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It compares whole lines, which is what matters when reviewing an edited document. If a line changed at all it shows as one removed line and one added line."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a line show as changed when it looks the same?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually an invisible difference: a trailing space, a non-breaking space, or a capital letter. Turn on both ignore options, or run the text through the Whitespace Cleaner first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No fixed limit. Very large documents, tens of thousands of lines, will be slow because the comparison is done in the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both versions stay in your browser and nothing is sent anywhere."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Text Compare",
+  "url": "https://toolpickhq.github.io/text-compare.html",
+  "description": "Compare two versions of a text and see exactly which lines were added, removed or left unchanged.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

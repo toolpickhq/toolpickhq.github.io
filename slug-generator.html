@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slug Generator | ToolPick</title>
+<meta name="description" content="Turn a title into a clean URL slug: lower case, hyphens, accents removed, stop words optional.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/slug-generator.html">
+<meta property="og:title" content="Slug Generator | ToolPick">
+<meta property="og:description" content="Turn a title into a clean URL slug: lower case, hyphens, accents removed, stop words optional.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/slug-generator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-slg{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-slg *,#tp-slg *::before,#tp-slg *::after{box-sizing:border-box}
+#tp-slg p{margin:0 0 1rem}
+#tp-slg .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-slg .tp-panel + .tp-panel{margin-top:1rem}
+#tp-slg label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-slg :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-slg textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-slg :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-slg .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-slg .tp-btn:hover{background:var(--tp-soft)}
+#tp-slg .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-slg .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-slg .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-slg .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-slg .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-slg .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-slg .tp-field{margin:0 0 .9rem}
+#tp-slg .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-slg .tp-check input{width:auto;min-height:0;margin:0}
+#tp-slg .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-slg .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-slg .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-slg .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-slg .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-slg .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-slg .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-slg .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-slg .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-slg .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-slg .tp-table th,#tp-slg .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-slg .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-slg .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-slg .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-slg .tp-bad{color:#b3261e}
+#tp-slg .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-slg .tp-panel{padding:1rem}
+  #tp-slg .tp-grid{grid-template-columns:1fr}
+  #tp-slg .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Slug Generator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Slug Generator</h1>
+    <p class="page-head__lede">Turn a headline into the part that goes in a URL. Lower case, hyphens instead of spaces, accents folded to plain letters, and the length kept sensible.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-slg">
+      <div class="tp-panel">
+        <label for="tp-slg-in">Title or heading</label>
+        <input type="text" id="tp-slg-in" placeholder="10 Easy Ways to Cook Better Rice in 2026" spellcheck="false" autocomplete="off">
+
+        <div class="tp-grid" style="margin-top:1rem">
+          <div class="tp-field">
+            <label for="tp-slg-sep">Separator</label>
+            <select id="tp-slg-sep">
+              <option value="-">Hyphen ( - )</option>
+              <option value="_">Underscore ( _ )</option>
+              <option value=".">Dot ( . )</option>
+              <option value="">Nothing</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-slg-max">Maximum length</label>
+            <input type="number" id="tp-slg-max" value="60" min="10" max="200" step="5">
+          </div>
+        </div>
+
+        <label class="tp-check"><input type="checkbox" id="tp-slg-lower" checked> Lower case only</label>
+        <label class="tp-check"><input type="checkbox" id="tp-slg-stop"> Drop small words (a, the, of, to, in...)</label>
+        <label class="tp-check"><input type="checkbox" id="tp-slg-num" checked> Keep numbers</label>
+        <label class="tp-check"><input type="checkbox" id="tp-slg-intl"> Keep letters from other scripts (Arabic, Cyrillic, Chinese)</label>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-slg-copy" type="button">Copy slug</button>
+          <button class="tp-btn" id="tp-slg-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-slg-status" role="status" aria-live="polite">The slug updates as you type.</p>
+      </div>
+
+      <div class="tp-panel">
+        <label for="tp-slg-out">Your slug</label>
+        <div class="tp-out" id="tp-slg-out" style="min-height:auto;font-size:1.05rem"></div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-slg-len">0</b><span>Characters</span></div>
+          <div class="tp-stat"><b id="tp-slg-words">0</b><span>Words kept</span></div>
+          <div class="tp-stat"><b id="tp-slg-full">-</b><span>Full URL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type or paste your title. The slug appears below as you type.</li>
+    <li>Choose a separator and a maximum length. Sixty characters is a safe ceiling for a blog post or a page.</li>
+    <li>Turn on <strong>Drop small words</strong> if you want a shorter slug, then press <strong>Copy slug</strong>.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when you publish a page and need the URL part: a blog post, a product, a help article, a file name that has to survive being emailed. It saves the hand-editing of spaces, capitals and accents that URLs do not accept.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Lower case, accents folded to plain letters, punctuation removed and every space turned into your chosen separator.</li>
+        <li>A stop-word option that drops "a", "the", "of" and the rest, for the short slugs search engines tend to show in full.</li>
+        <li>A length cap that cuts at a word boundary instead of in the middle of a word.</li>
+        <li>Optional support for Arabic, Cyrillic, Chinese and other scripts, which are valid in a URL as they are.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Should a slug be hyphenated or underscored?</h3>
+      <p>Hyphens. Search engines treat a hyphen as a word break, while an underscore joins the words into one token, which is why hyphens are the usual choice for pages.</p>
+      <h3>How long should a slug be?</h3>
+      <p>Short enough to read in a search result: three to six words, under about 60 characters. The length cap here cuts at the last whole word that fits.</p>
+      <h3>What happens to Arabic or Chinese titles?</h3>
+      <p>By default only Latin letters and numbers are kept, so those titles come out empty. Turn on "Keep letters from other scripts" and the letters are kept as they are, which browsers and search engines handle correctly.</p>
+      <h3>Is my title sent anywhere?</h3>
+      <p>No. The slug is built in your browser and nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="case-converter.html">Case Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="text-to-list.html">Text to List Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-slg');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var STOP = 'a an the of to in on at for and or but with from by as is are was were be been it its this that these those your you our we my me i he she they them his her their'.split(' ');
+
+  var inputEl = root.querySelector('#tp-slg-in'),
+      sepEl = root.querySelector('#tp-slg-sep'),
+      maxEl = root.querySelector('#tp-slg-max'),
+      lowerEl = root.querySelector('#tp-slg-lower'),
+      stopEl = root.querySelector('#tp-slg-stop'),
+      numEl = root.querySelector('#tp-slg-num'),
+      intlEl = root.querySelector('#tp-slg-intl'),
+      outEl = root.querySelector('#tp-slg-out'),
+      statusEl = root.querySelector('#tp-slg-status'),
+      lenEl = root.querySelector('#tp-slg-len'),
+      wordsEl = root.querySelector('#tp-slg-words'),
+      fullEl = root.querySelector('#tp-slg-full');
+
+  var MAP = { 'ß': 'ss', 'æ': 'ae', 'ø': 'o', 'œ': 'oe', 'đ': 'd', 'ł': 'l', 'þ': 'th', 'ð': 'd', 'ı': 'i' };
+
+  function fold(s) {
+    var t = s;
+    if (t.normalize) t = t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+    return t.replace(/[ßæøœđłþðı]/gi, function (c) { return MAP[c.toLowerCase()] || c; });
+  }
+
+  function slugify() {
+    var raw = inputEl.value;
+    var sep = sepEl.value;
+    var max = parseInt(maxEl.value, 10) || 60;
+
+    var text = fold(raw).replace(/['\u2019]/g, '');
+    text = text.replace(/&/g, ' and ');
+
+    if (intlEl.checked) {
+      text = text.replace(/[^\p{L}\p{N}]+/gu, ' ');
+    } else {
+      text = text.replace(/[^A-Za-z0-9]+/g, ' ');
+    }
+    if (!numEl.checked) text = text.replace(/\b\d+\b/g, ' ');
+
+    var parts = text.split(/\s+/).filter(function (p) { return p !== ''; });
+    if (stopEl.checked) {
+      var kept = parts.filter(function (p) { return STOP.indexOf(p.toLowerCase()) === -1; });
+      if (kept.length) parts = kept;
+    }
+    if (lowerEl.checked) parts = parts.map(function (p) { return p.toLowerCase(); });
+
+    var out = '';
+    for (var i = 0; i < parts.length; i++) {
+      var next = out ? out + sep + parts[i] : parts[i];
+      if (next.length > max && out) break;
+      out = next;
+    }
+    if (out.length > max) out = out.slice(0, max).replace(new RegExp((sep || 'x') + '$'), '');
+
+    outEl.textContent = out || '(nothing to make a slug from yet)';
+    lenEl.textContent = out.length;
+    wordsEl.textContent = out ? out.split(sep || '\u0000').length : 0;
+    fullEl.textContent = out ? '/blog/' + out : '-';
+    statusEl.textContent = out ? 'Ready. ' + out.length + ' characters.' : 'Type a title to make a slug.';
+  }
+
+  function copySlug() {
+    var text = outEl.textContent;
+    function ok() { statusEl.textContent = 'Slug copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the slug and copy it by hand.'; }
+    if (!text || text.charAt(0) === '(') { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fail);
+    } else { fail(); }
+  }
+
+  inputEl.addEventListener('input', slugify);
+  sepEl.addEventListener('change', slugify);
+  maxEl.addEventListener('input', slugify);
+  lowerEl.addEventListener('change', slugify);
+  stopEl.addEventListener('change', slugify);
+  numEl.addEventListener('change', slugify);
+  intlEl.addEventListener('change', slugify);
+  root.querySelector('#tp-slg-copy').addEventListener('click', copySlug);
+  root.querySelector('#tp-slg-clear').addEventListener('click', function () {
+    inputEl.value = '';
+    slugify();
+    inputEl.focus();
+  });
+  slugify();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Should a slug be hyphenated or underscored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hyphens. Search engines treat a hyphen as a word break, while an underscore joins the words into one token, which is why hyphens are the usual choice for pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should a slug be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Short enough to read in a search result: three to six words, under about 60 characters. The length cap here cuts at the last whole word that fits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to Arabic or Chinese titles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default only Latin letters and numbers are kept, so those titles come out empty. Turn on \"Keep letters from other scripts\" and the letters are kept as they are, which browsers and search engines handle correctly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my title sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The slug is built in your browser and nothing is uploaded."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Slug Generator",
+  "url": "https://toolpickhq.github.io/slug-generator.html",
+  "description": "Turn a title into a clean URL slug: lower case, hyphens, accents removed, stop words optional.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

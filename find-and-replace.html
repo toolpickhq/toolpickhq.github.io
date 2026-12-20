@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and Replace | ToolPick</title>
+<meta name="description" content="Find every match in your text and replace it, with case-sensitive, whole-word and regex options and a count of what changed.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/find-and-replace.html">
+<meta property="og:title" content="Find and Replace | ToolPick">
+<meta property="og:description" content="Find every match in your text and replace it, with case-sensitive, whole-word and regex options and a count of what changed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/find-and-replace.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-fnr{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-fnr *,#tp-fnr *::before,#tp-fnr *::after{box-sizing:border-box}
+#tp-fnr p{margin:0 0 1rem}
+#tp-fnr .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-fnr .tp-panel + .tp-panel{margin-top:1rem}
+#tp-fnr label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-fnr :is(textarea,input[type=text],input[type=number],input[type=search],select){
+  width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.65rem .75rem;line-height:1.6;
+}
+#tp-fnr textarea{min-height:160px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#tp-fnr :is(button,textarea,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-fnr .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-fnr .tp-btn:hover{background:var(--tp-soft)}
+#tp-fnr .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-fnr .tp-btn--primary:hover{filter:brightness(1.06);background:var(--accent)}
+#tp-fnr .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-fnr .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-fnr .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-fnr .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+#tp-fnr .tp-field{margin:0 0 .9rem}
+#tp-fnr .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .5rem}
+#tp-fnr .tp-check input{width:auto;min-height:0;margin:0}
+#tp-fnr .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-fnr .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-fnr .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-fnr .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-fnr .tp-out{
+  width:100%;min-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+  background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;padding:.75rem .85rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.6;
+}
+#tp-fnr .tp-out:empty::before{content:"Nothing yet.";color:var(--tp-muted)}
+#tp-fnr .tp-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .9rem}
+#tp-fnr .tp-tab{
+  min-height:40px;padding:.4rem .8rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;
+}
+#tp-fnr .tp-tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink,var(--tp-ink))}
+#tp-fnr .tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-fnr .tp-table th,#tp-fnr .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-fnr .tp-table th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-fnr .tp-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-fnr .tp-scroll{max-height:420px;overflow:auto;border:1px solid var(--tp-line);border-radius:10px}
+#tp-fnr .tp-bad{color:#b3261e}
+#tp-fnr .tp-good{color:var(--ok,#0f7a3d)}
+@media (max-width:520px){
+  #tp-fnr .tp-panel{padding:1rem}
+  #tp-fnr .tp-grid{grid-template-columns:1fr}
+  #tp-fnr .tp-stats{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+#tp-fnr .tp-check{font-weight:500}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Find and Replace</span></li>
+      </ol>
+    </nav>
+
+    <h1>Find and Replace</h1>
+    <p class="page-head__lede">Replace one word, a phrase or a pattern across a whole block of text, and see how many matches were changed before you commit to it.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-fnr">
+      <div class="tp-panel">
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-fnr-find">Find</label>
+            <input type="text" id="tp-fnr-find" placeholder="word or phrase" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="tp-field">
+            <label for="tp-fnr-replace">Replace with</label>
+            <input type="text" id="tp-fnr-replace" placeholder="leave empty to delete matches" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+
+        <label class="tp-check"><input type="checkbox" id="tp-fnr-case"> Match case</label>
+        <label class="tp-check"><input type="checkbox" id="tp-fnr-word"> Whole words only</label>
+        <label class="tp-check"><input type="checkbox" id="tp-fnr-regex"> Treat Find as a regular expression</label>
+
+        <div class="tp-field" style="margin-top:.9rem">
+          <label for="tp-fnr-text">Your text</label>
+          <textarea id="tp-fnr-text" rows="8" spellcheck="false" placeholder="Paste the text to edit..."></textarea>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-fnr-all" type="button">Replace all</button>
+          <button class="tp-btn" id="tp-fnr-one" type="button">Replace first only</button>
+          <button class="tp-btn" id="tp-fnr-count" type="button">Count matches</button>
+          <button class="tp-btn" id="tp-fnr-copy" type="button">Copy result</button>
+          <button class="tp-btn" id="tp-fnr-clear" type="button">Clear</button>
+        </div>
+        <p class="tp-status" id="tp-fnr-status" role="status" aria-live="polite">Nothing replaced yet.</p>
+      </div>
+    </div>
+  </div>
+
+<section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Paste your text into the box at the bottom, then type what you are looking for into <strong>Find</strong>.</li>
+    <li>Type the replacement into <strong>Replace with</strong>. Leave it empty to delete every match instead.</li>
+    <li>Press <strong>Count matches</strong> to check the find is picking up only what you meant, then <strong>Replace all</strong>.</li>
+  </ol>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Use it when a word is wrong in fifty places, when a client renames a product halfway through a document, or when a list needs one repeated prefix taken out. It is the browser version of the Replace dialog, with a match count before you commit.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Match case and whole words only, so replacing "cat" does not also hit "category" or "Cat".</li>
+        <li>Regular expressions for patterns such as every email address or every date, with the error message shown when the pattern is not valid.</li>
+        <li>Replace first only, for the one occurrence that needs to be different from the rest.</li>
+        <li>A count of matches before you change anything, and a count of what was changed after.</li>
+      </ul>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What happens if I leave Replace with empty?</h3>
+      <p>Every match is deleted. That is the quickest way to strip a repeated tag, a stray word or a footer that came along with a paste.</p>
+      <h3>How do whole words work?</h3>
+      <p>The match must start and end at a word boundary, so "cat" finds "cat" and "cat." but not "category". With the option off, "cat" also matches inside "category" and "concatenate".</p>
+      <h3>Can I use regular expressions?</h3>
+      <p>Yes. Turn on "Treat Find as a regular expression" and write the pattern, for example \\d{4} for any four digits. In the replacement, $1, $2 and so on refer to captured groups.</p>
+      <h3>Is my text uploaded?</h3>
+      <p>No. Everything happens in your browser, the text never leaves the page, and there is no account or tracking.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything runs in your browser. The text you paste is processed on your own device and is never sent anywhere. No account, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+<section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="whitespace-cleaner.html">Whitespace Cleaner
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="remove-line-breaks.html">Remove Line Breaks
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="text-compare.html">Text Compare
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-fnr');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var findEl = root.querySelector('#tp-fnr-find'),
+      repEl = root.querySelector('#tp-fnr-replace'),
+      textEl = root.querySelector('#tp-fnr-text'),
+      caseEl = root.querySelector('#tp-fnr-case'),
+      wordEl = root.querySelector('#tp-fnr-word'),
+      regexEl = root.querySelector('#tp-fnr-regex'),
+      statusEl = root.querySelector('#tp-fnr-status');
+
+  function escapeRe(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function build() {
+    var needle = findEl.value;
+    if (!needle) return null;
+    var pattern = regexEl.checked ? needle : escapeRe(needle);
+    if (wordEl.checked) pattern = '\\b(?:' + pattern + ')\\b';
+    var flags = 'g' + (caseEl.checked ? '' : 'i');
+    try {
+      return new RegExp(pattern, flags);
+    } catch (err) {
+      statusEl.textContent = 'That pattern is not valid: ' + err.message;
+      return null;
+    }
+  }
+
+  function countMatches() {
+    var re = build();
+    if (!re) { if (!findEl.value) statusEl.textContent = 'Type something in Find first.'; return; }
+    var m = textEl.value.match(re);
+    var n = m ? m.length : 0;
+    statusEl.textContent = n === 0 ? 'No matches for "' + findEl.value + '".' : n + (n === 1 ? ' match' : ' matches') + ' for "' + findEl.value + '".';
+  }
+
+  function replaceAll() {
+    var re = build();
+    if (!re) { if (!findEl.value) statusEl.textContent = 'Type something in Find first.'; return; }
+    var m = textEl.value.match(re);
+    var n = m ? m.length : 0;
+    textEl.value = textEl.value.replace(re, repEl.value);
+    statusEl.textContent = n === 0 ? 'No matches, nothing changed.' : 'Replaced ' + n + (n === 1 ? ' match.' : ' matches.');
+  }
+
+  function replaceFirst() {
+    var needle = findEl.value;
+    if (!needle) { statusEl.textContent = 'Type something in Find first.'; return; }
+    var flags = caseEl.checked ? '' : 'i';
+    var pattern = regexEl.checked ? needle : escapeRe(needle);
+    if (wordEl.checked) pattern = '\\b(?:' + pattern + ')\\b';
+    var re;
+    try {
+      re = new RegExp(pattern, flags);
+    } catch (err) {
+      statusEl.textContent = 'That pattern is not valid: ' + err.message;
+      return;
+    }
+    if (!re.test(textEl.value)) { statusEl.textContent = 'No match, nothing changed.'; return; }
+    textEl.value = textEl.value.replace(re, repEl.value);
+    statusEl.textContent = 'Replaced the first match.';
+  }
+
+  function copyOut() {
+    function ok() { statusEl.textContent = 'Result copied to your clipboard.'; }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the text and copy it by hand.'; }
+    if (!textEl.value) { statusEl.textContent = 'There is nothing to copy yet.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(textEl.value).then(ok, fail);
+    } else { fail(); }
+  }
+
+  root.querySelector('#tp-fnr-all').addEventListener('click', replaceAll);
+  root.querySelector('#tp-fnr-one').addEventListener('click', replaceFirst);
+  root.querySelector('#tp-fnr-count').addEventListener('click', countMatches);
+  root.querySelector('#tp-fnr-copy').addEventListener('click', copyOut);
+  root.querySelector('#tp-fnr-clear').addEventListener('click', function () {
+    textEl.value = '';
+    findEl.value = '';
+    repEl.value = '';
+    statusEl.textContent = 'Cleared.';
+    findEl.focus();
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if I leave Replace with empty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every match is deleted. That is the quickest way to strip a repeated tag, a stray word or a footer that came along with a paste."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do whole words work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The match must start and end at a word boundary, so \"cat\" finds \"cat\" and \"cat.\" but not \"category\". With the option off, \"cat\" also matches inside \"category\" and \"concatenate\"."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use regular expressions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Turn on \"Treat Find as a regular expression\" and write the pattern, for example \\\\d{4} for any four digits. In the replacement, $1, $2 and so on refer to captured groups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything happens in your browser, the text never leaves the page, and there is no account or tracking."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Find and Replace",
+  "url": "https://toolpickhq.github.io/find-and-replace.html",
+  "description": "Find every match in your text and replace it, with case-sensitive, whole-word and regex options and a count of what changed.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>
