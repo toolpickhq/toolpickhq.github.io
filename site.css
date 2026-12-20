@@ -318,6 +318,236 @@ main {
   background: var(--surface-2);
 }
 
+/* 5b. Header search -------------------------------------------------------- */
+
+[hidden] {
+  display: none !important;
+}
+
+.header-search {
+  position: relative;
+  flex: 1 1 180px;
+  max-width: 300px;
+  margin-inline-start: auto;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 38px;
+  padding: 0 var(--s-2) 0 0.6875rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  transition: border-color 0.15s ease, background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.search-field:hover {
+  border-color: var(--ink-3);
+}
+
+.search-field:focus-within {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-field > svg {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  font-size: 0.9375rem;
+}
+
+.search-field input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-field input::placeholder {
+  color: var(--ink-3);
+}
+
+.search-kbd {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  min-width: 17rem;
+  padding: var(--s-1);
+  margin: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+}
+
+.search-results a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 0.5rem 0.625rem;
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.search-results li.is-active a,
+.search-results a:hover {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.search-result__name {
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.search-result__cat {
+  flex: none;
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* 5c. Category navigation -------------------------------------------------- */
+
+.site-nav a[aria-current="true"] {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+/* 7b. Category sections on the home page ----------------------------------- */
+
+.tool-sections .cat-section {
+  scroll-margin-top: calc(var(--header-h) + var(--s-4));
+}
+
+.cat-section .section-head {
+  margin-bottom: var(--s-2);
+}
+
+.section-lede {
+  max-width: 60ch;
+  margin-bottom: var(--s-5);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.filter-status {
+  margin: var(--s-5) 0 0;
+  padding: var(--s-3) var(--s-4);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.empty-state {
+  padding: var(--s-7) var(--s-4);
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+
+.empty-state__title {
+  color: var(--ink);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.empty-state__body {
+  margin-top: var(--s-2);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 899px) {
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: var(--s-1);
+    padding-block: var(--s-2) 0;
+    min-height: 0;
+  }
+
+  .header-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    margin-inline-start: var(--s-2);
+  }
+
+  .search-field {
+    height: 36px;
+  }
+
+  /* Wrap the categories onto a second line rather than hiding them behind a
+     sideways scroller: every link stays visible and reachable on a phone. */
+  .site-nav {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding-bottom: var(--s-1);
+  }
+
+  /* The wrapped header is taller, so it scrolls away instead of covering the
+     page. The search box is still the first thing at the top of every page. */
+  .site-header {
+    position: static;
+  }
+
+  .site-nav a {
+    flex: none;
+    min-height: 34px;
+    padding: 0 var(--s-2);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .tool-sections .cat-section {
+    scroll-margin-top: var(--s-5);
+  }
+}
+
+@media (hover: none) {
+  .search-kbd {
+    display: none;
+  }
+}
+
 /* 6. Hero ------------------------------------------------------------------ */
 
 .hero {

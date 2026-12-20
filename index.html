@@ -16,13 +16,13 @@
 <meta property="og:url" content="https://toolpickhq.github.io/">
 <meta property="og:site_name" content="ToolPick">
 </head>
-<body id="top">
+<body id="top" data-page="home">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
       <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
         <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
         <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
@@ -32,9 +32,25 @@
       <span class="brand__name">ToolPick</span>
     </a>
 
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 12 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
     <nav class="site-nav" aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="#tools">Tools</a>
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
       <a href="about.html">About</a>
     </nav>
   </div>
@@ -44,17 +60,18 @@
 
   <section class="container hero">
     <h1>Tools that do one thing well.</h1>
-    <p class="hero__lede">Free tools that run in your browser. Nothing is uploaded. No sign-up.</p>
+    <p class="hero__lede">Free tools that run in your browser. Nothing is uploaded. No sign-up. Search any tool from the box above.</p>
   </section>
 
-  <section id="tools" class="container section" aria-labelledby="tools-heading">
+  <!-- tp:tools:start -->  <section id="tools" class="container section" aria-labelledby="tools-heading">
     <div class="section-head">
       <h2 id="tools-heading" class="section-title">Tools</h2>
       <p class="section-meta">12 tools · all free</p>
     </div>
 
     <ul class="tool-grid">
-      <li>
+
+<li data-tp-tool="image-compressor">
         <a class="tool-card" href="image-compressor.html" aria-labelledby="card-image">
           <span class="tool-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -71,7 +88,86 @@
         </a>
       </li>
 
-      <li>
+<li data-tp-tool="image-resizer">
+        <a class="tool-card" href="image-resizer.html" aria-labelledby="card-resize">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <path d="M8 9.5h8v5H8z"/>
+              <path d="M8 4v3M16 17v3M3 9.5h3M18 14.5h3"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-resize">Image Resizer</h3>
+          <span class="tool-card__desc">Change an image's width and height and save a smaller copy.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="webp-to-png">
+        <a class="tool-card" href="webp-to-png.html" aria-labelledby="card-webp">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="8" height="14" rx="2"/>
+              <path d="M13 12h6M16.5 8.5 20 12l-3.5 3.5"/>
+              <path d="M5.5 8.5h3M5.5 12h3M5.5 15.5h2"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-webp">WebP to PNG</h3>
+          <span class="tool-card__desc">Convert WebP images to PNG files that open anywhere, without uploading them.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="word-counter">
+        <a class="tool-card" href="word-counter.html" aria-labelledby="card-words">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M4 12h11M4 17h7"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-words">Word &amp; Character Counter</h3>
+          <span class="tool-card__desc">Count words, characters, sentences, and reading time as you type.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="case-converter">
+        <a class="tool-card" href="case-converter.html" aria-labelledby="card-case">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <text x="1.5" y="17.5" font-family="inherit" font-size="13.5" font-weight="650" letter-spacing="-0.4" fill="currentColor">Aa</text>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-case">Case Converter</h3>
+          <span class="tool-card__desc">Switch text between upper, lower, title, and sentence case.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="cursive-text-generator">
+        <a class="tool-card" href="cursive-text-generator.html" aria-labelledby="card-cursive">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <text x="1" y="18" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" font-weight="600" fill="currentColor">Ab</text>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-cursive">Cursive Text Generator</h3>
+          <span class="tool-card__desc">Turn plain text into cursive and other Unicode styles you can copy anywhere.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="qr-code-generator">
         <a class="tool-card" href="qr-code-generator.html" aria-labelledby="card-qr">
           <span class="tool-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -92,37 +188,7 @@
         </a>
       </li>
 
-      <li>
-        <a class="tool-card" href="word-counter.html" aria-labelledby="card-words">
-          <span class="tool-card__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M4 7h16M4 12h11M4 17h7"/>
-            </svg>
-          </span>
-          <h3 class="tool-card__title" id="card-words">Word &amp; Character Counter</h3>
-          <span class="tool-card__desc">Count words, characters, sentences, and reading time as you type.</span>
-          <span class="tool-card__cta">Open tool
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </span>
-        </a>
-      </li>
-
-      <li>
-        <a class="tool-card" href="case-converter.html" aria-labelledby="card-case">
-          <span class="tool-card__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <text x="1.5" y="17.5" font-family="inherit" font-size="13.5" font-weight="650" letter-spacing="-0.4" fill="currentColor">Aa</text>
-            </svg>
-          </span>
-          <h3 class="tool-card__title" id="card-case">Case Converter</h3>
-          <span class="tool-card__desc">Switch text between upper, lower, title, and sentence case.</span>
-          <span class="tool-card__cta">Open tool
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </span>
-        </a>
-      </li>
-
-      <li>
+<li data-tp-tool="password-generator">
         <a class="tool-card" href="password-generator.html" aria-labelledby="card-password">
           <span class="tool-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -139,22 +205,7 @@
         </a>
       </li>
 
-      <li>
-        <a class="tool-card" href="cursive-text-generator.html" aria-labelledby="card-cursive">
-          <span class="tool-card__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <text x="1" y="18" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" font-weight="600" fill="currentColor">Ab</text>
-            </svg>
-          </span>
-          <h3 class="tool-card__title" id="card-cursive">Cursive Text Generator</h3>
-          <span class="tool-card__desc">Turn plain text into cursive and other Unicode styles you can copy anywhere.</span>
-          <span class="tool-card__cta">Open tool
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </span>
-        </a>
-      </li>
-
-      <li>
+<li data-tp-tool="spin-the-wheel">
         <a class="tool-card" href="spin-the-wheel.html" aria-labelledby="card-wheel">
           <span class="tool-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -171,41 +222,7 @@
         </a>
       </li>
 
-      <li>
-        <a class="tool-card" href="webp-to-png.html" aria-labelledby="card-webp">
-          <span class="tool-card__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="3" y="5" width="8" height="14" rx="2"/>
-              <path d="M13 12h6M16.5 8.5 20 12l-3.5 3.5"/>
-              <path d="M5.5 8.5h3M5.5 12h3M5.5 15.5h2"/>
-            </svg>
-          </span>
-          <h3 class="tool-card__title" id="card-webp">WebP to PNG</h3>
-          <span class="tool-card__desc">Convert WebP images to PNG files that open anywhere, without uploading them.</span>
-          <span class="tool-card__cta">Open tool
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </span>
-        </a>
-      </li>
-
-      <li>
-        <a class="tool-card" href="image-resizer.html" aria-labelledby="card-resize">
-          <span class="tool-card__icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
-              <path d="M8 9.5h8v5H8z"/>
-              <path d="M8 4v3M16 17v3M3 9.5h3M18 14.5h3"/>
-            </svg>
-          </span>
-          <h3 class="tool-card__title" id="card-resize">Image Resizer</h3>
-          <span class="tool-card__desc">Change an image's width and height and save a smaller copy.</span>
-          <span class="tool-card__cta">Open tool
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
-          </span>
-        </a>
-      </li>
-
-      <li>
+<li data-tp-tool="percentage-calculator">
         <a class="tool-card" href="percentage-calculator.html" aria-labelledby="card-percent">
           <span class="tool-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -221,7 +238,8 @@
           </span>
         </a>
       </li>
-      <li>
+
+<li data-tp-tool="age-calculator">
         <a class="tool-card" href="age-calculator.html" aria-labelledby="card-age">
           <span class="tool-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -239,7 +257,8 @@
           </span>
         </a>
       </li>
-      <li>
+
+<li data-tp-tool="invoice-generator">
         <a class="tool-card" href="invoice-generator.html" aria-labelledby="card-invoice">
           <span class="tool-card__icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -255,8 +274,17 @@
           </span>
         </a>
       </li>
+
     </ul>
   </section>
+
+  <section class="container section" id="tp-no-results" hidden>
+    <div class="empty-state">
+      <p class="empty-state__title">No tool matches that.</p>
+      <p class="empty-state__body">Try a shorter word, or <a href="index.html#tools" data-tp-clear>see all 12 tools</a>.</p>
+    </div>
+  </section>
+  <!-- tp:tools:end -->
 
   <section class="container section" aria-labelledby="features">
     <div class="section-head">
@@ -264,7 +292,7 @@
     </div>
     <div class="prose">
       <ul>
-        <li>Eleven tools, one page each, with no dashboard to learn and no menu inside a tool.</li>
+        <li>Twelve tools, one page each, with no dashboard to learn and no menu inside a tool.</li>
         <li>Nothing is uploaded: every tool runs in the tab you already have open.</li>
         <li>No account, no cookie and no analytics on any page.</li>
         <li>Each page loads its own small stylesheet and script, so a tool keeps working with the network off once it is open.</li>
@@ -310,7 +338,7 @@
   <div class="container footer-inner">
     <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
     <nav class="footer-links" aria-label="Footer">
-      <a href="#tools">Tools</a>
+      <a href="index.html#tools">All tools</a>
       <a href="about.html">About</a>
       <a href="#top">Top</a>
     </nav>
@@ -381,5 +409,6 @@
   ]
 }
 </script>
+<script src="tools.js" defer></script>
 </body>
 </html>
