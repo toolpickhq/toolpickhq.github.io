@@ -236,7 +236,10 @@
          left-to-right run goes to the front of that run here. */
       runs.forEach(function (run) {
         if (run.rtl) return;
-        var m = /[\s·•|,;:()\-–—]+$/.exec(run.text);
+        /* Only the separators this page joins with move. A closing bracket
+           stays where it was typed, or "Arabic (native)" would come out as
+           ")Arabic (native". */
+        var m = /[\s·|\-–—]+$/.exec(run.text);
         if (m && m.index > 0) run.text = m[0] + run.text.slice(0, m.index);
       });
     }
