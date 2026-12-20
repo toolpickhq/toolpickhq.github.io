@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Stopwatch with Laps | ToolPick</title>
+<meta name="description" content="A free online stopwatch that records laps: start, stop, lap and reset, with the fastest and slowest lap marked. Runs in your browser, nothing uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/stopwatch.html">
+<meta property="og:title" content="Online Stopwatch with Laps | ToolPick">
+<meta property="og:description" content="A free online stopwatch that records laps: start, stop, lap and reset, with the fastest and slowest lap marked. Runs in your browser, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/stopwatch.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+@media (max-width:560px){.tp-grid2{grid-template-columns:1fr}.tp-btn{width:100%}}
+
+
+#tp-stopwatch .sw-display{background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:12px;
+  padding:1rem .8rem;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  font-size:clamp(2.1rem,1.2rem + 6vw,3.9rem);font-weight:650;line-height:1.1;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#tp-stopwatch .sw-display[data-state="running"]{color:var(--accent)}
+#tp-stopwatch .sw-ms{font-size:.62em;color:var(--tp-muted);font-weight:600}
+#tp-stopwatch .sw-controls{display:flex;gap:.6rem;margin-top:1rem}
+#tp-stopwatch .sw-controls .tp-btn{flex:1}
+#tp-stopwatch .sw-controls .tp-btn--stop{background:var(--bad);color:#fff}
+#tp-stopwatch .sw-laps{margin-top:1.4rem;border-top:1px solid var(--tp-line);padding-top:1.1rem}
+#tp-stopwatch .sw-laps__head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.6rem}
+#tp-stopwatch .sw-laps__title{font-size:.95rem;font-weight:650;margin:0}
+#tp-stopwatch .sw-laps__meta{font-size:.82rem;color:var(--tp-muted);margin:0}
+#tp-stopwatch .sw-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+#tp-stopwatch .sw-table th,#tp-stopwatch .sw-table td{text-align:right;padding:.5rem .4rem;border-bottom:1px solid var(--tp-line)}
+#tp-stopwatch .sw-table th:first-child,#tp-stopwatch .sw-table td:first-child{text-align:left;width:3.4rem}
+#tp-stopwatch .sw-table thead th{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-stopwatch .sw-table tr[data-best] td{color:var(--ok);font-weight:650}
+#tp-stopwatch .sw-table tr[data-worst] td{color:var(--bad);font-weight:650}
+#tp-stopwatch .sw-tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;margin-left:.35rem;font-weight:700}
+#tp-stopwatch .sw-empty{font-size:.9rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-stopwatch .sw-kbd{font-size:.8rem;color:var(--tp-muted);margin:.9rem 0 0}
+#tp-stopwatch kbd{font:inherit;font-size:.78rem;border:1px solid var(--line-strong);border-radius:6px;padding:.05rem .3rem;background:var(--surface)}
+@media (max-width:560px){
+  #tp-stopwatch .sw-controls{flex-wrap:wrap}
+  #tp-stopwatch .sw-controls .tp-btn{flex:1 1 40%}
+  #tp-stopwatch .sw-table{font-size:.9rem}
+  #tp-stopwatch .sw-table th,#tp-stopwatch .sw-table td{padding:.45rem .2rem}
+}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 28 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Stopwatch</span></li>
+      </ol>
+    </nav>
+
+    <h1>Stopwatch with Laps</h1>
+    <p class="page-head__lede">Time anything down to a hundredth of a second, and record splits as you go. The fastest and slowest laps are marked so you can see where the time went.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+    <div class="tp" id="tp-stopwatch">
+      <div class="tp-panel">
+        <div class="sw-display" id="sw-display" data-state="idle" role="timer" aria-live="off">
+          <span id="sw-main">00:00:00</span><span class="sw-ms" id="sw-ms">.00</span>
+        </div>
+
+        <div class="sw-controls">
+          <button type="button" class="tp-btn" id="sw-toggle">Start</button>
+          <button type="button" class="tp-btn tp-btn--ghost" id="sw-lap" disabled>Lap</button>
+          <button type="button" class="tp-btn tp-btn--ghost" id="sw-reset">Reset</button>
+        </div>
+
+        <div class="sw-laps">
+          <div class="sw-laps__head">
+            <p class="sw-laps__title">Laps</p>
+            <p class="sw-laps__meta" id="sw-laps-meta">None yet</p>
+          </div>
+          <table class="sw-table" id="sw-table" hidden>
+            <thead>
+              <tr><th scope="col">Lap</th><th scope="col">Lap time</th><th scope="col">Total</th></tr>
+            </thead>
+            <tbody id="sw-body"></tbody>
+          </table>
+          <p class="sw-empty" id="sw-empty">Press <strong>Lap</strong> while the watch runs to record a split. The fastest lap turns green and the slowest red.</p>
+        </div>
+
+        <p class="sw-kbd">Keyboard: <kbd>Space</kbd> start or stop, <kbd>L</kbd> lap, <kbd>R</kbd> reset.</p>
+      </div>
+
+    </div>
+  </div>
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Press <strong>Start</strong> (or the space bar) when you begin timing.</li>
+    <li>Press <strong>Lap</strong> (or <strong>L</strong>) at each split. The new row shows the lap on its own and the total so far, newest at the top.</li>
+    <li>Press <strong>Stop</strong> to pause. The clock keeps the time you had, and <strong>Start</strong> carries on from it, so a pause does not restart the count.</li>
+    <li>Press <strong>Reset</strong> (or <strong>R</strong>) to clear the clock and the lap list and start again.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>For anything you want to time without picking up your phone: a run or a set of intervals, a recipe step, a presentation rehearsal, how long a task actually took, or a lap around the block.</p>
+      <p>Laps make it useful where the total is not the point. Timing each stage of a job, or each lap of a circuit, shows which part is slow, and the fastest and slowest rows are marked for you.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Hours, minutes, seconds and hundredths, on one line, so a long session does not break the layout.</li>
+        <li>Lap splits with a running total, newest first, and the fastest and slowest lap marked in colour.</li>
+        <li>Pause and resume: Stop banks the time and Start carries on from the same figure.</li>
+        <li>Timing comes from the browser's high-resolution clock rather than a counter that ticks, so a slow frame, a background tab or a locked phone screen cannot make the watch drift.</li>
+        <li>Keyboard control: space to start or stop, L for a lap, R to reset.</li>
+        <li>No account, no upload and no third-party script, so it keeps running with the network off.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Does the stopwatch keep time if I switch tabs?</h3>
+      <p>Yes. The display is worked out from the time the run started and the current clock, not by counting ticks, so a tab that was paused in the background catches up the moment you return, with the right figure.</p>
+      <h3>How accurate is it?</h3>
+      <p>It shows hundredths of a second and reads the browser's high-resolution timer, which is accurate to a few thousandths. The screen refreshes on each frame, so the last digit can lag the real time by a few milliseconds until the next frame.</p>
+      <h3>What is a lap?</h3>
+      <p>A lap records the time since your previous lap, plus the total since you started. So a lap list of 0:30 and 0:45 means the first split took 30 seconds and the second took 45, with 1:15 on the clock.</p>
+      <h3>Can I pause and carry on?</h3>
+      <p>Yes. Stop banks the elapsed time and Start resumes from it. Laps recorded before a pause are kept.</p>
+      <h3>Can I time something longer than an hour?</h3>
+      <p>Yes. The display counts hours, so it keeps going past 99 hours without wrapping round.</p>
+      <h3>Can I save or share my laps?</h3>
+      <p>Not yet. The list lives on the page, so keep the tab open until you have written the splits down or taken a screenshot.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The stopwatch runs entirely in this page. Nothing is timed on a server, nothing is recorded, and no result is sent anywhere.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. Once it is open it keeps working with the network off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="countdown-timer.html">Countdown Timer
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="typing-test.html">Typing Test
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="random-number-generator.html">Random Number Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-stopwatch');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var displayEl = root.querySelector('#sw-display'),
+      mainEl = root.querySelector('#sw-main'),
+      msEl = root.querySelector('#sw-ms'),
+      toggleBtn = root.querySelector('#sw-toggle'),
+      lapBtn = root.querySelector('#sw-lap'),
+      resetBtn = root.querySelector('#sw-reset'),
+      tableEl = root.querySelector('#sw-table'),
+      bodyEl = root.querySelector('#sw-body'),
+      emptyEl = root.querySelector('#sw-empty'),
+      metaEl = root.querySelector('#sw-laps-meta');
+
+  var running = false;
+  var startedAt = 0;      /* performance.now() when the current run began */
+  var carried = 0;        /* milliseconds banked from earlier runs */
+  var frame = null;
+  var laps = [];          /* { total, lap } in ms */
+
+  function elapsed() {
+    return carried + (running ? performance.now() - startedAt : 0);
+  }
+
+  function pad(n, width) {
+    var s = String(Math.floor(n));
+    while (s.length < width) s = '0' + s;
+    return s;
+  }
+
+  function parts(ms) {
+    var total = Math.max(0, Math.floor(ms));
+    var cs = Math.floor((total % 1000) / 10);
+    var secs = Math.floor(total / 1000) % 60;
+    var mins = Math.floor(total / 60000) % 60;
+    var hours = Math.floor(total / 3600000);
+    return {
+      main: pad(hours, 2) + ':' + pad(mins, 2) + ':' + pad(secs, 2),
+      cs: '.' + pad(cs, 2)
+    };
+  }
+
+  function renderTime() {
+    var p = parts(elapsed());
+    mainEl.textContent = p.main;
+    msEl.textContent = p.cs;
+  }
+
+  function loop() {
+    renderTime();
+    frame = window.requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    startedAt = performance.now();
+    displayEl.setAttribute('data-state', 'running');
+    toggleBtn.textContent = 'Stop';
+    toggleBtn.classList.add('tp-btn--stop');
+    lapBtn.disabled = false;
+    loop();
+  }
+
+  function stop() {
+    if (!running) return;
+    carried = elapsed();
+    running = false;
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = null;
+    displayEl.setAttribute('data-state', 'stopped');
+    toggleBtn.textContent = 'Start';
+    toggleBtn.classList.remove('tp-btn--stop');
+    lapBtn.disabled = true;
+    renderTime();
+  }
+
+  function toggle() {
+    if (running) stop(); else start();
+  }
+
+  function reset() {
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = null;
+    running = false;
+    carried = 0;
+    laps = [];
+    displayEl.setAttribute('data-state', 'idle');
+    toggleBtn.textContent = 'Start';
+    toggleBtn.classList.remove('tp-btn--stop');
+    lapBtn.disabled = true;
+    renderTime();
+    renderLaps();
+  }
+
+  function lap() {
+    if (!running) return;
+    var total = elapsed();
+    var previous = laps.length ? laps[laps.length - 1].total : 0;
+    laps.push({ total: total, lap: total - previous });
+    renderLaps();
+  }
+
+  function renderLaps() {
+    bodyEl.innerHTML = '';
+    if (!laps.length) {
+      tableEl.hidden = true;
+      emptyEl.hidden = false;
+      metaEl.textContent = 'None yet';
+      return;
+    }
+    tableEl.hidden = false;
+    emptyEl.hidden = true;
+
+    var best = -1, worst = -1;
+    if (laps.length >= 2) {
+      laps.forEach(function (row, i) {
+        if (best < 0 || row.lap < laps[best].lap) best = i;
+        if (worst < 0 || row.lap > laps[worst].lap) worst = i;
+      });
+    }
+
+    for (var i = laps.length - 1; i >= 0; i--) {
+      var row = laps[i];
+      var tr = document.createElement('tr');
+      if (i === best) tr.setAttribute('data-best', '');
+      if (i === worst) tr.setAttribute('data-worst', '');
+      var lapParts = parts(row.lap);
+      var totParts = parts(row.total);
+
+      var cellNo = document.createElement('td');
+      cellNo.textContent = String(i + 1);
+      var cellLap = document.createElement('td');
+      cellLap.textContent = lapParts.main + lapParts.cs;
+      if (i === best) cellLap.insertAdjacentHTML('beforeend', '<span class="sw-tag">fastest</span>');
+      if (i === worst) cellLap.insertAdjacentHTML('beforeend', '<span class="sw-tag">slowest</span>');
+      var cellTot = document.createElement('td');
+      cellTot.textContent = totParts.main + totParts.cs;
+
+      tr.appendChild(cellNo);
+      tr.appendChild(cellLap);
+      tr.appendChild(cellTot);
+      bodyEl.appendChild(tr);
+    }
+
+    var meta = laps.length + (laps.length === 1 ? ' lap' : ' laps');
+    if (laps.length >= 2) {
+      var fastest = parts(laps[best].lap), slowest = parts(laps[worst].lap);
+      meta += ' \u00B7 fastest ' + fastest.main + fastest.cs + ' \u00B7 slowest ' + slowest.main + slowest.cs;
+    }
+    metaEl.textContent = meta;
+  }
+
+  toggleBtn.addEventListener('click', toggle);
+  lapBtn.addEventListener('click', lap);
+  resetBtn.addEventListener('click', reset);
+
+  document.addEventListener('keydown', function (event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    var el = document.activeElement;
+    var tag = el ? el.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+    var key = event.key;
+    if (key === ' ' || key === 'Spacebar') {
+      event.preventDefault();
+      toggle();
+    } else if (key === 'l' || key === 'L') {
+      event.preventDefault();
+      lap();
+    } else if (key === 'r' || key === 'R') {
+      event.preventDefault();
+      reset();
+    }
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    /* the clock is read from timestamps, so a hidden tab or a paused frame cannot make it drift */
+    if (running) renderTime();
+  });
+
+  renderTime();
+  renderLaps();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the stopwatch keep time if I switch tabs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The display is worked out from the time the run started and the current clock, not by counting ticks, so a tab that was paused in the background catches up the moment you return, with the right figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It shows hundredths of a second and reads the browser's high-resolution timer, which is accurate to a few thousandths. The screen refreshes on each frame, so the last digit can lag the real time by a few milliseconds until the next frame."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a lap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lap records the time since your previous lap, plus the total since you started. So a lap list of 0:30 and 0:45 means the first split took 30 seconds and the second took 45, with 1:15 on the clock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I pause and carry on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Stop banks the elapsed time and Start resumes from it. Laps recorded before a pause are kept."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I time something longer than an hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The display counts hours, so it keeps going past 99 hours without wrapping round."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save or share my laps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. The list lives on the page, so keep the tab open until you have written the splits down or taken a screenshot."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stopwatch",
+  "url": "https://toolpickhq.github.io/stopwatch.html",
+  "description": "A free online stopwatch that records laps: start, stop, lap and reset, with the fastest and slowest lap marked. Runs in your browser, nothing uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

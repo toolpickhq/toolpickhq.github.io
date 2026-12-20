@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific Calculator (Free, Works Offline) | ToolPick</title>
+<meta name="description" content="A free scientific calculator in your browser: brackets, powers, roots, sin, cos, tan, ln, log and factorials, with a running preview of the answer. Nothing is uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/scientific-calculator.html">
+<meta property="og:title" content="Scientific Calculator (Free, Works Offline) | ToolPick">
+<meta property="og:description" content="A free scientific calculator in your browser: brackets, powers, roots, sin, cos, tan, ln, log and factorials, with a running preview of the answer. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/scientific-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+@media (max-width:560px){.tp-grid2{grid-template-columns:1fr}.tp-btn{width:100%}}
+
+
+#tp-scientific-calculator .sc{display:grid;gap:.7rem}
+#tp-scientific-calculator .sc-display{background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:12px;padding:.7rem .9rem;text-align:right}
+#tp-scientific-calculator .sc-history{font-size:.85rem;color:var(--tp-muted);min-height:1.25em;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tp-scientific-calculator .sc-expr{font-size:clamp(1.5rem,1rem + 2.4vw,2.15rem);font-weight:600;line-height:1.3;overflow-x:auto;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:1.35em}
+#tp-scientific-calculator .sc-preview{font-size:.88rem;color:var(--tp-muted);min-height:1.2em;font-variant-numeric:tabular-nums}
+#tp-scientific-calculator .sc-preview[data-tone="bad"]{color:var(--bad)}
+#tp-scientific-calculator .sc-mode{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+#tp-scientific-calculator .sc-seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--surface)}
+#tp-scientific-calculator .sc-seg__opt{position:relative;margin:0}
+#tp-scientific-calculator .sc-seg__opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#tp-scientific-calculator .sc-seg__opt span{display:flex;align-items:center;padding:.45rem .9rem;font-weight:600;font-size:.85rem;min-height:38px}
+#tp-scientific-calculator .sc-seg__opt input:checked + span{background:var(--accent);color:var(--accent-ink)}
+#tp-scientific-calculator .sc-seg__opt input:focus-visible + span{outline:2px solid var(--focus);outline-offset:-2px}
+#tp-scientific-calculator .sc-hint{font-size:.78rem;color:var(--tp-muted);letter-spacing:.02em}
+#tp-scientific-calculator .sc-funcs{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+#tp-scientific-calculator .sc-func{min-height:42px;padding:.3rem .2rem;font:inherit;font-size:.88rem;font-weight:600;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;cursor:pointer}
+#tp-scientific-calculator .sc-func:hover{background:var(--tp-soft)}
+#tp-scientific-calculator .sc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+#tp-scientific-calculator .sc-key{min-height:54px;font:inherit;font-size:1.15rem;font-weight:600;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;cursor:pointer}
+#tp-scientific-calculator .sc-key:hover{background:var(--tp-soft)}
+#tp-scientific-calculator .sc-key--op{background:var(--tp-soft);font-size:1.2rem}
+#tp-scientific-calculator .sc-key--fn{font-size:.95rem;color:var(--tp-muted)}
+#tp-scientific-calculator .sc-key--eq{grid-column:1/-1;min-height:52px;background:var(--tp-accent);color:var(--accent-ink);border-color:transparent;font-size:1.05rem}
+#tp-scientific-calculator .sc-key--eq:hover{background:var(--tp-accent-dark)}
+@media (max-width:400px){
+  #tp-scientific-calculator .sc-key{min-height:48px;font-size:1.05rem}
+  #tp-scientific-calculator .sc-func{min-height:40px;font-size:.82rem}
+}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 28 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Scientific Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Scientific Calculator</h1>
+    <p class="page-head__lede">Work out a sum with brackets, powers, roots, trigonometry, logs and factorials. The answer previews as you type, and the keys on your keyboard work too.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+    <div class="tp" id="tp-scientific-calculator">
+      <div class="sc">
+        <div class="sc-display">
+          <div class="sc-history" id="sc-history">&nbsp;</div>
+          <div class="sc-expr" id="sc-expr" aria-live="polite" aria-atomic="true">0</div>
+          <div class="sc-preview" id="sc-preview">&nbsp;</div>
+        </div>
+
+        <div class="sc-mode">
+          <div class="sc-seg" role="radiogroup" aria-label="Angle unit">
+            <label class="sc-seg__opt"><input type="radio" name="sc-angle" value="deg" checked><span>Degrees</span></label>
+            <label class="sc-seg__opt"><input type="radio" name="sc-angle" value="rad"><span>Radians</span></label>
+          </div>
+          <span class="sc-hint">Keys work too: 0-9 . + - * / ^ ( ) ! Enter</span>
+        </div>
+
+        <div class="sc-funcs">
+          <button type="button" class="sc-func" data-ins="sin(">sin</button>
+          <button type="button" class="sc-func" data-ins="cos(">cos</button>
+          <button type="button" class="sc-func" data-ins="tan(">tan</button>
+          <button type="button" class="sc-func" data-ins="sqrt(">&#8730;</button>
+          <button type="button" class="sc-func" data-ins="ln(">ln</button>
+          <button type="button" class="sc-func" data-ins="log(">log</button>
+          <button type="button" class="sc-func" data-ins="^2">x&#178;</button>
+          <button type="button" class="sc-func" data-ins="^">x&#8319;</button>
+          <button type="button" class="sc-func" data-ins="!">n!</button>
+          <button type="button" class="sc-func" data-ins="pi">&#960;</button>
+          <button type="button" class="sc-func" data-ins="e">e</button>
+          <button type="button" class="sc-func" data-ins="%">%</button>
+        </div>
+
+        <div class="sc-pad">
+          <button type="button" class="sc-key sc-key--fn" data-act="clear">AC</button>
+          <button type="button" class="sc-key sc-key--op" data-ins="(">(</button>
+          <button type="button" class="sc-key sc-key--op" data-ins=")">)</button>
+          <button type="button" class="sc-key sc-key--op" data-act="back" aria-label="Delete last character">&#9003;</button>
+
+          <button type="button" class="sc-key" data-ins="7">7</button>
+          <button type="button" class="sc-key" data-ins="8">8</button>
+          <button type="button" class="sc-key" data-ins="9">9</button>
+          <button type="button" class="sc-key sc-key--op" data-ins="/">&#247;</button>
+
+          <button type="button" class="sc-key" data-ins="4">4</button>
+          <button type="button" class="sc-key" data-ins="5">5</button>
+          <button type="button" class="sc-key" data-ins="6">6</button>
+          <button type="button" class="sc-key sc-key--op" data-ins="*">&#215;</button>
+
+          <button type="button" class="sc-key" data-ins="1">1</button>
+          <button type="button" class="sc-key" data-ins="2">2</button>
+          <button type="button" class="sc-key" data-ins="3">3</button>
+          <button type="button" class="sc-key sc-key--op" data-ins="-">&#8722;</button>
+
+          <button type="button" class="sc-key" data-ins="0">0</button>
+          <button type="button" class="sc-key" data-ins=".">.</button>
+          <button type="button" class="sc-key sc-key--op" data-act="sign" aria-label="Change sign">&#177;</button>
+          <button type="button" class="sc-key sc-key--op" data-ins="+">+</button>
+
+          <button type="button" class="sc-key sc-key--eq" data-act="equals">=</button>
+        </div>
+
+        <p class="tp-help" id="sc-help">Type an expression, then press <strong>=</strong>. <strong>sin</strong>, <strong>cos</strong> and <strong>tan</strong> follow the angle unit you pick above.</p>
+      </div>
+
+    </div>
+  </div>
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type the sum, either with the on-screen keys or with your keyboard: digits, <code>+ - * / ^ ( ) !</code>, then <strong>Enter</strong> or <strong>=</strong>.</li>
+    <li>Pick <strong>Degrees</strong> or <strong>Radians</strong> before using <strong>sin</strong>, <strong>cos</strong> or <strong>tan</strong>. Degrees is the default, so <strong>sin(30)</strong> gives 0.5.</li>
+    <li>Press a function key (<strong>&#8730;</strong>, <strong>ln</strong>, <strong>log</strong>, <strong>x&#178;</strong>, <strong>x&#8319;</strong>, <strong>n!</strong>) and the calculator opens the bracket for you. Close it with <strong>)</strong>.</li>
+    <li>Read the grey line under the sum for the answer so far. Press <strong>=</strong> to keep it, then carry on from the result with an operator, or type a digit to start a new sum.</li>
+    <li>Use <strong>AC</strong> or <strong>Esc</strong> to clear, the delete key for one character, and <strong>&#177;</strong> to flip the sign of the number you are typing.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>When you need one sum worked out properly and do not want to open a spreadsheet or hunt for the calculator app on your phone. The page works on a phone, and once it is open it keeps working with the network off.</p>
+      <p>It is also the quick way to check a figure someone quoted you: a loan payment, a percentage, a growth rate, a conversion you were given as a formula.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>The order of operations you expect: brackets first, then powers, then multiply and divide, then add and subtract.</li>
+        <li>Trigonometry in degrees or radians, with a clear message instead of a broken number at angles where tan is undefined.</li>
+        <li>Square root, x squared, x to the power of y, natural log, log base 10, factorial and percent.</li>
+        <li>A live preview of the answer while you type, so a mistyped bracket shows up before you press equals.</li>
+        <li>Readable errors: divide by zero, the square root of a negative number, ln of zero, and a factorial that is not a whole number.</li>
+        <li>Your keyboard drives it: digits and operators, Enter to evaluate, Backspace to delete, Esc to clear.</li>
+        <li>The arithmetic runs in the page with its own parser, not with <code>eval</code>, so nothing you type is executed as code.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Does it follow the normal order of operations?</h3>
+      <p>Yes. Brackets are worked out first, then powers, then multiplication and division, then addition and subtraction. So 2 + 3 × 4 is 14, not 20, and (2 + 3) × 4 is 20.</p>
+      <h3>Why does sin(30) give 0.5?</h3>
+      <p>Because the calculator starts in degrees, where 30 degrees is a sixth of a turn and its sine is exactly 0.5. Switch to Radians and sin(30) is about -0.988, because 30 radians is a different angle.</p>
+      <h3>How do I do a power or a root?</h3>
+      <p>For a power, type the base, press x&#8319; (or the ^ key), then the exponent: 2 ^ 10 is 1024. For a square root press &#8730; and type the number. For another root, use a fractional power, so the cube root of 27 is 27 ^ (1/3).</p>
+      <h3>How does the factorial key work?</h3>
+      <p>Type a whole number and press n!. 5! is 120. Factorials of fractions or negative numbers are refused, and anything above 170! is too large to show.</p>
+      <h3>What does the % key do?</h3>
+      <p>It divides the number before it by 100, so 50 % is 0.5. That makes a percentage sum explicit: 200 * 15 % is 30.</p>
+      <h3>Does it keep a history?</h3>
+      <p>The last sum stays on the small line above the display, and the answer stays in the display so you can carry on from it. Reloading the page clears both.</p>
+      <h3>Is anything sent anywhere?</h3>
+      <p>No. The sum is worked out by the script in the page, on your device. There is no account, no analytics and no request leaving the page.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The numbers you type stay in this page, in your browser. They are not sent to a server, not stored, and there is no account or cookie involved.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so the calculator keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="bmi-calculator.html">BMI Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-scientific-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var exprEl = root.querySelector('#sc-expr'),
+      histEl = root.querySelector('#sc-history'),
+      prevEl = root.querySelector('#sc-preview');
+
+  var expr = '';
+  var justEvaluated = false;
+  var history = '';
+
+  /* ---------- parser: no eval, so nothing typed can run as code ---------- */
+
+  function angleUnit() {
+    var r = root.querySelector('input[name="sc-angle"]:checked');
+    return r ? r.value : 'deg';
+  }
+
+  function fail(msg) { var e = new Error(msg); e.userMessage = msg; throw e; }
+
+  function tokenize(src) {
+    var tokens = [], i = 0, s = String(src);
+    var names = ['sin', 'cos', 'tan', 'sqrt', 'ln', 'log', 'pi', 'e', 'ans'];
+    while (i < s.length) {
+      var c = s.charAt(i);
+      if (c === ' ') { i++; continue; }
+      if (/[0-9.]/.test(c)) {
+        var start = i;
+        while (i < s.length && /[0-9.]/.test(s.charAt(i))) i++;
+        var num = s.slice(start, i);
+        if ((num.match(/\./g) || []).length > 1) fail('There is a misplaced decimal point.');
+        tokens.push({ t: 'num', v: parseFloat(num) });
+        continue;
+      }
+      if (/[+\-*/^!%()]/.test(c)) { tokens.push({ t: c }); i++; continue; }
+      var matched = null;
+      for (var n = 0; n < names.length; n++) {
+        var name = names[n];
+        if (s.substr(i, name.length).toLowerCase() === name) {
+          if (!matched || name.length > matched.length) matched = name;
+        }
+      }
+      if (matched) {
+        if (matched === 'e' && i + 1 < s.length && /[a-z]/i.test(s.charAt(i + 1))) matched = null;
+      }
+      if (!matched) fail('There is a character the calculator does not use: ' + c);
+      tokens.push({ t: 'name', v: matched });
+      i += matched.length;
+    }
+    return tokens;
+  }
+
+  function evaluate(src) {
+    var tokens = tokenize(src);
+    var pos = 0;
+
+    function peek() { return tokens[pos]; }
+    function eat(type) {
+      var tk = tokens[pos];
+      if (!tk || tk.t !== type) return null;
+      pos++;
+      return tk;
+    }
+
+    function parseExpr() {
+      var value = parseTerm();
+      while (peek() && (peek().t === '+' || peek().t === '-')) {
+        var op = tokens[pos++].t;
+        var right = parseTerm();
+        value = op === '+' ? value + right : value - right;
+      }
+      return value;
+    }
+
+    function parseTerm() {
+      var value = parseUnary();
+      while (peek() && (peek().t === '*' || peek().t === '/')) {
+        var op = tokens[pos++].t;
+        var right = parseUnary();
+        if (op === '/') {
+          if (right === 0) fail('Cannot divide by zero.');
+          value = value / right;
+        } else {
+          value = value * right;
+        }
+      }
+      return value;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().t === '-') { pos++; return -parseUnary(); }
+      if (peek() && peek().t === '+') { pos++; return parseUnary(); }
+      return parsePower();
+    }
+
+    function parsePower() {
+      var base = parsePostfix();
+      if (peek() && peek().t === '^') {
+        pos++;
+        var exponent = parseUnary();
+        var out = Math.pow(base, exponent);
+        if (!isFinite(out)) fail('That power is too large to show.');
+        return out;
+      }
+      return base;
+    }
+
+    function parsePostfix() {
+      var value = parsePrimary();
+      while (peek() && (peek().t === '!' || peek().t === '%')) {
+        var op = tokens[pos++].t;
+        if (op === '%') {
+          value = value / 100;
+        } else {
+          if (value < 0 || Math.abs(value - Math.round(value)) > 1e-9) fail('Factorial needs a whole number of zero or more.');
+          if (value > 170) fail('That factorial is too large to show.');
+          var f = 1;
+          for (var k = 2; k <= Math.round(value); k++) f *= k;
+          value = f;
+        }
+      }
+      return value;
+    }
+
+    function trig(fn, x) {
+      var rad = angleUnit() === 'deg' ? x * Math.PI / 180 : x;
+      if (fn === 'sin') return Math.sin(rad);
+      if (fn === 'cos') return Math.cos(rad);
+      if (Math.abs(Math.cos(rad)) < 1e-12) fail('tan is undefined at this angle.');
+      return Math.tan(rad);
+    }
+
+    function parsePrimary() {
+      var tk = peek();
+      if (!tk) fail('The expression stops early. Add a number or a bracket.');
+      if (tk.t === 'num') { pos++; return tk.v; }
+      if (tk.t === '(') {
+        pos++;
+        var inner = parseExpr();
+        if (!eat(')')) fail('A bracket is not closed.');
+        return inner;
+      }
+      if (tk.t === 'name') {
+        pos++;
+        var name = tk.v;
+        if (name === 'pi') return Math.PI;
+        if (name === 'e') return Math.E;
+        if (name === 'ans') return lastAnswer;
+        if (!eat('(')) fail(name + ' needs a bracket, like ' + name + '(30).');
+        var arg = parseExpr();
+        if (!eat(')')) fail('A bracket is not closed.');
+        if (name === 'sin' || name === 'cos' || name === 'tan') return trig(name, arg);
+        if (name === 'sqrt') {
+          if (arg < 0) fail('Cannot take the square root of a negative number.');
+          return Math.sqrt(arg);
+        }
+        if (name === 'ln') {
+          if (arg <= 0) fail('ln needs a number above zero.');
+          return Math.log(arg);
+        }
+        if (name === 'log') {
+          if (arg <= 0) fail('log needs a number above zero.');
+          return Math.log(arg) / Math.LN10;
+        }
+      }
+      fail('There is a stray ' + (tk.t === 'num' ? 'number' : 'symbol') + ' in the expression.');
+    }
+
+    var result = parseExpr();
+    if (pos < tokens.length) fail('The expression has an extra part after the end.');
+    return result;
+  }
+
+  /* ---------- formatting ---------- */
+
+  var lastAnswer = 0;
+
+  function fmt(x) {
+    if (typeof x !== 'number' || !isFinite(x)) return 'Error';
+    if (x === 0) return '0';
+    var abs = Math.abs(x);
+    if (abs >= 1e12 || abs < 1e-9) {
+      return x.toExponential(9).replace(/\.?0+e/, 'e');
+    }
+    var rounded = parseFloat(x.toPrecision(12));
+    var text = String(rounded);
+    if (text.indexOf('e') > -1) return text;
+    return text;
+  }
+
+  function pretty(s) {
+    return s
+      .replace(/sqrt\(/g, '\u221A(')
+      .replace(/\*/g, '\u00D7')
+      .replace(/\//g, '\u00F7')
+      .replace(/-/g, '\u2212')
+      .replace(/\bpi\b/g, '\u03C0');
+  }
+
+  /* ---------- screen ---------- */
+
+  function render() {
+    exprEl.textContent = expr === '' ? '0' : pretty(expr);
+    histEl.innerHTML = history ? history : '&nbsp;';
+    if (expr === '') { prevEl.innerHTML = '&nbsp;'; prevEl.removeAttribute('data-tone'); return; }
+    try {
+      var value = evaluate(expr);
+      prevEl.textContent = '= ' + fmt(value);
+      prevEl.removeAttribute('data-tone');
+    } catch (err) {
+      prevEl.textContent = err.userMessage || 'Keep going';
+      prevEl.setAttribute('data-tone', 'bad');
+    }
+  }
+
+  function insert(text) {
+    if (justEvaluated) {
+      /* after =, a digit starts a new sum, an operator carries the answer on */
+      if (/^[0-9.]$/.test(text) || text === '(' || /^[a-z]+\($/.test(text) || text === 'pi' || text === 'e') {
+        expr = '';
+        history = '';
+      }
+      justEvaluated = false;
+    }
+    expr += text;
+    render();
+  }
+
+  function clearAll() {
+    expr = '';
+    history = '';
+    justEvaluated = false;
+    render();
+  }
+
+  function backspace() {
+    if (justEvaluated) { justEvaluated = false; }
+    var m = expr.match(/(sin\(|cos\(|tan\(|sqrt\(|ln\(|log\(|pi|ans|.)$/);
+    if (m) expr = expr.slice(0, expr.length - m[1].length);
+    render();
+  }
+
+  function toggleSign() {
+    justEvaluated = false;
+    var m = expr.match(/(\d+\.?\d*)$/);
+    if (m) {
+      var before = expr.slice(0, expr.length - m[1].length);
+      var unaryMinus = before.slice(-1) === '-' &&
+        (before.length === 1 || /[+\-*/^(]$/.test(before.slice(0, -1)));
+      expr = unaryMinus ? before.slice(0, -1) + m[1] : before + '-' + m[1];
+    } else if (expr === '') {
+      expr = '-';
+    } else {
+      expr = expr + '-';
+    }
+    render();
+  }
+
+  function equals() {
+    if (expr === '') return;
+    try {
+      var value = evaluate(expr);
+      history = pretty(expr) + ' =';
+      lastAnswer = value;
+      expr = fmt(value);
+      justEvaluated = true;
+      render();
+      histEl.textContent = history;
+      exprEl.textContent = expr;
+      prevEl.innerHTML = '&nbsp;';
+    } catch (err) {
+      prevEl.textContent = err.userMessage || 'That expression cannot be worked out.';
+      prevEl.setAttribute('data-tone', 'bad');
+      histEl.textContent = pretty(expr);
+    }
+  }
+
+  root.addEventListener('click', function (event) {
+    var btn = event.target.closest('button');
+    if (!btn || !root.contains(btn)) return;
+    var ins = btn.getAttribute('data-ins');
+    var act = btn.getAttribute('data-act');
+    if (ins !== null) insert(ins);
+    else if (act === 'clear') clearAll();
+    else if (act === 'back') backspace();
+    else if (act === 'sign') toggleSign();
+    else if (act === 'equals') equals();
+    btn.blur();
+  });
+
+  Array.prototype.forEach.call(root.querySelectorAll('input[name="sc-angle"]'), function (radio) {
+    radio.addEventListener('change', render);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    var el = document.activeElement;
+    var tag = el ? el.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+    var key = event.key;
+    if (/^[0-9.]$/.test(key) || ['+', '-', '*', '/', '^', '!', '%', '(', ')'].indexOf(key) > -1) {
+      event.preventDefault();
+      insert(key);
+    } else if (key === 'Enter' || key === '=') {
+      event.preventDefault();
+      equals();
+    } else if (key === 'Backspace') {
+      event.preventDefault();
+      backspace();
+    } else if (key === 'Escape' || key.toLowerCase() === 'c') {
+      event.preventDefault();
+      clearAll();
+    }
+  });
+
+  render();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it follow the normal order of operations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Brackets are worked out first, then powers, then multiplication and division, then addition and subtraction. So 2 + 3 × 4 is 14, not 20, and (2 + 3) × 4 is 20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does sin(30) give 0.5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the calculator starts in degrees, where 30 degrees is a sixth of a turn and its sine is exactly 0.5. Switch to Radians and sin(30) is about -0.988, because 30 radians is a different angle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I do a power or a root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a power, type the base, press x&#8319; (or the ^ key), then the exponent: 2 ^ 10 is 1024. For a square root press &#8730; and type the number. For another root, use a fractional power, so the cube root of 27 is 27 ^ (1/3)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the factorial key work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type a whole number and press n!. 5! is 120. Factorials of fractions or negative numbers are refused, and anything above 170! is too large to show."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the % key do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It divides the number before it by 100, so 50 % is 0.5. That makes a percentage sum explicit: 200 * 15 % is 30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it keep a history?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The last sum stays on the small line above the display, and the answer stays in the display so you can carry on from it. Reloading the page clears both."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The sum is worked out by the script in the page, on your device. There is no account, no analytics and no request leaving the page."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Scientific Calculator",
+  "url": "https://toolpickhq.github.io/scientific-calculator.html",
+  "description": "A free scientific calculator in your browser: brackets, powers, roots, sin, cos, tan, ln, log and factorials, with a running preview of the answer. Nothing is uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator (with Monthly Additions) | ToolPick</title>
+<meta name="description" content="See what savings grow to with compound interest: starting amount, monthly additions, rate and years, with a year-by-year table. Free and in your browser.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/compound-interest-calculator.html">
+<meta property="og:title" content="Compound Interest Calculator (with Monthly Additions) | ToolPick">
+<meta property="og:description" content="See what savings grow to with compound interest: starting amount, monthly additions, rate and years, with a year-by-year table. Free and in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/compound-interest-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+@media (max-width:560px){.tp-grid2{grid-template-columns:1fr}.tp-btn{width:100%}}
+
+
+#tp-compound-interest-calculator .ci-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+#tp-compound-interest-calculator .ci-grid .tp-field{margin-bottom:0}
+#tp-compound-interest-calculator .ci-money{display:flex;align-items:stretch}
+#tp-compound-interest-calculator .ci-money select{width:auto;min-width:5.2rem;border-radius:10px 0 0 10px;border-right:0;font-weight:600}
+#tp-compound-interest-calculator .ci-money input{border-radius:0 10px 10px 0}
+#tp-compound-interest-calculator .ci-money--fixed input{border-radius:10px}
+#tp-compound-interest-calculator .ci-prefix{display:flex;align-items:center;padding:0 .7rem;border:1px solid var(--line-strong);border-right:0;
+  border-radius:10px 0 0 10px;background:var(--tp-soft);color:var(--tp-muted);font-size:.9rem;font-weight:600;min-width:2.6rem;justify-content:center}
+#tp-compound-interest-calculator .ci-suffix{display:flex;align-items:stretch}
+#tp-compound-interest-calculator .ci-suffix input{border-radius:10px 0 0 10px}
+#tp-compound-interest-calculator .ci-suffix span{display:flex;align-items:center;padding:0 .7rem;border:1px solid var(--line-strong);
+  border-left:0;border-radius:0 10px 10px 0;background:var(--tp-soft);color:var(--tp-muted);font-size:.9rem;font-weight:600;white-space:nowrap}
+#tp-compound-interest-calculator .ci-error{color:var(--bad);font-size:.9rem;margin:.7rem 0 0}
+#tp-compound-interest-calculator .ci-out{margin-top:1.2rem;border-top:1px solid var(--tp-line);padding-top:1.1rem}
+#tp-compound-interest-calculator .ci-hero{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:0 0 .2rem}
+#tp-compound-interest-calculator .ci-hero b{font-size:clamp(1.9rem,1.2rem + 2.6vw,2.6rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#tp-compound-interest-calculator .ci-hero span{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-compound-interest-calculator .ci-note{font-size:.9rem;color:var(--tp-muted);margin:.5rem 0 0}
+#tp-compound-interest-calculator .ci-tablewrap{margin-top:1.2rem;overflow-x:auto;border:1px solid var(--tp-line);border-radius:12px}
+#tp-compound-interest-calculator .ci-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;min-width:22rem}
+#tp-compound-interest-calculator .ci-table th,#tp-compound-interest-calculator .ci-table td{padding:.5rem .7rem;text-align:right;border-bottom:1px solid var(--tp-line);white-space:nowrap}
+#tp-compound-interest-calculator .ci-table th:first-child,#tp-compound-interest-calculator .ci-table td:first-child{text-align:left}
+#tp-compound-interest-calculator .ci-table thead th{font-size:.73rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);font-weight:600;background:var(--tp-soft)}
+#tp-compound-interest-calculator .ci-table tbody tr:last-child td{border-bottom:0}
+#tp-compound-interest-calculator .ci-table tbody tr:last-child{font-weight:650}
+@media (max-width:560px){
+  #tp-compound-interest-calculator .ci-grid{grid-template-columns:1fr}
+  #tp-compound-interest-calculator .ci-table{font-size:.86rem;min-width:19rem}
+}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 28 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Compound Interest Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Compound Interest Calculator</h1>
+    <p class="page-head__lede">Work out what a lump sum becomes, with or without money added every month, and see the balance year by year. Good for savings, deposits and anything that grows at a rate.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+    <div class="tp" id="tp-compound-interest-calculator">
+      <div class="tp-panel">
+        <div class="ci-grid">
+          <div class="tp-field">
+            <label for="ci-start">Starting amount</label>
+            <div class="ci-money">
+              <select id="ci-cur" aria-label="Currency">
+                <option value="$" selected>$</option>
+                <option value="€">€</option>
+                <option value="£">£</option>
+                <option value="EGP">EGP</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+                <option value="₹">₹</option>
+              </select>
+              <input id="ci-start" type="number" inputmode="decimal" min="0" step="100" value="10000" aria-label="Starting amount">
+            </div>
+          </div>
+
+          <div class="tp-field">
+            <label for="ci-monthly">Added every month</label>
+            <div class="ci-money">
+              <span class="ci-prefix" id="ci-cur-label" aria-hidden="true">$</span>
+              <input id="ci-monthly" type="number" inputmode="decimal" min="0" step="50" value="500" aria-label="Added every month">
+            </div>
+          </div>
+
+          <div class="tp-field">
+            <label for="ci-rate">Interest rate a year</label>
+            <div class="ci-suffix">
+              <input id="ci-rate" type="number" inputmode="decimal" step="0.1" value="7" aria-label="Interest rate a year, percent">
+              <span>% a year</span>
+            </div>
+          </div>
+
+          <div class="tp-field">
+            <label for="ci-years">Years</label>
+            <div class="ci-suffix">
+              <input id="ci-years" type="number" inputmode="decimal" min="0.1" max="80" step="1" value="10" aria-label="Years">
+              <span>years</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tp-field" style="margin-top:1rem">
+          <label for="ci-freq">Interest is added</label>
+          <select id="ci-freq">
+            <option value="1">Once a year</option>
+            <option value="2">Twice a year</option>
+            <option value="4">Every quarter</option>
+            <option value="12" selected>Every month</option>
+            <option value="365">Every day</option>
+          </select>
+        </div>
+
+        <p class="ci-error" id="ci-error" role="alert" hidden></p>
+
+        <div class="ci-out" id="ci-out">
+          <div class="ci-hero"><b id="ci-final">—</b><span>after <span id="ci-years-out">10</span> years</span></div>
+          <p class="ci-note" id="ci-note"></p>
+          <div class="tp-stats">
+            <div class="tp-stat"><b id="ci-paid">—</b><span>You put in</span></div>
+            <div class="tp-stat"><b id="ci-interest">—</b><span>Interest earned</span></div>
+            <div class="tp-stat"><b id="ci-ear">—</b><span>Effective yearly rate</span></div>
+          </div>
+        </div>
+
+        <div class="ci-tablewrap">
+          <table class="ci-table" id="ci-table">
+            <thead>
+              <tr><th scope="col">Year</th><th scope="col">Balance</th><th scope="col">Paid in</th><th scope="col">Interest</th></tr>
+            </thead>
+            <tbody id="ci-body"></tbody>
+          </table>
+        </div>
+
+        <p class="tp-help">Interest is worked out month by month, and the monthly addition goes in at the end of each month. The effective yearly rate is what the same rate would be if interest were added once a year.</p>
+      </div>
+
+    </div>
+  </div>
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Put the amount you start with in <strong>Starting amount</strong>, and pick your currency from the box beside it.</li>
+    <li>Add what you pay in each month, if anything. Leave it at 0 for a single lump sum that just sits there.</li>
+    <li>Set the interest rate a year, the number of years, and how often the interest is added: yearly, twice a year, quarterly, monthly or daily.</li>
+    <li>Read the big figure for the final balance, then the three boxes for what you put in, what the interest added, and the effective yearly rate. The table shows the balance at the end of each year.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Before you commit to a savings account or a fixed deposit, to see what the quoted rate actually produces over the term, and whether the difference between two offers is worth the paperwork.</p>
+      <p>It is also the honest way to answer the question behind most savings decisions: if I put this much aside every month for ten years, where do I end up, and how much of that is my own money.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Compound interest plus regular additions, which is how most savings and deposits actually work.</li>
+        <li>Five compounding frequencies, from once a year to daily, because the same quoted rate gives different results depending on how often it is added.</li>
+        <li>The effective yearly rate, so you can compare an account that pays monthly with one that pays yearly on equal terms.</li>
+        <li>A year-by-year table of balance, money paid in and interest, so you can see the point where interest overtakes your own payments.</li>
+        <li>Currency choice, with thousands separators and two decimals.</li>
+        <li>Clear refusals for a missing amount, a negative figure or a term that is too long, instead of a misleading number.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How is compound interest calculated?</h3>
+      <p>Each month the balance is multiplied by the monthly growth factor, then your monthly addition is added. The monthly factor comes from the rate and how often interest is added: at 7% compounded monthly, each month multiplies the balance by 1 + 0.07/12. Over 10 years, 10,000 with 500 added monthly at 7% comes to about 106,600, of which about 36,600 is interest.</p>
+      <h3>What is the difference between the rate and the effective yearly rate?</h3>
+      <p>The rate is the headline figure. The effective yearly rate is what you actually get over a year once interest has been added more than once, so 7% added monthly is an effective 7.23% a year. Use it to compare offers that compound differently.</p>
+      <h3>Does it matter when the interest is added?</h3>
+      <p>Yes, a little. The more often interest is added, the more it earns on itself, so daily beats monthly beats yearly for the same quoted rate. The gap is small over a year and larger over twenty.</p>
+      <h3>Does the monthly addition go in at the start or the end of the month?</h3>
+      <p>At the end of each month, which is the cautious reading and the usual way a standing order works. Adding at the start would earn one extra month of interest each time, so a real result can come out slightly higher.</p>
+      <h3>Does this include tax or fees?</h3>
+      <p>No. It shows the growth before tax on the interest and before any account fee. If your interest is taxed, the real figure will be lower by roughly the tax on the interest earned.</p>
+      <h3>What about inflation?</h3>
+      <p>Not included. To see what the money is worth in today's terms, subtract inflation from the rate. At 7% interest and 12% inflation the real balance falls, even though the number on the statement grows.</p>
+      <h3>Is my data sent anywhere?</h3>
+      <p>No. The figures stay on this page while you use it. There is no account, no history and nothing uploaded.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The amounts, rate and term you type stay in this page, in your browser. They are not sent to a server and not stored.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests, so it works the same with the network off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="scientific-calculator.html">Scientific Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="invoice-generator.html">Invoice Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-compound-interest-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var startEl = root.querySelector('#ci-start'),
+      monthlyEl = root.querySelector('#ci-monthly'),
+      rateEl = root.querySelector('#ci-rate'),
+      yearsEl = root.querySelector('#ci-years'),
+      freqEl = root.querySelector('#ci-freq'),
+      curEl = root.querySelector('#ci-cur'),
+      curLabel = root.querySelector('#ci-cur-label'),
+      errEl = root.querySelector('#ci-error'),
+      finalEl = root.querySelector('#ci-final'),
+      yearsOutEl = root.querySelector('#ci-years-out'),
+      noteEl = root.querySelector('#ci-note'),
+      paidEl = root.querySelector('#ci-paid'),
+      interestEl = root.querySelector('#ci-interest'),
+      earEl = root.querySelector('#ci-ear'),
+      bodyEl = root.querySelector('#ci-body');
+
+  function symbol() { return curEl.value; }
+
+  function money(x) {
+    var sign = x < 0 ? '\u2212' : '';
+    var abs = Math.abs(x);
+    var text = abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var sym = symbol();
+    return sign + (sym.length > 1 ? sym + ' ' : sym) + text;
+  }
+
+  function showError(msg) {
+    if (msg) { errEl.textContent = msg; errEl.hidden = false; }
+    else { errEl.textContent = ''; errEl.hidden = true; }
+    return !msg;
+  }
+
+  function value(el) {
+    var raw = String(el.value).trim().replace(/,/g, '');
+    if (raw === '') return NaN;
+    return Number(raw);
+  }
+
+  function calculate() {
+    var start = value(startEl);
+    var monthly = value(monthlyEl);
+    var rate = value(rateEl);
+    var years = value(yearsEl);
+    var freq = parseInt(freqEl.value, 10);
+
+    if (!isFinite(start) || start < 0) { showError('Enter a starting amount of zero or more.'); return; }
+    if (!isFinite(monthly) || monthly < 0) { showError('Enter a monthly amount of zero or more, or leave it at 0.'); return; }
+    if (!isFinite(rate)) { showError('Enter an interest rate, as a percentage a year.'); return; }
+    if (!isFinite(years) || years <= 0) { showError('Enter a number of years above zero.'); return; }
+    if (years > 80) { showError('Keep it to 80 years or fewer.'); return; }
+    if (start === 0 && monthly === 0) { showError('Add a starting amount or a monthly amount, otherwise there is nothing to grow.'); return; }
+
+    var r = rate / 100;
+    var months = Math.round(years * 12);
+    if (months < 1) months = 1;
+    if (1 + r / freq <= 0) { showError('That rate cannot be compounded that often. Use a rate above -100%.'); return; }
+
+    var monthFactor = Math.pow(1 + r / freq, freq / 12);
+    var balance = start;
+    var paid = start;
+    var rows = [];
+
+    for (var m = 1; m <= months; m++) {
+      balance = balance * monthFactor + monthly;
+      paid += monthly;
+      if (m % 12 === 0) {
+        rows.push({ year: m / 12, balance: balance, paid: paid });
+      }
+    }
+    if (months % 12 !== 0) {
+      rows.push({ year: years, balance: balance, paid: paid, partial: true });
+    }
+
+    showError('');
+
+    finalEl.textContent = money(balance);
+    yearsOutEl.textContent = String(Math.round(years * 100) / 100);
+    paidEl.textContent = money(paid);
+    interestEl.textContent = money(balance - paid);
+    earEl.textContent = (Math.pow(1 + r / freq, freq) - 1).toLocaleString('en-US', {
+      style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
+
+    noteEl.textContent = monthly > 0
+      ? 'You pay in ' + money(start) + ' at the start plus ' + money(monthly) + ' a month, and the interest adds ' + money(balance - paid) + '.'
+      : 'With no monthly additions, ' + money(start) + ' becomes ' + money(balance) + ' on interest alone.';
+
+    bodyEl.innerHTML = '';
+    rows.forEach(function (row) {
+      var tr = document.createElement('tr');
+      var y = document.createElement('td');
+      y.textContent = row.partial ? row.year.toFixed(2).replace(/\.00$/, '') + ' (part year)' : String(row.year);
+      var b = document.createElement('td');
+      b.textContent = money(row.balance);
+      var p = document.createElement('td');
+      p.textContent = money(row.paid);
+      var i = document.createElement('td');
+      i.textContent = money(row.balance - row.paid);
+      tr.appendChild(y); tr.appendChild(b); tr.appendChild(p); tr.appendChild(i);
+      bodyEl.appendChild(tr);
+    });
+  }
+
+  function syncSymbol() {
+    curLabel.textContent = curEl.value;
+  }
+
+  [startEl, monthlyEl, rateEl, yearsEl].forEach(function (el) {
+    el.addEventListener('input', calculate);
+    el.addEventListener('change', calculate);
+  });
+  freqEl.addEventListener('change', calculate);
+  curEl.addEventListener('change', function () { syncSymbol(); calculate(); });
+
+  syncSymbol();
+  calculate();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is compound interest calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each month the balance is multiplied by the monthly growth factor, then your monthly addition is added. The monthly factor comes from the rate and how often interest is added: at 7% compounded monthly, each month multiplies the balance by 1 + 0.07/12. Over 10 years, 10,000 with 500 added monthly at 7% comes to about 106,600, of which about 36,600 is interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the rate and the effective yearly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The rate is the headline figure. The effective yearly rate is what you actually get over a year once interest has been added more than once, so 7% added monthly is an effective 7.23% a year. Use it to compare offers that compound differently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it matter when the interest is added?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, a little. The more often interest is added, the more it earns on itself, so daily beats monthly beats yearly for the same quoted rate. The gap is small over a year and larger over twenty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the monthly addition go in at the start or the end of the month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the end of each month, which is the cautious reading and the usual way a standing order works. Adding at the start would earn one extra month of interest each time, so a real result can come out slightly higher."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include tax or fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It shows the growth before tax on the interest and before any account fee. If your interest is taxed, the real figure will be lower by roughly the tax on the interest earned."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about inflation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not included. To see what the money is worth in today's terms, subtract inflation from the rate. At 7% interest and 12% inflation the real balance falls, even though the number on the statement grows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The figures stay on this page while you use it. There is no account, no history and nothing uploaded."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compound Interest Calculator",
+  "url": "https://toolpickhq.github.io/compound-interest-calculator.html",
+  "description": "See what savings grow to with compound interest: starting amount, monthly additions, rate and years, with a year-by-year table. Free and in your browser.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

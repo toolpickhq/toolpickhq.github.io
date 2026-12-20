@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Numerals Converter (Numbers to Roman and Back) | ToolPick</title>
+<meta name="description" content="Convert numbers to Roman numerals and Roman numerals to numbers, from 1 to 3999, with a symbol-by-symbol breakdown. Free, in your browser, nothing uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/roman-numerals-converter.html">
+<meta property="og:title" content="Roman Numerals Converter (Numbers to Roman and Back) | ToolPick">
+<meta property="og:description" content="Convert numbers to Roman numerals and Roman numerals to numbers, from 1 to 3999, with a symbol-by-symbol breakdown. Free, in your browser, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/roman-numerals-converter.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+@media (max-width:560px){.tp-grid2{grid-template-columns:1fr}.tp-btn{width:100%}}
+
+
+#tp-roman-numerals-converter .rn-field{margin-bottom:0}
+#tp-roman-numerals-converter .rn-input{display:flex;align-items:stretch}
+#tp-roman-numerals-converter .rn-input input{font-size:1.15rem;letter-spacing:.06em;border-radius:10px 0 0 10px;font-variant-numeric:tabular-nums}
+#tp-roman-numerals-converter .rn-clear{border:1px solid var(--line-strong);border-left:0;border-radius:0 10px 10px 0;
+  background:var(--surface);color:var(--tp-muted);font:inherit;font-weight:600;padding:0 .9rem;cursor:pointer}
+#tp-roman-numerals-converter .rn-clear:hover{background:var(--tp-soft)}
+#tp-roman-numerals-converter .rn-error{color:var(--bad);font-size:.9rem;margin:.7rem 0 0}
+#tp-roman-numerals-converter .rn-hint{font-size:.85rem;color:var(--tp-muted);margin:.5rem 0 0}
+#tp-roman-numerals-converter .rn-out{margin-top:1.2rem;border-top:1px solid var(--tp-line);padding-top:1.2rem}
+#tp-roman-numerals-converter .rn-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1rem;margin:0 0 .3rem}
+#tp-roman-numerals-converter .rn-big b{font-size:clamp(1.9rem,1.2rem + 3vw,2.9rem);line-height:1.1;letter-spacing:.04em;word-break:break-word}
+#tp-roman-numerals-converter .rn-big span{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-roman-numerals-converter .rn-break{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem;font-variant-numeric:tabular-nums}
+#tp-roman-numerals-converter .rn-break th,#tp-roman-numerals-converter .rn-break td{padding:.42rem .5rem;border-bottom:1px solid var(--tp-line);text-align:left}
+#tp-roman-numerals-converter .rn-break th{font-size:.73rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-roman-numerals-converter .rn-break td:first-child{font-weight:650;letter-spacing:.06em;width:5rem}
+#tp-roman-numerals-converter .rn-break td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-roman-numerals-converter .rn-break tfoot td{border-bottom:0;font-weight:700}
+#tp-roman-numerals-converter .rn-table{max-height:16rem;overflow:auto;border:1px solid var(--tp-line);border-radius:12px;margin-top:1rem}
+#tp-roman-numerals-converter .rn-table .rn-break{margin-top:0}
+@media (max-width:560px){
+  #tp-roman-numerals-converter .rn-input input{font-size:1.05rem}
+  #tp-roman-numerals-converter .rn-break td:first-child{width:4rem}
+}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 28 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Roman Numerals Converter</span></li>
+      </ol>
+    </nav>
+
+    <h1>Roman Numerals Converter</h1>
+    <p class="page-head__lede">Type a number to get its Roman numeral, or a numeral to get its number. The conversion happens as you type, and the table shows how each symbol adds up.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+    <div class="tp" id="tp-roman-numerals-converter">
+      <div class="tp-panel">
+        <div class="tp-field rn-field">
+          <label for="rn-input">Number or Roman numeral</label>
+          <div class="rn-input">
+            <input id="rn-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="1990 or MCMXC">
+            <button type="button" class="rn-clear" id="rn-clear">Clear</button>
+          </div>
+          <p class="rn-hint">Type either one and it converts as you type. Digits go to numerals, letters go to numbers.</p>
+        </div>
+
+        <p class="rn-error" id="rn-error" role="alert" hidden></p>
+
+        <div class="rn-out" id="rn-out" hidden>
+          <div class="rn-big">
+            <b id="rn-result">—</b>
+            <span id="rn-result-label">Roman numeral</span>
+          </div>
+          <p class="rn-hint" id="rn-sub"></p>
+          <div class="rn-table">
+            <table class="rn-break">
+              <thead><tr><th scope="col">Symbol</th><th scope="col">Value</th><th scope="col">Running total</th></tr></thead>
+              <tbody id="rn-body"></tbody>
+              <tfoot><tr><td colspan="2">Total</td><td id="rn-total">—</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <p class="tp-help">Standard Roman numerals run from 1 to 3999: I, V, X, L, C, D and M. The next step up, 4000, needs a bar over the M, which is not part of the everyday system, so this converter stops at 3999.</p>
+      </div>
+
+    </div>
+  </div>
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type a number such as <strong>1990</strong> into the box. The numeral, MCMXC, appears underneath with the breakdown of its symbols.</li>
+    <li>Or type a numeral such as <strong>MMXXVI</strong>, in capitals or lower case, and the number appears instead.</li>
+    <li>Read the table for the working: each symbol with its value, and the running total that ends at the number.</li>
+    <li>Use <strong>Clear</strong> to start again. A numeral that is not in standard form is corrected for you, with the reason.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>When you meet a Roman numeral and want the number: a copyright year in a film credit, a chapter number, a clock face, a tattoo, a building date on a stone.</p>
+      <p>The other way round matters too: naming a chapter, a title, a sports event or a birthday in numerals, where MCMLXXXVIII is the traditional look and 1988 is what you actually need to check.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Both directions from one box, decided by what you type, so there is no mode to pick.</li>
+        <li>Accepts lower case and stray spaces, and tidies what you paste in.</li>
+        <li>A symbol-by-symbol breakdown with a running total, which makes the subtractive pairs (IV, IX, XL, XC, CD, CM) easy to follow.</li>
+        <li>Checks the numeral is in standard form and tells you the correct spelling, so IIII comes back as IV.</li>
+        <li>Clear limits: it stops at 3999, the top of the everyday system, and says why rather than inventing symbols.</li>
+        <li>No account, no upload and no third-party script.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What is the largest Roman numeral?</h3>
+      <p>In the standard system, MMMCMXCIX is 3999. Larger numbers need a bar over a symbol to mean thousands, which is a later extension, so this converter stops at 3999 and says so.</p>
+      <h3>Why is 4 written IV and not IIII?</h3>
+      <p>Because the subtractive rule keeps numerals short: a smaller symbol before a larger one is subtracted, so IV is five minus one. IIII does appear on old clocks, but it is not standard, and the converter will point you to IV.</p>
+      <h3>How do I read a numeral like MCMXC?</h3>
+      <p>Left to right, adding each symbol and subtracting when a smaller one comes before a larger one: M is 1000, CM is 900, XC is 90, so MCMXC is 1990. The table on the page does this one symbol at a time.</p>
+      <h3>Is there a zero in Roman numerals?</h3>
+      <p>No. The system has no symbol for zero; it counts with I, V, X, L, C, D and M. Zero is a later idea that came with place-value notation.</p>
+      <h3>Does case matter?</h3>
+      <p>Not for reading. mmxxvi and MMXXVI are both 2026. Numerals are usually written in capitals, and the page shows the capital form.</p>
+      <h3>Can I convert years and dates?</h3>
+      <p>Years work well, and anything from 1 to 3999. A full date needs the day, month and year written separately, because Roman numerals have no separators of their own.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>What you type stays in this page, in your browser. Nothing is sent to a server and nothing is stored.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests, so it works with the network off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="scientific-calculator.html">Scientific Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-roman-numerals-converter');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var inputEl = root.querySelector('#rn-input'),
+      clearEl = root.querySelector('#rn-clear'),
+      errEl = root.querySelector('#rn-error'),
+      outEl = root.querySelector('#rn-out'),
+      resultEl = root.querySelector('#rn-result'),
+      labelEl = root.querySelector('#rn-result-label'),
+      subEl = root.querySelector('#rn-sub'),
+      bodyEl = root.querySelector('#rn-body'),
+      totalEl = root.querySelector('#rn-total');
+
+  var PAIRS = [
+    [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
+    [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+    [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+  ];
+  var VALUES = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+
+  function toRoman(n) {
+    var out = '';
+    for (var i = 0; i < PAIRS.length; i++) {
+      while (n >= PAIRS[i][0]) { out += PAIRS[i][1]; n -= PAIRS[i][0]; }
+    }
+    return out;
+  }
+
+  /* read a numeral the standard way: a smaller symbol before a larger one subtracts */
+  function toNumber(text) {
+    var s = text.toUpperCase();
+    var total = 0;
+    for (var i = 0; i < s.length; i++) {
+      var v = VALUES[s.charAt(i)];
+      var next = i + 1 < s.length ? VALUES[s.charAt(i + 1)] : 0;
+      total += v < next ? -v : v;
+    }
+    return total;
+  }
+
+  function showError(msg) {
+    if (msg) { errEl.textContent = msg; errEl.hidden = false; outEl.hidden = true; }
+    else { errEl.textContent = ''; errEl.hidden = true; }
+  }
+
+  function breakdown(numeral) {
+    bodyEl.innerHTML = '';
+    var running = 0;
+    var i = 0;
+    while (i < numeral.length) {
+      var two = numeral.substr(i, 2);
+      var pair = null;
+      for (var k = 0; k < PAIRS.length; k++) {
+        if (PAIRS[k][1] === two) { pair = PAIRS[k]; break; }
+      }
+      if (!pair) {
+        var one = VALUES[numeral.charAt(i)];
+        pair = [one, numeral.charAt(i)];
+      }
+      running += pair[0];
+      var tr = document.createElement('tr');
+      var c1 = document.createElement('td'); c1.textContent = pair[1];
+      var c2 = document.createElement('td'); c2.textContent = String(pair[0]);
+      var c3 = document.createElement('td'); c3.textContent = String(running);
+      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3);
+      bodyEl.appendChild(tr);
+      i += pair[1].length;
+    }
+    totalEl.textContent = String(running);
+    return running;
+  }
+
+  function convert() {
+    var raw = inputEl.value.trim().replace(/[\s.]/g, '');
+    if (raw === '') { showError(''); outEl.hidden = true; return; }
+
+    if (/^[0-9]+$/.test(raw)) {
+      var n = parseInt(raw, 10);
+      if (n === 0) { showError('Roman numerals have no zero. The smallest is I, which is 1.'); return; }
+      if (n > 3999) { showError('That is past the end of the standard system. 3999 is MMMCMXCIX, and 4000 needs a bar over the M.'); return; }
+      var numeral = toRoman(n);
+      showError('');
+      resultEl.textContent = numeral;
+      labelEl.textContent = 'Roman numeral for ' + n;
+      subEl.textContent = n.toLocaleString('en-US') + ' is written ' + numeral + ', which is ' + numeral.length + ' symbol' + (numeral.length === 1 ? '' : 's') + '.';
+      breakdown(numeral);
+      outEl.hidden = false;
+      return;
+    }
+
+    if (/^[ivxlcdmIVXLCDM]+$/.test(raw)) {
+      var upper = raw.toUpperCase();
+      var value = toNumber(upper);
+      if (value > 3999) { showError('That is past 3999, the top of the standard system.'); return; }
+      var canonical = toRoman(value);
+      if (canonical !== upper) {
+        showError('"' + raw + '" reads as ' + value + ', but it is not the standard way to write it. Use ' + canonical + ' instead.');
+        return;
+      }
+      showError('');
+      resultEl.textContent = value.toLocaleString('en-US');
+      labelEl.textContent = 'Value of ' + upper;
+      subEl.textContent = upper + ' is ' + value.toLocaleString('en-US') + '. Each symbol below adds to the running total.';
+      breakdown(upper);
+      outEl.hidden = false;
+      return;
+    }
+
+    showError('Use digits for a number, or the letters I, V, X, L, C, D and M for a numeral. A mix like 19XC is not a Roman numeral.');
+  }
+
+  inputEl.addEventListener('input', convert);
+  clearEl.addEventListener('click', function () {
+    inputEl.value = '';
+    showError('');
+    outEl.hidden = true;
+    inputEl.focus();
+  });
+
+  convert();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the largest Roman numeral?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the standard system, MMMCMXCIX is 3999. Larger numbers need a bar over a symbol to mean thousands, which is a later extension, so this converter stops at 3999 and says so."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is 4 written IV and not IIII?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the subtractive rule keeps numerals short: a smaller symbol before a larger one is subtracted, so IV is five minus one. IIII does appear on old clocks, but it is not standard, and the converter will point you to IV."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read a numeral like MCMXC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Left to right, adding each symbol and subtracting when a smaller one comes before a larger one: M is 1000, CM is 900, XC is 90, so MCMXC is 1990. The table on the page does this one symbol at a time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a zero in Roman numerals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The system has no symbol for zero; it counts with I, V, X, L, C, D and M. Zero is a later idea that came with place-value notation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does case matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for reading. mmxxvi and MMXXVI are both 2026. Numerals are usually written in capitals, and the page shows the capital form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert years and dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Years work well, and anything from 1 to 3999. A full date needs the day, month and year written separately, because Roman numerals have no separators of their own."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Roman Numerals Converter",
+  "url": "https://toolpickhq.github.io/roman-numerals-converter.html",
+  "description": "Convert numbers to Roman numerals and Roman numerals to numbers, from 1 to 3999, with a symbol-by-symbol breakdown. Free, in your browser, nothing uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>
