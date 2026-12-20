@@ -100,7 +100,7 @@
             <circle cx="7" cy="7" r="4.6"/>
             <path d="M10.4 10.4 14 14"/>
           </svg>
-        <input id="tp-search" name="q" type="search" placeholder="Search 49 tools" autocomplete="off" spellcheck="false"
+        <input id="tp-search" name="q" type="search" placeholder="Search 89 tools" autocomplete="off" spellcheck="false"
                role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
                aria-describedby="tp-search-hint">
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
@@ -200,7 +200,7 @@
     </div>
     <div class="prose">
       <p>A car loan, a personal loan or a phone bought on instalments: anything with a fixed payment and a fixed term rather than a mortgage.</p>
-      <p>The extra payment box is the useful part. On 10,000 at 12% over 24 months, paying 100 extra a month clears it about three months early and saves real interest.</p>
+      <p>The extra payment box is the useful part. On 10,000 at 12% over 24 months, paying 100 extra a month clears it about four months early and saves real interest.</p>
     </div>
   </section>
 
@@ -342,9 +342,14 @@
         intEl.textContent = money(paid - P);
         totalEl.textContent = money(paid);
         var savedInterest = baseInterest - (paid - P);
-        statusEl.textContent = 'Paying ' + money(extra) + ' extra clears the loan in ' + months + ' months instead of ' + n +
-          ', saving ' + money(savedInterest) + ' in interest and finishing ' +
-          (savedMonths >= 12 ? Math.floor(savedMonths / 12) + ' years ' + (savedMonths % 12) + ' months' : savedMonths + ' months') + ' early.';
+        var span = savedMonths >= 12
+          ? Math.floor(savedMonths / 12) + (Math.floor(savedMonths / 12) === 1 ? ' year' : ' years') + (savedMonths % 12 ? ' ' + (savedMonths % 12) + ' months' : '')
+          : savedMonths + ' months';
+        statusEl.textContent = savedMonths > 0
+          ? 'Paying ' + money(extra) + ' extra clears the loan in ' + months + ' months instead of ' + n +
+            ', saving ' + money(savedInterest) + ' in interest and finishing ' + span + ' early.'
+          : 'Paying ' + money(extra) + ' extra keeps the term at ' + n + ' months, saves ' + money(savedInterest) +
+            ' in interest, and makes the final payment smaller.';
       } else {
         statusEl.textContent = 'The extra payment does not cover the monthly interest, so the balance never falls. Increase the payment.';
       }

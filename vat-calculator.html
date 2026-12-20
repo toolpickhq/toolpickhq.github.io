@@ -75,6 +75,8 @@
 .tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
 @media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+.tp-status.tp-error{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:.6rem .7rem;margin-top:.9rem}
+input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
 </style>
 </head>
 <body class="page-tool" id="top">
@@ -100,7 +102,7 @@
             <circle cx="7" cy="7" r="4.6"/>
             <path d="M10.4 10.4 14 14"/>
           </svg>
-        <input id="tp-search" name="q" type="search" placeholder="Search 49 tools" autocomplete="off" spellcheck="false"
+        <input id="tp-search" name="q" type="search" placeholder="Search 89 tools" autocomplete="off" spellcheck="false"
                role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
                aria-describedby="tp-search-hint">
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
@@ -306,9 +308,15 @@
 
   function update() {
     var a = num(amountEl), r = num(rateEl);
-    if (!isFinite(a) || !isFinite(r)) {
+    var bad = '';
+    if (isFinite(a) && a < 0) bad = 'Enter an amount of 0 or more.';
+    else if (isFinite(r) && (r < 0 || r > 100)) bad = 'Enter a VAT rate between 0 and 100.';
+    amountEl.setAttribute('aria-invalid', isFinite(a) && a < 0 ? 'true' : 'false');
+    rateEl.setAttribute('aria-invalid', isFinite(r) && (r < 0 || r > 100) ? 'true' : 'false');
+    if (!isFinite(a) || !isFinite(r) || bad) {
       netEl.textContent = taxEl.textContent = grossEl.textContent = '—';
-      statusEl.textContent = '';
+      statusEl.textContent = bad;
+      statusEl.classList.toggle('tp-error', !!bad);
       return;
     }
     var net, tax, gross;
@@ -323,6 +331,7 @@
       tax = gross - net;
       labelEl.textContent = 'Amount including VAT';
     }
+    statusEl.classList.remove('tp-error');
     netEl.textContent = money(net);
     taxEl.textContent = money(tax);
     grossEl.textContent = money(gross);
