@@ -813,14 +813,6 @@
     "d": "Convert a dog's or cat's age into human years, by size.",
     "k": "pet age dog cat human years puppy kitten senior lifespan how old is my dog converter size breed veterinary",
     "s": "pet-age-calculator"
-  },
-  {
-    "n": "Workflow Test Tool",
-    "u": "zz-workflow-test.html",
-    "c": "calculators",
-    "d": "A throwaway tool page used to test that the catalogue workflow registers a new page by itself. It is removed again straight after the test.",
-    "k": "workflow test tool",
-    "s": "zz-workflow-test"
   }
 ];
   var CATS = [

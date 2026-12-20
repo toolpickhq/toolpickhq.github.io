@@ -118,7 +118,8 @@ for s in sorted(missing, key=lambda x: (guess_cat(x), x)):
         '  {\n    "n": %s,\n    "u": "%s.html",\n    "c": "%s",\n    "d": %s,\n    "k": %s,\n    "s": "%s"\n  }'
         % (json.dumps(name), s, guess_cat(s), json.dumps(desc), json.dumps(kws), s))
 
-ordered = [existing[s] for s in have if s in existing] + new_blocks
+# a page that no longer exists must not keep its catalogue entry: search would offer a 404
+ordered = [existing[s] for s in have if s in existing and s in slugs] + new_blocks
 new_tools_js = tj[:m.start(1)] + ',\n'.join(ordered) + tj[m.end(1):]
 
 # ---------- index grid ----------
@@ -272,7 +273,7 @@ print(json.dumps({
     'tool_pages': N,
     'tools_js_entries_before': len(entries),
     'tools_js_missing_added': missing,
-    'tools_js_stale_removed': stale,
+    'tools_js_stale_removed': [x for x in stale if x not in slugs],
     'grid_cards_before': len(full_cards),
     'grid_cards_after': len(cards_out),
     'grid_missing_added': [s for s in grid_order if s not in card_by_slug],
