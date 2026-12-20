@@ -120,4 +120,28 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://toolpickhq.github.io/merge-pdf.html</loc>
+    <lastmod>2026-12-21T01:06:57+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/compress-pdf.html</loc>
+    <lastmod>2026-12-21T01:06:57+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/pdf-to-jpg.html</loc>
+    <lastmod>2026-12-21T01:06:57+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/word-to-pdf.html</loc>
+    <lastmod>2026-12-21T01:06:57+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

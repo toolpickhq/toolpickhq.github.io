@@ -150,6 +150,38 @@
     "k": "typing test wpm words per minute speed accuracy keyboard practice touch typing",
     "s": "typing-test"
   },
+  {
+    "n": "Merge PDF",
+    "u": "merge-pdf.html",
+    "c": "documents",
+    "d": "Join several PDFs into one file, in the order you choose.",
+    "k": "merge combine join pdf files together append",
+    "s": "merge-pdf"
+  },
+  {
+    "n": "Compress PDF",
+    "u": "compress-pdf.html",
+    "c": "documents",
+    "d": "Make a PDF smaller: strong compression, or a lossless clean-up that keeps the text.",
+    "k": "compress shrink reduce smaller pdf file size optimise optimize email limit",
+    "s": "compress-pdf"
+  },
+  {
+    "n": "PDF to JPG",
+    "u": "pdf-to-jpg.html",
+    "c": "documents",
+    "d": "Turn each page of a PDF into a JPG image at the size you pick.",
+    "k": "pdf jpg jpeg image convert page picture export screenshot",
+    "s": "pdf-to-jpg"
+  },
+  {
+    "n": "Word to PDF",
+    "u": "word-to-pdf.html",
+    "c": "documents",
+    "d": "Turn a .docx into a PDF, keeping headings, lists, tables, pictures and Arabic text.",
+    "k": "word docx doc pdf convert document cv resume report office",
+    "s": "word-to-pdf"
+  }
 ];
   var CATS = [
   {
