@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to JPG | ToolPick</title>
+<meta name="description" content="Turn every page of a PDF into a JPG image, at the size and quality you choose. Runs in your browser, nothing is uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/pdf-to-jpg.html">
+<meta property="og:title" content="PDF to JPG | ToolPick">
+<meta property="og:description" content="Turn every page of a PDF into a JPG image, at the size and quality you choose. Runs in your browser, nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/pdf-to-jpg.html">
+<meta property="og:site_name" content="ToolPick">
+
+<style>
+/* Shared chrome for the PDF tools. Everything is scoped under .tp-tool so the
+   four pages can use one set of controls without leaking into the site. */
+.tp-tool{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover); --tp-soft:var(--surface-2); --tp-radius:var(--r-lg);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+.tp-tool *,.tp-tool *::before,.tp-tool *::after{box-sizing:border-box}
+.tp-tool p{margin:0 0 1rem}
+.tp-tool .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:1.25rem}
+.tp-tool .tp-field{margin-bottom:1.1rem}
+.tp-tool label,.tp-tool .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp-tool input[type=file],.tp-tool input[type=number],.tp-tool select{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px;
+}
+.tp-tool input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp-tool :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-tool .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+.tp-tool .tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-tool .tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-tool .tp-btn--ghost{background:transparent;color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-tool .tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-tool .tp-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-tool .tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.5em}
+.tp-tool .tp-status--error{color:var(--danger,#b3261e)}
+.tp-tool .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-tool .tp-stat b{display:block;font-size:1.2rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-tool .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-tool .tp-progress{height:8px;margin:1rem 0 0;border-radius:999px;background:var(--tp-soft);overflow:hidden}
+.tp-tool .tp-progress__bar{height:100%;width:0;border-radius:999px;background:var(--tp-accent);transition:width .18s ease}
+.tp-tool .tp-filelist{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.5rem}
+.tp-tool .tp-file{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);flex-wrap:wrap}
+.tp-tool .tp-file__num{flex:none;width:1.6rem;height:1.6rem;border-radius:999px;background:var(--surface);border:1px solid var(--tp-line);display:grid;place-items:center;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__name{flex:1 1 12rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:.95rem}
+.tp-tool .tp-file__meta{flex:none;font-size:.82rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__ctrl{flex:none;display:flex;gap:.25rem}
+.tp-tool .tp-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:.95rem;cursor:pointer}
+.tp-tool .tp-icon:hover{background:var(--tp-soft)}
+.tp-tool .tp-icon[disabled]{opacity:.35;cursor:not-allowed}
+.tp-tool .tp-note{margin:1rem 0 0;padding:.75rem .9rem;border:1px solid var(--line);border-left:4px solid var(--tp-accent);border-radius:8px;background:var(--tp-soft);font-size:.9rem}
+.tp-tool .tp-note--warn{border-left-color:#b3261e}
+.tp-tool .tp-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.tp-tool .tp-thumb{border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);padding:.5rem;display:grid;gap:.4rem;justify-items:center}
+.tp-tool .tp-thumb img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.tp-tool .tp-thumb span{font-size:.8rem;color:var(--tp-muted)}
+.tp-tool .tp-thumb a{font-size:.85rem;font-weight:600}
+@media (max-width:520px){
+  .tp-tool .tp-panel{padding:1rem}
+  .tp-tool .tp-btn{width:100%}
+  .tp-tool .tp-actions{gap:.5rem}
+}
+/* PDF to JPG page styles. */
+#tp-pdf-to-jpg .tp-thumbs img{max-height:180px;object-fit:contain}
+#tp-pdf-to-jpg .tp-thumb{justify-items:stretch}
+#tp-pdf-to-jpg .tp-thumb .tp-thumb__img{display:block;background:#fff;border-radius:6px;overflow:hidden;border:1px solid var(--tp-line);min-height:60px}
+#tp-pdf-to-jpg .tp-thumb .tp-thumb__img img{width:100%;height:auto;max-height:180px;object-fit:contain}
+#tp-pdf-to-jpg .tp-thumb__meta{display:flex;justify-content:space-between;gap:.4rem;font-size:.78rem;color:var(--tp-muted)}
+#tp-pdf-to-jpg .tp-thumb a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid var(--line-strong);border-radius:8px;text-decoration:none;color:var(--tp-ink);font-size:.85rem;font-weight:600;padding:.3rem .5rem}
+#tp-pdf-to-jpg .tp-thumb a:hover{background:var(--surface)}
+</style>
+
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 22 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">PDF to JPG</span></li>
+      </ol>
+    </nav>
+
+    <h1>PDF to JPG</h1>
+    <p class="page-head__lede">Turn each page of a PDF into a JPG image. Pick how sharp you want the images, convert, then download them one by one or all at once as a ZIP.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+    <div class="tp-tool" id="tp-pdf-to-jpg">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-pj-file">Your PDF</label>
+          <input id="tp-pj-file" type="file" accept="application/pdf,.pdf">
+          <p class="tp-help">One PDF at a time. There is no size limit: the pages are rendered in the background, one at a time, so a long document does not lock up the page.</p>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-pj-dpi">Image size</label>
+          <select id="tp-pj-dpi">
+            <option value="96">Screen &mdash; 96 dpi, smallest files</option>
+            <option value="150" selected>Good &mdash; 150 dpi, suits reading and email</option>
+            <option value="200">High &mdash; 200 dpi</option>
+            <option value="300">Print &mdash; 300 dpi, largest files</option>
+          </select>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-pj-quality">JPG quality: <span id="tp-pj-quality-out">85</span>%</label>
+          <input id="tp-pj-quality" type="range" min="60" max="95" step="5" value="85">
+          <p class="tp-help">85 keeps text crisp. Lower it if you need smaller files and can accept soft edges.</p>
+        </div>
+
+        <div class="tp-actions">
+          <button class="tp-btn" id="tp-pj-go" type="button" disabled>Convert to JPG</button>
+          <button class="tp-btn tp-btn--ghost" id="tp-pj-zip" type="button" hidden>Download all as ZIP</button>
+        </div>
+
+        <div class="tp-progress" id="tp-pj-progress" hidden><div class="tp-progress__bar" id="tp-pj-bar"></div></div>
+        <p class="tp-status" id="tp-pj-status" role="status" aria-live="polite">Choose a PDF to start.</p>
+
+        <ul class="tp-thumbs" id="tp-pj-thumbs" hidden></ul>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Choose the PDF you want to turn into images.</li>
+        <li>Pick an image size. 150 dpi is right for reading on a screen or sending by email; 300 dpi is for printing.</li>
+        <li>Press <strong>Convert to JPG</strong>. Each page appears as a thumbnail as soon as it is ready.</li>
+        <li>Download a single page, or press <strong>Download all as ZIP</strong> for the whole document.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Somewhere that will not take a PDF wants a picture: a chat, a form that only accepts images, a listing, or a slide. This is also the quick way to pull one page out of a long document as a picture, or to post a page where a PDF cannot be opened.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Renders every page, in order, at 96, 150, 200 or 300 dpi.</li>
+        <li>Lets you set the JPG quality, so you can trade a little sharpness for a smaller file.</li>
+        <li>Shows each page as a thumbnail with its pixel size and file size as soon as it is done.</li>
+        <li>Downloads one page at a time, or the whole set as a single ZIP.</li>
+        <li>Works through a long document in a background worker, with a progress bar and the page number on screen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What size will the images be?</h3>
+      <p>An A4 page at 150 dpi comes out at about 1240 by 1754 pixels, and at 300 dpi about 2480 by 3508. Screen size is around 794 by 1123. The thumbnail for each page shows the exact pixels you got.</p>
+      <h3>Will the text still be selectable?</h3>
+      <p>No. A JPG is a picture of the page, so text becomes pixels. If you need to keep the text, use <a href="compress-pdf.html">Compress PDF</a> in lossless mode instead.</p>
+      <h3>Is there a page limit?</h3>
+      <p>No fixed limit. Every page has to be drawn and encoded, so a 300 page document takes a while and uses memory as the images pile up. The tool shows which page it is on, and the page stays usable while it works.</p>
+      <h3>Why is my scanned PDF sharper than the JPG?</h3>
+      <p>A scan is usually a big image already. Rendering it at 150 dpi samples it at a lower resolution, so pick 200 or 300 dpi when the page is a scan you need to read closely.</p>
+      <h3>Can I convert a password-protected PDF?</h3>
+      <p>No. The pages cannot be drawn without the password. Open the file in a PDF reader, save an unprotected copy, and convert that.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The PDF is read and drawn on your own device. Nothing is uploaded, and the images exist only in this tab until you download them.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, a local copy of the PDF renderer and a local worker file, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="compress-pdf.html">Compress PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="merge-pdf.html">Merge PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-to-pdf.html">Word to PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-resizer.html">Image Resizer
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+
+<script src="vendor/jszip.min.js"></script>
+<script>
+(function () {
+  var root = document.getElementById('tp-pdf-to-jpg');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var fileEl = root.querySelector('#tp-pj-file'),
+      dpiEl = root.querySelector('#tp-pj-dpi'),
+      qualityEl = root.querySelector('#tp-pj-quality'),
+      qualityOut = root.querySelector('#tp-pj-quality-out'),
+      goBtn = root.querySelector('#tp-pj-go'),
+      zipBtn = root.querySelector('#tp-pj-zip'),
+      statusEl = root.querySelector('#tp-pj-status'),
+      progressEl = root.querySelector('#tp-pj-progress'),
+      barEl = root.querySelector('#tp-pj-bar'),
+      thumbsEl = root.querySelector('#tp-pj-thumbs');
+
+  var state = { file: null, base: '', pages: [], urls: [], busy: false };
+  var worker = null;
+
+  function formatBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(0) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  function baseName(name) {
+    var i = name.lastIndexOf('.');
+    return i > 0 ? name.slice(0, i) : name;
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    if (isError) statusEl.classList.add('tp-status--error');
+    else statusEl.classList.remove('tp-status--error');
+  }
+  function setBar(done, total) {
+    progressEl.hidden = false;
+    barEl.style.width = total ? Math.round(done / total * 100) + '%' : '0%';
+  }
+  function clearResults() {
+    for (var i = 0; i < state.urls.length; i++) URL.revokeObjectURL(state.urls[i]);
+    state.urls = [];
+    state.pages = [];
+    thumbsEl.innerHTML = '';
+    thumbsEl.hidden = true;
+    zipBtn.hidden = true;
+    progressEl.hidden = true;
+    barEl.style.width = '0%';
+  }
+
+  function addPage(m) {
+    var blob = new Blob([m.buffer], { type: 'image/jpeg' });
+    var url = URL.createObjectURL(blob);
+    state.urls.push(url);
+    state.pages.push({ n: m.page, blob: blob, url: url, width: m.width, height: m.height, bytes: blob.size });
+
+    var li = document.createElement('li');
+    li.className = 'tp-thumb';
+
+    var box = document.createElement('div');
+    box.className = 'tp-thumb__img';
+    var img = document.createElement('img');
+    img.src = url;
+    img.alt = 'Page ' + m.page;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    box.appendChild(img);
+    li.appendChild(box);
+
+    var meta = document.createElement('span');
+    meta.className = 'tp-thumb__meta';
+    meta.innerHTML = '<span>Page ' + m.page + '</span><span>' + m.width + '&times;' + m.height + ' &middot; ' + formatBytes(blob.size) + '</span>';
+    li.appendChild(meta);
+
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = state.base + '-page-' + pad(m.page) + '.jpg';
+    link.textContent = 'Download';
+    link.setAttribute('aria-label', 'Download page ' + m.page + ' as JPG');
+    li.appendChild(link);
+
+    thumbsEl.appendChild(li);
+    thumbsEl.hidden = false;
+  }
+
+  function finish(m) {
+    state.busy = false;
+    goBtn.disabled = false;
+    fileEl.disabled = false;
+    setBar(1, 1);
+    var total = 0;
+    for (var i = 0; i < state.pages.length; i++) total += state.pages[i].bytes;
+    setStatus('Done. ' + m.pages + (m.pages === 1 ? ' page' : ' pages') + ' as JPG, ' + formatBytes(total) + ' in total. Download them one by one, or take the whole set as a ZIP.');
+    zipBtn.hidden = state.pages.length < 2;
+  }
+
+  function fail(message) {
+    state.busy = false;
+    goBtn.disabled = !state.file;
+    fileEl.disabled = false;
+    progressEl.hidden = true;
+    setStatus(message || 'The conversion stopped.', true);
+  }
+
+  function ensureWorker() {
+    if (worker) return worker;
+    worker = new Worker('pdf-to-jpg.worker.js');
+    worker.onmessage = function (e) {
+      var m = e.data || {};
+      if (m.type === 'info') {
+        setStatus('Rendering ' + m.pages + (m.pages === 1 ? ' page' : ' pages') + '\u2026');
+      } else if (m.type === 'progress') {
+        setBar(m.page - 1, m.total);
+        setStatus('Rendering page ' + m.page + ' of ' + m.total + '\u2026');
+      } else if (m.type === 'page') {
+        addPage(m);
+      } else if (m.type === 'done') {
+        finish(m);
+      } else if (m.type === 'error') {
+        fail(m.message);
+      }
+    };
+    worker.onerror = function () {
+      fail('The background worker could not start, so the PDF cannot be rendered in this browser.');
+    };
+    return worker;
+  }
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+      setStatus('Please choose a PDF file.', true);
+      return;
+    }
+    state.file = file;
+    state.base = baseName(file.name);
+    clearResults();
+    goBtn.disabled = false;
+    setStatus(file.name + ' \u00b7 ' + formatBytes(file.size) + '. Press Convert to JPG.');
+  });
+
+  qualityEl.addEventListener('input', function () {
+    qualityOut.textContent = qualityEl.value;
+  });
+
+  goBtn.addEventListener('click', function () {
+    if (!state.file || state.busy) return;
+    state.busy = true;
+    goBtn.disabled = true;
+    fileEl.disabled = true;
+    clearResults();
+    setStatus('Reading the PDF\u2026');
+    setBar(0, 1);
+    var w = ensureWorker();
+    w.postMessage({
+      type: 'start',
+      file: state.file,
+      dpi: parseInt(dpiEl.value, 10),
+      quality: parseInt(qualityEl.value, 10) / 100
+    });
+  });
+
+  zipBtn.addEventListener('click', function () {
+    if (!state.pages.length || typeof JSZip === 'undefined') return;
+    zipBtn.disabled = true;
+    setStatus('Building the ZIP\u2026');
+    var zip = new JSZip();
+    for (var i = 0; i < state.pages.length; i++) {
+      var p = state.pages[i];
+      zip.file(state.base + '-page-' + pad(p.n) + '.jpg', p.blob);
+    }
+    zip.generateAsync({ type: 'blob', compression: 'STORE' }).then(function (blob) {
+      var name = state.base + '-pages.zip';
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 30000);
+      zipBtn.disabled = false;
+      setStatus('Download started: ' + name + ' (' + formatBytes(blob.size) + ').');
+    }).catch(function () {
+      zipBtn.disabled = false;
+      setStatus('The ZIP could not be built. Download the pages one by one instead.', true);
+    });
+  });
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What size will the images be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An A4 page at 150 dpi comes out at about 1240 by 1754 pixels, and at 300 dpi about 2480 by 3508. Screen size is around 794 by 1123. The thumbnail for each page shows the exact pixels you got."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the text still be selectable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A JPG is a picture of the page, so text becomes pixels. If you need to keep the text, use Compress PDF in lossless mode instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a page limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No fixed limit. Every page has to be drawn and encoded, so a 300 page document takes a while and uses memory as the images pile up. The tool shows which page it is on, and the page stays usable while it works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my scanned PDF sharper than the JPG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A scan is usually a big image already. Rendering it at 150 dpi samples it at a lower resolution, so pick 200 or 300 dpi when the page is a scan you need to read closely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a password-protected PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The pages cannot be drawn without the password. Open the file in a PDF reader, save an unprotected copy, and convert that."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to JPG",
+  "url": "https://toolpickhq.github.io/pdf-to-jpg.html",
+  "description": "Turn every page of a PDF into a JPG image, at the size and quality you choose. Runs in your browser, nothing is uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

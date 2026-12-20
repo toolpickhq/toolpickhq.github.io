@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF | ToolPick</title>
+<meta name="description" content="Combine several PDFs into one file in the order you choose, right in your browser. Nothing is uploaded, no sign-up, no size limit.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/merge-pdf.html">
+<meta property="og:title" content="Merge PDF | ToolPick">
+<meta property="og:description" content="Combine several PDFs into one file in the order you choose, right in your browser. Nothing is uploaded, no sign-up, no size limit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/merge-pdf.html">
+<meta property="og:site_name" content="ToolPick">
+
+<style>
+/* Shared chrome for the PDF tools. Everything is scoped under .tp-tool so the
+   four pages can use one set of controls without leaking into the site. */
+.tp-tool{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover); --tp-soft:var(--surface-2); --tp-radius:var(--r-lg);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+.tp-tool *,.tp-tool *::before,.tp-tool *::after{box-sizing:border-box}
+.tp-tool p{margin:0 0 1rem}
+.tp-tool .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:1.25rem}
+.tp-tool .tp-field{margin-bottom:1.1rem}
+.tp-tool label,.tp-tool .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp-tool input[type=file],.tp-tool input[type=number],.tp-tool select{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px;
+}
+.tp-tool input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp-tool :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-tool .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+.tp-tool .tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-tool .tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-tool .tp-btn--ghost{background:transparent;color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-tool .tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-tool .tp-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-tool .tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.5em}
+.tp-tool .tp-status--error{color:var(--danger,#b3261e)}
+.tp-tool .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-tool .tp-stat b{display:block;font-size:1.2rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-tool .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-tool .tp-progress{height:8px;margin:1rem 0 0;border-radius:999px;background:var(--tp-soft);overflow:hidden}
+.tp-tool .tp-progress__bar{height:100%;width:0;border-radius:999px;background:var(--tp-accent);transition:width .18s ease}
+.tp-tool .tp-filelist{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.5rem}
+.tp-tool .tp-file{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);flex-wrap:wrap}
+.tp-tool .tp-file__num{flex:none;width:1.6rem;height:1.6rem;border-radius:999px;background:var(--surface);border:1px solid var(--tp-line);display:grid;place-items:center;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__name{flex:1 1 12rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:.95rem}
+.tp-tool .tp-file__meta{flex:none;font-size:.82rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__ctrl{flex:none;display:flex;gap:.25rem}
+.tp-tool .tp-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:.95rem;cursor:pointer}
+.tp-tool .tp-icon:hover{background:var(--tp-soft)}
+.tp-tool .tp-icon[disabled]{opacity:.35;cursor:not-allowed}
+.tp-tool .tp-note{margin:1rem 0 0;padding:.75rem .9rem;border:1px solid var(--line);border-left:4px solid var(--tp-accent);border-radius:8px;background:var(--tp-soft);font-size:.9rem}
+.tp-tool .tp-note--warn{border-left-color:#b3261e}
+.tp-tool .tp-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.tp-tool .tp-thumb{border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);padding:.5rem;display:grid;gap:.4rem;justify-items:center}
+.tp-tool .tp-thumb img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.tp-tool .tp-thumb span{font-size:.8rem;color:var(--tp-muted)}
+.tp-tool .tp-thumb a{font-size:.85rem;font-weight:600}
+@media (max-width:520px){
+  .tp-tool .tp-panel{padding:1rem}
+  .tp-tool .tp-btn{width:100%}
+  .tp-tool .tp-actions{gap:.5rem}
+}
+/* Merge PDF page-specific styles. The shared controls live in the common block. */
+#tp-merge-pdf .tp-filelist:empty{display:none}
+</style>
+
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 22 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Merge PDF</span></li>
+      </ol>
+    </nav>
+
+    <h1>Merge PDF</h1>
+    <p class="page-head__lede">Put several PDFs together into one file, in the order you choose. Add the files, move them up or down, merge, download. Everything happens in your browser.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+    <div class="tp-tool" id="tp-merge-pdf">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-mp-file">Your PDF files</label>
+          <input id="tp-mp-file" type="file" accept="application/pdf,.pdf" multiple>
+          <p class="tp-help">Pick two or more PDFs, or add them one at a time. There is no size limit: a file is read only if your browser can hold it in memory, and the work runs in the background so the page stays usable.</p>
+        </div>
+
+        <div class="tp-field">
+          <span class="tp-label" id="tp-mp-list-label">Order</span>
+          <ol class="tp-filelist" id="tp-mp-list" aria-labelledby="tp-mp-list-label"></ol>
+          <p class="tp-help" id="tp-mp-summary">No files yet.</p>
+        </div>
+
+        <div class="tp-actions">
+          <button class="tp-btn" id="tp-mp-go" type="button" disabled>Merge PDF</button>
+          <button class="tp-btn tp-btn--ghost" id="tp-mp-clear" type="button" hidden>Clear all</button>
+        </div>
+
+        <div class="tp-progress" id="tp-mp-progress" hidden><div class="tp-progress__bar" id="tp-mp-bar"></div></div>
+        <p class="tp-status" id="tp-mp-status" role="status" aria-live="polite">Add PDF files to start.</p>
+
+        <div id="tp-mp-result" hidden>
+          <div class="tp-stats">
+            <div class="tp-stat"><b id="tp-mp-out-files">&ndash;</b><span>Files</span></div>
+            <div class="tp-stat"><b id="tp-mp-out-pages">&ndash;</b><span>Pages</span></div>
+            <div class="tp-stat"><b id="tp-mp-out-size">&ndash;</b><span>Size</span></div>
+          </div>
+          <div class="tp-actions">
+            <button class="tp-btn" id="tp-mp-dl" type="button">Download merged PDF</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Choose your PDFs, or drag them onto the file box. Each one is read straight away and its page count appears next to its name.</li>
+        <li>Use the arrows to put the files in the order you want them joined, and the cross to drop one.</li>
+        <li>Press <strong>Merge PDF</strong> and wait for the bar to finish, then press <strong>Download merged PDF</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Job applications, expense claims and visa paperwork usually want one file, not six. This is also the quick way to put a signed page back behind the contract it belongs to, or to join a month of statements into one document before sending it on.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Takes any number of PDFs and joins them in the order shown in the list.</li>
+        <li>Reads each file as you add it, so you can see its page count and spot a wrong file before merging.</li>
+        <li>Copies pages as they are: text stays selectable and images keep their original quality, because nothing is re-rendered or re-compressed.</li>
+        <li>Runs the merge in a background worker, so a big file does not lock up the page, and shows a progress bar while it works.</li>
+        <li>Shows the finished page count and file size before you download, and never uploads anything.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Is there a file size limit?</h3>
+      <p>No limit is set by the tool. The only ceiling is your device: the browser has to hold the files in memory while it works. A few hundred megabytes is fine on a normal computer; a very large set on an old phone may run out of memory, and the tool tells you if that happens rather than failing silently.</p>
+      <h3>Does merging reduce quality?</h3>
+      <p>No. Pages are copied from one document to the other, not redrawn, so text stays sharp and selectable and images keep their original resolution. The merged file is usually close to the total size of the originals.</p>
+      <h3>What happens to bookmarks and form fields?</h3>
+      <p>Page content comes across in full. Document-level extras such as bookmarks, links between pages and fillable form fields are not carried over, because each source file keeps its own copy of them.</p>
+      <h3>A file says it is password-protected. Why?</h3>
+      <p>An encrypted PDF cannot be read without its password, and the tool will not guess one. Open it in a PDF reader, save an unprotected copy, and add that copy instead.</p>
+      <h3>Can I take only some pages from a file?</h3>
+      <p>Not yet. This tool joins whole documents. If you need a page range, split the file first and add the part you want.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Your files are opened and joined on your own device. Nothing is uploaded, nothing is stored, and the merged file exists only in this tab until you download it.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, a local PDF library and a local worker file, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="compress-pdf.html">Compress PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="pdf-to-jpg.html">PDF to JPG
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-to-pdf.html">Word to PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-compressor.html">Image Compressor
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var root = document.getElementById('tp-merge-pdf');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var fileEl = root.querySelector('#tp-mp-file'),
+      listEl = root.querySelector('#tp-mp-list'),
+      summaryEl = root.querySelector('#tp-mp-summary'),
+      goBtn = root.querySelector('#tp-mp-go'),
+      clearBtn = root.querySelector('#tp-mp-clear'),
+      statusEl = root.querySelector('#tp-mp-status'),
+      progressEl = root.querySelector('#tp-mp-progress'),
+      barEl = root.querySelector('#tp-mp-bar'),
+      resultEl = root.querySelector('#tp-mp-result'),
+      dlBtn = root.querySelector('#tp-mp-dl'),
+      outFiles = root.querySelector('#tp-mp-out-files'),
+      outPages = root.querySelector('#tp-mp-out-pages'),
+      outSize = root.querySelector('#tp-mp-out-size');
+
+  var items = [];
+  var nextId = 1;
+  var merged = null;
+  var busy = false;
+
+  var worker = new Worker('merge-pdf.worker.js');
+
+  function formatBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  function baseName(name) {
+    var i = name.lastIndexOf('.');
+    return i > 0 ? name.slice(0, i) : name;
+  }
+  function find(id) {
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+    return null;
+  }
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    if (isError) statusEl.classList.add('tp-status--error');
+    else statusEl.classList.remove('tp-status--error');
+  }
+  function setBar(done, total) {
+    progressEl.hidden = false;
+    barEl.style.width = total ? Math.round(done / total * 100) + '%' : '0%';
+  }
+  function resetOutput() {
+    merged = null;
+    resultEl.hidden = true;
+    progressEl.hidden = true;
+    barEl.style.width = '0%';
+  }
+
+  function render() {
+    listEl.innerHTML = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var li = document.createElement('li');
+      li.className = 'tp-file';
+
+      var num = document.createElement('span');
+      num.className = 'tp-file__num';
+      num.textContent = String(i + 1);
+      li.appendChild(num);
+
+      var name = document.createElement('span');
+      name.className = 'tp-file__name';
+      name.textContent = it.name;
+      name.title = it.name;
+      li.appendChild(name);
+
+      var meta = document.createElement('span');
+      meta.className = 'tp-file__meta';
+      meta.textContent = formatBytes(it.size) + ' \u00b7 ' +
+        (it.error ? 'unreadable' : (it.pages === null ? 'reading\u2026' : it.pages + (it.pages === 1 ? ' page' : ' pages')));
+      li.appendChild(meta);
+
+      var ctrl = document.createElement('span');
+      ctrl.className = 'tp-file__ctrl';
+      ctrl.appendChild(iconBtn('\u2191', 'Move ' + it.name + ' up', 'up', i === 0 || busy));
+      ctrl.appendChild(iconBtn('\u2193', 'Move ' + it.name + ' down', 'down', i === items.length - 1 || busy));
+      ctrl.appendChild(iconBtn('\u2715', 'Remove ' + it.name, 'remove', busy));
+      li.appendChild(ctrl);
+
+      li.setAttribute('data-id', String(it.id));
+      listEl.appendChild(li);
+    }
+  }
+
+  function iconBtn(glyph, label, act, disabled) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tp-icon';
+    b.textContent = glyph;
+    b.setAttribute('aria-label', label);
+    b.setAttribute('data-act', act);
+    if (disabled) b.disabled = true;
+    return b;
+  }
+
+  function updateSummary() {
+    var pages = 0, bytes = 0, ready = 0, bad = 0;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      bytes += it.size;
+      if (it.pages) { pages += it.pages; ready++; }
+      if (it.error) bad++;
+    }
+    if (!items.length) {
+      summaryEl.textContent = 'No files yet.';
+    } else {
+      summaryEl.textContent = items.length + (items.length === 1 ? ' file' : ' files') +
+        ' \u00b7 ' + formatBytes(bytes) + ' \u00b7 ' +
+        (ready ? pages + (pages === 1 ? ' page' : ' pages') + ' to merge' : 'reading\u2026') +
+        (bad ? ' \u00b7 ' + bad + ' unreadable' : '');
+    }
+    clearBtn.hidden = !items.length;
+    goBtn.disabled = busy || ready < 2 || bad > 0;
+  }
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn || btn.disabled) return;
+    var li = btn.closest('li');
+    var id = Number(li.getAttribute('data-id'));
+    var i = -1;
+    for (var k = 0; k < items.length; k++) if (items[k].id === id) { i = k; break; }
+    if (i < 0) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'remove') {
+      items.splice(i, 1);
+      worker.postMessage({ type: 'drop', id: id });
+    } else if (act === 'up' && i > 0) {
+      var t = items[i - 1]; items[i - 1] = items[i]; items[i] = t;
+    } else if (act === 'down' && i < items.length - 1) {
+      var t2 = items[i + 1]; items[i + 1] = items[i]; items[i] = t2;
+    }
+    resetOutput();
+    render();
+    updateSummary();
+    if (!items.length) setStatus('Add PDF files to start.');
+  });
+
+  fileEl.addEventListener('change', function () {
+    var files = fileEl.files;
+    if (!files || !files.length) return;
+    var added = 0, skipped = 0;
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { skipped++; continue; }
+      var item = { id: nextId++, name: f.name, size: f.size, pages: null, error: null };
+      items.push(item);
+      worker.postMessage({ type: 'add', id: item.id, file: f });
+      added++;
+    }
+    fileEl.value = '';
+    resetOutput();
+    render();
+    updateSummary();
+    if (skipped) setStatus('Skipped ' + skipped + (skipped === 1 ? ' file that is not a PDF.' : ' files that are not PDFs.'), true);
+    else if (added) setStatus('Reading ' + added + (added === 1 ? ' file\u2026' : ' files\u2026'));
+  });
+
+  clearBtn.addEventListener('click', function () {
+    items = [];
+    worker.postMessage({ type: 'reset' });
+    resetOutput();
+    render();
+    updateSummary();
+    setStatus('Add PDF files to start.');
+  });
+
+  goBtn.addEventListener('click', function () {
+    if (busy || items.length < 2) return;
+    busy = true;
+    goBtn.disabled = true;
+    clearBtn.disabled = true;
+    fileEl.disabled = true;
+    resultEl.hidden = true;
+    setBar(0, items.length);
+    setStatus('Merging in your browser\u2026');
+    render();
+    var ids = items.map(function (it) { return it.id; });
+    worker.postMessage({ type: 'merge', ids: ids });
+  });
+
+  function finish(m) {
+    busy = false;
+    clearBtn.disabled = false;
+    fileEl.disabled = false;
+    var blob = new Blob([m.buffer], { type: 'application/pdf' });
+    merged = {
+      blob: blob,
+      name: baseName(items.length ? items[0].name : 'merged') + '-merged.pdf',
+      pages: m.pages,
+      size: blob.size
+    };
+    outFiles.textContent = String(items.length);
+    outPages.textContent = String(m.pages);
+    outSize.textContent = formatBytes(blob.size);
+    resultEl.hidden = false;
+    setBar(items.length, items.length);
+    setStatus('Done. ' + items.length + ' files joined into ' + m.pages + (m.pages === 1 ? ' page' : ' pages') + ', ' + formatBytes(blob.size) + '.');
+    render();
+    updateSummary();
+  }
+
+  function fail(message) {
+    busy = false;
+    clearBtn.disabled = false;
+    fileEl.disabled = false;
+    progressEl.hidden = true;
+    setStatus(message || 'The merge did not finish. Please try again.', true);
+    render();
+    updateSummary();
+  }
+
+  worker.onmessage = function (e) {
+    var m = e.data || {};
+    if (m.type === 'added') {
+      var it = find(m.id);
+      if (!it) return;
+      it.pages = m.pages;
+      render();
+      updateSummary();
+      if (!busy && items.every(function (x) { return x.pages !== null || x.error; })) {
+        setStatus('Ready to merge ' + items.length + ' files.');
+      }
+    } else if (m.type === 'failed') {
+      var bad = find(m.id);
+      if (!bad) return;
+      bad.error = m.message;
+      render();
+      updateSummary();
+      setStatus(m.message, true);
+    } else if (m.type === 'progress') {
+      setBar(m.done, m.total);
+      if (m.label) setStatus(m.label);
+    } else if (m.type === 'done') {
+      finish(m);
+    } else if (m.type === 'error') {
+      fail(m.message);
+    }
+  };
+
+  worker.onerror = function () {
+    fail('The background worker could not start, so the merge cannot run in this browser.');
+  };
+
+  dlBtn.addEventListener('click', function () {
+    if (!merged) return;
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(merged.blob);
+    link.download = merged.name;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 30000);
+    setStatus('Download started: ' + merged.name + ' (' + formatBytes(merged.size) + ').');
+  });
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a file size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No limit is set by the tool. The only ceiling is your device: the browser has to hold the files in memory while it works. A few hundred megabytes is fine on a normal computer; a very large set on an old phone may run out of memory, and the tool tells you if that happens rather than failing silently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does merging reduce quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Pages are copied from one document to the other, not redrawn, so text stays sharp and selectable and images keep their original resolution. The merged file is usually close to the total size of the originals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to bookmarks and form fields?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Page content comes across in full. Document-level extras such as bookmarks, links between pages and fillable form fields are not carried over, because each source file keeps its own copy of them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A file says it is password-protected. Why?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An encrypted PDF cannot be read without its password, and the tool will not guess one. Open it in a PDF reader, save an unprotected copy, and add that copy instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I take only some pages from a file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. This tool joins whole documents. If you need a page range, split the file first and add the part you want."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Merge PDF",
+  "url": "https://toolpickhq.github.io/merge-pdf.html",
+  "description": "Combine several PDFs into one file in the order you choose, right in your browser. Nothing is uploaded, no sign-up, no size limit.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>
