@@ -55,6 +55,10 @@
 #tp-invoice .tp-item__del:hover{color:var(--bad);border-color:var(--bad)}
 #tp-invoice .tp-hint{font-size:.8rem;color:var(--tp-muted);margin:.4rem 0 0}
 #tp-invoice .tp-status{font-size:.88rem;margin:.9rem 0 0;color:var(--tp-muted);min-height:1.3em}
+#tp-invoice .tp-status--bad{color:var(--bad);font-weight:600}
+#tp-invoice .tp-invalid{border-color:var(--bad) !important;box-shadow:0 0 0 1px var(--bad) inset}
+#tp-invoice .tp-btn[disabled]{opacity:.55;cursor:not-allowed}
+#tp-invoice .inv-error{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:.6rem .7rem;font-size:.82rem;margin-top:.6rem}
 
 #tp-invoice .tp-invoice{
   background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:12px;padding:1.3rem;
@@ -322,7 +326,7 @@
 
   var $ = function (id) { return root.querySelector('#' + id); };
   var itemsEl = $('tp-inv-items'), previewEl = $('tp-inv-preview'), statusEl = $('tp-inv-status');
-  var formEl = $('tp-inv-form');
+  var formEl = $('tp-inv-form'), printBtn = $('tp-inv-print'), copyBtn = $('tp-inv-copy');
 
   var fields = {
     biz: $('tp-inv-biz'), bizEmail: $('tp-inv-biz-email'), bizAddr: $('tp-inv-biz-addr'),
@@ -343,28 +347,34 @@
     ]
   };
 
+  var NUM_ERROR = 'use digits only, like 1234.50 or 1,234.50';
+
   function isoDate(d) {
     var m = String(d.getMonth() + 1), day = String(d.getDate());
     return d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (day.length < 2 ? '0' + day : day);
   }
-
   function today() { return new Date(); }
+  function plusDays(n) { var d = today(); d.setDate(d.getDate() + n); return d; }
 
-  function plusDays(n) {
-    var d = today();
-    d.setDate(d.getDate() + n);
-    return d;
+  // Arabic-Indic digits and the Arabic separators are the same numbers.
+  function normalizeDigits(s) {
+    return s.replace(/[٠-٩]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x0660 + 48); })
+            .replace(/[۰-۹]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x06F0 + 48); })
+            .replace(/٫/g, '.').replace(/٬/g, ',');
   }
 
-  // Digits typed on an Arabic keyboard are still digits, and a comma is a thousands mark.
-  function num(value) {
-    var s = String(value == null ? '' : value).trim();
-    s = s.replace(/[٠-٩]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x0660 + 48); });
-    s = s.replace(/[۰-۹]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x06F0 + 48); });
-    s = s.replace(/\u066B/g, '.').replace(/[\s,]/g, '');
-    var n = parseFloat(s);
-    if (!isFinite(n) || n < 0) return 0;
-    return n;
+  // The whole field has to be a number we can read without guessing. No silent
+  // fixing: 12,50 is ambiguous, so it is an error rather than 1250.
+  function parseAmount(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (s === '') return { ok: true, value: 0, empty: true };
+    s = normalizeDigits(s);
+    if (s.charAt(0) === '-') return { ok: false, error: 'amounts cannot be negative' };
+    if (/^\d+(\.\d+)?$/.test(s)) return { ok: true, value: parseFloat(s) };
+    if (/^\.\d+$/.test(s)) return { ok: true, value: parseFloat('0' + s) };
+    if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) return { ok: true, value: parseFloat(s.replace(/,/g, '')) };
+    if (/^\d+,\d{1,2}$/.test(s)) return { ok: false, error: 'a comma here is ambiguous, write 12.50 or 1,234.50' };
+    return { ok: false, error: NUM_ERROR };
   }
 
   function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
@@ -385,40 +395,43 @@
     return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   }
 
+  function mark(el, ok, message) {
+    if (ok) {
+      el.classList.remove('tp-invalid');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('title');
+    } else {
+      el.classList.add('tp-invalid');
+      el.setAttribute('aria-invalid', 'true');
+      el.title = message || '';
+    }
+  }
+
   function addRow(item) {
     var row = document.createElement('div');
     row.className = 'tp-item';
     var n = itemsEl.children.length + 1;
 
     var desc = document.createElement('input');
-    desc.type = 'text';
-    desc.className = 'tp-item__desc';
+    desc.type = 'text'; desc.className = 'tp-item__desc';
     desc.placeholder = 'Description';
     desc.setAttribute('aria-label', 'Item ' + n + ' description');
 
     var qty = document.createElement('input');
-    qty.type = 'text';
-    qty.inputMode = 'decimal';
-    qty.className = 'tp-item__qty';
-    qty.placeholder = 'Qty';
-    qty.value = '1';
+    qty.type = 'text'; qty.inputMode = 'decimal'; qty.className = 'tp-item__qty';
+    qty.placeholder = 'Qty'; qty.value = '1';
     qty.setAttribute('aria-label', 'Item ' + n + ' quantity');
 
     var rate = document.createElement('input');
-    rate.type = 'text';
-    rate.inputMode = 'decimal';
-    rate.className = 'tp-item__rate';
+    rate.type = 'text'; rate.inputMode = 'decimal'; rate.className = 'tp-item__rate';
     rate.placeholder = 'Rate';
     rate.setAttribute('aria-label', 'Item ' + n + ' rate');
 
     var amount = document.createElement('span');
     amount.className = 'tp-item__amt';
-    amount.textContent = '';
 
     var del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'tp-item__del';
-    del.textContent = '\u00d7';
+    del.type = 'button'; del.className = 'tp-item__del'; del.textContent = '\u00d7';
     del.setAttribute('aria-label', 'Remove item ' + n);
 
     if (item) {
@@ -443,23 +456,26 @@
   }
 
   function readItems() {
-    var out = [];
-    [].forEach.call(itemsEl.children, function (row) {
-      var desc = row.querySelector('.tp-item__desc').value.trim();
-      var qty = num(row.querySelector('.tp-item__qty').value);
-      var rate = num(row.querySelector('.tp-item__rate').value);
+    var items = [], errors = [];
+    [].forEach.call(itemsEl.children, function (row, i) {
+      var descEl = row.querySelector('.tp-item__desc');
+      var qtyEl = row.querySelector('.tp-item__qty');
+      var rateEl = row.querySelector('.tp-item__rate');
+      var desc = descEl.value.trim();
+      var q = parseAmount(qtyEl.value);
+      var r = parseAmount(rateEl.value);
+
+      mark(qtyEl, q.ok, 'Item ' + (i + 1) + ' quantity: ' + (q.error || ''));
+      mark(rateEl, r.ok, 'Item ' + (i + 1) + ' rate: ' + (r.error || ''));
+      if (!q.ok) errors.push('Item ' + (i + 1) + ' quantity: ' + q.error + '.');
+      if (!r.ok) errors.push('Item ' + (i + 1) + ' rate: ' + r.error + '.');
+
+      var qty = q.ok ? q.value : 0, rate = r.ok ? r.value : 0;
       var amount = round2(qty * rate);
       row.querySelector('.tp-item__amt').textContent = (desc || qty || rate) ? money(amount) : '';
-      if (desc || amount > 0) out.push({ desc: desc, qty: qty, rate: rate, amount: amount });
+      if (desc || qty || rate) items.push({ desc: desc, qty: qty, rate: rate, amount: amount });
     });
-    return out;
-  }
-
-  function totals(items) {
-    var subtotal = round2(items.reduce(function (a, it) { return a + it.amount; }, 0));
-    var rate = Math.min(100, num(fields.tax.value));
-    var tax = round2(subtotal * rate / 100);
-    return { subtotal: subtotal, rate: rate, tax: tax, total: round2(subtotal + tax) };
+    return { items: items, errors: errors };
   }
 
   function esc(s) {
@@ -468,9 +484,7 @@
     });
   }
 
-  function update() {
-    var items = readItems();
-    var t = totals(items);
+  function render(items, t, errors) {
     var biz = fields.biz.value.trim();
     var client = fields.client.value.trim();
 
@@ -499,25 +513,73 @@
       ? '<table><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>' + rows + '</tbody></table>'
       : '<p class="inv-empty">No items yet. Fill a row on the left and it appears here.</p>';
 
-    var totalsHtml =
-      '<div class="inv-totals">' +
-        '<div><span>Subtotal</span><span>' + money(t.subtotal) + '</span></div>' +
-        (t.rate > 0 ? '<div><span>Tax (' + t.rate + '%)</span><span>' + money(t.tax) + '</span></div>' : '') +
-        '<div class="inv-total"><span>Total</span><span>' + money(t.total) + '</span></div>' +
-      '</div>';
+    var totalsHtml;
+    if (errors.length) {
+      totalsHtml = '<div class="inv-error"><strong>Total not calculated.</strong> ' + esc(errors[0]) +
+        (errors.length > 1 ? ' (' + errors.length + ' fields to fix)' : '') + '</div>';
+    } else {
+      totalsHtml =
+        '<div class="inv-totals">' +
+          '<div><span>Subtotal</span><span>' + money(t.subtotal) + '</span></div>' +
+          (t.rate > 0 ? '<div><span>Tax (' + t.rate + '%)</span><span>' + money(t.tax) + '</span></div>' : '') +
+          '<div class="inv-total"><span>Total</span><span>' + money(t.total) + '</span></div>' +
+        '</div>';
+    }
 
     var notes = fields.notes.value.trim() ? '<div class="inv-notes">' + esc(fields.notes.value.trim()) + '</div>' : '';
-
     previewEl.innerHTML = head + bill + table + totalsHtml + notes;
+  }
 
-    statusEl.textContent = items.length
-      ? items.length + (items.length === 1 ? ' item' : ' items') + ', total ' + money(t.total)
-      : 'Fill in the form to build the invoice.';
+  function setBlocked(blocked) {
+    printBtn.disabled = blocked;
+    copyBtn.disabled = blocked;
+  }
+
+  function compute() {
+    var res = readItems();
+    var errors = res.errors.slice();
+
+    var tax = parseAmount(fields.tax.value);
+    var taxMsg = '';
+    if (!tax.ok) taxMsg = 'Tax rate: ' + tax.error + '.';
+    else if (tax.value > 100) taxMsg = 'Tax rate: must be 100 or less.';
+    mark(fields.tax, taxMsg === '', taxMsg);
+    if (taxMsg) errors.push(taxMsg);
+
+    var t = null;
+    if (!errors.length) {
+      var subtotal = round2(res.items.reduce(function (a, it) { return a + it.amount; }, 0));
+      var taxAmount = round2(subtotal * tax.value / 100);
+      t = { subtotal: subtotal, rate: tax.value, tax: taxAmount, total: round2(subtotal + taxAmount) };
+    }
+    return { items: res.items, errors: errors, totals: t };
+  }
+
+  function update() {
+    var state = compute();
+    render(state.items, state.totals, state.errors);
+    setBlocked(state.errors.length > 0);
+
+    if (state.errors.length) {
+      statusEl.className = 'tp-status tp-status--bad';
+      statusEl.textContent = state.errors[0] + (state.errors.length > 1 ? ' (' + state.errors.length + ' fields to fix)' : '');
+    } else {
+      statusEl.className = 'tp-status';
+      statusEl.textContent = state.items.length
+        ? state.items.length + (state.items.length === 1 ? ' item' : ' items') + ', total ' + money(state.totals.total)
+        : 'Fill in the form to build the invoice.';
+    }
   }
 
   function copyText() {
-    var items = readItems();
-    var t = totals(items);
+    var state = compute();
+    if (state.errors.length) {
+      update();
+      statusEl.className = 'tp-status tp-status--bad';
+      statusEl.textContent = 'Nothing copied. ' + state.errors[0];
+      return;
+    }
+    var items = state.items, t = state.totals;
     var lines = [];
     lines.push('INVOICE ' + (fields.number.value.trim() || 'INV-0001'));
     if (fields.date.value) lines.push('Issued: ' + prettyDate(fields.date.value));
@@ -541,8 +603,8 @@
     if (fields.notes.value.trim()) { lines.push(''); lines.push(fields.notes.value.trim()); }
 
     var text = lines.join('\n');
-    function ok() { statusEl.textContent = 'Invoice copied to your clipboard.'; }
-    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the preview and copy it by hand.'; }
+    function ok() { statusEl.className = 'tp-status'; statusEl.textContent = 'Invoice copied to your clipboard.'; }
+    function fail() { statusEl.className = 'tp-status tp-status--bad'; statusEl.textContent = 'Copying is blocked in this browser. Select the preview and copy it by hand.'; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(ok, fail);
     } else {
@@ -566,6 +628,7 @@
     itemsEl.innerHTML = '';
     SAMPLE.items.forEach(function (it) { addRow(it); });
     update();
+    statusEl.className = 'tp-status';
     statusEl.textContent = 'Sample invoice loaded. Change anything you like.';
   }
 
@@ -579,15 +642,24 @@
     itemsEl.innerHTML = '';
     addRow(); addRow();
     update();
+    statusEl.className = 'tp-status';
     statusEl.textContent = 'Cleared. Ready for a new invoice.';
   }
 
   $('tp-inv-add').addEventListener('click', function () { addRow(); update(); });
-  $('tp-inv-print').addEventListener('click', function () {
+  printBtn.addEventListener('click', function () {
+    var state = compute();
+    if (state.errors.length) {
+      update();
+      statusEl.className = 'tp-status tp-status--bad';
+      statusEl.textContent = 'Cannot print yet. ' + state.errors[0];
+      return;
+    }
+    statusEl.className = 'tp-status';
     statusEl.textContent = 'Opening the print dialog. Choose Save as PDF to keep a copy.';
     window.print();
   });
-  $('tp-inv-copy').addEventListener('click', copyText);
+  copyBtn.addEventListener('click', copyText);
   $('tp-inv-sample').addEventListener('click', loadSample);
   $('tp-inv-reset').addEventListener('click', reset);
 
