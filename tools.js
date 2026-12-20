@@ -181,6 +181,14 @@
     "d": "Turn a .docx into a PDF, keeping headings, lists, tables, pictures and Arabic text.",
     "k": "word docx doc pdf convert document cv resume report office",
     "s": "word-to-pdf"
+  },
+  {
+    "n": "Professional CV Builder",
+    "u": "cv-builder.html",
+    "c": "documents",
+    "d": "Fill in your details, pick a layout, and download a professional CV as a PDF.",
+    "k": "cv resume curriculum vitae job application apply employer hiring career pdf builder template arabic",
+    "s": "cv-builder"
   }
 ];
   var CATS = [

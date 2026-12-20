@@ -144,4 +144,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://toolpickhq.github.io/cv-builder.html</loc>
+    <lastmod>2026-12-21T01:25:00+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

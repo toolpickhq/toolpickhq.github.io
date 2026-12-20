@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free CV Builder Online: Professional CV to PDF, No Sign-Up | ToolPick</title>
+<meta name="description" content="Build a professional CV in your browser. Fill in your details, pick one of four templates, and download a PDF with selectable, searchable text. Arabic and English. Nothing is uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/cv-builder.html">
+<meta property="og:title" content="Free CV Builder Online: Professional CV to PDF, No Sign-Up | ToolPick">
+<meta property="og:description" content="Fill in your details and a finished CV appears as you type. Four templates, PDF with selectable text, Arabic and English, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/cv-builder.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+#tpcv{
+  --cv-ink:var(--ink); --cv-muted:var(--ink-2); --cv-line:var(--line);
+  --cv-accent:var(--accent); --cv-soft:var(--surface-2);
+  color:var(--cv-ink); max-width:none; margin:0; padding:0;
+}
+#tpcv *,#tpcv *::before,#tpcv *::after{box-sizing:border-box}
+
+/* template picker */
+#tpcv .cv-tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:0 0 1.1rem}
+@media (max-width:640px){#tpcv .cv-tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tpcv .cv-tpl{position:relative;display:block;cursor:pointer}
+#tpcv .cv-tpl input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#tpcv .cv-tpl__box{display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:.6rem .4rem .5rem;
+  border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);transition:border-color .12s,box-shadow .12s}
+#tpcv .cv-tpl:hover .cv-tpl__box{border-color:var(--ink-3)}
+#tpcv .cv-tpl input:checked + .cv-tpl__box{border-color:var(--cv-accent);box-shadow:0 0 0 1px var(--cv-accent) inset;background:var(--accent-soft)}
+#tpcv .cv-tpl input:focus-visible + .cv-tpl__box{outline:2px solid var(--focus);outline-offset:2px}
+#tpcv .cv-tpl__art{display:block;width:100%;max-width:74px;height:auto;border-radius:3px;background:#fff;border:1px solid var(--line)}
+#tpcv .cv-tpl__name{font-size:.78rem;font-weight:700;color:var(--ink)}
+#tpcv .cv-tpl__note{font-size:.68rem;color:var(--ink-3);text-align:center;line-height:1.25}
+
+/* toolbar */
+#tpcv .cv-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;justify-content:space-between;margin:0 0 1rem}
+#tpcv .cv-bar__lang{display:flex;flex-direction:column;gap:.25rem;min-width:9.5rem}
+#tpcv .cv-bar__lang label{font-size:.75rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+#tpcv select{font:inherit;min-height:44px;padding:.45rem .6rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:inherit}
+
+/* layout */
+#tpcv .cv-layout{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:1.6rem;align-items:start}
+@media (max-width:980px){#tpcv .cv-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* form */
+#tpcv fieldset{border:1px solid var(--cv-line);border-radius:12px;padding:.85rem;margin:0 0 .9rem;min-width:0}
+#tpcv legend{font-weight:600;font-size:.82rem;padding:0 .35rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+#tpcv label{display:block;font-size:.76rem;font-weight:600;color:var(--ink-2);margin:.55rem 0 .22rem}
+#tpcv input[type=text],#tpcv textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.5rem .6rem;min-height:44px;
+}
+#tpcv textarea{resize:vertical;min-height:56px;line-height:1.45}
+#tpcv input[type=text]:focus-visible,#tpcv textarea:focus-visible,#tpcv select:focus-visible,#tpcv button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tpcv .cv-row2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#tpcv .cv-entry{border:1px solid var(--cv-line);border-radius:10px;padding:.6rem .65rem .7rem;margin:0 0 .7rem;background:var(--surface-2)}
+#tpcv .cv-entry__head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#tpcv .cv-entry__name{font-size:.74rem;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em}
+#tpcv .cv-entry__tools{display:flex;gap:.25rem}
+#tpcv .cv-entry__tools button{
+  width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink-2);
+  font-size:.85rem;line-height:1;cursor:pointer;
+}
+#tpcv .cv-entry__tools button:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--ink)}
+#tpcv .cv-entry__tools button[data-act=del]:hover{color:var(--bad);border-color:var(--bad);background:#fef2f2}
+
+/* photo */
+#tpcv .cv-photo{display:flex;gap:.75rem;align-items:center;margin-top:.6rem}
+#tpcv .cv-photo__preview{width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line-strong);background:var(--surface-2);flex:none}
+#tpcv .cv-photo__preview img{width:100%;height:100%;object-fit:cover;display:block}
+#tpcv .cv-photo__hint{font-size:.74rem;color:var(--ink-3);margin:.25rem 0 0}
+#tpcv .cv-file{position:relative;display:inline-flex}
+#tpcv .cv-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+/* buttons */
+#tpcv .cv-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);
+  font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;gap:.4rem;
+}
+#tpcv .cv-btn:hover{background:var(--surface-2)}
+#tpcv .cv-btn--primary{background:var(--cv-accent);border-color:var(--cv-accent);color:#fff}
+#tpcv .cv-btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+#tpcv .cv-btn--small{min-height:36px;padding:.35rem .7rem;font-size:.82rem}
+#tpcv .cv-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.2rem}
+#tpcv .cv-status{font-size:.85rem;color:var(--ink-2);margin:.7rem 0 0;min-height:1.3em;line-height:1.45}
+#tpcv .cv-status--bad{color:var(--bad);font-weight:600}
+
+/* preview */
+#tpcv .cv-stage{position:sticky;top:calc(var(--header-h) + 12px)}
+@media (max-width:980px){#tpcv .cv-stage{position:static}}
+#tpcv .cv-stage__head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0 0 .5rem}
+#tpcv .cv-stage__title{font-size:.78rem;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;margin:0}
+#tpcv .cv-pill{font-size:.74rem;font-weight:700;color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:.15rem .55rem}
+#tpcv .cv-pill--warn{color:var(--warn);background:#fffbeb;border-color:#fde68a}
+#tpcv .cv-paper{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:.8rem}
+@media (max-width:600px){#tpcv .cv-paper{padding:.45rem;border-radius:12px}}
+#tpcv .cv-sheet{display:block;width:100%;height:auto;background:#fff;border-radius:2px;
+  box-shadow:0 1px 3px rgba(16,24,40,.12),0 10px 24px -18px rgba(16,24,40,.45);margin:0 0 .8rem}
+#tpcv .cv-sheet:last-child{margin-bottom:0}
+#tpcv .cv-note{font-size:.74rem;color:var(--ink-3);margin:.6rem 0 0}
+
+@media print{
+  body *{visibility:hidden !important}
+  #tpcv,#tpcv .cv-stage,#tpcv .cv-paper,#tpcv .cv-paper *{visibility:visible !important}
+  #tpcv .cv-stage{position:static !important}
+  #tpcv .cv-paper{position:absolute;left:0;top:0;width:210mm;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  #tpcv .cv-sheet{width:210mm;height:297mm;margin:0;border-radius:0;box-shadow:none;page-break-after:always}
+  @page{size:A4;margin:0}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 23 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">CV Builder</span></li>
+      </ol>
+    </nav>
+
+    <h1>Professional CV Builder</h1>
+    <p class="page-head__lede">Fill in your details and a finished CV appears as you type. Pick one of four layouts, then download a PDF with real text in it, not a picture of the page. Everything stays in this tab.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your details never leave your browser.
+    </p>
+
+    <div id="tpcv">
+
+      <div class="cv-bar">
+        <div class="cv-bar__lang">
+          <label for="tpcv-lang">CV language</label>
+          <select id="tpcv-lang">
+            <option value="en">English</option>
+            <option value="ar">العربية (Arabic)</option>
+          </select>
+        </div>
+        <p class="cv-note" style="margin:0;max-width:34rem">Four layouts. Switching a layout keeps every field you have typed. Section headings follow the language you pick here.</p>
+      </div>
+
+      <div class="cv-tpls" role="radiogroup" aria-label="CV layout">
+        <label class="cv-tpl">
+          <input type="radio" name="tpcv-template" value="classic" checked>
+          <span class="cv-tpl__box">
+            <svg class="cv-tpl__art" viewBox="0 0 60 78" aria-hidden="true" focusable="false">
+              <rect width="60" height="78" fill="#fff"/>
+              <rect x="17" y="7" width="26" height="4" rx="1" fill="#334155"/>
+              <rect x="21" y="13" width="18" height="1.6" rx=".8" fill="#cbd5e1"/>
+              <rect x="6" y="19" width="48" height=".9" fill="#334155"/>
+              <rect x="6" y="24" width="11" height="1.8" fill="#64748b"/>
+              <rect x="6" y="28" width="48" height="1.6" fill="#e2e8f0"/>
+              <rect x="6" y="32" width="43" height="1.6" fill="#e2e8f0"/>
+              <rect x="6" y="39" width="11" height="1.8" fill="#64748b"/>
+              <rect x="6" y="43" width="48" height="1.6" fill="#e2e8f0"/>
+              <rect x="6" y="47" width="40" height="1.6" fill="#e2e8f0"/>
+              <rect x="6" y="51" width="46" height="1.6" fill="#e2e8f0"/>
+              <rect x="6" y="58" width="11" height="1.8" fill="#64748b"/>
+              <rect x="6" y="62" width="48" height="1.6" fill="#e2e8f0"/>
+            </svg>
+            <span class="cv-tpl__name">Classic</span>
+            <span class="cv-tpl__note">One column, centred heading</span>
+          </span>
+        </label>
+
+        <label class="cv-tpl">
+          <input type="radio" name="tpcv-template" value="modern">
+          <span class="cv-tpl__box">
+            <svg class="cv-tpl__art" viewBox="0 0 60 78" aria-hidden="true" focusable="false">
+              <rect width="60" height="78" fill="#fff"/>
+              <rect width="19" height="78" fill="#e6eaf2"/>
+              <circle cx="9.5" cy="11" r="5" fill="#b9c3d4"/>
+              <rect x="3" y="20" width="13" height="1.4" fill="#9aa6bb"/>
+              <rect x="3" y="23.4" width="11" height="1.4" fill="#9aa6bb"/>
+              <rect x="3" y="26.8" width="12" height="1.4" fill="#9aa6bb"/>
+              <rect x="3" y="33" width="13" height="1.4" fill="#9aa6bb"/>
+              <rect x="3" y="36.4" width="10" height="1.4" fill="#9aa6bb"/>
+              <rect x="3" y="39.8" width="12" height="1.4" fill="#9aa6bb"/>
+              <rect x="24" y="8" width="27" height="4" fill="#1e293b"/>
+              <rect x="24" y="15" width="17" height="2" fill="#2563eb"/>
+              <rect x="24" y="19.5" width="6" height="1.2" fill="#2563eb"/>
+              <rect x="24" y="25" width="30" height="1.4" fill="#1e293b"/>
+              <rect x="24" y="28.4" width="30" height="1.4" fill="#e2e8f0"/>
+              <rect x="24" y="31.8" width="24" height="1.4" fill="#e2e8f0"/>
+              <rect x="24" y="38" width="30" height="1.4" fill="#1e293b"/>
+              <rect x="24" y="41.4" width="30" height="1.4" fill="#e2e8f0"/>
+              <rect x="24" y="44.8" width="27" height="1.4" fill="#e2e8f0"/>
+              <rect x="24" y="48.2" width="30" height="1.4" fill="#e2e8f0"/>
+            </svg>
+            <span class="cv-tpl__name">Modern</span>
+            <span class="cv-tpl__note">Two columns, sidebar</span>
+          </span>
+        </label>
+
+        <label class="cv-tpl">
+          <input type="radio" name="tpcv-template" value="compact">
+          <span class="cv-tpl__box">
+            <svg class="cv-tpl__art" viewBox="0 0 60 78" aria-hidden="true" focusable="false">
+              <rect width="60" height="78" fill="#fff"/>
+              <rect width="60" height="2.6" fill="#0f766e"/>
+              <rect x="4" y="7" width="26" height="3.6" fill="#111827"/>
+              <rect x="4" y="12.4" width="16" height="1.6" fill="#0f766e"/>
+              <rect x="4" y="16" width="44" height="1.4" fill="#cbd5e1"/>
+              <rect x="4" y="21" width="52" height=".9" fill="#111827"/>
+              <rect x="4" y="26" width="12" height="1.4" fill="#94a3b8"/>
+              <rect x="4" y="29" width="12" height="1.4" fill="#94a3b8"/>
+              <rect x="20" y="26" width="36" height="1.6" fill="#1e293b"/>
+              <rect x="20" y="29.6" width="30" height="1.4" fill="#0f766e"/>
+              <rect x="20" y="33.2" width="36" height="1.3" fill="#e2e8f0"/>
+              <rect x="20" y="36.6" width="32" height="1.3" fill="#e2e8f0"/>
+              <rect x="4" y="43" width="12" height="1.4" fill="#94a3b8"/>
+              <rect x="20" y="43" width="36" height="1.6" fill="#1e293b"/>
+              <rect x="20" y="46.6" width="26" height="1.4" fill="#0f766e"/>
+              <rect x="20" y="50.2" width="36" height="1.3" fill="#e2e8f0"/>
+              <rect x="20" y="53.6" width="30" height="1.3" fill="#e2e8f0"/>
+            </svg>
+            <span class="cv-tpl__name">Compact</span>
+            <span class="cv-tpl__note">Dense, dates in a gutter</span>
+          </span>
+        </label>
+
+        <label class="cv-tpl">
+          <input type="radio" name="tpcv-template" value="academic">
+          <span class="cv-tpl__box">
+            <svg class="cv-tpl__art" viewBox="0 0 60 78" aria-hidden="true" focusable="false">
+              <rect width="60" height="78" fill="#fff"/>
+              <rect x="15" y="7" width="30" height="3.6" fill="#7c2d12"/>
+              <rect x="20" y="12.6" width="20" height="1.5" fill="#cbd5e1"/>
+              <rect x="6" y="18" width="48" height=".8" fill="#7c2d12"/>
+              <rect x="6" y="23" width="13" height="1.7" fill="#7c2d12"/>
+              <rect x="21" y="23.4" width="33" height=".6" fill="#cbd5e1"/>
+              <rect x="6" y="27" width="48" height="1.5" fill="#e2e8f0"/>
+              <rect x="6" y="30.6" width="42" height="1.5" fill="#e2e8f0"/>
+              <rect x="6" y="37" width="13" height="1.7" fill="#7c2d12"/>
+              <rect x="21" y="37.4" width="33" height=".6" fill="#cbd5e1"/>
+              <rect x="6" y="41" width="48" height="1.5" fill="#e2e8f0"/>
+              <rect x="6" y="44.6" width="45" height="1.5" fill="#e2e8f0"/>
+              <rect x="6" y="48.2" width="38" height="1.5" fill="#e2e8f0"/>
+              <rect x="6" y="55" width="13" height="1.7" fill="#7c2d12"/>
+              <rect x="21" y="55.4" width="33" height=".6" fill="#cbd5e1"/>
+              <rect x="6" y="59" width="48" height="1.5" fill="#e2e8f0"/>
+            </svg>
+            <span class="cv-tpl__name">Academic</span>
+            <span class="cv-tpl__note">Education first, serif</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="cv-layout">
+
+        <form id="tpcv-form" novalidate>
+
+          <fieldset>
+            <legend>Your details</legend>
+            <label for="tpcv-name">Full name</label>
+            <input id="tpcv-name" type="text" autocomplete="name" placeholder="Omar Khaled">
+            <label for="tpcv-title">Job title</label>
+            <input id="tpcv-title" type="text" placeholder="Senior Product Designer">
+            <div class="cv-row2">
+              <div>
+                <label for="tpcv-email">Email</label>
+                <input id="tpcv-email" type="text" inputmode="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div>
+                <label for="tpcv-phone">Phone</label>
+                <input id="tpcv-phone" type="text" inputmode="tel" autocomplete="tel" placeholder="+20 100 123 4567">
+              </div>
+            </div>
+            <div class="cv-row2">
+              <div>
+                <label for="tpcv-loc">Location</label>
+                <input id="tpcv-loc" type="text" placeholder="Cairo, Egypt">
+              </div>
+              <div>
+                <label for="tpcv-web">Website or LinkedIn</label>
+                <input id="tpcv-web" type="text" placeholder="yoursite.com">
+              </div>
+            </div>
+            <label for="tpcv-photo">Photo (optional)</label>
+            <div class="cv-photo">
+              <div class="cv-photo__preview" id="tpcv-photo-preview" hidden></div>
+              <div>
+                <span class="cv-file">
+                  <button class="cv-btn cv-btn--small" type="button" tabindex="-1">Choose a photo</button>
+                  <input id="tpcv-photo" type="file" accept="image/*" aria-label="Choose a photo">
+                </span>
+                <button class="cv-btn cv-btn--small" type="button" id="tpcv-photo-clear" hidden>Remove photo</button>
+                <p class="cv-photo__hint">Cropped to a square and stored in this browser only. Leave it out if the employer does not expect one.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Professional summary</legend>
+            <label for="tpcv-summary">Two or three sentences about what you do</label>
+            <textarea id="tpcv-summary" rows="4" placeholder="Product designer with eight years in fintech, working from research through to shipped interface."></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>Work experience</legend>
+            <div id="tpcv-exp"></div>
+            <button class="cv-btn cv-btn--small" type="button" id="tpcv-exp-add">Add a role</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Education</legend>
+            <div id="tpcv-edu"></div>
+            <button class="cv-btn cv-btn--small" type="button" id="tpcv-edu-add">Add education</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Skills and languages</legend>
+            <label for="tpcv-skills">Skills, separated by commas</label>
+            <textarea id="tpcv-skills" rows="2" placeholder="Design systems, User research, Figma, HTML and CSS"></textarea>
+            <label for="tpcv-langs">Languages, separated by commas</label>
+            <textarea id="tpcv-langs" rows="2" placeholder="Arabic (native), English (fluent)"></textarea>
+          </fieldset>
+
+          <div class="cv-actions">
+            <button class="cv-btn cv-btn--primary" type="button" id="tpcv-pdf">Download PDF</button>
+            <button class="cv-btn" type="button" id="tpcv-blank">Start blank</button>
+            <button class="cv-btn" type="button" id="tpcv-clear">Clear saved data</button>
+          </div>
+          <p class="cv-status" id="tpcv-status" role="status"></p>
+        </form>
+
+        <div class="cv-stage">
+          <div class="cv-stage__head">
+            <p class="cv-stage__title">Preview</p>
+            <span class="cv-pill" id="tpcv-pages">1 page</span>
+          </div>
+          <div class="cv-paper">
+            <div id="tpcv-preview"></div>
+          </div>
+          <p class="cv-note">A4. The PDF is this page, with the text drawn as text so an employer's system can read it.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Pick a layout at the top. The four are a classic single column, a modern two-column with a sidebar, a compact technical CV and an academic one that puts education first.</li>
+        <li>Fill in your details on the left. The preview on the right redraws as you type, and each role or qualification can be moved up or down with the arrows.</li>
+        <li>Switch <strong>CV language</strong> to العربية for Arabic headings and right-to-left text. The lettering in the PDF is shaped properly, so words join and read the right way round.</li>
+        <li>Press <strong>Download PDF</strong>. The file arrives named after you, on A4, with selectable text.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">Key Features &amp; Privacy</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>The PDF is written in this tab, byte by byte. There is no library to download, no server to call, and no account to make, so your phone number and employer history never leave the device.</li>
+        <li>Text in the PDF is real text with a font embedded in the file. Applicant tracking systems can read it, and you can select and search it in any reader.</li>
+        <li>Arabic is handled properly: the letters join into their correct forms, the line runs right to left, and the text stays extractable as Arabic, not as scrambled symbols.</li>
+        <li>Four layouts that are genuinely different, not one layout in four colours. Switching keeps everything you have typed.</li>
+        <li>Your work is saved in this browser as you type, so a refresh does not lose it. <strong>Clear saved data</strong> wipes it.</li>
+        <li>Nothing overflows silently: a CV that runs long moves onto a second page with a page number rather than being cut off.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Frequently asked questions</h2>
+    </div>
+    <div class="prose">
+      <details>
+        <summary>Is the PDF a real PDF or a screenshot?</summary>
+        <p>It is a real PDF. The text is drawn with fonts embedded in the file, so you can select it, search it and copy from it, and a job application system can parse it. A screenshot would be a single image and most systems would read nothing from it.</p>
+      </details>
+      <details>
+        <summary>Where does my CV go?</summary>
+        <p>Nowhere. The page draws the CV and writes the PDF in this tab. There is no upload step and no server to upload to. Your details sit in this browser's local storage so a refresh does not lose them, and <strong>Clear saved data</strong> removes that copy.</p>
+      </details>
+      <details>
+        <summary>Does Arabic work in the exported PDF?</summary>
+        <p>Yes. The page carries a small Arabic font, shapes each letter into its joined form, draws the line right to left and embeds the font in the PDF with a mapping back to the plain letters. The Arabic you typed is what an employer's system reads.</p>
+      </details>
+      <details>
+        <summary>How long should the CV be?</summary>
+        <p>One page if you have under ten years of experience, two if you need them. The tool does not stop you at one page: it flows onto a second with a footer, which is better than shrinking text until it is unreadable.</p>
+      </details>
+      <details>
+        <summary>Can I change the colours or add my own section?</summary>
+        <p>Not yet. The four layouts cover the usual cases, and each keeps its own colours. Custom sections are the most requested addition, so they are likely to come before colour pickers.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="invoice-generator.html">Invoice Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="jpg-to-pdf.html">JPG to PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="index.html">All ToolPick tools
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="tools.js" defer></script>
+<script src="vendor/cv-arabic-font.js" defer></script>
+<script src="cv-builder.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the PDF a real PDF or a screenshot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a real PDF. The text is drawn with fonts embedded in the file, so you can select it, search it and copy from it, and a job application system can parse it. A screenshot would be a single image and most systems would read nothing from it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where does my CV go?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nowhere. The page draws the CV and writes the PDF in this tab. There is no upload step and no server to upload to. Your details sit in this browser's local storage so a refresh does not lose them, and Clear saved data removes that copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Arabic work in the exported PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The page carries a small Arabic font, shapes each letter into its joined form, draws the line right to left and embeds the font in the PDF with a mapping back to the plain letters. The Arabic you typed is what an employer's system reads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should the CV be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One page if you have under ten years of experience, two if you need them. The tool does not stop you at one page: it flows onto a second with a footer, which is better than shrinking text until it is unreadable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the colours or add my own section?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. The four layouts cover the usual cases, and each keeps its own colours. Custom sections are the most requested addition, so they are likely to come before colour pickers."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
