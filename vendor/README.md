@@ -12,6 +12,7 @@ external requests.
 | `html2canvas.min.js` | html2canvas 1.4.1 | MIT (`html2canvas.LICENSE`) | https://www.npmjs.com/package/html2canvas/v/1.4.1 |
 | `jspdf.umd.min.js` | jsPDF 2.5.2 | MIT (`jspdf.LICENSE`) | https://www.npmjs.com/package/jspdf/v/2.5.2 |
 | `jszip.min.js` | JSZip 3.10.1 | MIT or GPLv3, used here under MIT (`jszip.LICENSE.md`) | https://www.npmjs.com/package/jszip/v/3.10.1 |
+| `noto-naskh-arabic-subset.ttf`, `cv-arabic-font.js` | Noto Naskh Arabic 2.021, subset | SIL OFL 1.1 (`noto-naskh-arabic-OFL.txt`) | https://github.com/notofonts/notofonts.github.io/tree/main/fonts/NotoNaskhArabic |
 
 Notes
 
@@ -23,4 +24,8 @@ Notes
   folder is not shipped; PDFs that depend on it may show missing glyphs.
 - Each tool page loads only what it uses. `pdf-lib` and `pdf.js` are loaded
   inside the tool's worker, not on the page.
+- `noto-naskh-arabic-subset.ttf` is the same font cut down to the Arabic block and the
+  presentation forms the CV builder draws, so a page carries about 45 KB of font
+  instead of 247 KB. `cv-arabic-font.js` holds those bytes as base64 together with the
+  glyph widths and the presentation-form table the PDF writer needs.
 - Licences are kept next to the files and are linked from the About page.
