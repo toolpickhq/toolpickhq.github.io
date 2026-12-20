@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About ToolPick</title>
+<meta name="description" content="What ToolPick is, why the tools are free, and what happens to your data. No accounts, no uploads, no tracking.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/about.html">
+<meta property="og:title" content="About ToolPick">
+<meta property="og:description" content="What ToolPick is, why the tools are free, and what happens to your data. No accounts, no uploads, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/about.html">
+<meta property="og:site_name" content="ToolPick">
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 49 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">About</span></li>
+      </ol>
+    </nav>
+
+    <h1>About ToolPick</h1>
+    <p class="page-head__lede">A small independent site with a handful of browser tools, kept free and quiet.</p>
+  </div>
+
+  <section class="container section" aria-labelledby="what">
+    <div class="section-head">
+      <h2 id="what" class="section-title">What this is</h2>
+    </div>
+    <div class="prose">
+      <p>ToolPick is a set of small tools for jobs that come up every week: shrinking a photo before you email it, counting the words in a draft, turning a link into a QR code, tidying the capital letters in a headline, making a password that is not the name of your dog. Each one opens on its own page and does its job without a setup screen, an account or an install.</p>
+      <p>The site is built and maintained by one person. There is no company behind it and no team to email, which is also why the pages are short and the tools are plain.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="free">
+    <div class="section-head">
+      <h2 id="free" class="section-title">Why it's free</h2>
+    </div>
+    <div class="prose">
+      <p>Every tool runs in your browser, so there is no server doing the work and nothing to pay for each time someone uses one. The pages are static files on GitHub Pages, which costs nothing at this size. That is the whole reason there is no paywall, no sign-up and no ad on the page.</p>
+      <p>Nothing is metered, so you can use a tool as often as you like. There is no daily limit and no account to keep alive.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="data">
+    <div class="section-head">
+      <h2 id="data" class="section-title">Your data</h2>
+    </div>
+    <div class="prose">
+      <p>Nothing you type, paste or pick in a tool leaves your device. There is no upload step and no server to upload to: the tools use features your browser already has, such as the canvas for images and the clipboard for copying text.</p>
+      <p>The site sets no cookies and runs no analytics. GitHub Pages serves the files and, like any web host, logs ordinary request data such as your IP address and the page you asked for.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="built">
+    <div class="section-head">
+      <h2 id="built" class="section-title">How it's built</h2>
+    </div>
+    <div class="prose">
+      <p>Plain HTML, CSS and JavaScript: one stylesheet, no framework, no build step. There are no third-party fonts, scripts or images, so a page stays small and, once it is open, keeps working with the network switched off.</p>
+      <p>Today the site holds 89 tools, including the <a href="image-compressor.html">Image Compressor</a>, <a href="merge-pdf.html">Merge PDF</a>, <a href="qr-code-generator.html">QR Code Generator</a>, <a href="scientific-calculator.html">Scientific Calculator</a>, <a href="stopwatch.html">Stopwatch</a> and <a href="tip-calculator.html">Tip Calculator</a>. More will follow the same pattern: one page, one job.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Static pages on GitHub Pages, with no server doing the work and no database behind them.</li>
+        <li>One stylesheet and one script per page, loaded from the same place as the page itself.</li>
+        <li>No third-party requests, which is why there is no cookie banner to dismiss.</li>
+        <li>Tools that make a new file for you to download rather than changing the one you picked.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Who runs ToolPick?</h3>
+      <p>One person, without a company behind it. The site is a set of small tools for jobs that come up every week, kept plain on purpose.</p>
+      <h3>How can it be free?</h3>
+      <p>Every tool runs in your browser, so there is no server doing the work, and the pages are static files on GitHub Pages. That costs almost nothing at this size, which is why there is no paywall and no advert.</p>
+      <h3>What do you keep about me?</h3>
+      <p>Nothing. There is no account, no cookie and no analytics. What you type or pick stays in the page, and GitHub Pages logs the ordinary request data any host keeps.</p>
+      <h3>Why are there no accounts or a newsletter?</h3>
+      <p>Because none of the tools need to know who you are. An account would only add a password to forget and a database to leak.</p>
+      <h3>How do I know a tool will not break my file?</h3>
+      <p>The tools read your file and make a new one for you to download. The original is never changed, so if a result is not right you still have the file you started with.</p>
+      <h3>Can I use the tools at work?</h3>
+      <p>Yes. There is nothing to license and nothing to install, and the pages are plain HTML, so they open in any modern browser including a locked-down work machine.</p>
+      <h3>Do you keep backups of my files?</h3>
+      <p>No, because no file ever reaches a server here. Keep your own copy of anything you convert, the same way you would with any tool that works offline.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who runs ToolPick?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One person, without a company behind it. The site is a set of small tools for jobs that come up every week, kept plain on purpose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can it be free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every tool runs in your browser, so there is no server doing the work, and the pages are static files on GitHub Pages. That costs almost nothing at this size, which is why there is no paywall and no advert."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do you keep about me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing. There is no account, no cookie and no analytics. What you type or pick stays in the page, and GitHub Pages logs the ordinary request data any host keeps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are there no accounts or a newsletter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because none of the tools need to know who you are. An account would only add a password to forget and a database to leak."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know a tool will not break my file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tools read your file and make a new one for you to download. The original is never changed, so if a result is not right you still have the file you started with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the tools at work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is nothing to license and nothing to install, and the pages are plain HTML, so they open in any modern browser including a locked-down work machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you keep backups of my files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, because no file ever reaches a server here. Keep your own copy of anything you convert, the same way you would with any tool that works offline."
+      }
+    }
+  ]
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>
