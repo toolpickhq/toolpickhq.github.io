@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Cropper — crop a photo to the exact box you want | ToolPick</title>
+<meta name="description" content="Crop any image to a rectangle you drag, or type the exact pixels. Square, 4:3, 16:9 and 4:5 presets. Runs in your browser, nothing uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/image-cropper.html">
+<meta property="og:title" content="Image Cropper — crop a photo to the exact box you want | ToolPick">
+<meta property="og:description" content="Crop any image to a rectangle you drag, or type the exact pixels. Square, 4:3, 16:9 and 4:5 presets. Runs in your browser, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/image-cropper.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+.tpui{color:var(--ink)}
+.tpui *,.tpui *::before,.tpui *::after{box-sizing:border-box}
+.tpui .panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.tpui .panel + .panel{margin-top:1rem}
+.tpui label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tpui .field label{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.tpui input[type=file]{display:block;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer}
+.tpui input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tpui :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tpui .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.tpui .btn:hover{background:var(--surface-2)}
+.tpui .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpui .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.tpui .btn[disabled],.tpui .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.tpui .btn--sm{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
+.tpui [hidden]{display:none !important}
+.tpui .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.tpui .row--top{margin-top:0}
+.tpui .help{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0;line-height:1.5}
+.tpui .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.tpui .fields--tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tpui input[type=text],.tpui input[type=password],.tpui input[type=email],.tpui input[type=url],.tpui input[type=tel],.tpui input[type=number],.tpui input[type=date],.tpui input[type=time],.tpui input[type=datetime-local],.tpui input[type=search],.tpui select,.tpui textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .65rem;min-height:44px}
+.tpui textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:.9rem;line-height:1.5}
+.tpui input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.tpui .check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+.tpui .check input{width:18px;height:18px;flex:none}
+.tpui .check label{margin:0;font-weight:500}
+.tpui .seg{display:inline-flex;flex-wrap:wrap;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.25rem;background:var(--surface-2)}
+.tpui .seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:.3rem .7rem;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tpui .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tpui .status{font-size:.9rem;margin:.9rem 0 0}
+.tpui .status--bad{color:var(--bad)}
+.tpui .status--ok{color:var(--ok)}
+.tpui .out{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.tpui .out dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0}
+.tpui .out dt{color:var(--ink-2);font-size:.92rem}
+.tpui .out dd{margin:0;font-weight:700;text-align:right}
+.tpui .big{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tpui .mono{font-family:var(--font-mono)}
+.tpui .scroll{overflow:auto;max-width:100%}
+.tpui table.data{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tpui table.data th,.tpui table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.tpui table.data th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.tpui table.data td.num,.tpui table.data th.num{text-align:right}
+.tpui .preview{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface-2);display:flex;align-items:center;justify-content:center;min-height:80px}
+.tpui .preview img,.tpui .preview canvas{max-width:100%;height:auto;display:block;border-radius:6px}
+.tpui .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.5rem;margin-top:.8rem}
+.tpui .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;font:inherit}
+.tpui .swatch span{display:block;height:38px}
+.tpui .swatch b{display:block;font-size:.72rem;font-weight:600;padding:.25rem .35rem;font-family:var(--font-mono)}
+@media (max-width:520px){
+  .tpui .panel{padding:1rem}
+  .tpui .fields{grid-template-columns:1fr 1fr}
+  .tpui .fields--wide{grid-template-columns:1fr}
+}
+
+
+#tp-image-cropper .stage{position:relative;margin-top:1rem;max-width:100%;display:inline-block;line-height:0;user-select:none;touch-action:none}
+#tp-image-cropper .stage img{display:block;max-width:100%;height:auto;border-radius:8px}
+#tp-image-cropper .dim{position:absolute;background:rgba(9,14,24,.55);pointer-events:none;z-index:1}
+#tp-image-cropper .crop{position:absolute;border:1px solid #fff;cursor:move;outline:none;box-shadow:0 0 0 1px rgba(0,0,0,.25);z-index:2}
+#tp-image-cropper .crop:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#tp-image-cropper .h{position:absolute;width:14px;height:14px;background:#fff;border:1px solid #1a4ed8;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+#tp-image-cropper .h--nw{left:-7px;top:-7px;cursor:nwse-resize}
+#tp-image-cropper .h--n{left:50%;margin-left:-7px;top:-7px;cursor:ns-resize}
+#tp-image-cropper .h--ne{right:-7px;top:-7px;cursor:nesw-resize}
+#tp-image-cropper .h--e{right:-7px;top:50%;margin-top:-7px;cursor:ew-resize}
+#tp-image-cropper .h--se{right:-7px;bottom:-7px;cursor:nwse-resize}
+#tp-image-cropper .h--s{left:50%;margin-left:-7px;bottom:-7px;cursor:ns-resize}
+#tp-image-cropper .h--sw{left:-7px;bottom:-7px;cursor:nesw-resize}
+#tp-image-cropper .h--w{left:-7px;top:50%;margin-top:-7px;cursor:ew-resize}
+#tp-image-cropper .size{position:absolute;left:6px;top:6px;background:rgba(9,14,24,.8);color:#fff;font-size:.75rem;font-weight:600;padding:.1rem .35rem;border-radius:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tp-image-cropper .sub{margin:0 0 .6rem;font-size:1rem}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 69 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Image Cropper</span></li>
+      </ol>
+    </nav>
+
+    <h1>Image Cropper</h1>
+    <p class="page-head__lede">Drag a box over the picture, or type the exact pixel edges, and save just that part. Everything happens in this tab.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+  <div class="container">
+    <div class="tpui" id="tp-image-cropper">
+
+      <div class="panel">
+        <label for="c-file">Image</label>
+        <input type="file" id="c-file" accept="image/*">
+        <p class="help">Pick a JPG, PNG, WebP or GIF. It is read from your device and never uploaded.</p>
+
+        <div class="stage" id="c-stage" hidden>
+          <img id="c-img" alt="The image you picked">
+          <div class="dim" id="c-dim-t"></div>
+          <div class="dim" id="c-dim-b"></div>
+          <div class="dim" id="c-dim-l"></div>
+          <div class="dim" id="c-dim-r"></div>
+          <div class="crop" id="c-box" tabindex="0" role="application" aria-label="Crop box. Drag to move, use the corner handles to resize.">
+            <span class="h h--nw" data-h="nw"></span><span class="h h--n" data-h="n"></span><span class="h h--ne" data-h="ne"></span>
+            <span class="h h--e" data-h="e"></span><span class="h h--se" data-h="se"></span><span class="h h--s" data-h="s"></span>
+            <span class="h h--sw" data-h="sw"></span><span class="h h--w" data-h="w"></span>
+            <span class="size" id="c-size"></span>
+          </div>
+        </div>
+
+        <div class="row row--top" style="margin-top:1rem">
+          <div class="seg" id="c-presets" role="group" aria-label="Crop shape">
+            <button type="button" data-ratio="0" aria-pressed="true">Free</button>
+            <button type="button" data-ratio="1" aria-pressed="false">Square 1:1</button>
+            <button type="button" data-ratio="1.3333333" aria-pressed="false">4:3</button>
+            <button type="button" data-ratio="1.7777778" aria-pressed="false">16:9</button>
+            <button type="button" data-ratio="0.8" aria-pressed="false">4:5</button>
+          </div>
+        </div>
+
+        <div class="fields">
+          <div class="field"><label for="c-x">Left (px)</label><input type="number" id="c-x" min="0" step="1" value="0" inputmode="numeric" disabled></div>
+          <div class="field"><label for="c-y">Top (px)</label><input type="number" id="c-y" min="0" step="1" value="0" inputmode="numeric" disabled></div>
+          <div class="field"><label for="c-w">Width (px)</label><input type="number" id="c-w" min="1" step="1" value="1" inputmode="numeric" disabled></div>
+          <div class="field"><label for="c-h">Height (px)</label><input type="number" id="c-h" min="1" step="1" value="1" inputmode="numeric" disabled></div>
+        </div>
+        <p class="help">The four boxes are the crop in the picture's own pixels, so they match what other editors show you.</p>
+
+        <div class="row">
+          <button class="btn btn--primary" id="c-go" type="button" disabled>Crop image</button>
+          <a class="btn" id="c-dl" href="#" download hidden>Download crop</a>
+          <button class="btn" id="c-reset" type="button" disabled>Reset box</button>
+        </div>
+
+        <p class="status" id="c-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel" id="c-result" hidden>
+        <h2 class="sub">Result</h2>
+        <div class="preview"><canvas id="c-out"></canvas></div>
+        <p class="help" id="c-out-cap"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Pick an image with the file button. The crop box starts as almost the whole picture.</li>
+        <li>Drag the box to move it, or drag a corner or edge handle to resize. Pick a shape preset if you need a square or a 16:9 header.</li>
+        <li>Fine-tune with the four pixel boxes if you know the exact edges, then press <strong>Crop image</strong> and download the copy.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>A crop box you drag with eight handles, on top of the picture at its real proportions.</li>
+        <li>Shape presets for square, 4:3, 16:9 and 4:5 that keep the ratio while you resize.</li>
+        <li>Four pixel boxes that mirror the box exactly, in the picture's own pixels, for work that has to land on an exact coordinate.</li>
+        <li>The crop is cut at full resolution, not at the size shown on screen, so a small photo on a big screen still exports sharp.</li>
+        <li>The result appears in a preview with its pixel size and file size, and downloads as a PNG so nothing is lost to re-compression.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Does cropping lower the quality?</h3>
+      <p>The crop is cut from the full-size image your browser decoded, so the pixels inside the box are kept at their original resolution. The download is a PNG, which is lossless.</p>
+      <h3>How do I crop a perfect square for a profile picture?</h3>
+      <p>Press the Square 1:1 preset, drag the box over the face, and use the corner handles to make it the size you want. The shape stays square while you resize.</p>
+      <h3>Why do the pixel numbers jump when I drag?</h3>
+      <p>The numbers are rounded to whole pixels of the original image, and one screen pixel can cover several image pixels on a large photo. Type the number you need instead of dragging when it has to be exact.</p>
+      <h3>Can I crop a GIF?</h3>
+      <p>You can, but only the first frame is used, because the crop is drawn from a single still image. Animated GIFs lose their animation.</p>
+      <h3>Is my photo uploaded?</h3>
+      <p>No. The file is read from your device and drawn on a canvas in this page. There is no server and no upload step.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. Your image is read from your device and cropped on a canvas inside this page; the file itself is never sent anywhere. The cropped copy is a separate download and the original stays as it is.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="image-resizer.html">Image Resizer
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-rotator.html">Rotate &amp; Flip Image
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-format-converter.html">Image Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-compressor.html">Image Compressor
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-image-cropper');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var fileEl = root.querySelector('#c-file'),
+      stage = root.querySelector('#c-stage'),
+      imgEl = root.querySelector('#c-img'),
+      boxEl = root.querySelector('#c-box'),
+      sizeEl = root.querySelector('#c-size'),
+      xEl = root.querySelector('#c-x'), yEl = root.querySelector('#c-y'),
+      wEl = root.querySelector('#c-w'), hEl = root.querySelector('#c-h'),
+      goBtn = root.querySelector('#c-go'), resetBtn = root.querySelector('#c-reset'),
+      dlEl = root.querySelector('#c-dl'), statusEl = root.querySelector('#c-status'),
+      result = root.querySelector('#c-result'), outCanvas = root.querySelector('#c-out'),
+      outCap = root.querySelector('#c-out-cap'),
+      presetWrap = root.querySelector('#c-presets'),
+      dimT = root.querySelector('#c-dim-t'), dimB = root.querySelector('#c-dim-b'),
+      dimL = root.querySelector('#c-dim-l'), dimR = root.querySelector('#c-dim-r');
+
+  var natW = 0, natH = 0, dispW = 0, dispH = 0;
+  var rect = { x: 0, y: 0, w: 0, h: 0 };
+  var ratio = 0;
+  var outUrl = null;
+  var drag = null;
+
+  function px(n) { return Math.round(n); }
+
+  function clampRect() {
+    rect.w = Math.max(8, Math.min(rect.w, dispW));
+    rect.h = Math.max(8, Math.min(rect.h, dispH));
+    rect.x = Math.max(0, Math.min(rect.x, dispW - rect.w));
+    rect.y = Math.max(0, Math.min(rect.y, dispH - rect.h));
+  }
+
+  function draw() {
+    clampRect();
+    boxEl.style.left = rect.x + 'px';
+    boxEl.style.top = rect.y + 'px';
+    boxEl.style.width = rect.w + 'px';
+    boxEl.style.height = rect.h + 'px';
+    dimT.style.left = '0px'; dimT.style.top = '0px';
+    dimT.style.width = dispW + 'px'; dimT.style.height = rect.y + 'px';
+    dimB.style.left = '0px'; dimB.style.top = (rect.y + rect.h) + 'px';
+    dimB.style.width = dispW + 'px'; dimB.style.height = Math.max(0, dispH - rect.y - rect.h) + 'px';
+    dimL.style.left = '0px'; dimL.style.top = rect.y + 'px';
+    dimL.style.width = rect.x + 'px'; dimL.style.height = rect.h + 'px';
+    dimR.style.left = (rect.x + rect.w) + 'px'; dimR.style.top = rect.y + 'px';
+    dimR.style.width = Math.max(0, dispW - rect.x - rect.w) + 'px'; dimR.style.height = rect.h + 'px';
+    var k = natW / (dispW || 1);
+    var sx = px(rect.x * k), sy = px(rect.y * k);
+    var sw = Math.max(1, px(rect.w * k)), sh = Math.max(1, px(rect.h * k));
+    sizeEl.textContent = sw + ' × ' + sh + ' px';
+    xEl.value = sx; yEl.value = sy; wEl.value = sw; hEl.value = sh;
+  }
+
+  function fromInputs() {
+    if (!natW) return;
+    var k = natW / (dispW || 1);
+    var x = Math.max(0, Math.min(parseInt(xEl.value, 10) || 0, natW - 1));
+    var y = Math.max(0, Math.min(parseInt(yEl.value, 10) || 0, natH - 1));
+    var w = Math.max(1, Math.min(parseInt(wEl.value, 10) || 1, natW - x));
+    var h = Math.max(1, Math.min(parseInt(hEl.value, 10) || 1, natH - y));
+    rect = { x: x / k, y: y / k, w: w / k, h: h / k };
+    draw();
+  }
+
+  function setRatio(r) {
+    ratio = r;
+    if (!dispW) return;
+    var cx = rect.x + rect.w / 2, cy = rect.y + rect.h / 2;
+    if (!r) { draw(); return; }
+    var w = rect.w, h = w / r;
+    if (h > dispH) { h = dispH; w = h * r; }
+    rect = { x: cx - w / 2, y: cy - h / 2, w: w, h: h };
+    draw();
+  }
+
+  presetWrap.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-ratio]');
+    if (!b) return;
+    [].forEach.call(presetWrap.querySelectorAll('button'), function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    setRatio(parseFloat(b.getAttribute('data-ratio')));
+  });
+
+  [xEl, yEl, wEl, hEl].forEach(function (el) {
+    el.addEventListener('change', fromInputs);
+  });
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var probe = new Image();
+    probe.onload = function () {
+      imgEl.onload = function () {
+        natW = probe.naturalWidth; natH = probe.naturalHeight;
+        stage.hidden = false;
+        dispW = imgEl.clientWidth; dispH = imgEl.clientHeight;
+        if (!dispW) { dispW = natW; dispH = natH; }
+        rect = { x: dispW * 0.05, y: dispH * 0.05, w: dispW * 0.9, h: dispH * 0.9 };
+        [xEl, yEl, wEl, hEl].forEach(function (el) { el.disabled = false; });
+        goBtn.disabled = false; resetBtn.disabled = false;
+        if (ratio) setRatio(ratio); else draw();
+        statusEl.className = 'status';
+        statusEl.textContent = 'Original: ' + natW + ' × ' + natH + ' px. Drag the box, or type the pixel edges.';
+        result.hidden = true; dlEl.hidden = true;
+      };
+      imgEl.src = url;
+    };
+    probe.onerror = function () {
+      statusEl.className = 'status status--bad';
+      statusEl.textContent = 'That file could not be opened as an image. Try a JPG, PNG or WebP.';
+    };
+    probe.src = url;
+  });
+
+  stage.addEventListener('pointerdown', function (e) {
+    var handle = e.target.getAttribute && e.target.getAttribute('data-h');
+    if (!handle && !e.target.closest('#c-box')) return;
+    e.preventDefault();
+    boxEl.setPointerCapture(e.pointerId);
+    drag = { mode: handle || 'move', sx: e.clientX, sy: e.clientY, r: { x: rect.x, y: rect.y, w: rect.w, h: rect.h } };
+  });
+
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    var r = drag.r, m = drag.mode;
+    var min = 16;
+    if (m === 'move') {
+      rect.x = r.x + dx; rect.y = r.y + dy;
+    } else {
+      var x1 = r.x, y1 = r.y, x2 = r.x + r.w, y2 = r.y + r.h;
+      if (m.indexOf('w') > -1) x1 = Math.min(r.x + dx, x2 - min);
+      if (m.indexOf('e') > -1) x2 = Math.max(r.x + r.w + dx, x1 + min);
+      if (m.indexOf('n') > -1) y1 = Math.min(r.y + dy, y2 - min);
+      if (m.indexOf('s') > -1) y2 = Math.max(r.y + r.h + dy, y1 + min);
+      rect = { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+      if (ratio) {
+        var w2 = rect.w, h2 = w2 / ratio;
+        if (m.indexOf('n') > -1) { rect.y = y2 - h2; rect.h = h2; }
+        else { rect.h = h2; }
+      }
+    }
+    draw();
+  });
+
+  function endDrag(e) {
+    if (!drag) return;
+    drag = null;
+    try { boxEl.releasePointerCapture(e.pointerId); } catch (err) {}
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  resetBtn.addEventListener('click', function () {
+    if (!dispW) return;
+    rect = { x: dispW * 0.05, y: dispH * 0.05, w: dispW * 0.9, h: dispH * 0.9 };
+    if (ratio) setRatio(ratio); else draw();
+  });
+
+  goBtn.addEventListener('click', function () {
+    if (!natW) return;
+    var k = natW / dispW;
+    var sx = Math.round(rect.x * k), sy = Math.round(rect.y * k);
+    var sw = Math.max(1, Math.round(rect.w * k)), sh = Math.max(1, Math.round(rect.h * k));
+    outCanvas.width = sw; outCanvas.height = sh;
+    var ctx = outCanvas.getContext('2d');
+    ctx.drawImage(imgEl, sx, sy, sw, sh, 0, 0, sw, sh);
+    outCanvas.toBlob(function (blob) {
+      if (!blob) return;
+      if (outUrl) URL.revokeObjectURL(outUrl);
+      outUrl = URL.createObjectURL(blob);
+      var base = (fileEl.files[0].name || 'image').replace(/\.[^.]+$/, '');
+      dlEl.href = outUrl;
+      dlEl.download = base + '-crop-' + sw + 'x' + sh + '.png';
+      dlEl.hidden = false;
+      result.hidden = false;
+      outCap.textContent = 'Cropped copy: ' + sw + ' × ' + sh + ' px, ' + (blob.size / 1024).toFixed(1) + ' KB, PNG. The original file is untouched.';
+      statusEl.className = 'status status--ok';
+      statusEl.textContent = 'Cropped ' + sw + ' × ' + sh + ' px from ' + natW + ' × ' + natH + ' px.';
+    }, 'image/png');
+  });
+
+  window.addEventListener('resize', function () {
+    if (!natW || !imgEl.clientWidth) return;
+    var oldW = dispW, oldH = dispH;
+    dispW = imgEl.clientWidth; dispH = imgEl.clientHeight;
+    if (oldW && oldH) {
+      rect.x *= dispW / oldW; rect.y *= dispH / oldH;
+      rect.w *= dispW / oldW; rect.h *= dispH / oldH;
+    }
+    draw();
+  });
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does cropping lower the quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The crop is cut from the full-size image your browser decoded, so the pixels inside the box are kept at their original resolution. The download is a PNG, which is lossless."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I crop a perfect square for a profile picture?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Press the Square 1:1 preset, drag the box over the face, and use the corner handles to make it the size you want. The shape stays square while you resize."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do the pixel numbers jump when I drag?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The numbers are rounded to whole pixels of the original image, and one screen pixel can cover several image pixels on a large photo. Type the number you need instead of dragging when it has to be exact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I crop a GIF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can, but only the first frame is used, because the crop is drawn from a single still image. Animated GIFs lose their animation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my photo uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The file is read from your device and drawn on a canvas in this page. There is no server and no upload step."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image Cropper",
+  "url": "https://toolpickhq.github.io/image-cropper.html",
+  "description": "Crop any image to a rectangle you drag, or type the exact pixels. Square, 4:3, 16:9 and 4:5 presets. Runs in your browser, nothing uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

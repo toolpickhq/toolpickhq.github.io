@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode Generator — Code 128 and EAN-13 in your browser | ToolPick</title>
+<meta name="description" content="Make a Code 128, EAN-13, EAN-8 or UPC-A barcode from your number or text, then download it as PNG or SVG. Nothing is uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/barcode-generator.html">
+<meta property="og:title" content="Barcode Generator — Code 128 and EAN-13 in your browser | ToolPick">
+<meta property="og:description" content="Make a Code 128, EAN-13, EAN-8 or UPC-A barcode from your number or text, then download it as PNG or SVG. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/barcode-generator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+.tpui{color:var(--ink)}
+.tpui *,.tpui *::before,.tpui *::after{box-sizing:border-box}
+.tpui .panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.tpui .panel + .panel{margin-top:1rem}
+.tpui label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tpui .field label{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.tpui input[type=file]{display:block;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer}
+.tpui input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tpui :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tpui .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.tpui .btn:hover{background:var(--surface-2)}
+.tpui .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpui .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.tpui .btn[disabled],.tpui .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.tpui .btn--sm{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
+.tpui [hidden]{display:none !important}
+.tpui .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.tpui .row--top{margin-top:0}
+.tpui .help{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0;line-height:1.5}
+.tpui .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.tpui .fields--tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tpui input[type=text],.tpui input[type=password],.tpui input[type=email],.tpui input[type=url],.tpui input[type=tel],.tpui input[type=number],.tpui input[type=date],.tpui input[type=time],.tpui input[type=datetime-local],.tpui input[type=search],.tpui select,.tpui textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .65rem;min-height:44px}
+.tpui textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:.9rem;line-height:1.5}
+.tpui input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.tpui .check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+.tpui .check input{width:18px;height:18px;flex:none}
+.tpui .check label{margin:0;font-weight:500}
+.tpui .seg{display:inline-flex;flex-wrap:wrap;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.25rem;background:var(--surface-2)}
+.tpui .seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:.3rem .7rem;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tpui .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tpui .status{font-size:.9rem;margin:.9rem 0 0}
+.tpui .status--bad{color:var(--bad)}
+.tpui .status--ok{color:var(--ok)}
+.tpui .out{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.tpui .out dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0}
+.tpui .out dt{color:var(--ink-2);font-size:.92rem}
+.tpui .out dd{margin:0;font-weight:700;text-align:right}
+.tpui .big{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tpui .mono{font-family:var(--font-mono)}
+.tpui .scroll{overflow:auto;max-width:100%}
+.tpui table.data{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tpui table.data th,.tpui table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.tpui table.data th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.tpui table.data td.num,.tpui table.data th.num{text-align:right}
+.tpui .preview{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface-2);display:flex;align-items:center;justify-content:center;min-height:80px}
+.tpui .preview img,.tpui .preview canvas{max-width:100%;height:auto;display:block;border-radius:6px}
+.tpui .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.5rem;margin-top:.8rem}
+.tpui .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;font:inherit}
+.tpui .swatch span{display:block;height:38px}
+.tpui .swatch b{display:block;font-size:.72rem;font-weight:600;padding:.25rem .35rem;font-family:var(--font-mono)}
+@media (max-width:520px){
+  .tpui .panel{padding:1rem}
+  .tpui .fields{grid-template-columns:1fr 1fr}
+  .tpui .fields--wide{grid-template-columns:1fr}
+}
+
+
+#tp-barcode-generator .preview{padding:1rem;background:#fff}
+#tp-barcode-generator canvas{max-width:100%;height:auto;image-rendering:pixelated}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 69 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Barcode Generator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Barcode Generator</h1>
+    <p class="page-head__lede">Type a product number or a line of text and get a clean, scannable barcode to download as an image or a vector.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+  <div class="container">
+    <div class="tpui" id="tp-barcode-generator">
+
+      <div class="panel">
+        <div class="fields">
+          <div class="field">
+            <label for="bc-format">Format</label>
+            <select id="bc-format">
+              <option value="code128" selected>Code 128 (text or numbers)</option>
+              <option value="ean13">EAN-13 (12 or 13 digits)</option>
+              <option value="ean8">EAN-8 (7 or 8 digits)</option>
+              <option value="upca">UPC-A (11 or 12 digits)</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column:span 2">
+            <label for="bc-value">Value</label>
+            <input type="text" id="bc-value" value="TOOLPICK-2026" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="bc-width">Bar width <span id="bc-width-val" class="mono">2 px</span></label>
+            <input type="range" id="bc-width" min="1" max="5" step="1" value="2">
+          </div>
+          <div class="field">
+            <label for="bc-height">Height <span id="bc-height-val" class="mono">90 px</span></label>
+            <input type="range" id="bc-height" min="40" max="220" step="10" value="90">
+          </div>
+          <div class="field">
+            <label for="bc-text">Caption</label>
+            <select id="bc-text">
+              <option value="show" selected>Show the value</option>
+              <option value="hide">No caption</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn btn--primary" id="bc-go" type="button">Generate</button>
+          <a class="btn" id="bc-png" href="#" download hidden>Download PNG</a>
+          <a class="btn" id="bc-svg" href="#" download hidden>Download SVG</a>
+        </div>
+
+        <p class="status" id="bc-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel" id="bc-result" hidden>
+        <div class="preview"><canvas id="bc-canvas"></canvas></div>
+        <p class="help" id="bc-info"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Choose the format: Code 128 for any text, EAN-13, EAN-8 or UPC-A for product numbers.</li>
+        <li>Type the value. For the product formats you can leave the last check digit off and it is calculated for you.</li>
+        <li>Set the bar width and height, then press <strong>Generate</strong> and download the PNG or the SVG.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Four formats: Code 128 for text, plus EAN-13, EAN-8 and UPC-A for retail numbers.</li>
+        <li>Check digits calculated and verified: an EAN with a wrong last digit is refused, with the correct number shown.</li>
+        <li>PNG for pasting into a document, and SVG for print work that has to stay sharp at any size.</li>
+        <li>Adjustable bar width and height, and an optional caption under the bars.</li>
+        <li>A quiet zone of ten modules is added on each side, which scanners need to read the code.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Will it scan?</h3>
+      <p>It is drawn from the published symbology tables, with the standard quiet zones and check digits, and it prints at the pixel size you choose. Scan a printed copy before a print run; that is the only test that counts.</p>
+      <h3>Why does my EAN-13 number get refused?</h3>
+      <p>The last digit is a check digit. If you type a wrong one the tool says which digit it should be. Type only the first 12 digits and the correct check digit is added.</p>
+      <h3>What is the smallest I can print a barcode?</h3>
+      <p>As a rule, bars should be at least 0.25 mm wide for retail scanning, which is roughly 1 px at 100 dpi. Use a wider bar width and a bigger image for small labels.</p>
+      <h3>Can I use Arabic or accented letters in Code 128?</h3>
+      <p>No. Code 128 in this tool covers printable ASCII. Use the product formats for digits, or keep the value to Latin letters, digits and punctuation.</p>
+      <h3>Is anything uploaded?</h3>
+      <p>No. The barcode is drawn on a canvas in this page from tables built into the code.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. The value you type stays in this tab and the barcode is drawn on a canvas here. Nothing is uploaded, logged or stored.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="qr-code-generator.html">QR Code Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="password-generator.html">Password Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="favicon-generator.html">Favicon Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="countdown-to-date.html">Countdown to a Date
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-barcode-generator');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var fmtEl = root.querySelector('#bc-format'), valEl = root.querySelector('#bc-value'),
+      wEl = root.querySelector('#bc-width'), wVal = root.querySelector('#bc-width-val'),
+      hEl = root.querySelector('#bc-height'), hVal = root.querySelector('#bc-height-val'),
+      capEl = root.querySelector('#bc-text'), goBtn = root.querySelector('#bc-go'),
+      pngEl = root.querySelector('#bc-png'), svgEl = root.querySelector('#bc-svg'),
+      statusEl = root.querySelector('#bc-status'), result = root.querySelector('#bc-result'),
+      canvas = root.querySelector('#bc-canvas'), infoEl = root.querySelector('#bc-info');
+
+  // Code 128 element widths, index 0..106 (103 = Start A, 104 = Start B, 105 = Start C, 106 = Stop)
+  var C128 = ('212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 ' +
+    '112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 ' +
+    '321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 ' +
+    '132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 ' +
+    '213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 ' +
+    '111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 ' +
+    '413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 ' +
+    '214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 ' +
+    '211412 211214 211232 2331112').split(' ');
+
+  var L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+  var G = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+  var R = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+  var PARITY = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+
+  wEl.addEventListener('input', function () { wVal.textContent = wEl.value + ' px'; });
+  hEl.addEventListener('input', function () { hVal.textContent = hEl.value + ' px'; });
+
+  function patternFromWidths(widths) {
+    var out = '';
+    for (var i = 0; i < widths.length; i++) {
+      var w = parseInt(widths.charAt(i), 10);
+      out += (i % 2 === 0 ? '1' : '0').repeat(w);
+    }
+    return out;
+  }
+
+  function code128(value) {
+    // Use code set B for printable ASCII; switch to C for runs of 4+ digits would add complexity, keep B.
+    var chars = value.split('');
+    for (var i = 0; i < chars.length; i++) {
+      var code = value.charCodeAt(i);
+      if (code < 32 || code > 126) {
+        return { error: 'Code 128 here handles plain printable text: letters, digits, spaces and normal punctuation. Remove the characters outside that range.' };
+      }
+    }
+    var values = chars.map(function (ch) { return ch.charCodeAt(0) - 32; });
+    var checksum = 104;
+    values.forEach(function (v, idx) { checksum += v * (idx + 1); });
+    checksum = checksum % 103;
+    var all = [104].concat(values, [checksum]);
+    var bits = '';
+    all.forEach(function (v) { bits += patternFromWidths(C128[v]); });
+    bits += patternFromWidths(C128[106]);   // Stop pattern: seven element widths, 13 modules
+    return { bits: bits, checksum: checksum };
+  }
+
+  function eanDigits(value, len) {
+    var digits = value.replace(/\D/g, '');
+    if (digits.length !== len && digits.length !== len - 1) {
+      return { error: 'This format needs ' + (len - 1) + ' digits, and the check digit is added for you, or all ' + len + ' digits if you already have it.' };
+    }
+    var body = digits.slice(0, len - 1);
+    var sum = 0;
+    for (var i = 0; i < body.length; i++) {
+      var d = parseInt(body.charAt(i), 10);
+      var pos = body.length - i;         // 1 = rightmost of body
+      sum += d * (pos % 2 === 1 ? 3 : 1);
+    }
+    var check = (10 - (sum % 10)) % 10;
+    var full = body + check;
+    if (digits.length === len && digits.charAt(len - 1) !== String(check)) {
+      return { error: 'The last digit is a check digit and it should be ' + check + ' for these numbers, not ' + digits.charAt(len - 1) + '. Use ' + full + ' or leave the last digit off.' };
+    }
+    return { full: full, check: check };
+  }
+
+  function ean13(value) {
+    var r = eanDigits(value, 13);
+    if (r.error) return r;
+    var d = r.full;
+    var parity = PARITY[parseInt(d.charAt(0), 10)];
+    var bits = '101';
+    for (var i = 1; i <= 6; i++) {
+      var n = parseInt(d.charAt(i), 10);
+      bits += parity.charAt(i - 1) === 'L' ? L[n] : G[n];
+    }
+    bits += '01010';
+    for (var j = 7; j <= 12; j++) bits += R[parseInt(d.charAt(j), 10)];
+    bits += '101';
+    return { bits: bits, text: d, check: r.check };
+  }
+
+  function ean8(value) {
+    var r = eanDigits(value, 8);
+    if (r.error) return r;
+    var d = r.full;
+    var bits = '101';
+    for (var i = 0; i < 4; i++) bits += L[parseInt(d.charAt(i), 10)];
+    bits += '01010';
+    for (var j = 4; j < 8; j++) bits += R[parseInt(d.charAt(j), 10)];
+    bits += '101';
+    return { bits: bits, text: d, check: r.check };
+  }
+
+  function upca(value) {
+    var r = eanDigits(value, 12);
+    if (r.error) return r;
+    var asEan = '0' + r.full;
+    var res = ean13(asEan);
+    if (res.error) return res;
+    return { bits: res.bits, text: r.full, check: r.check };
+  }
+
+  function build() {
+    var format = fmtEl.value;
+    var value = valEl.value.trim();
+    if (!value) {
+      statusEl.className = 'status status--bad';
+      statusEl.textContent = 'Type a value first.';
+      return;
+    }
+    var res;
+    if (format === 'code128') res = code128(value);
+    else if (format === 'ean13') res = ean13(value);
+    else if (format === 'ean8') res = ean8(value);
+    else res = upca(value);
+
+    if (res.error) {
+      statusEl.className = 'status status--bad';
+      statusEl.textContent = res.error;
+      result.hidden = true;
+      return;
+    }
+
+    var module = parseInt(wEl.value, 10);
+    var barH = parseInt(hEl.value, 10);
+    var showText = capEl.value === 'show';
+    var textH = showText ? 26 : 0;
+    var quiet = 10 * module;
+    var bits = res.bits;
+    var w = bits.length * module + quiet * 2;
+    var h = barH + textH + 16;
+
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#000000';
+    for (var i = 0; i < bits.length; i++) {
+      if (bits.charAt(i) === '1') ctx.fillRect(quiet + i * module, 8, module, barH);
+    }
+    if (showText) {
+      var text = res.text || value;
+      ctx.fillStyle = '#000000';
+      ctx.font = '600 ' + Math.max(11, Math.min(20, Math.round(module * 7))) + 'px ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(text, w / 2, barH + 12);
+    }
+
+    result.hidden = false;
+    pngEl.href = canvas.toDataURL('image/png');
+    pngEl.download = 'barcode-' + format + '.png';
+    pngEl.hidden = false;
+
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
+      '<rect width="' + w + '" height="' + h + '" fill="#fff"/><g fill="#000">';
+    for (var k = 0; k < bits.length; k++) {
+      if (bits.charAt(k) === '1') svg += '<rect x="' + (quiet + k * module) + '" y="8" width="' + module + '" height="' + barH + '"/>';
+    }
+    svg += '</g>';
+    if (showText) {
+      svg += '<text x="' + (w / 2) + '" y="' + (barH + 12) + '" font-family="monospace" font-size="' +
+        Math.max(11, Math.min(20, Math.round(module * 7))) + '" text-anchor="middle" dominant-baseline="hanging" fill="#000">' +
+        (res.text || value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</text>';
+    }
+    svg += '</svg>';
+    svgEl.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    svgEl.download = 'barcode-' + format + '.svg';
+    svgEl.hidden = false;
+
+    var caption = res.text || value;
+    infoEl.textContent = format.toUpperCase() + ' · ' + caption + (res.check !== undefined ? ' · check digit ' + res.check : '') +
+      ' · ' + bits.length + ' modules · ' + w + ' × ' + h + ' px.';
+    statusEl.className = 'status status--ok';
+    statusEl.textContent = 'Generated. Scan it with a phone to confirm before you print.';
+    root.setAttribute('data-bits', bits);
+    root.setAttribute('data-modules', String(bits.length));
+    root.setAttribute('data-caption', caption);
+  }
+
+  goBtn.addEventListener('click', build);
+  valEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') build(); });
+  fmtEl.addEventListener('change', function () {
+    if (fmtEl.value === 'code128' && /^\d{11,13}$/.test(valEl.value.trim())) valEl.value = 'TOOLPICK-2026';
+    if (fmtEl.value !== 'code128' && !/^\d+$/.test(valEl.value.trim())) valEl.value = '590123412345';
+    build();
+  });
+  [wEl, hEl, capEl].forEach(function (el) { el.addEventListener('change', build); });
+  build();
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will it scan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is drawn from the published symbology tables, with the standard quiet zones and check digits, and it prints at the pixel size you choose. Scan a printed copy before a print run; that is the only test that counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my EAN-13 number get refused?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The last digit is a check digit. If you type a wrong one the tool says which digit it should be. Type only the first 12 digits and the correct check digit is added."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the smallest I can print a barcode?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a rule, bars should be at least 0.25 mm wide for retail scanning, which is roughly 1 px at 100 dpi. Use a wider bar width and a bigger image for small labels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Arabic or accented letters in Code 128?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Code 128 in this tool covers printable ASCII. Use the product formats for digits, or keep the value to Latin letters, digits and punctuation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The barcode is drawn on a canvas in this page from tables built into the code."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Barcode Generator",
+  "url": "https://toolpickhq.github.io/barcode-generator.html",
+  "description": "Make a Code 128, EAN-13, EAN-8 or UPC-A barcode from your number or text, then download it as PNG or SVG. Nothing is uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Clock — the current time in any city | ToolPick</title>
+<meta name="description" content="See the time right now in cities around the world, side by side with your own, and spot the day difference. Works offline.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/world-clock.html">
+<meta property="og:title" content="World Clock — the current time in any city | ToolPick">
+<meta property="og:description" content="See the time right now in cities around the world, side by side with your own, and spot the day difference. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/world-clock.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+.tpui{color:var(--ink)}
+.tpui *,.tpui *::before,.tpui *::after{box-sizing:border-box}
+.tpui .panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.tpui .panel + .panel{margin-top:1rem}
+.tpui label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tpui .field label{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.tpui input[type=file]{display:block;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer}
+.tpui input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tpui :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tpui .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.tpui .btn:hover{background:var(--surface-2)}
+.tpui .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpui .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.tpui .btn[disabled],.tpui .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.tpui .btn--sm{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
+.tpui [hidden]{display:none !important}
+.tpui .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.tpui .row--top{margin-top:0}
+.tpui .help{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0;line-height:1.5}
+.tpui .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.tpui .fields--tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tpui input[type=text],.tpui input[type=password],.tpui input[type=email],.tpui input[type=url],.tpui input[type=tel],.tpui input[type=number],.tpui input[type=date],.tpui input[type=time],.tpui input[type=datetime-local],.tpui input[type=search],.tpui select,.tpui textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .65rem;min-height:44px}
+.tpui textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:.9rem;line-height:1.5}
+.tpui input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.tpui .check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+.tpui .check input{width:18px;height:18px;flex:none}
+.tpui .check label{margin:0;font-weight:500}
+.tpui .seg{display:inline-flex;flex-wrap:wrap;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.25rem;background:var(--surface-2)}
+.tpui .seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:.3rem .7rem;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tpui .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tpui .status{font-size:.9rem;margin:.9rem 0 0}
+.tpui .status--bad{color:var(--bad)}
+.tpui .status--ok{color:var(--ok)}
+.tpui .out{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.tpui .out dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0}
+.tpui .out dt{color:var(--ink-2);font-size:.92rem}
+.tpui .out dd{margin:0;font-weight:700;text-align:right}
+.tpui .big{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tpui .mono{font-family:var(--font-mono)}
+.tpui .scroll{overflow:auto;max-width:100%}
+.tpui table.data{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tpui table.data th,.tpui table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.tpui table.data th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.tpui table.data td.num,.tpui table.data th.num{text-align:right}
+.tpui .preview{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface-2);display:flex;align-items:center;justify-content:center;min-height:80px}
+.tpui .preview img,.tpui .preview canvas{max-width:100%;height:auto;display:block;border-radius:6px}
+.tpui .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.5rem;margin-top:.8rem}
+.tpui .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;font:inherit}
+.tpui .swatch span{display:block;height:38px}
+.tpui .swatch b{display:block;font-size:.72rem;font-weight:600;padding:.25rem .35rem;font-family:var(--font-mono)}
+@media (max-width:520px){
+  .tpui .panel{padding:1rem}
+  .tpui .fields{grid-template-columns:1fr 1fr}
+  .tpui .fields--wide{grid-template-columns:1fr}
+}
+
+
+#tp-world-clock .clocks td{vertical-align:middle}
+#tp-world-clock .clocks .city{font-weight:600}
+#tp-world-clock .clocks .zone{display:block;font-size:.75rem;color:var(--ink-2);font-weight:400}
+#tp-world-clock .clocks .time{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem}
+#tp-world-clock .clocks .remove{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;min-height:32px;padding:.15rem .5rem;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink-2)}
+#tp-world-clock .clocks tr.is-local .city{color:var(--accent)}
+#tp-world-clock .clocks tr.is-night .time{color:var(--ink-2)}
+@media (max-width:560px){
+  #tp-world-clock .clocks th:nth-child(3),#tp-world-clock .clocks td:nth-child(3){display:none}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 69 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">World Clock</span></li>
+      </ol>
+    </nav>
+
+    <h1>World Clock</h1>
+    <p class="page-head__lede">The time in another city, right now, next to yours, with the date and how far ahead or behind it is.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+  <div class="container">
+    <div class="tpui" id="tp-world-clock">
+
+      <div class="panel">
+        <div class="row row--top">
+          <div class="field" style="flex:1 1 240px">
+            <label for="wc-add">Add a city</label>
+            <select id="wc-add"></select>
+          </div>
+          <div class="field" style="flex:0 0 auto;align-self:flex-end">
+            <label for="wc-format">&nbsp;</label>
+            <select id="wc-format">
+              <option value="24" selected>24-hour</option>
+              <option value="12">12-hour</option>
+            </select>
+          </div>
+        </div>
+        <p class="help">Your own timezone is always shown first. Times update every second.</p>
+        <p class="status" id="wc-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel">
+        <div class="scroll">
+          <table class="data clocks" id="wc-table">
+            <thead><tr><th>City</th><th>Time</th><th>Date</th><th class="num">Difference</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Your own timezone is always the first row, so you can compare at a glance.</li>
+        <li>Pick a city from the list to add it. Add as many as you need; remove them with the button on the right.</li>
+        <li>Switch between 24-hour and 12-hour clocks. The difference column shows how far ahead or behind each city is.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Forty-five cities across every continent, each with its correct timezone rather than a fixed offset.</li>
+        <li>Your own time first, with the difference to every other city in hours and minutes.</li>
+        <li>Daylight saving is handled by your browser's timezone data, so London and New York change on the right dates.</li>
+        <li>A date column, so you can see when it is already tomorrow somewhere.</li>
+        <li>Times update every second, and the whole thing works with no network connection.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Does it handle daylight saving?</h3>
+      <p>Yes. The times come from the browser's own timezone database, which knows the current rules, including the dates each region changes. That is why it keeps working after a clock change.</p>
+      <h3>Why is the difference sometimes half an hour?</h3>
+      <p>Several places use half-hour or 45-minute offsets, such as India (+5:30) and Nepal (+5:45). The difference column shows the real gap, not a rounded hour.</p>
+      <h3>How do I find a good time for a meeting?</h3>
+      <p>Add both cities and look at the two times side by side. A row is dimmed when it is between 8 pm and 7 am there, which is usually outside working hours.</p>
+      <h3>Does it know my timezone?</h3>
+      <p>It asks your browser, which uses your device's settings. If the first row shows the wrong place, your computer's timezone is set incorrectly.</p>
+      <h3>Does it work offline?</h3>
+      <p>Yes. All the timezone data is built into the browser, so no request is made.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. Times are computed in this page from your device's clock and the browser's timezone data. Nothing is sent anywhere, and the cities you add are not stored.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="countdown-to-date.html">Countdown to a Date
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="countdown-timer.html">Countdown Timer
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="split-the-bill.html">Split the Bill
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-world-clock');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var addEl = root.querySelector('#wc-add'), fmtEl = root.querySelector('#wc-format'),
+      statusEl = root.querySelector('#wc-status'), tbody = root.querySelector('#wc-table tbody');
+
+  var CITIES = [
+    ['Local time', null], ['London', 'Europe/London'], ['Paris', 'Europe/Paris'], ['Berlin', 'Europe/Berlin'],
+    ['Madrid', 'Europe/Madrid'], ['Rome', 'Europe/Rome'], ['Amsterdam', 'Europe/Amsterdam'],
+    ['Istanbul', 'Europe/Istanbul'], ['Moscow', 'Europe/Moscow'], ['Athens', 'Europe/Athens'],
+    ['Cairo', 'Africa/Cairo'], ['Lagos', 'Africa/Lagos'], ['Nairobi', 'Africa/Nairobi'],
+    ['Johannesburg', 'Africa/Johannesburg'], ['Casablanca', 'Africa/Casablanca'],
+    ['Dubai', 'Asia/Dubai'], ['Riyadh', 'Asia/Riyadh'], ['Tehran', 'Asia/Tehran'],
+    ['Karachi', 'Asia/Karachi'], ['Delhi', 'Asia/Kolkata'], ['Dhaka', 'Asia/Dhaka'],
+    ['Bangkok', 'Asia/Bangkok'], ['Jakarta', 'Asia/Jakarta'], ['Singapore', 'Asia/Singapore'],
+    ['Hong Kong', 'Asia/Hong_Kong'], ['Shanghai', 'Asia/Shanghai'], ['Tokyo', 'Asia/Tokyo'],
+    ['Seoul', 'Asia/Seoul'], ['Sydney', 'Australia/Sydney'], ['Melbourne', 'Australia/Melbourne'],
+    ['Auckland', 'Pacific/Auckland'], ['Honolulu', 'Pacific/Honolulu'],
+    ['Anchorage', 'America/Anchorage'], ['Los Angeles', 'America/Los_Angeles'],
+    ['Denver', 'America/Denver'], ['Chicago', 'America/Chicago'], ['New York', 'America/New_York'],
+    ['Toronto', 'America/Toronto'], ['Mexico City', 'America/Mexico_City'], ['Bogota', 'America/Bogota'],
+    ['Lima', 'America/Lima'], ['Santiago', 'America/Santiago'], ['Sao Paulo', 'America/Sao_Paulo'],
+    ['Buenos Aires', 'America/Argentina/Buenos_Aires'], ['Reykjavik', 'Atlantic/Reykjavik']
+  ];
+
+  var chosen = [];
+  var localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'local';
+
+  CITIES.forEach(function (c, i) {
+    var opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = c[0] + (c[1] ? ' (' + c[1].split('/').pop().replace(/_/g, ' ') + ')' : ' (your device)');
+    addEl.appendChild(opt);
+  });
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function partsFor(zone, date) {
+    var opts = {
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      weekday: 'short', hour12: fmtEl.value === '12'
+    };
+    if (zone) opts.timeZone = zone;
+    var fmt = new Intl.DateTimeFormat('en-GB', opts);
+    var parts = {};
+    fmt.formatToParts(date).forEach(function (p) { parts[p.type] = p.value; });
+    return parts;
+  }
+
+  function offsetMinutes(zone, date) {
+    // compare the wall clock in that zone with UTC
+    var opts = { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric', hour12: false };
+    if (zone) opts.timeZone = zone;
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', opts).formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
+    var asUtc = Date.UTC(parseInt(p.year, 10), parseInt(p.month, 10) - 1, parseInt(p.day, 10),
+      parseInt(p.hour === '24' ? '0' : p.hour, 10), parseInt(p.minute, 10));
+    return Math.round((asUtc - date.getTime()) / 60000);
+  }
+
+  function label(diff) {
+    if (diff === 0) return 'same as you';
+    var sign = diff > 0 ? '+' : '−';
+    var abs = Math.abs(diff);
+    var h = Math.floor(abs / 60), m = abs % 60;
+    return sign + h + 'h' + (m ? ' ' + m + 'm' : '');
+  }
+
+  function render() {
+    var now = new Date();
+    var localOffset = offsetMinutes(null, now);
+    tbody.innerHTML = '';
+
+    var rows = [{ name: 'Your time', zone: null, local: true }].concat(chosen.map(function (i) {
+      return { name: CITIES[i][0], zone: CITIES[i][1], local: false };
+    }));
+
+    rows.forEach(function (row, idx) {
+      var p = partsFor(row.zone, now);
+      var hour = parseInt(p.hour, 10);
+      var tr = document.createElement('tr');
+      if (row.local) tr.className = 'is-local';
+      if (hour < 7 || hour >= 20) tr.className += ' is-night';
+
+      var td1 = document.createElement('td');
+      td1.className = 'city';
+      td1.textContent = row.name;
+      var zoneSpan = document.createElement('span');
+      zoneSpan.className = 'zone';
+      zoneSpan.textContent = row.zone || localZone;
+      td1.appendChild(zoneSpan);
+
+      var td2 = document.createElement('td');
+      td2.className = 'time';
+      td2.textContent = p.hour + ':' + p.minute + ':' + p.second + (fmtEl.value === '12' ? ' ' + (p.dayPeriod || '') : '');
+
+      var td3 = document.createElement('td');
+      td3.textContent = p.weekday + ' ' + p.day + '/' + p.month;
+
+      var td4 = document.createElement('td');
+      td4.className = 'num';
+      td4.textContent = label(offsetMinutes(row.zone, now) - localOffset);
+
+      var td5 = document.createElement('td');
+      if (!row.local) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'remove';
+        btn.textContent = 'Remove';
+        btn.setAttribute('data-remove', String(idx - 1));
+        td5.appendChild(btn);
+      }
+
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
+      tbody.appendChild(tr);
+    });
+  }
+
+  addEl.addEventListener('change', function () {
+    var idx = parseInt(addEl.value, 10);
+    if (isNaN(idx)) return;
+    if (chosen.indexOf(idx) > -1) {
+      statusEl.textContent = CITIES[idx][0] + ' is already in the list.';
+      statusEl.className = 'status';
+    } else {
+      chosen.push(idx);
+      statusEl.textContent = 'Added ' + CITIES[idx][0] + '.';
+      statusEl.className = 'status status--ok';
+    }
+    addEl.value = '';
+    render();
+  });
+
+  tbody.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-remove]');
+    if (!btn) return;
+    var i = parseInt(btn.getAttribute('data-remove'), 10);
+    var name = CITIES[chosen[i]][0];
+    chosen.splice(i, 1);
+    statusEl.textContent = 'Removed ' + name + '.';
+    statusEl.className = 'status';
+    render();
+  });
+
+  fmtEl.addEventListener('change', render);
+
+  chosen = [CITIES.findIndex(function (c) { return c[1] === 'Asia/Tokyo'; }),
+            CITIES.findIndex(function (c) { return c[1] === 'Europe/London'; }),
+            CITIES.findIndex(function (c) { return c[1] === 'America/New_York'; })].filter(function (i) { return i > -1; });
+
+  render();
+  window.setInterval(render, 1000);
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does it handle daylight saving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The times come from the browser's own timezone database, which knows the current rules, including the dates each region changes. That is why it keeps working after a clock change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the difference sometimes half an hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Several places use half-hour or 45-minute offsets, such as India (+5:30) and Nepal (+5:45). The difference column shows the real gap, not a rounded hour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find a good time for a meeting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add both cities and look at the two times side by side. A row is dimmed when it is between 8 pm and 7 am there, which is usually outside working hours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it know my timezone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It asks your browser, which uses your device's settings. If the first row shows the wrong place, your computer's timezone is set incorrectly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All the timezone data is built into the browser, so no request is made."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "World Clock",
+  "url": "https://toolpickhq.github.io/world-clock.html",
+  "description": "See the time right now in cities around the world, side by side with your own, and spot the day difference. Works offline.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

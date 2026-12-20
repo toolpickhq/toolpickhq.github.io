@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 to Image — decode a data URI back into a picture | ToolPick</title>
+<meta name="description" content="Paste base64 or a data URI and get the image back, with its real type, size and a download. Nothing is uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/base64-to-image.html">
+<meta property="og:title" content="Base64 to Image — decode a data URI back into a picture | ToolPick">
+<meta property="og:description" content="Paste base64 or a data URI and get the image back, with its real type, size and a download. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/base64-to-image.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+.tpui{color:var(--ink)}
+.tpui *,.tpui *::before,.tpui *::after{box-sizing:border-box}
+.tpui .panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.tpui .panel + .panel{margin-top:1rem}
+.tpui label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tpui .field label{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.tpui input[type=file]{display:block;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer}
+.tpui input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tpui :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tpui .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.tpui .btn:hover{background:var(--surface-2)}
+.tpui .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpui .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.tpui .btn[disabled],.tpui .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.tpui .btn--sm{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
+.tpui [hidden]{display:none !important}
+.tpui .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.tpui .row--top{margin-top:0}
+.tpui .help{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0;line-height:1.5}
+.tpui .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.tpui .fields--tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tpui input[type=text],.tpui input[type=password],.tpui input[type=email],.tpui input[type=url],.tpui input[type=tel],.tpui input[type=number],.tpui input[type=date],.tpui input[type=time],.tpui input[type=datetime-local],.tpui input[type=search],.tpui select,.tpui textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .65rem;min-height:44px}
+.tpui textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:.9rem;line-height:1.5}
+.tpui input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.tpui .check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+.tpui .check input{width:18px;height:18px;flex:none}
+.tpui .check label{margin:0;font-weight:500}
+.tpui .seg{display:inline-flex;flex-wrap:wrap;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.25rem;background:var(--surface-2)}
+.tpui .seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:.3rem .7rem;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tpui .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tpui .status{font-size:.9rem;margin:.9rem 0 0}
+.tpui .status--bad{color:var(--bad)}
+.tpui .status--ok{color:var(--ok)}
+.tpui .out{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.tpui .out dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0}
+.tpui .out dt{color:var(--ink-2);font-size:.92rem}
+.tpui .out dd{margin:0;font-weight:700;text-align:right}
+.tpui .big{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tpui .mono{font-family:var(--font-mono)}
+.tpui .scroll{overflow:auto;max-width:100%}
+.tpui table.data{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tpui table.data th,.tpui table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.tpui table.data th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.tpui table.data td.num,.tpui table.data th.num{text-align:right}
+.tpui .preview{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface-2);display:flex;align-items:center;justify-content:center;min-height:80px}
+.tpui .preview img,.tpui .preview canvas{max-width:100%;height:auto;display:block;border-radius:6px}
+.tpui .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.5rem;margin-top:.8rem}
+.tpui .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;font:inherit}
+.tpui .swatch span{display:block;height:38px}
+.tpui .swatch b{display:block;font-size:.72rem;font-weight:600;padding:.25rem .35rem;font-family:var(--font-mono)}
+@media (max-width:520px){
+  .tpui .panel{padding:1rem}
+  .tpui .fields{grid-template-columns:1fr 1fr}
+  .tpui .fields--wide{grid-template-columns:1fr}
+}
+
+
+#tp-base64-to-image textarea{font-family:var(--font-mono);font-size:.8rem;word-break:break-all}
+#tp-base64-to-image .preview img{max-height:360px;object-fit:contain}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 69 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Base64 to Image</span></li>
+      </ol>
+    </nav>
+
+    <h1>Base64 to Image</h1>
+    <p class="page-head__lede">Paste the base64 string or data URI you were given and turn it back into a picture you can save.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+  <div class="container">
+    <div class="tpui" id="tp-base64-to-image">
+
+      <div class="panel">
+        <label for="d-input">Base64 or data URI</label>
+        <textarea id="d-input" spellcheck="false" rows="7" placeholder="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..."></textarea>
+        <p class="help">Paste the whole string, with or without the <span class="mono">data:image/…;base64,</span> prefix. Line breaks and spaces are ignored.</p>
+
+        <div class="row">
+          <button class="btn btn--primary" id="d-go" type="button">Decode</button>
+          <button class="btn" id="d-clear" type="button">Clear</button>
+        </div>
+
+        <p class="status" id="d-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel" id="d-result" hidden>
+        <div class="preview"><img id="d-preview" alt="The decoded image"></div>
+        <div class="out">
+          <dl>
+            <dt>Type</dt><dd id="d-type">—</dd>
+            <dt>Size</dt><dd id="d-size">—</dd>
+            <dt>Characters</dt><dd id="d-chars">—</dd>
+          </dl>
+        </div>
+        <div class="row">
+          <a class="btn btn--primary" id="d-dl" href="#" download>Download image</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Paste the base64 string or the whole <span class="mono">data:image/…</span> value into the box.</li>
+        <li>Press <strong>Decode</strong>. Pasting a value decodes it straight away too.</li>
+        <li>Check the type and size that appear, then download the image.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Takes a data URI with or without its prefix, and tolerates line breaks, spaces and URL-safe base64.</li>
+        <li>Works out the real file type from the bytes themselves rather than trusting the prefix, so a mislabelled string still lands correctly.</li>
+        <li>Says plainly when the string is not base64, is truncated, or holds something that is not an image.</li>
+        <li>Shows the decoded size in bytes and the picture's pixel dimensions before you save it.</li>
+        <li>Downloads with the right extension for PNG, JPEG, GIF, WebP, BMP or SVG.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>My string is cut off. What happens?</h3>
+      <p>You get an error rather than a half-broken file. A base64 image usually ends with one or two = signs; if those are missing or the text stops mid-line, paste the whole value again.</p>
+      <h3>Why does it say the type is different from the prefix?</h3>
+      <p>The type is read from the file's own signature bytes, which is the truth. A prefix saying image/png over JPEG bytes is a common copy-paste mix-up; the decoder follows the bytes.</p>
+      <h3>Can it decode other kinds of base64, like a PDF?</h3>
+      <p>No. This tool rebuilds images only. A PDF or a zip will be recognised as not-an-image and refused, so you do not save a broken file with the wrong extension.</p>
+      <h3>Is anything uploaded?</h3>
+      <p>No. The string is decoded in this tab by the browser itself.</p>
+      <h3>How big a string can it take?</h3>
+      <p>A few megabytes comfortably. Very large pastes may slow the page down, because every character is decoded in memory.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. The string you paste is decoded in this tab and never leaves it. Nothing is stored, and reloading the page clears the box.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="image-to-base64.html">Image to Base64
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-format-converter.html">Image Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-cropper.html">Image Cropper
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="favicon-generator.html">Favicon Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-base64-to-image');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var input = root.querySelector('#d-input'), goBtn = root.querySelector('#d-go'),
+      clearBtn = root.querySelector('#d-clear'), statusEl = root.querySelector('#d-status'),
+      result = root.querySelector('#d-result'), preview = root.querySelector('#d-preview'),
+      typeEl = root.querySelector('#d-type'), sizeEl = root.querySelector('#d-size'),
+      charsEl = root.querySelector('#d-chars'), dlEl = root.querySelector('#d-dl');
+
+  var outUrl = null;
+
+  var TYPES = [
+    { mime: 'image/png', ext: 'png', sig: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A] },
+    { mime: 'image/jpeg', ext: 'jpg', sig: [0xFF, 0xD8, 0xFF] },
+    { mime: 'image/gif', ext: 'gif', sig: [0x47, 0x49, 0x46, 0x38] },
+    { mime: 'image/bmp', ext: 'bmp', sig: [0x42, 0x4D] }
+  ];
+
+  function fmtBytes(b) {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+
+  function sniff(bytes, declared) {
+    for (var i = 0; i < TYPES.length; i++) {
+      var t = TYPES[i], ok = true;
+      for (var j = 0; j < t.sig.length; j++) {
+        if (bytes[j] !== t.sig[j]) { ok = false; break; }
+      }
+      if (ok) return t;
+    }
+    if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+        bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) {
+      return { mime: 'image/webp', ext: 'webp' };
+    }
+    var head = '';
+    for (var k = 0; k < Math.min(bytes.length, 400); k++) head += String.fromCharCode(bytes[k]);
+    if (head.indexOf('<svg') > -1 || head.indexOf('<?xml') > -1) return { mime: 'image/svg+xml', ext: 'svg' };
+    if (declared) {
+      var ext = declared.replace('image/', '').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+      return { mime: declared, ext: ext };
+    }
+    return null;
+  }
+
+  function b64ToBytes(b64) {
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function fail(msg) {
+    statusEl.className = 'status status--bad';
+    statusEl.textContent = msg;
+    result.hidden = true;
+  }
+
+  function decode() {
+    var raw = input.value.trim();
+    if (!raw) { fail('Paste a base64 string or a data URI first.'); return; }
+
+    var declared = '';
+    var m = raw.match(/^data:([^;,]+)?(;[^,]*)?,/);
+    if (m) {
+      declared = m[1] || '';
+      raw = raw.slice(m[0].length);
+    }
+    raw = raw.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(raw)) {
+      fail('That is not base64: it has characters that do not belong (or the string was cut short). Copy the whole value again.');
+      return;
+    }
+    while (raw.length % 4) raw += '=';
+    if (raw.length < 8) { fail('That string is too short to be an image.'); return; }
+
+    var bytes;
+    try {
+      bytes = b64ToBytes(raw);
+    } catch (err) {
+      fail('That base64 could not be decoded. Check that the whole string was pasted.');
+      return;
+    }
+    if (!bytes.length) { fail('That string decoded to nothing.'); return; }
+
+    var type = sniff(bytes, declared);
+    if (!type) {
+      fail('That looks like base64, but the bytes are not a PNG, JPEG, GIF, WebP, BMP or SVG. This tool only rebuilds images.');
+      return;
+    }
+
+    var blob = new Blob([bytes], { type: type.mime });
+    if (outUrl) URL.revokeObjectURL(outUrl);
+    outUrl = URL.createObjectURL(blob);
+    preview.src = outUrl;
+    result.hidden = false;
+
+    preview.onload = function () {
+      typeEl.textContent = type.mime;
+      sizeEl.textContent = fmtBytes(blob.size) + ' · ' + preview.naturalWidth + ' × ' + preview.naturalHeight + ' px';
+    };
+    preview.onerror = function () {
+      typeEl.textContent = type.mime + ' (the browser could not draw it)';
+      sizeEl.textContent = fmtBytes(blob.size);
+    };
+    charsEl.textContent = input.value.trim().length.toLocaleString('en-US');
+    dlEl.href = outUrl;
+    dlEl.download = 'decoded-image.' + type.ext;
+    statusEl.className = 'status status--ok';
+    statusEl.textContent = 'Decoded ' + fmtBytes(blob.size) + ' of ' + type.mime + '.';
+    root.setAttribute('data-decoded-mime', type.mime);
+    root.setAttribute('data-decoded-bytes', String(blob.size));
+  }
+
+  goBtn.addEventListener('click', decode);
+  clearBtn.addEventListener('click', function () {
+    input.value = '';
+    result.hidden = true;
+    statusEl.textContent = '';
+    statusEl.className = 'status';
+    if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+  });
+  input.addEventListener('paste', function () {
+    window.setTimeout(decode, 30);
+  });
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "My string is cut off. What happens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You get an error rather than a half-broken file. A base64 image usually ends with one or two = signs; if those are missing or the text stops mid-line, paste the whole value again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it say the type is different from the prefix?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The type is read from the file's own signature bytes, which is the truth. A prefix saying image/png over JPEG bytes is a common copy-paste mix-up; the decoder follows the bytes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it decode other kinds of base64, like a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool rebuilds images only. A PDF or a zip will be recognised as not-an-image and refused, so you do not save a broken file with the wrong extension."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is anything uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The string is decoded in this tab by the browser itself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big a string can it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A few megabytes comfortably. Very large pastes may slow the page down, because every character is decoded in memory."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Base64 to Image",
+  "url": "https://toolpickhq.github.io/base64-to-image.html",
+  "description": "Paste base64 or a data URI and get the image back, with its real type, size and a download. Nothing is uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

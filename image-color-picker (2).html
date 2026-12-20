@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Picker from Image — hex, RGB and HSL, plus the palette | ToolPick</title>
+<meta name="description" content="Click any pixel in a picture to get its hex, RGB and HSL values, and pull the main colours out of the image. Nothing is uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/image-color-picker.html">
+<meta property="og:title" content="Color Picker from Image — hex, RGB and HSL, plus the palette | ToolPick">
+<meta property="og:description" content="Click any pixel in a picture to get its hex, RGB and HSL values, and pull the main colours out of the image. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/image-color-picker.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+.tpui{color:var(--ink)}
+.tpui *,.tpui *::before,.tpui *::after{box-sizing:border-box}
+.tpui .panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.tpui .panel + .panel{margin-top:1rem}
+.tpui label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tpui .field label{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.tpui input[type=file]{display:block;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer}
+.tpui input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tpui :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tpui .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.tpui .btn:hover{background:var(--surface-2)}
+.tpui .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpui .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.tpui .btn[disabled],.tpui .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.tpui .btn--sm{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
+.tpui [hidden]{display:none !important}
+.tpui .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.tpui .row--top{margin-top:0}
+.tpui .help{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0;line-height:1.5}
+.tpui .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.tpui .fields--tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tpui input[type=text],.tpui input[type=password],.tpui input[type=email],.tpui input[type=url],.tpui input[type=tel],.tpui input[type=number],.tpui input[type=date],.tpui input[type=time],.tpui input[type=datetime-local],.tpui input[type=search],.tpui select,.tpui textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .65rem;min-height:44px}
+.tpui textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:.9rem;line-height:1.5}
+.tpui input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.tpui .check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+.tpui .check input{width:18px;height:18px;flex:none}
+.tpui .check label{margin:0;font-weight:500}
+.tpui .seg{display:inline-flex;flex-wrap:wrap;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.25rem;background:var(--surface-2)}
+.tpui .seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:.3rem .7rem;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tpui .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tpui .status{font-size:.9rem;margin:.9rem 0 0}
+.tpui .status--bad{color:var(--bad)}
+.tpui .status--ok{color:var(--ok)}
+.tpui .out{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.tpui .out dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0}
+.tpui .out dt{color:var(--ink-2);font-size:.92rem}
+.tpui .out dd{margin:0;font-weight:700;text-align:right}
+.tpui .big{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tpui .mono{font-family:var(--font-mono)}
+.tpui .scroll{overflow:auto;max-width:100%}
+.tpui table.data{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tpui table.data th,.tpui table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.tpui table.data th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.tpui table.data td.num,.tpui table.data th.num{text-align:right}
+.tpui .preview{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface-2);display:flex;align-items:center;justify-content:center;min-height:80px}
+.tpui .preview img,.tpui .preview canvas{max-width:100%;height:auto;display:block;border-radius:6px}
+.tpui .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.5rem;margin-top:.8rem}
+.tpui .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;font:inherit}
+.tpui .swatch span{display:block;height:38px}
+.tpui .swatch b{display:block;font-size:.72rem;font-weight:600;padding:.25rem .35rem;font-family:var(--font-mono)}
+@media (max-width:520px){
+  .tpui .panel{padding:1rem}
+  .tpui .fields{grid-template-columns:1fr 1fr}
+  .tpui .fields--wide{grid-template-columns:1fr}
+}
+
+
+#tp-image-color-picker .stage{margin-top:1rem;max-width:100%;line-height:0}
+#tp-image-color-picker canvas{max-width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;border:1px solid var(--line)}
+#tp-image-color-picker .picked{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+#tp-image-color-picker .chip{width:56px;height:56px;border-radius:12px;border:1px solid var(--line-strong);flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+#tp-image-color-picker .picked .big{line-height:1.2}
+#tp-image-color-picker .sub{font-size:1rem}
+#tp-image-color-picker .swatch b{font-size:.72rem}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 69 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Color Picker from Image</span></li>
+      </ol>
+    </nav>
+
+    <h1>Color Picker from Image</h1>
+    <p class="page-head__lede">Pick a colour straight out of a photo, screenshot or logo, and see the colours the picture is built from.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+  <div class="container">
+    <div class="tpui" id="tp-image-color-picker">
+
+      <div class="panel">
+        <label for="p-file">Image</label>
+        <input type="file" id="p-file" accept="image/*">
+        <p class="help">Pick a picture, then click anywhere on it to read the colour under the pointer.</p>
+
+        <div class="stage" id="p-stage" hidden>
+          <canvas id="p-canvas"></canvas>
+        </div>
+        <p class="status" id="p-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel" id="p-result" hidden>
+        <div class="picked">
+          <span class="chip" id="p-chip"></span>
+          <div>
+            <div class="big mono" id="p-hex">#000000</div>
+            <div class="help" id="p-values" style="margin-top:.2rem"></div>
+          </div>
+          <button class="btn btn--sm" id="p-copy" type="button">Copy hex</button>
+        </div>
+        <p class="help" id="p-copied" role="status" aria-live="polite"></p>
+
+        <h2 class="sub" style="margin-top:1.4rem">Main colours in this image</h2>
+        <div class="swatches" id="p-palette"></div>
+        <p class="help">Click a swatch to copy its hex. The palette is worked out from the picture itself, not from a fixed list.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Pick an image. The canvas shows it at full detail and the centre pixel's colour appears first.</li>
+        <li>Move the pointer over the picture to preview a colour, and click to lock it in.</li>
+        <li>Copy the hex, or click one of the eight main colours below to copy that instead.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Hex, RGB and HSL for any pixel, with the exact pixel coordinate so you can go back to it.</li>
+        <li>Live sampling as you move the pointer, so you can hunt for the right shade without clicking.</li>
+        <li>Eight main colours worked out from the picture itself, by grouping similar pixels and keeping the largest groups.</li>
+        <li>Click a swatch to copy its hex straight away.</li>
+        <li>Reads the image at full resolution, so a small colour detail in a large photo is still reachable.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Why does the colour change as I move?</h3>
+      <p>The pointer previews whatever pixel it is over. Click to fix a colour, then press Copy hex. The coordinate in the readout tells you which pixel it was.</p>
+      <h3>Can I get the colour of a tiny detail?</h3>
+      <p>Yes. Sampling uses the image's real pixels rather than the displayed size, so zooming the page does not change the result. Click near the detail; the coordinate readout confirms where you landed.</p>
+      <h3>How are the main colours chosen?</h3>
+      <p>The picture is divided into a coarse grid of colour buckets, the biggest buckets are kept, and near-duplicates are merged. That gives the colours that actually cover area, rather than a random pixel.</p>
+      <h3>Does it read PNG transparency?</h3>
+      <p>Transparent pixels are skipped when building the palette, and a transparent pixel you click shows the colour underneath with its alpha ignored. The swatch shows the colour, not the transparency.</p>
+      <h3>Is my image uploaded?</h3>
+      <p>No. The picture is drawn on a canvas in this page and every pixel is read on your device.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. The image is drawn on a canvas in this tab and the colours are read pixel by pixel on your device. Nothing is uploaded or saved.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="image-cropper.html">Image Cropper
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-compressor.html">Image Compressor
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="favicon-generator.html">Favicon Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-format-converter.html">Image Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-image-color-picker');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var fileEl = root.querySelector('#p-file'), stage = root.querySelector('#p-stage'),
+      canvas = root.querySelector('#p-canvas'), statusEl = root.querySelector('#p-status'),
+      result = root.querySelector('#p-result'), chip = root.querySelector('#p-chip'),
+      hexEl = root.querySelector('#p-hex'), valuesEl = root.querySelector('#p-values'),
+      copyBtn = root.querySelector('#p-copy'), copiedEl = root.querySelector('#p-copied'),
+      paletteEl = root.querySelector('#p-palette');
+
+  var ctx = null, current = null;
+
+  function toHex(r, g, b) {
+    function h(n) { return ('0' + Math.round(n).toString(16)).slice(-2); }
+    return '#' + h(r) + h(g) + h(b);
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+      else if (max === g) h = ((b - r) / d + 2) / 6;
+      else h = ((r - g) / d + 4) / 6;
+    }
+    return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+  }
+
+  function copyHex(hex) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(hex).then(function () {
+        copiedEl.textContent = hex + ' copied.';
+      }, function () {
+        copiedEl.textContent = 'Could not reach the clipboard. Select the value and copy it by hand.';
+      });
+    } else {
+      copiedEl.textContent = 'Could not reach the clipboard. Select the value and copy it by hand.';
+    }
+  }
+
+  function show(r, g, b, x, y) {
+    var hex = toHex(r, g, b);
+    var hsl = rgbToHsl(r, g, b);
+    current = hex;
+    chip.style.background = hex;
+    hexEl.textContent = hex;
+    valuesEl.textContent = 'rgb(' + r + ', ' + g + ', ' + b + ') · hsl(' + hsl[0] + ', ' + hsl[1] + '%, ' + hsl[2] + '%) · pixel ' + x + ', ' + y;
+    root.setAttribute('data-picked', hex);
+  }
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var probe = new Image();
+    probe.onload = function () {
+      canvas.width = probe.naturalWidth;
+      canvas.height = probe.naturalHeight;
+      ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(probe, 0, 0);
+      stage.hidden = false;
+      result.hidden = false;
+      statusEl.className = 'status';
+      statusEl.textContent = probe.naturalWidth + ' × ' + probe.naturalHeight + ' px. Click the picture to read a colour.';
+      buildPalette();
+      var mid = ctx.getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), 1, 1).data;
+      show(mid[0], mid[1], mid[2], Math.floor(canvas.width / 2), Math.floor(canvas.height / 2));
+    };
+    probe.onerror = function () {
+      statusEl.className = 'status status--bad';
+      statusEl.textContent = 'That file could not be opened as an image.';
+    };
+    probe.src = url;
+  });
+
+  function sample(e) {
+    if (!ctx) return;
+    var rect = canvas.getBoundingClientRect();
+    var x = Math.floor((e.clientX - rect.left) * (canvas.width / rect.width));
+    var y = Math.floor((e.clientY - rect.top) * (canvas.height / rect.height));
+    x = Math.max(0, Math.min(canvas.width - 1, x));
+    y = Math.max(0, Math.min(canvas.height - 1, y));
+    var d = ctx.getImageData(x, y, 1, 1).data;
+    show(d[0], d[1], d[2], x, y);
+  }
+
+  canvas.addEventListener('click', sample);
+  canvas.addEventListener('mousemove', function (e) { if (e.buttons === 0 && ctx) sample(e); });
+
+  copyBtn.addEventListener('click', function () { if (current) copyHex(current); });
+
+  function buildPalette() {
+    paletteEl.innerHTML = '';
+    var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    var total = canvas.width * canvas.height;
+    var step = Math.max(1, Math.floor(total / 120000));
+    var buckets = {}, order = [];
+    for (var i = 0; i < total; i += step) {
+      var o = i * 4;
+      var a = data[o + 3];
+      if (a < 128) continue;
+      var r = data[o], g = data[o + 1], b = data[o + 2];
+      var key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+      if (!buckets[key]) { buckets[key] = { n: 0, r: 0, g: 0, b: 0 }; order.push(key); }
+      var bk = buckets[key];
+      bk.n++; bk.r += r; bk.g += g; bk.b += b;
+    }
+    var list = order.map(function (k) {
+      var bk = buckets[k];
+      return { n: bk.n, r: Math.round(bk.r / bk.n), g: Math.round(bk.g / bk.n), b: Math.round(bk.b / bk.n) };
+    }).sort(function (a, b) { return b.n - a.n; });
+
+    var chosen = [];
+    for (var j = 0; j < list.length && chosen.length < 8; j++) {
+      var c = list[j], tooClose = false;
+      for (var k = 0; k < chosen.length; k++) {
+        var d = Math.abs(chosen[k].r - c.r) + Math.abs(chosen[k].g - c.g) + Math.abs(chosen[k].b - c.b);
+        if (d < 40) { tooClose = true; break; }
+      }
+      if (!tooClose) chosen.push(c);
+    }
+    chosen.forEach(function (c) {
+      var hex = toHex(c.r, c.g, c.b);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'swatch';
+      btn.setAttribute('data-hex', hex);
+      var s = document.createElement('span');
+      s.style.background = hex;
+      var b = document.createElement('b');
+      b.textContent = hex;
+      btn.appendChild(s); btn.appendChild(b);
+      btn.addEventListener('click', function () { copyHex(hex); });
+      paletteEl.appendChild(btn);
+    });
+    root.setAttribute('data-palette', chosen.length + '');
+  }
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does the colour change as I move?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pointer previews whatever pixel it is over. Click to fix a colour, then press Copy hex. The coordinate in the readout tells you which pixel it was."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get the colour of a tiny detail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Sampling uses the image's real pixels rather than the displayed size, so zooming the page does not change the result. Click near the detail; the coordinate readout confirms where you landed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are the main colours chosen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The picture is divided into a coarse grid of colour buckets, the biggest buckets are kept, and near-duplicates are merged. That gives the colours that actually cover area, rather than a random pixel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it read PNG transparency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Transparent pixels are skipped when building the palette, and a transparent pixel you click shows the colour underneath with its alpha ignored. The swatch shows the colour, not the transparency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my image uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The picture is drawn on a canvas in this page and every pixel is read on your device."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Color Picker from Image",
+  "url": "https://toolpickhq.github.io/image-color-picker.html",
+  "description": "Click any pixel in a picture to get its hex, RGB and HSL values, and pull the main colours out of the image. Nothing is uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

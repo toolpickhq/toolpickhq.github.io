@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotate &amp; Flip Image — turn a photo 90°, straighten it, or mirror it | ToolPick</title>
+<meta name="description" content="Rotate an image in 90° steps, straighten it by any angle, or flip it horizontally and vertically. Runs in your browser, nothing uploaded.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/image-rotator.html">
+<meta property="og:title" content="Rotate &amp; Flip Image — turn a photo 90°, straighten it, or mirror it | ToolPick">
+<meta property="og:description" content="Rotate an image in 90° steps, straighten it by any angle, or flip it horizontally and vertically. Runs in your browser, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/image-rotator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+.tpui{color:var(--ink)}
+.tpui *,.tpui *::before,.tpui *::after{box-sizing:border-box}
+.tpui .panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.tpui .panel + .panel{margin-top:1rem}
+.tpui label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tpui .field label{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.tpui input[type=file]{display:block;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer}
+.tpui input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tpui :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tpui .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.tpui .btn:hover{background:var(--surface-2)}
+.tpui .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpui .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.tpui .btn[disabled],.tpui .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.tpui .btn--sm{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
+.tpui [hidden]{display:none !important}
+.tpui .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.tpui .row--top{margin-top:0}
+.tpui .help{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0;line-height:1.5}
+.tpui .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.tpui .fields--tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tpui input[type=text],.tpui input[type=password],.tpui input[type=email],.tpui input[type=url],.tpui input[type=tel],.tpui input[type=number],.tpui input[type=date],.tpui input[type=time],.tpui input[type=datetime-local],.tpui input[type=search],.tpui select,.tpui textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .65rem;min-height:44px}
+.tpui textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:.9rem;line-height:1.5}
+.tpui input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.tpui .check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+.tpui .check input{width:18px;height:18px;flex:none}
+.tpui .check label{margin:0;font-weight:500}
+.tpui .seg{display:inline-flex;flex-wrap:wrap;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.25rem;background:var(--surface-2)}
+.tpui .seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:.3rem .7rem;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tpui .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tpui .status{font-size:.9rem;margin:.9rem 0 0}
+.tpui .status--bad{color:var(--bad)}
+.tpui .status--ok{color:var(--ok)}
+.tpui .out{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.tpui .out dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0}
+.tpui .out dt{color:var(--ink-2);font-size:.92rem}
+.tpui .out dd{margin:0;font-weight:700;text-align:right}
+.tpui .big{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tpui .mono{font-family:var(--font-mono)}
+.tpui .scroll{overflow:auto;max-width:100%}
+.tpui table.data{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tpui table.data th,.tpui table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.tpui table.data th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.tpui table.data td.num,.tpui table.data th.num{text-align:right}
+.tpui .preview{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface-2);display:flex;align-items:center;justify-content:center;min-height:80px}
+.tpui .preview img,.tpui .preview canvas{max-width:100%;height:auto;display:block;border-radius:6px}
+.tpui .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.5rem;margin-top:.8rem}
+.tpui .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;font:inherit}
+.tpui .swatch span{display:block;height:38px}
+.tpui .swatch b{display:block;font-size:.72rem;font-weight:600;padding:.25rem .35rem;font-family:var(--font-mono)}
+@media (max-width:520px){
+  .tpui .panel{padding:1rem}
+  .tpui .fields{grid-template-columns:1fr 1fr}
+  .tpui .fields--wide{grid-template-columns:1fr}
+}
+
+
+#tp-image-rotator .preview{min-height:120px;padding:1rem}
+#tp-image-rotator canvas{background:var(--surface);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+#tp-image-rotator input[type=color]{width:100%;min-height:44px;padding:.2rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface)}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 69 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Rotate &amp; Flip Image</span></li>
+      </ol>
+    </nav>
+
+    <h1>Rotate &amp; Flip Image</h1>
+    <p class="page-head__lede">Turn a sideways photo the right way up, straighten a tilted scan, or mirror a picture. Pick an angle and save the copy.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+  <div class="container">
+    <div class="tpui" id="tp-image-rotator">
+
+      <div class="panel">
+        <label for="r-file">Image</label>
+        <input type="file" id="r-file" accept="image/*">
+        <p class="help">Pick a JPG, PNG, WebP or GIF. It is read from your device and never uploaded.</p>
+
+        <div class="row row--top" style="margin-top:1rem">
+          <button class="btn" id="r-left" type="button" disabled>Rotate 90° left</button>
+          <button class="btn" id="r-right" type="button" disabled>Rotate 90° right</button>
+          <button class="btn" id="r-fliph" type="button" disabled>Flip horizontal</button>
+          <button class="btn" id="r-flipv" type="button" disabled>Flip vertical</button>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="r-angle">Straighten by <span id="r-angle-val" class="mono">0°</span></label>
+            <input type="range" id="r-angle" min="-45" max="45" step="0.5" value="0" disabled>
+          </div>
+          <div class="field">
+            <label for="r-bg">Corner colour</label>
+            <input type="color" id="r-bg" value="#ffffff">
+          </div>
+          <div class="field">
+            <label for="r-format">Save as</label>
+            <select id="r-format">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn btn--primary" id="r-go" type="button" disabled>Apply and preview</button>
+          <a class="btn" id="r-dl" href="#" download hidden>Download image</a>
+          <button class="btn" id="r-reset" type="button" disabled>Reset</button>
+        </div>
+
+        <p class="status" id="r-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel">
+        <div class="preview"><canvas id="r-canvas" width="10" height="10"></canvas></div>
+        <p class="help" id="r-cap">Nothing picked yet.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Pick an image with the file button. The preview redraws in the page straight away.</li>
+        <li>Use the 90° buttons for a sideways photo, the flip buttons for a mirror image, and the slider to straighten a small tilt.</li>
+        <li>Choose PNG, JPEG or WebP, press <strong>Apply and preview</strong>, then download the copy.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Quarter turns in both directions, so a phone photo that came out sideways takes one click.</li>
+        <li>Horizontal and vertical flips that stack with the rotation.</li>
+        <li>A straighten slider from -45° to +45° in half-degree steps for a tilted scan or horizon.</li>
+        <li>The canvas grows to fit the turned image, and a corner colour fills the wedges so a JPEG does not show black triangles.</li>
+        <li>Output in PNG, JPEG or WebP at the original resolution, with the new pixel size shown before you download.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Does rotating lose quality?</h3>
+      <p>A quarter turn or a flip only moves pixels, so nothing is lost. Straightening by a few degrees does redraw the image, which softens it slightly, the same as any editor.</p>
+      <h3>Why are there white triangles at the corners?</h3>
+      <p>When an image is turned by an angle that is not a multiple of 90°, the rectangle that contains it is bigger than the original. The corner colour fills the space around it. Pick the colour of the background, or transparent with PNG.</p>
+      <h3>Can I fix a photo that shows sideways on my phone?</h3>
+      <p>Yes. The preview already applies the orientation the file declares; press Rotate 90° right or left until it stands the way you want, then save the copy.</p>
+      <h3>What happens to the original?</h3>
+      <p>Nothing. The tool draws a new image and gives you a download. The file you picked is untouched.</p>
+      <h3>Is my photo uploaded?</h3>
+      <p>No. The image is read and redrawn on a canvas in this page, with no server involved.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. The picture is read from your device and redrawn on a canvas in this tab. Nothing is uploaded, and the rotated copy is a separate download.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="image-cropper.html">Image Cropper
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-resizer.html">Image Resizer
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-format-converter.html">Image Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="image-compressor.html">Image Compressor
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-image-rotator');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var fileEl = root.querySelector('#r-file'),
+      leftBtn = root.querySelector('#r-left'), rightBtn = root.querySelector('#r-right'),
+      flipHBtn = root.querySelector('#r-fliph'), flipVBtn = root.querySelector('#r-flipv'),
+      angleEl = root.querySelector('#r-angle'), angleVal = root.querySelector('#r-angle-val'),
+      bgEl = root.querySelector('#r-bg'), fmtEl = root.querySelector('#r-format'),
+      goBtn = root.querySelector('#r-go'), dlEl = root.querySelector('#r-dl'),
+      resetBtn = root.querySelector('#r-reset'), statusEl = root.querySelector('#r-status'),
+      canvas = root.querySelector('#r-canvas'), capEl = root.querySelector('#r-cap');
+
+  var img = null;
+  var quarter = 0;      // 90° steps
+  var flipH = false, flipV = false;
+  var outUrl = null;
+
+  function fmtBytes(b) {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+
+  function ready() {
+    return !!img;
+  }
+
+  function render(preview) {
+    if (!img) return;
+    var a = (quarter * 90 + parseFloat(angleEl.value || 0)) * Math.PI / 180;
+    var w = img.naturalWidth, h = img.naturalHeight;
+    var cos = Math.abs(Math.cos(a)), sin = Math.abs(Math.sin(a));
+    var outW = Math.max(1, Math.round(w * cos + h * sin));
+    var outH = Math.max(1, Math.round(w * sin + h * cos));
+
+    canvas.width = outW; canvas.height = outH;
+    var ctx = canvas.getContext('2d');
+    var type = fmtEl.value;
+    if (type !== 'image/png') {
+      ctx.fillStyle = bgEl.value;
+      ctx.fillRect(0, 0, outW, outH);
+    } else {
+      ctx.clearRect(0, 0, outW, outH);
+    }
+    ctx.save();
+    ctx.translate(outW / 2, outH / 2);
+    /* flip in screen space, so "horizontal" means what the person sees */
+    ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+    ctx.rotate(a);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, -w / 2, -h / 2);
+    ctx.restore();
+
+    capEl.textContent = 'Output: ' + outW + ' × ' + outH + ' px' + (preview ? '' : ' (not saved yet)') + '.';
+    if (!preview) return;
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      if (outUrl) URL.revokeObjectURL(outUrl);
+      outUrl = URL.createObjectURL(blob);
+      var ext = type === 'image/jpeg' ? 'jpg' : (type === 'image/webp' ? 'webp' : 'png');
+      var base = (fileEl.files[0].name || 'image').replace(/\.[^.]+$/, '');
+      dlEl.href = outUrl;
+      dlEl.download = base + '-rotated.' + ext;
+      dlEl.hidden = false;
+      capEl.textContent = 'Output: ' + outW + ' × ' + outH + ' px, ' + fmtBytes(blob.size) + ', ' + ext.toUpperCase() + '.';
+      statusEl.className = 'status status--ok';
+      statusEl.textContent = 'Ready. ' + outW + ' × ' + outH + ' px.';
+    }, type, 0.92);
+  }
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var probe = new Image();
+    probe.onload = function () {
+      img = probe;
+      quarter = 0; flipH = false; flipV = false;
+      angleEl.value = 0; angleVal.textContent = '0°';
+      [leftBtn, rightBtn, flipHBtn, flipVBtn, goBtn, resetBtn].forEach(function (b) { b.disabled = false; });
+      angleEl.disabled = false;
+      statusEl.className = 'status';
+      statusEl.textContent = 'Loaded ' + probe.naturalWidth + ' × ' + probe.naturalHeight + ' px, ' + fmtBytes(file.size) + '.';
+      dlEl.hidden = true;
+      render(false);
+    };
+    probe.onerror = function () {
+      statusEl.className = 'status status--bad';
+      statusEl.textContent = 'That file could not be opened as an image. Try a JPG, PNG or WebP.';
+    };
+    probe.src = url;
+  });
+
+  leftBtn.addEventListener('click', function () { quarter = (quarter + 3) % 4; render(false); });
+  rightBtn.addEventListener('click', function () { quarter = (quarter + 1) % 4; render(false); });
+  flipHBtn.addEventListener('click', function () { flipH = !flipH; flipHBtn.setAttribute('aria-pressed', flipH ? 'true' : 'false'); render(false); });
+  flipVBtn.addEventListener('click', function () { flipV = !flipV; flipVBtn.setAttribute('aria-pressed', flipV ? 'true' : 'false'); render(false); });
+  angleEl.addEventListener('input', function () { angleVal.textContent = angleEl.value + '°'; render(false); });
+  bgEl.addEventListener('input', function () { if (ready()) render(false); });
+  fmtEl.addEventListener('change', function () { if (ready()) render(false); });
+  goBtn.addEventListener('click', function () { if (ready()) render(true); });
+  resetBtn.addEventListener('click', function () {
+    quarter = 0; flipH = false; flipV = false; angleEl.value = 0; angleVal.textContent = '0°';
+    dlEl.hidden = true;
+    statusEl.textContent = 'Reset to the original orientation.';
+    render(false);
+  });
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does rotating lose quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A quarter turn or a flip only moves pixels, so nothing is lost. Straightening by a few degrees does redraw the image, which softens it slightly, the same as any editor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are there white triangles at the corners?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When an image is turned by an angle that is not a multiple of 90°, the rectangle that contains it is bigger than the original. The corner colour fills the space around it. Pick the colour of the background, or transparent with PNG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I fix a photo that shows sideways on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The preview already applies the orientation the file declares; press Rotate 90° right or left until it stands the way you want, then save the copy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the original?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing. The tool draws a new image and gives you a download. The file you picked is untouched."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my photo uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The image is read and redrawn on a canvas in this page, with no server involved."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rotate & Flip Image",
+  "url": "https://toolpickhq.github.io/image-rotator.html",
+  "description": "Rotate an image in 90° steps, straighten it by any angle, or flip it horizontally and vertically. Runs in your browser, nothing uploaded.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>

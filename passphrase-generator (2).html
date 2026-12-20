@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passphrase Generator — memorable random words | ToolPick</title>
+<meta name="description" content="Build a passphrase from random words from a built-in list, with your own separator and optional digits and symbols. Generated on your device.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/passphrase-generator.html">
+<meta property="og:title" content="Passphrase Generator — memorable random words | ToolPick">
+<meta property="og:description" content="Build a passphrase from random words from a built-in list, with your own separator and optional digits and symbols. Generated on your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/passphrase-generator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+.tpui{color:var(--ink)}
+.tpui *,.tpui *::before,.tpui *::after{box-sizing:border-box}
+.tpui .panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+.tpui .panel + .panel{margin-top:1rem}
+.tpui label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tpui .field label{font-size:.85rem;color:var(--ink-2);font-weight:600}
+.tpui input[type=file]{display:block;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer}
+.tpui input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);cursor:pointer}
+.tpui :is(button,input,select,textarea,a,summary):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tpui .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.tpui .btn:hover{background:var(--surface-2)}
+.tpui .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpui .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.tpui .btn[disabled],.tpui .btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.tpui .btn--sm{min-height:36px;padding:.3rem .7rem;font-size:.88rem}
+.tpui [hidden]{display:none !important}
+.tpui .row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+.tpui .row--top{margin-top:0}
+.tpui .help{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0;line-height:1.5}
+.tpui .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.tpui .fields--tight{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tpui input[type=text],.tpui input[type=password],.tpui input[type=email],.tpui input[type=url],.tpui input[type=tel],.tpui input[type=number],.tpui input[type=date],.tpui input[type=time],.tpui input[type=datetime-local],.tpui input[type=search],.tpui select,.tpui textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .65rem;min-height:44px}
+.tpui textarea{min-height:130px;resize:vertical;font-family:var(--font-mono);font-size:.9rem;line-height:1.5}
+.tpui input[type=range]{width:100%;min-height:36px;accent-color:var(--accent)}
+.tpui .check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+.tpui .check input{width:18px;height:18px;flex:none}
+.tpui .check label{margin:0;font-weight:500}
+.tpui .seg{display:inline-flex;flex-wrap:wrap;gap:.35rem;border:1px solid var(--line);border-radius:10px;padding:.25rem;background:var(--surface-2)}
+.tpui .seg button{font:inherit;font-size:.88rem;font-weight:600;min-height:36px;padding:.3rem .7rem;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.tpui .seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tpui .status{font-size:.9rem;margin:.9rem 0 0}
+.tpui .status--bad{color:var(--bad)}
+.tpui .status--ok{color:var(--ok)}
+.tpui .out{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.9rem;background:var(--surface-2);font-variant-numeric:tabular-nums}
+.tpui .out dl{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;margin:0}
+.tpui .out dt{color:var(--ink-2);font-size:.92rem}
+.tpui .out dd{margin:0;font-weight:700;text-align:right}
+.tpui .big{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.tpui .mono{font-family:var(--font-mono)}
+.tpui .scroll{overflow:auto;max-width:100%}
+.tpui table.data{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tpui table.data th,.tpui table.data td{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.tpui table.data th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.tpui table.data td.num,.tpui table.data th.num{text-align:right}
+.tpui .preview{margin-top:1rem;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface-2);display:flex;align-items:center;justify-content:center;min-height:80px}
+.tpui .preview img,.tpui .preview canvas{max-width:100%;height:auto;display:block;border-radius:6px}
+.tpui .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.5rem;margin-top:.8rem}
+.tpui .swatch{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;font:inherit}
+.tpui .swatch span{display:block;height:38px}
+.tpui .swatch b{display:block;font-size:.72rem;font-weight:600;padding:.25rem .35rem;font-family:var(--font-mono)}
+@media (max-width:520px){
+  .tpui .panel{padding:1rem}
+  .tpui .fields{grid-template-columns:1fr 1fr}
+  .tpui .fields--wide{grid-template-columns:1fr}
+}
+
+
+#tp-passphrase-generator #pp-out{font-size:1.05rem;letter-spacing:.02em}
+#tp-passphrase-generator .sub{font-size:1rem;margin:0 0 .6rem}
+#tp-passphrase-generator .history{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;font-size:.9rem;color:var(--ink-2)}
+#tp-passphrase-generator .history li{padding:.35rem .5rem;background:var(--surface-2);border-radius:6px;word-break:break-all}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 69 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Passphrase Generator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Passphrase Generator</h1>
+    <p class="page-head__lede">A password you can actually remember: random words, joined the way you like, generated in this tab.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+
+  <div class="container">
+    <div class="tpui" id="tp-passphrase-generator">
+
+      <div class="panel">
+        <label for="pp-out">Your passphrase</label>
+        <input type="text" id="pp-out" class="mono" readonly spellcheck="false" style="font-size:1.05rem">
+        <p class="help" id="pp-bits">—</p>
+
+        <div class="fields">
+          <div class="field">
+            <label for="pp-count">Words <span id="pp-count-val" class="mono">6</span></label>
+            <input type="range" id="pp-count" min="3" max="10" step="1" value="6">
+          </div>
+          <div class="field">
+            <label for="pp-sep">Separator</label>
+            <select id="pp-sep">
+              <option value="-" selected>Hyphen -</option>
+              <option value=" ">Space</option>
+              <option value=".">Full stop</option>
+              <option value="_">Underscore</option>
+              <option value="">Nothing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="check">
+          <input type="checkbox" id="pp-cap" checked>
+          <label for="pp-cap">Capitalise each word</label>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="pp-num">
+          <label for="pp-num">Add a two-digit number</label>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="pp-sym">
+          <label for="pp-sym">Add a symbol</label>
+        </div>
+
+        <div class="row">
+          <button class="btn btn--primary" id="pp-go" type="button">Generate another</button>
+          <button class="btn" id="pp-copy" type="button">Copy</button>
+        </div>
+
+        <p class="status" id="pp-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="panel">
+        <h2 class="sub">This session</h2>
+        <ul class="history mono" id="pp-list"></ul>
+        <p class="help">Only the last five are kept, in memory, until you reload. Save the one you want in a password manager.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Pick how many words you want. Six is a good default; each extra word adds about nine and a half bits.</li>
+        <li>Choose a separator and whether to capitalise the words. Digits and a symbol are optional.</li>
+        <li>Press <strong>Generate another</strong> until one sticks, then copy it into your password manager.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>722 words in the list, so each word is worth about 9.5 bits of entropy.</li>
+        <li>Cryptographically random selection with the browser's own random generator, not Math.random.</li>
+        <li>Your choice of separator, capitalisation, and optional digits and a symbol, with the entropy recalculated as you change them.</li>
+        <li>The entropy of each passphrase is shown in bits, so you can see what length buys you.</li>
+        <li>The last five passphrases of the session stay on screen for comparison, and vanish on reload.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How many words should I use?</h3>
+      <p>Six words from this list is about 57 bits, which is strong for anything a person has to type. Seven or eight is better for a password you will keep for years. Four is the minimum worth using, and only for something low-risk.</p>
+      <h3>Why words instead of random characters?</h3>
+      <p>Random characters are hard to remember, so people write them down or reuse them. Words are memorable, and the strength comes from the number of combinations, not from the look of the string.</p>
+      <h3>Is the list big enough?</h3>
+      <p>It holds 722 words, so each word adds about 9.5 bits. A bigger list helps a little per word; adding a word helps more.</p>
+      <h3>Should I add numbers and symbols?</h3>
+      <p>Only if a site demands them. They add a few bits, but the length is doing the real work, and punctuation makes the passphrase harder to type on a phone.</p>
+      <h3>Is this saved anywhere?</h3>
+      <p>No. The passphrases exist in the page's memory only. Copy the one you want before you close the tab.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Runs in your browser. Passphrases are generated in this tab with the browser's random number generator. Nothing is sent, saved or logged, and the list is cleared when you reload.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet and one local script, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="password-generator.html">Password Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="password-strength-checker.html">Password Strength Checker
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="dice-roller.html">Dice Roller
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="random-team-picker.html">Random Team Picker
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-passphrase-generator');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  var WORDS = ["acorn", "amber", "anchor", "ankle", "apple", "apron", "arch", "arrow", "atlas", "attic", "autumn", "badge", "bagel", "baker", "ballot", "bamboo", "banjo", "barn", "basil", "basket", "beach", "beacon", "bean", "beard", "beaver", "bell", "belt", "bench", "berry", "bike", "birch", "biscuit", "bishop", "bison", "blade", "blanket", "bloom", "board", "boat", "bolt", "bone", "bonnet", "boot", "border", "bottle", "boulder", "bowl", "box", "bracket", "branch", "brass", "bread", "brick", "bridge", "broom", "brush", "bubble", "bucket", "buffalo", "bugle", "bulb", "bunny", "burrow", "bush", "butter", "button", "cabbage", "cabin", "cable", "cactus", "camel", "candle", "candy", "canoe", "canvas", "canyon", "carbon", "cargo", "carpet", "carrot", "cart", "castle", "cat", "cedar", "cell", "cellar", "chalk", "cherry", "chess", "chest", "chicken", "chimney", "choir", "cider", "cinnamon", "circle", "circus", "city", "clamp", "clay", "cliff", "cloak", "clock", "cloud", "clover", "coach", "coast", "cobweb", "cocoa", "coffee", "coin", "comet", "compass", "copper", "coral", "cork", "corn", "cotton", "couch", "cougar", "country", "court", "cove", "crab", "crane", "crater", "crayon", "cream", "creek", "cricket", "crimson", "crow", "crown", "cube", "cupcake", "curtain", "curve", "cushion", "daisy", "dance", "dawn", "deck", "deer", "delta", "denim", "desert", "desk", "diamond", "diary", "dice", "dill", "dinner", "dish", "dock", "doctor", "dolphin", "dome", "donkey", "door", "dove", "dragon", "drama", "drawer", "dream", "dress", "drift", "drum", "duck", "dune", "dusk", "eagle", "earth", "easel", "east", "echo", "edge", "eggplant", "elbow", "elder", "ember", "emerald", "engine", "envelope", "estate", "falcon", "farm", "feather", "fence", "fern", "ferry", "field", "fig", "finger", "fire", "fish", "flag", "flame", "flask", "fleet", "flint", "float", "flock", "floor", "flour", "flute", "foam", "fog", "forest", "fork", "fort", "fox", "frame", "frost", "fruit", "fuel", "fur", "furnace", "garden", "garlic", "gate", "gecko", "gem", "ginger", "glacier", "glass", "glove", "glue", "gold", "goose", "gourd", "grain", "grape", "grass", "gravel", "green", "grill", "grove", "guitar", "gull", "gust", "gym", "hammer", "hamster", "harbor", "harp", "hat", "hawk", "hay", "hazel", "heart", "hedge", "helmet", "hen", "herb", "hill", "hinge", "hive", "holly", "honey", "hood", "hoof", "hook", "horn", "horse", "hotel", "house", "hut", "ice", "ink", "insect", "iron", "island", "ivy", "jacket", "jade", "jaguar", "jam", "jar", "jasmine", "jaw", "jelly", "jet", "jewel", "jigsaw", "jungle", "juniper", "kayak", "kettle", "key", "kilt", "king", "kite", "kiwi", "knee", "knife", "knot", "koala", "label", "lace", "ladder", "lagoon", "lake", "lamp", "lantern", "lapel", "lark", "laser", "latch", "lawn", "leaf", "ledge", "lemon", "lens", "leopard", "letter", "lettuce", "lever", "library", "lid", "light", "lily", "lime", "linen", "lion", "lipstick", "lizard", "llama", "loaf", "lobster", "lock", "log", "loom", "lotus", "lounge", "lucid", "lumber", "lunar", "lunch", "lynx", "magnet", "maize", "mango", "mantle", "maple", "marble", "march", "mare", "market", "marsh", "mask", "mast", "meadow", "melon", "menu", "mesh", "metal", "meteor", "mint", "mirror", "mist", "mitten", "moat", "mock", "modem", "mole", "monsoon", "moon", "moose", "moss", "motel", "moth", "motor", "mound", "mouse", "mouth", "mud", "mug", "mule", "museum", "mushroom", "music", "mussel", "napkin", "nectar", "needle", "nest", "net", "nettle", "nickel", "night", "noodle", "north", "nose", "note", "novel", "nurse", "nut", "oak", "oasis", "oat", "ocean", "olive", "onion", "opera", "orange", "orbit", "orchid", "otter", "oven", "owl", "oxide", "oyster", "packet", "paddle", "page", "pail", "paint", "palace", "palm", "panda", "panel", "pansy", "panther", "paper", "parcel", "park", "parrot", "pasta", "patch", "path", "peach", "peacock", "peak", "peanut", "pear", "pebble", "pecan", "pedal", "pencil", "pepper", "perch", "petal", "piano", "pickle", "pier", "pigeon", "pillar", "pillow", "pilot", "pine", "pink", "pint", "pipe", "piston", "pit", "pitcher", "pixel", "pizza", "plank", "plate", "plaza", "plum", "pocket", "poem", "point", "polar", "pond", "pony", "poplar", "porch", "port", "post", "potato", "pouch", "powder", "prairie", "prism", "pudding", "puff", "pump", "pumpkin", "punch", "puppet", "purse", "quail", "quay", "queen", "quilt", "quince", "rabbit", "raccoon", "racket", "radar", "raft", "rail", "rain", "ranch", "raven", "ravine", "razor", "reef", "reindeer", "rice", "ridge", "rifle", "ring", "river", "road", "roast", "robin", "rock", "rocket", "rod", "roof", "root", "rope", "rose", "rowboat", "ruby", "rudder", "rug", "ruler", "rye", "saddle", "sage", "sail", "salmon", "salt", "sand", "sap", "satin", "sauce", "scale", "scarf", "school", "scoop", "sea", "seal", "season", "seat", "seed", "shade", "shark", "shed", "sheep", "shelf", "shell", "shield", "ship", "shirt", "shore", "shovel", "shrimp", "shrub", "sign", "silk", "silver", "sink", "siren", "skate", "sketch", "skirt", "sky", "sled", "sleeve", "slide", "slope", "snail", "snake", "snow", "soap", "sock", "sofa", "soil", "solar", "song", "sound", "soup", "south", "spade", "spark", "spear", "spice", "spider", "spike", "spinach", "spine", "sponge", "spoon", "spring", "spruce", "square", "squash", "squid", "stable", "stack", "star", "steam", "steel", "stem", "step", "stick", "stone", "stool", "storm", "stove", "straw", "stream", "street", "string", "sugar", "suitcase", "summer", "sun", "swan", "sweater", "swim", "swing", "sword", "syrup", "table", "tadpole", "tail", "talent", "tank", "tape", "target", "tea", "teal", "temple", "tent", "thistle", "thorn", "thread", "thumb", "thunder", "tide", "tiger", "tile", "timber", "tin", "toast", "toe", "tomato", "tongue", "tool", "tooth", "torch", "tower", "town", "toy", "trail", "train", "tray", "tree", "trench", "triangle", "trout", "truck", "trunk", "tulip", "tundra", "tunnel", "turtle", "twig", "umbrella", "valley", "van", "vase", "velvet", "verb", "verse", "vessel", "vest", "view", "vine", "violet", "violin", "volcano", "voltage", "wagon", "walnut", "walrus", "wand", "warden", "wasp", "water", "wave", "wax", "weasel", "weather", "well", "west", "whale", "wheat", "wheel", "whisk", "willow", "wind", "window", "wing", "winter", "wire", "wolf", "wood", "wool", "worm", "wren", "wrist", "yarn", "yawn", "year", "yeast", "yew", "yoga", "yolk", "zebra", "zephyr", "zinc", "zipper", "zone", "zoo"];
+
+  var countEl = root.querySelector('#pp-count'), countVal = root.querySelector('#pp-count-val'),
+      sepEl = root.querySelector('#pp-sep'), capEl = root.querySelector('#pp-cap'),
+      numEl = root.querySelector('#pp-num'), symEl = root.querySelector('#pp-sym'),
+      genBtn = root.querySelector('#pp-go'), outEl = root.querySelector('#pp-out'),
+      copyBtn = root.querySelector('#pp-copy'), statusEl = root.querySelector('#pp-status'),
+      bitsEl = root.querySelector('#pp-bits'), listEl = root.querySelector('#pp-list');
+
+  var history = [];
+
+  function rand(n) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      var limit = Math.floor(4294967296 / n) * n;
+      var buf = new Uint32Array(1);
+      do { window.crypto.getRandomValues(buf); } while (buf[0] >= limit);
+      return buf[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
+  function generate() {
+    var count = parseInt(countEl.value, 10) || 6;
+    var sep = sepEl.value;
+    var words = [];
+    for (var i = 0; i < count; i++) {
+      var w = WORDS[rand(WORDS.length)];
+      if (capEl.checked) w = w.charAt(0).toUpperCase() + w.slice(1);
+      words.push(w);
+    }
+    var pass = words.join(sep);
+    var extraBits = 0;
+    if (numEl.checked) {
+      var digit = String(rand(90) + 10);
+      pass += digit;
+      extraBits += Math.log2(90);
+    }
+    if (symEl.checked) {
+      var syms = '!@#$%&*?-+=';
+      pass += syms.charAt(rand(syms.length));
+      extraBits += Math.log2(syms.length);
+    }
+
+    var bits = count * 9.5 + extraBits;
+    outEl.value = pass;
+    bitsEl.textContent = Math.round(bits) + ' bits of entropy from ' + count + ' words' +
+      (extraBits ? ' plus the added characters' : '') + '.';
+    statusEl.className = 'status status--ok';
+    statusEl.textContent = 'Generated. Copy it into a password manager now; it is not saved anywhere.';
+
+    history.unshift(pass);
+    history = history.slice(0, 5);
+    listEl.innerHTML = '';
+    history.forEach(function (h) {
+      var li = document.createElement('li');
+      li.className = 'mono';
+      li.textContent = h;
+      listEl.appendChild(li);
+    });
+
+    root.setAttribute('data-passphrase', pass);
+    root.setAttribute('data-bits', String(Math.round(bits)));
+    root.setAttribute('data-word-count', String(count));
+  }
+
+  countEl.addEventListener('input', function () { countVal.textContent = countEl.value; });
+  genBtn.addEventListener('click', generate);
+  copyBtn.addEventListener('click', function () {
+    if (!outEl.value) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(outEl.value).then(function () {
+        statusEl.className = 'status status--ok';
+        statusEl.textContent = 'Copied to the clipboard.';
+      }, function () {
+        outEl.select();
+        statusEl.className = 'status';
+        statusEl.textContent = 'The browser blocked the clipboard. The passphrase is selected: copy it yourself.';
+      });
+    } else {
+      outEl.select();
+      statusEl.textContent = 'The browser blocked the clipboard. The passphrase is selected: copy it yourself.';
+    }
+  });
+
+  generate();
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many words should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Six words from this list is about 57 bits, which is strong for anything a person has to type. Seven or eight is better for a password you will keep for years. Four is the minimum worth using, and only for something low-risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why words instead of random characters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Random characters are hard to remember, so people write them down or reuse them. Words are memorable, and the strength comes from the number of combinations, not from the look of the string."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the list big enough?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It holds 722 words, so each word adds about 9.5 bits. A bigger list helps a little per word; adding a word helps more."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I add numbers and symbols?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if a site demands them. They add a few bits, but the length is doing the real work, and punctuation makes the passphrase harder to type on a phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this saved anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The passphrases exist in the page's memory only. Copy the one you want before you close the tab."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Passphrase Generator",
+  "url": "https://toolpickhq.github.io/passphrase-generator.html",
+  "description": "Build a passphrase from random words from a built-in list, with your own separator and optional digits and symbols. Generated on your device.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script src="tools.js" defer></script>
+</body>
+</html>
