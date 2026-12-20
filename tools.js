@@ -183,332 +183,52 @@
     "s": "word-to-pdf"
   },
   {
-    "n": "Professional CV Builder",
-    "u": "cv-builder.html",
-    "c": "documents",
-    "d": "Fill in your details, pick a layout, and download a professional CV as a PDF.",
-    "k": "cv resume curriculum vitae job application apply employer hiring career pdf builder template arabic",
-    "s": "cv-builder"
-  },
-  {
-    "n": "cm to inches",
-    "u": "cm-to-inches.html",
+    "n": "Scientific Calculator",
+    "u": "scientific-calculator.html",
     "c": "calculators",
-    "d": "Centimetres to inches and back, with the height in feet and inches.",
-    "k": "cm centimetre centimeter inch inches height feet convert length measure",
-    "s": "cm-to-inches"
+    "d": "Brackets, powers, roots, trig, logs and factorials, with a live answer preview.",
+    "k": "scientific calculator calc trigonometry sin cos tan log ln square root power factorial brackets maths math engineering student algebra",
+    "s": "scientific-calculator"
   },
   {
-    "n": "kg to lbs",
-    "u": "kg-to-lbs.html",
-    "c": "calculators",
-    "d": "Kilograms to pounds and back, with stone and pounds as well.",
-    "k": "kg kilogram lbs pounds stone weight mass convert oz ounce",
-    "s": "kg-to-lbs"
-  },
-  {
-    "n": "Celsius to Fahrenheit",
-    "u": "celsius-to-fahrenheit.html",
-    "c": "calculators",
-    "d": "Convert °C to °F and back, with Kelvin as well.",
-    "k": "celsius fahrenheit kelvin temperature convert degrees c f oven weather fever",
-    "s": "celsius-to-fahrenheit"
-  },
-  {
-    "n": "Miles to km",
-    "u": "miles-to-km.html",
-    "c": "calculators",
-    "d": "Miles to kilometres and back, with nautical miles and metres.",
-    "k": "miles km kilometres kilometer distance nautical mile run marathon convert",
-    "s": "miles-to-km"
-  },
-  {
-    "n": "Liters to gallons",
-    "u": "liters-to-gallons.html",
-    "c": "calculators",
-    "d": "Litres to US and imperial gallons, plus cups, pints and quarts.",
-    "k": "liters litres gallons us imperial quart pint cup fluid ounce volume convert fuel",
-    "s": "liters-to-gallons"
-  },
-  {
-    "n": "Square feet to square meters",
-    "u": "square-feet-to-square-meters.html",
-    "c": "calculators",
-    "d": "Square feet to square metres, with acres and hectares too.",
-    "k": "square feet meters metres area acre hectare property floor space convert",
-    "s": "square-feet-to-square-meters"
-  },
-  {
-    "n": "Data storage converter",
-    "u": "data-storage-converter.html",
-    "c": "calculators",
-    "d": "Bytes, KB, MB, GB and TB, and the binary KiB, MiB, GiB and TiB.",
-    "k": "data storage bytes kb mb gb tb mib gib kibibyte megabyte gigabyte drive size convert",
-    "s": "data-storage-converter"
-  },
-  {
-    "n": "Speed converter",
-    "u": "speed-converter.html",
-    "c": "calculators",
-    "d": "km/h, mph, m/s, knots and feet per second in one place.",
-    "k": "speed kmh kph mph m/s knots wind boat car convert velocity",
-    "s": "speed-converter"
-  },
-  {
-    "n": "Pressure converter",
-    "u": "pressure-converter.html",
-    "c": "calculators",
-    "d": "psi, bar, kPa, MPa, atm, mbar, mmHg and torr.",
-    "k": "pressure psi bar kpa mpa atm mmhg torr tyre tire compressor dive convert",
-    "s": "pressure-converter"
-  },
-  {
-    "n": "Energy converter",
-    "u": "energy-converter.html",
-    "c": "calculators",
-    "d": "Joules, calories, kcal, Wh, kWh, BTU and foot-pounds.",
-    "k": "energy joule calorie kcal kwh btu watt hour heating food convert",
-    "s": "energy-converter"
-  },
-  {
-    "n": "Fuel consumption converter",
-    "u": "fuel-consumption-converter.html",
-    "c": "calculators",
-    "d": "L/100 km, US and imperial mpg, and km per litre.",
-    "k": "fuel consumption mpg l/100km km/l economy petrol diesel miles gallon convert",
-    "s": "fuel-consumption-converter"
-  },
-  {
-    "n": "Time zone converter",
-    "u": "time-zone-converter.html",
-    "c": "calculators",
-    "d": "Convert a time between 28 cities, with daylight saving for that date.",
-    "k": "time zone converter world clock utc gmt daylight saving meeting call travel",
-    "s": "time-zone-converter"
-  },
-  {
-    "n": "Discount calculator",
-    "u": "discount-calculator.html",
-    "c": "calculators",
-    "d": "Work out a sale price, or the percent off between two prices.",
-    "k": "discount percent off sale price reduction saving coupon convert",
-    "s": "discount-calculator"
-  },
-  {
-    "n": "VAT calculator",
-    "u": "vat-calculator.html",
-    "c": "calculators",
-    "d": "Add VAT to a price or take it out of a total, at any rate.",
-    "k": "vat sales tax add remove net gross invoice rate percentage business",
-    "s": "vat-calculator"
-  },
-  {
-    "n": "Mortgage calculator",
-    "u": "mortgage-calculator.html",
-    "c": "calculators",
-    "d": "Monthly payment, total interest, and a year-by-year breakdown.",
-    "k": "mortgage home loan payment interest amortisation amortization house repay term",
-    "s": "mortgage-calculator"
-  },
-  {
-    "n": "Loan calculator",
-    "u": "loan-calculator.html",
-    "c": "calculators",
-    "d": "Loan payment and interest, plus what paying extra each month saves.",
-    "k": "loan emi payment interest car loan personal loan instalment extra payment borrow",
-    "s": "loan-calculator"
-  },
-  {
-    "n": "Calorie calculator",
-    "u": "calorie-calculator.html",
-    "c": "calculators",
-    "d": "BMR and the calories you need to maintain, lose or gain weight.",
-    "k": "calorie bmr tdee metabolism diet weight loss maintain bmi energy food",
-    "s": "calorie-calculator"
-  },
-  {
-    "n": "Due date calculator",
-    "u": "due-date-calculator.html",
-    "c": "calculators",
-    "d": "Pregnancy due date from your last period, with the current week.",
-    "k": "due date pregnancy baby weeks trimester lmp period conception calculator",
-    "s": "due-date-calculator"
-  },
-  {
-    "n": "GPA calculator",
-    "u": "gpa-calculator.html",
-    "c": "calculators",
-    "d": "Weighted GPA from your courses and credits, plus a cumulative GPA.",
-    "k": "gpa grade point average university college credits grades semester cumulative student",
-    "s": "gpa-calculator"
-  },
-  {
-    "n": "Hours calculator",
-    "u": "hours-calculator.html",
-    "c": "calculators",
-    "d": "Add up hours worked from start and end times, with breaks and pay.",
-    "k": "hours worked timesheet time card payroll break shift overnight overtime pay calculator",
-    "s": "hours-calculator"
-  },
-  {
-    "n": "Image Cropper",
-    "u": "image-cropper.html",
-    "c": "images",
-    "d": "Drag a box over the picture, or type the exact pixel edges, and save just that part. Everything happens in this tab.",
-    "k": "crop cut trim square aspect ratio photo picture avatar profile header cover",
-    "s": "image-cropper"
-  },
-  {
-    "n": "Rotate & Flip Image",
-    "u": "image-rotator.html",
-    "c": "images",
-    "d": "Turn a sideways photo the right way up, straighten a tilted scan, or mirror a picture. Pick an angle and save the copy.",
-    "k": "rotate turn flip mirror straighten angle 90 180 270 sideways orientation photo scan",
-    "s": "image-rotator"
-  },
-  {
-    "n": "Image Converter",
-    "u": "image-format-converter.html",
-    "c": "images",
-    "d": "Change a picture from one format to another: PNG for sharp edges, JPEG for a small photo, WebP for the smallest file.",
-    "k": "convert png jpg jpeg webp format change heic bmp image photo transparent quality",
-    "s": "image-format-converter"
-  },
-  {
-    "n": "Image to Base64",
-    "u": "image-to-base64.html",
-    "c": "images",
-    "d": "Encode a small picture as text so it can live inside a stylesheet or an HTML file, with no extra request.",
-    "k": "base64 data uri encode embed inline css html image convert string",
-    "s": "image-to-base64"
-  },
-  {
-    "n": "Base64 to Image",
-    "u": "base64-to-image.html",
-    "c": "images",
-    "d": "Paste the base64 string or data URI you were given and turn it back into a picture you can save.",
-    "k": "base64 decode data uri image png jpg restore convert string paste",
-    "s": "base64-to-image"
-  },
-  {
-    "n": "Favicon Generator",
-    "u": "favicon-generator.html",
-    "c": "images",
-    "d": "One square image in, a complete set of icons out: the tab icon, the Apple touch icon, the Android sizes and a real favicon.ico.",
-    "k": "favicon ico icon website png apple touch android generator site logo browser tab",
-    "s": "favicon-generator"
-  },
-  {
-    "n": "Color Picker from Image",
-    "u": "image-color-picker.html",
-    "c": "images",
-    "d": "Pick a colour straight out of a photo, screenshot or logo, and see the colours the picture is built from.",
-    "k": "color picker eyedropper hex rgb hsl palette extract dominant from image screenshot logo",
-    "s": "image-color-picker"
-  },
-  {
-    "n": "Add Watermark to Image",
-    "u": "image-watermark.html",
-    "c": "images",
-    "d": "Mark a photo as yours, or stamp a draft, with a text watermark you can place and fade exactly.",
-    "k": "watermark copyright logo text mark photo protect draft preview tile stamp brand",
-    "s": "image-watermark"
-  },
-  {
-    "n": "Meme Generator",
-    "u": "meme-generator.html",
-    "c": "images",
-    "d": "Pick a picture, add the caption, and get a finished image with the text burned in.",
-    "k": "meme caption text image funny top bottom impact generator picture joke",
-    "s": "meme-generator"
-  },
-  {
-    "n": "Image Splitter",
-    "u": "image-splitter.html",
-    "c": "images",
-    "d": "Cut one picture into a grid for an Instagram carousel, a puzzle, or a wall of tiles, with every piece the same size.",
-    "k": "split cut grid tiles strips carousel instagram puzzle divide image photo slice",
-    "s": "image-splitter"
-  },
-  {
-    "n": "Barcode Generator",
-    "u": "barcode-generator.html",
+    "n": "Random Number Generator",
+    "u": "random-number-generator.html",
     "c": "generators",
-    "d": "Type a product number or a line of text and get a clean, scannable barcode to download as an image or a vector.",
-    "k": "barcode code 128 ean 13 ean 8 upc a product label scanner sku generate",
-    "s": "barcode-generator"
+    "d": "Draw random numbers in a range, with or without repeats, whole or decimal.",
+    "k": "random number generator rng lottery draw raffle pick dice roll sample shuffle between range unique no repeats",
+    "s": "random-number-generator"
   },
   {
-    "n": "Password Strength Checker",
-    "u": "password-strength-checker.html",
-    "c": "utilities",
-    "d": "Type a password and see how long it would really take to break, and which habit is letting it down.",
-    "k": "password strength checker secure weak entropy crack time security passphrase test",
-    "s": "password-strength-checker"
-  },
-  {
-    "n": "Passphrase Generator",
-    "u": "passphrase-generator.html",
-    "c": "generators",
-    "d": "A password you can actually remember: random words, joined the way you like, generated in this tab.",
-    "k": "passphrase password diceware random words memorable generate secure phrase",
-    "s": "passphrase-generator"
-  },
-  {
-    "n": "Dice Roller",
-    "u": "dice-roller.html",
-    "c": "generators",
-    "d": "Roll a handful of dice for a game, a decision or a random number, and see every die face.",
-    "k": "dice roll d20 d6 dnd rpg random number tabletop game modifier advantage",
-    "s": "dice-roller"
-  },
-  {
-    "n": "Coin Flip",
-    "u": "coin-flip.html",
-    "c": "generators",
-    "d": "Settle it with a coin toss, or run a hundred tosses to see how lopsided a small sample really is.",
-    "k": "coin flip toss heads tails random decide yes no bet",
-    "s": "coin-flip"
-  },
-  {
-    "n": "Random Team Picker",
-    "u": "random-team-picker.html",
-    "c": "generators",
-    "d": "Paste the names, choose how many teams, and get a fair split with the sizes as even as they can be.",
-    "k": "random team picker shuffle split names groups generator draw pairs classroom",
-    "s": "random-team-picker"
-  },
-  {
-    "n": "World Clock",
-    "u": "world-clock.html",
+    "n": "Stopwatch",
+    "u": "stopwatch.html",
     "c": "time",
-    "d": "The time in another city, right now, next to yours, with the date and how far ahead or behind it is.",
-    "k": "world clock time zone cities current time abroad meeting timezone converter",
-    "s": "world-clock"
+    "d": "Time anything to the hundredth of a second, with lap splits and fastest lap marked.",
+    "k": "stopwatch timer laps split lap time interval chronometer seconds hundredths workout run track swimming",
+    "s": "stopwatch"
   },
   {
-    "n": "Countdown to a Date",
-    "u": "countdown-to-date.html",
-    "c": "time",
-    "d": "Pick the date and watch the days, hours and seconds count down to it, live.",
-    "k": "countdown date days until timer days left deadline event birthday holiday trip weeks",
-    "s": "countdown-to-date"
-  },
-  {
-    "n": "Split the Bill",
-    "u": "split-the-bill.html",
+    "n": "Compound Interest Calculator",
+    "u": "compound-interest-calculator.html",
     "c": "calculators",
-    "d": "Work out the tip, the total and what each person owes, without arguing over the arithmetic.",
-    "k": "split bill tip restaurant share per person dinner group payment calculator",
-    "s": "split-the-bill"
+    "d": "Grow a lump sum with monthly additions and see the balance year by year.",
+    "k": "compound interest savings investment growth deposit monthly contribution future value apy apr rate years retirement",
+    "s": "compound-interest-calculator"
   },
   {
-    "n": "Fuel Cost Calculator",
-    "u": "fuel-cost-calculator.html",
+    "n": "Roman Numerals Converter",
+    "u": "roman-numerals-converter.html",
     "c": "calculators",
-    "d": "How much fuel a journey will burn and what it costs, from your own economy figure and the price at the pump.",
-    "k": "fuel cost calculator petrol diesel trip mpg l/100km consumption road trip litres gallons price per person",
-    "s": "fuel-cost-calculator"
+    "d": "Turn numbers into Roman numerals and numerals back into numbers, 1 to 3999.",
+    "k": "roman numerals converter numbers letters MCMXC IV years chapter clock tattoo latin 3999 convert",
+    "s": "roman-numerals-converter"
+  },
+  {
+    "n": "Tip Calculator",
+    "u": "tip-calculator.html",
+    "c": "calculators",
+    "d": "Tip, total and what each person pays, with a bill split and optional rounding.",
+    "k": "tip calculator gratuity bill split restaurant waiter percent share dinner table service charge",
+    "s": "tip-calculator"
   },
 ];
   var CATS = [
@@ -535,10 +255,6 @@
   {
     "id": "time",
     "n": "Time"
-  },
-  {
-    "id": "utilities",
-    "n": "Utilities"
   }
 ];
 
@@ -551,18 +267,11 @@
   var list = document.getElementById("tp-search-results");
   if (!input) return;
 
-  /* the counts follow the catalogue and the grid, so pages never go stale */
-  input.placeholder = "Search " + TOOLS.length + " tools";
-
   var homeRoot = document.getElementById("tools");
   var items = homeRoot ? [].slice.call(homeRoot.querySelectorAll("[data-tp-tool]")) : [];
   var homeMode = items.length > 0;
   var singleMeta = homeMode ? homeRoot.querySelector(".section-meta") : null;
   var metaText = singleMeta ? singleMeta.textContent : "";
-  if (singleMeta && items.length) {
-    metaText = items.length + " tools · all free";
-    singleMeta.textContent = metaText;
-  }
   var emptyState = document.getElementById("tp-no-results");
   var active = -1;
   var matches = [];
