@@ -189,7 +189,167 @@
     "d": "Fill in your details, pick a layout, and download a professional CV as a PDF.",
     "k": "cv resume curriculum vitae job application apply employer hiring career pdf builder template arabic",
     "s": "cv-builder"
-  }
+  },
+  {
+    "n": "cm to inches",
+    "u": "cm-to-inches.html",
+    "c": "calculators",
+    "d": "Centimetres to inches and back, with the height in feet and inches.",
+    "k": "cm centimetre centimeter inch inches height feet convert length measure",
+    "s": "cm-to-inches"
+  },
+  {
+    "n": "kg to lbs",
+    "u": "kg-to-lbs.html",
+    "c": "calculators",
+    "d": "Kilograms to pounds and back, with stone and pounds as well.",
+    "k": "kg kilogram lbs pounds stone weight mass convert oz ounce",
+    "s": "kg-to-lbs"
+  },
+  {
+    "n": "Celsius to Fahrenheit",
+    "u": "celsius-to-fahrenheit.html",
+    "c": "calculators",
+    "d": "Convert °C to °F and back, with Kelvin as well.",
+    "k": "celsius fahrenheit kelvin temperature convert degrees c f oven weather fever",
+    "s": "celsius-to-fahrenheit"
+  },
+  {
+    "n": "Miles to km",
+    "u": "miles-to-km.html",
+    "c": "calculators",
+    "d": "Miles to kilometres and back, with nautical miles and metres.",
+    "k": "miles km kilometres kilometer distance nautical mile run marathon convert",
+    "s": "miles-to-km"
+  },
+  {
+    "n": "Liters to gallons",
+    "u": "liters-to-gallons.html",
+    "c": "calculators",
+    "d": "Litres to US and imperial gallons, plus cups, pints and quarts.",
+    "k": "liters litres gallons us imperial quart pint cup fluid ounce volume convert fuel",
+    "s": "liters-to-gallons"
+  },
+  {
+    "n": "Square feet to square meters",
+    "u": "square-feet-to-square-meters.html",
+    "c": "calculators",
+    "d": "Square feet to square metres, with acres and hectares too.",
+    "k": "square feet meters metres area acre hectare property floor space convert",
+    "s": "square-feet-to-square-meters"
+  },
+  {
+    "n": "Data storage converter",
+    "u": "data-storage-converter.html",
+    "c": "calculators",
+    "d": "Bytes, KB, MB, GB and TB, and the binary KiB, MiB, GiB and TiB.",
+    "k": "data storage bytes kb mb gb tb mib gib kibibyte megabyte gigabyte drive size convert",
+    "s": "data-storage-converter"
+  },
+  {
+    "n": "Speed converter",
+    "u": "speed-converter.html",
+    "c": "calculators",
+    "d": "km/h, mph, m/s, knots and feet per second in one place.",
+    "k": "speed kmh kph mph m/s knots wind boat car convert velocity",
+    "s": "speed-converter"
+  },
+  {
+    "n": "Pressure converter",
+    "u": "pressure-converter.html",
+    "c": "calculators",
+    "d": "psi, bar, kPa, MPa, atm, mbar, mmHg and torr.",
+    "k": "pressure psi bar kpa mpa atm mmhg torr tyre tire compressor dive convert",
+    "s": "pressure-converter"
+  },
+  {
+    "n": "Energy converter",
+    "u": "energy-converter.html",
+    "c": "calculators",
+    "d": "Joules, calories, kcal, Wh, kWh, BTU and foot-pounds.",
+    "k": "energy joule calorie kcal kwh btu watt hour heating food convert",
+    "s": "energy-converter"
+  },
+  {
+    "n": "Fuel consumption converter",
+    "u": "fuel-consumption-converter.html",
+    "c": "calculators",
+    "d": "L/100 km, US and imperial mpg, and km per litre.",
+    "k": "fuel consumption mpg l/100km km/l economy petrol diesel miles gallon convert",
+    "s": "fuel-consumption-converter"
+  },
+  {
+    "n": "Time zone converter",
+    "u": "time-zone-converter.html",
+    "c": "calculators",
+    "d": "Convert a time between 28 cities, with daylight saving for that date.",
+    "k": "time zone converter world clock utc gmt daylight saving meeting call travel",
+    "s": "time-zone-converter"
+  },
+  {
+    "n": "Discount calculator",
+    "u": "discount-calculator.html",
+    "c": "calculators",
+    "d": "Work out a sale price, or the percent off between two prices.",
+    "k": "discount percent off sale price reduction saving coupon convert",
+    "s": "discount-calculator"
+  },
+  {
+    "n": "VAT calculator",
+    "u": "vat-calculator.html",
+    "c": "calculators",
+    "d": "Add VAT to a price or take it out of a total, at any rate.",
+    "k": "vat sales tax add remove net gross invoice rate percentage business",
+    "s": "vat-calculator"
+  },
+  {
+    "n": "Mortgage calculator",
+    "u": "mortgage-calculator.html",
+    "c": "calculators",
+    "d": "Monthly payment, total interest, and a year-by-year breakdown.",
+    "k": "mortgage home loan payment interest amortisation amortization house repay term",
+    "s": "mortgage-calculator"
+  },
+  {
+    "n": "Loan calculator",
+    "u": "loan-calculator.html",
+    "c": "calculators",
+    "d": "Loan payment and interest, plus what paying extra each month saves.",
+    "k": "loan emi payment interest car loan personal loan instalment extra payment borrow",
+    "s": "loan-calculator"
+  },
+  {
+    "n": "Calorie calculator",
+    "u": "calorie-calculator.html",
+    "c": "calculators",
+    "d": "BMR and the calories you need to maintain, lose or gain weight.",
+    "k": "calorie bmr tdee metabolism diet weight loss maintain bmi energy food",
+    "s": "calorie-calculator"
+  },
+  {
+    "n": "Due date calculator",
+    "u": "due-date-calculator.html",
+    "c": "calculators",
+    "d": "Pregnancy due date from your last period, with the current week.",
+    "k": "due date pregnancy baby weeks trimester lmp period conception calculator",
+    "s": "due-date-calculator"
+  },
+  {
+    "n": "GPA calculator",
+    "u": "gpa-calculator.html",
+    "c": "calculators",
+    "d": "Weighted GPA from your courses and credits, plus a cumulative GPA.",
+    "k": "gpa grade point average university college credits grades semester cumulative student",
+    "s": "gpa-calculator"
+  },
+  {
+    "n": "Hours calculator",
+    "u": "hours-calculator.html",
+    "c": "calculators",
+    "d": "Add up hours worked from start and end times, with breaks and pay.",
+    "k": "hours worked timesheet time card payroll break shift overnight overtime pay calculator",
+    "s": "hours-calculator"
+  },
 ];
   var CATS = [
   {

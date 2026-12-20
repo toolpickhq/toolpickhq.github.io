@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage calculator (monthly payment and total interest) | ToolPick</title>
+<meta name="description" content="Work out a mortgage payment from the loan amount, the rate and the term, with total interest and a year-by-year breakdown of what goes to principal and interest.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/mortgage-calculator.html">
+<meta property="og:title" content="Mortgage calculator (monthly payment and total interest) | ToolPick">
+<meta property="og:description" content="Work out a mortgage payment from the loan amount, the rate and the term, with total interest and a year-by-year breakdown of what goes to principal and interest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/mortgage-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Mortgage calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Mortgage calculator</h1>
+    <p class="page-head__lede">Work out the monthly payment on a mortgage, the total interest over the whole term, and how much of each year goes to interest rather than the balance.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+
+    <div class="tp" id="tp-mort">
+      <div class="tp-panel">
+        <div class="tp-grid3">
+          <div class="tp-field">
+            <label for="tp-mort-amount">Loan amount</label>
+            <input id="tp-mort-amount" type="number" inputmode="decimal" min="0" step="any" value="250000">
+          </div>
+          <div class="tp-field">
+            <label for="tp-mort-rate">Annual interest rate (%)</label>
+            <input id="tp-mort-rate" type="number" inputmode="decimal" min="0" step="any" value="6">
+          </div>
+          <div class="tp-field">
+            <label for="tp-mort-years">Term (years)</label>
+            <input id="tp-mort-years" type="number" inputmode="decimal" min="1" max="50" step="1" value="30">
+          </div>
+        </div>
+
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-mort-payment">—</b><span>Monthly payment</span></div>
+          <div class="tp-stat"><b id="tp-mort-interest">—</b><span>Total interest</span></div>
+          <div class="tp-stat"><b id="tp-mort-total">—</b><span>Total repaid</span></div>
+          <div class="tp-stat"><b id="tp-mort-first">—</b><span>Interest in month 1</span></div>
+        </div>
+        <p class="tp-status" id="tp-mort-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="section" aria-labelledby="tp-mort-yearly">
+        <div class="section-head">
+          <h2 id="tp-mort-yearly" class="section-title">Year by year</h2>
+        </div>
+        <div class="tp-scroll">
+          <table class="tp-table">
+            <thead><tr><th scope="col">Year</th><th scope="col">Interest paid</th><th scope="col">Principal paid</th><th scope="col">Balance left</th></tr></thead>
+            <tbody id="tp-mort-body"></tbody>
+          </table>
+        </div>
+        <p class="tp-note">Principal and interest only. Property tax, insurance and any fees are not included.</p>
+      </section>
+    </div>
+
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Type the amount you are borrowing, not the price of the property: subtract the deposit first.</li>
+        <li>Add the annual interest rate and the term in years. The monthly payment and the total interest appear at once.</li>
+        <li>The table underneath shows each year's interest, how much of the balance was paid off, and what is left.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Comparing two offers with different rates or terms, or working out what a bigger deposit does to the monthly payment before you talk to a lender.</p>
+      <p>It is also the fastest way to see why a longer term costs more: on a 250,000 loan at 6%, 30 years is cheaper each month but costs far more in interest than 15.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Monthly payment from the standard amortisation formula, not an approximation.</li>
+        <li>Total interest and total repaid over the whole term, so the real cost is visible.</li>
+        <li>A year-by-year table of interest, principal and remaining balance.</li>
+        <li>Handles a 0% rate, which some family and sharia-compliant arrangements use.</li>
+        <li>Everything is computed in the page: no account, no upload, no request.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How is a mortgage payment calculated?</h3>
+      <p>With the amortisation formula: payment = P x r / (1 - (1 + r)^-n), where P is the loan, r is the monthly rate (annual rate divided by 12) and n is the number of months.</p>
+      <h3>What is the monthly payment on 250,000 at 6% for 30 years?</h3>
+      <p>1,498.88 a month. Over 360 payments that is 539,595.47, so 289,595.47 of it is interest.</p>
+      <h3>Does a longer term lower the payment?</h3>
+      <p>Yes, but it raises the total interest. The same 250,000 at 6% over 15 years costs 2,109.64 a month and about 129,736 in interest, a little under half.</p>
+      <h3>Does this include property tax and insurance?</h3>
+      <p>No. The figures are principal and interest only. Tax, insurance and any service charge are added on top by the lender, usually into an escrow account.</p>
+      <h3>Why is so much of the early payment interest?</h3>
+      <p>Because interest is charged on the balance, and the balance is at its largest at the start. In the first year of a 30-year loan at 6%, almost 90% of what you pay is interest.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The numbers you type stay in this page. There is no server doing the sum, no account and no cookie, and nothing is kept after you close the tab.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="loan-calculator.html">Loan Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="square-feet-to-square-meters.html">Square feet to square metres
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="vat-calculator.html">VAT Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-mort');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+  
+  function money(n) {
+    if (!isFinite(n)) return '—';
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function num(el) {
+    var v = parseFloat(String(el.value).replace(/,/g, ''));
+    return isFinite(v) ? v : NaN;
+  }
+
+
+  var amountEl = root.querySelector('#tp-mort-amount'),
+      rateEl = root.querySelector('#tp-mort-rate'),
+      yearsEl = root.querySelector('#tp-mort-years'),
+      payEl = root.querySelector('#tp-mort-payment'),
+      intEl = root.querySelector('#tp-mort-interest'),
+      totalEl = root.querySelector('#tp-mort-total'),
+      firstEl = root.querySelector('#tp-mort-first'),
+      bodyEl = root.querySelector('#tp-mort-body'),
+      statusEl = root.querySelector('#tp-mort-status');
+
+  function update() {
+    var P = num(amountEl), rate = num(rateEl), years = num(yearsEl);
+    if (!isFinite(P) || !isFinite(rate) || !isFinite(years) || P <= 0 || years <= 0) {
+      payEl.textContent = intEl.textContent = totalEl.textContent = firstEl.textContent = '—';
+      bodyEl.innerHTML = '';
+      return;
+    }
+    var n = Math.round(years * 12);
+    var r = rate / 100 / 12;
+    var pay = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+    var total = pay * n;
+    var interest = total - P;
+
+    payEl.textContent = money(pay);
+    intEl.textContent = money(interest);
+    totalEl.textContent = money(total);
+    firstEl.textContent = money(P * r);
+
+    var balance = P, rows = '', yearInt = 0, yearPrin = 0;
+    for (var m = 1; m <= n; m++) {
+      var i = balance * r;
+      var prin = pay - i;
+      if (prin > balance) prin = balance;
+      balance = balance - prin;
+      yearInt += i; yearPrin += prin;
+      if (m % 12 === 0 || m === n) {
+        rows += '<tr><td>' + Math.ceil(m / 12) + '</td><td>' + money(yearInt) + '</td><td>' + money(yearPrin) +
+                '</td><td>' + money(Math.max(0, balance)) + '</td></tr>';
+        yearInt = 0; yearPrin = 0;
+      }
+    }
+    bodyEl.innerHTML = rows;
+    statusEl.textContent = 'Over ' + n + ' months you pay ' + money(total) + ', of which ' + money(interest) +
+      ' is interest (' + (interest / total * 100).toFixed(1) + '% of the total).';
+  }
+
+  [amountEl, rateEl, yearsEl].forEach(function (el) {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+  update();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a mortgage payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With the amortisation formula: payment = P x r / (1 - (1 + r)^-n), where P is the loan, r is the monthly rate (annual rate divided by 12) and n is the number of months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the monthly payment on 250,000 at 6% for 30 years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1,498.88 a month. Over 360 payments that is 539,595.47, so 289,595.47 of it is interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a longer term lower the payment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but it raises the total interest. The same 250,000 at 6% over 15 years costs 2,109.64 a month and about 129,736 in interest, a little under half."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include property tax and insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The figures are principal and interest only. Tax, insurance and any service charge are added on top by the lender, usually into an escrow account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is so much of the early payment interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because interest is charged on the balance, and the balance is at its largest at the start. In the first year of a 30-year loan at 6%, almost 90% of what you pay is interest."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mortgage calculator",
+  "url": "https://toolpickhq.github.io/mortgage-calculator.html",
+  "description": "Work out a mortgage payment from the loan amount, the rate and the term, with total interest and a year-by-year breakdown of what goes to principal and interest.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

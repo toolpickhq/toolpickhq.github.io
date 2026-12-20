@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Due date calculator (pregnancy, from last period) | ToolPick</title>
+<meta name="description" content="Work out a pregnancy due date from the first day of your last period, with the current week, trimester and weeks remaining. Naegele&#x27;s rule, adjusted for cycle length.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/due-date-calculator.html">
+<meta property="og:title" content="Due date calculator (pregnancy, from last period) | ToolPick">
+<meta property="og:description" content="Work out a pregnancy due date from the first day of your last period, with the current week, trimester and weeks remaining. Naegele&#x27;s rule, adjusted for cycle length.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/due-date-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Due date calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Due date calculator</h1>
+    <p class="page-head__lede">Work out a pregnancy due date from the first day of your last period, and see how many weeks along that is today.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+
+    <div class="tp" id="tp-due">
+      <div class="tp-panel">
+        <div class="tp-grid2">
+          <div class="tp-field">
+            <label for="tp-due-lmp">First day of your last period</label>
+            <input id="tp-due-lmp" type="date" value="">
+          </div>
+          <div class="tp-field">
+            <label for="tp-due-cycle">Cycle length (days)</label>
+            <input id="tp-due-cycle" type="number" inputmode="numeric" min="20" max="45" step="1" value="28">
+          </div>
+        </div>
+
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-due-date">—</b><span>Due date</span></div>
+          <div class="tp-stat"><b id="tp-due-ga">—</b><span>Weeks pregnant today</span></div>
+          <div class="tp-stat"><b id="tp-due-tri">—</b><span>Trimester</span></div>
+          <div class="tp-stat"><b id="tp-due-left">—</b><span>Weeks to go</span></div>
+        </div>
+        <p class="tp-status" id="tp-due-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Enter the first day of your last period, not the day it ended.</li>
+        <li>Set your usual cycle length if it is not 28 days. A longer cycle moves the due date later, a shorter one earlier.</li>
+        <li>The due date, the current week and trimester, and the weeks remaining all update as you change the date.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Working out a due date before the first scan, or checking the date a midwife gave you against your own dates.</p>
+      <p>It is also useful for planning: knowing you are 12 weeks on a given date makes it easy to book the scan, tell work, or plan a trip while travelling is still comfortable.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Naegele's rule, 280 days from the last period, adjusted for your cycle length.</li>
+        <li>Weeks and days pregnant today, not just the due date.</li>
+        <li>Trimester and weeks remaining at a glance.</li>
+        <li>An estimated conception date, 14 days after the last period on a 28-day cycle.</li>
+        <li>No account, nothing uploaded, nothing stored.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How is a due date calculated?</h3>
+      <p>By Naegele's rule: add 280 days, or 40 weeks, to the first day of your last period. For a 30-day cycle, add two more days; for a 26-day cycle, subtract two.</p>
+      <h3>How accurate is a due date?</h3>
+      <p>It is an estimate. Only about 4% of babies arrive on the due date, and most arrive within two weeks either side. A first-trimester scan is more accurate than the date calculation.</p>
+      <h3>What if my cycle is not 28 days?</h3>
+      <p>Adjust the due date by the difference. The tool does it for you: a 35-day cycle gives a due date a week later than a 28-day cycle, because ovulation comes later.</p>
+      <h3>When does each trimester start?</h3>
+      <p>The first trimester runs to the end of week 13, the second from week 14 to the end of week 27, and the third from week 28 to birth.</p>
+      <h3>Can I use this after IVF?</h3>
+      <p>Not directly. IVF due dates are counted from the embryo transfer date, not the last period, so use the date your clinic gives you.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The numbers you type stay in this page. There is no server doing the sum, no account and no cookie, and nothing is kept after you close the tab.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="age-calculator.html">Age Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="calorie-calculator.html">Calorie Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="time-zone-converter.html">Time Zone Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-due');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var lmpEl = root.querySelector('#tp-due-lmp'),
+      cycleEl = root.querySelector('#tp-due-cycle'),
+      dateEl = root.querySelector('#tp-due-date'),
+      gaEl = root.querySelector('#tp-due-ga'),
+      triEl = root.querySelector('#tp-due-tri'),
+      leftEl = root.querySelector('#tp-due-left'),
+      statusEl = root.querySelector('#tp-due-status');
+
+  var DAY = 86400000;
+  function parseDate(v) {
+    if (!v) return null;
+    var p = v.split('-').map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  }
+  function fmtDate(d) {
+    return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+  }
+
+  function update() {
+    var lmp = parseDate(lmpEl.value);
+    var cycle = parseInt(cycleEl.value, 10);
+    if (!lmp || !isFinite(cycle)) {
+      dateEl.textContent = gaEl.textContent = triEl.textContent = leftEl.textContent = '—';
+      statusEl.textContent = '';
+      return;
+    }
+    var adjust = cycle - 28;
+    var due = new Date(lmp.getTime() + (280 + adjust) * DAY);
+    dateEl.textContent = fmtDate(due);
+
+    var today = new Date();
+    var todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    var days = Math.floor((todayUtc - lmp.getTime()) / DAY);
+    if (days < 0) {
+      gaEl.textContent = '—';
+      triEl.textContent = '—';
+      leftEl.textContent = '—';
+      statusEl.textContent = 'That date is in the future. Enter the first day of your last period.';
+      return;
+    }
+    var weeks = Math.floor(days / 7), rest = days % 7;
+    gaEl.textContent = weeks + 'w ' + rest + 'd';
+    triEl.textContent = days < 98 ? 'First' : (days < 189 ? 'Second' : 'Third');
+    var leftDays = Math.round((due.getTime() - todayUtc) / DAY);
+    leftEl.textContent = leftDays >= 0 ? Math.floor(leftDays / 7) + 'w ' + (leftDays % 7) + 'd' : 'Past due';
+    var conception = new Date(lmp.getTime() + (14 + adjust) * DAY);
+    statusEl.textContent = 'Estimated conception around ' + fmtDate(conception) +
+      '. Only about 4% of babies arrive exactly on the due date; most come within two weeks either side.';
+  }
+
+  lmpEl.addEventListener('input', update);
+  lmpEl.addEventListener('change', update);
+  cycleEl.addEventListener('input', update);
+  cycleEl.addEventListener('change', update);
+
+  if (!lmpEl.value) {
+    var d = new Date(Date.now() - 84 * DAY);
+    lmpEl.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  update();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a due date calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By Naegele's rule: add 280 days, or 40 weeks, to the first day of your last period. For a 30-day cycle, add two more days; for a 26-day cycle, subtract two."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is a due date?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an estimate. Only about 4% of babies arrive on the due date, and most arrive within two weeks either side. A first-trimester scan is more accurate than the date calculation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my cycle is not 28 days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adjust the due date by the difference. The tool does it for you: a 35-day cycle gives a due date a week later than a 28-day cycle, because ovulation comes later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When does each trimester start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The first trimester runs to the end of week 13, the second from week 14 to the end of week 27, and the third from week 28 to birth."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this after IVF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. IVF due dates are counted from the embryo transfer date, not the last period, so use the date your clinic gives you."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Due date calculator",
+  "url": "https://toolpickhq.github.io/due-date-calculator.html",
+  "description": "Work out a pregnancy due date from the first day of your last period, with the current week, trimester and weeks remaining. Naegele's rule, adjusted for cycle length.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

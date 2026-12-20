@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Square feet to square meters converter | ToolPick</title>
+<meta name="description" content="Convert square feet to square metres and square metres to square feet, with square yards, acres and hectares alongside.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/square-feet-to-square-meters.html">
+<meta property="og:title" content="Square feet to square meters converter | ToolPick">
+<meta property="og:description" content="Convert square feet to square metres and square metres to square feet, with square yards, acres and hectares alongside.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/square-feet-to-square-meters.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Square feet to square meters</span></li>
+      </ol>
+    </nav>
+
+    <h1>Square feet to square meters</h1>
+    <p class="page-head__lede">Convert square feet to square metres and back. Square yards, acres and hectares are on the same page for property listings.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+
+    <div class="tp" id="tp-ft2-m2">
+
+      <div class="tp-panel">
+        <div class="tp-conv">
+          <div class="tp-field">
+            <label for="tp-ft2-m2-value">From</label>
+            <input id="tp-ft2-m2-value" type="number" inputmode="decimal" step="any" value="1000">
+            <select id="tp-ft2-m2-from" aria-label="Convert from unit">
+              <option value="m2">Square metres (m²)</option>
+              <option value="ft2">Square feet (ft²)</option>
+              <option value="yd2">Square yards (yd²)</option>
+              <option value="in2">Square inches (in²)</option>
+              <option value="ac">Acres (ac)</option>
+              <option value="ha">Hectares (ha)</option>
+              <option value="km2">Square kilometres (km²)</option>
+            </select>
+          </div>
+
+          <div class="tp-swap">
+            <button class="tp-mini" id="tp-ft2-m2-swap" type="button" aria-label="Swap the two units">⇅</button>
+          </div>
+
+          <div class="tp-field">
+            <span class="tp-label" id="tp-ft2-m2-to-label">To</span>
+            <output class="tp-out" id="tp-ft2-m2-out" for="tp-ft2-m2-value">—</output>
+            <select id="tp-ft2-m2-to" aria-label="Convert to unit" aria-describedby="tp-ft2-m2-to-label">
+              <option value="m2">Square metres (m²)</option>
+              <option value="ft2">Square feet (ft²)</option>
+              <option value="yd2">Square yards (yd²)</option>
+              <option value="in2">Square inches (in²)</option>
+              <option value="ac">Acres (ac)</option>
+              <option value="ha">Hectares (ha)</option>
+              <option value="km2">Square kilometres (km²)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="tp-rate" id="tp-ft2-m2-rate"></p>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-ft2-m2-yd2">—</b><span>Square yards</span></div>
+          <div class="tp-stat"><b id="tp-ft2-m2-ac">—</b><span>Acres</span></div>
+          <div class="tp-stat"><b id="tp-ft2-m2-ha">—</b><span>Hectares</span></div>
+        </div>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--ghost" id="tp-ft2-m2-copy" type="button">Copy result</button>
+        </div>
+        <p class="tp-status" id="tp-ft2-m2-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="section" aria-labelledby="common-ft2-m2">
+        <div class="section-head">
+          <h2 id="common-ft2-m2" class="section-title">Common conversions</h2>
+        </div>
+        <div class="tp-scroll">
+          <table class="tp-table">
+            <thead><tr><th scope="col">Square feet</th><th scope="col">Square metres</th></tr></thead>
+            <tbody>
+            <tr><td>100 ft²</td><td>9.290304 m²</td></tr>
+            <tr><td>250 ft²</td><td>23.22576 m²</td></tr>
+            <tr><td>500 ft²</td><td>46.45152 m²</td></tr>
+            <tr><td>1,000 ft²</td><td>92.90304 m²</td></tr>
+            <tr><td>1,500 ft²</td><td>139.35456 m²</td></tr>
+            <tr><td>2,000 ft²</td><td>185.80608 m²</td></tr>
+            <tr><td>5,000 ft²</td><td>464.5152 m²</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tp-note">Values rounded to eight significant digits.</p>
+      </section>
+    </div>
+
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Type the area in <strong>From</strong> and choose square feet. The square metres figure appears in <strong>To</strong>.</li>
+        <li>For a metric listing, choose square metres on the left instead. ⇅ swaps the two units.</li>
+        <li>Acres and hectares are shown underneath, which is the pair used for land rather than floor space.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Comparing a flat listed in square feet with one listed in square metres, or working out how much flooring or paint a room needs from a plan drawn in the other system.</p>
+      <p>Land is the other case: a plot sold in acres needs hectares for a form, and 1 acre is 4046.86 m², or 0.404686 ha.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Square feet, square metres, square yards, square inches, acres and hectares.</li>
+        <li>Both directions on one page with a swap button.</li>
+        <li>Exact factor: 1 ft² = 0.09290304 m², because 1 ft = 0.3048 m exactly.</li>
+        <li>Acres and hectares handled as area units, not as length times width.</li>
+        <li>Runs offline after the first load.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How many square feet are in a square metre?</h3>
+      <p>10.763910 sq ft. One square metre is 1 / 0.09290304 square feet, which follows from the foot being exactly 0.3048 m.</p>
+      <h3>How do I convert 1000 square feet to square metres?</h3>
+      <p>Multiply by 0.09290304: 1000 ft² is 92.90304 m². The tool shows the same number to eight significant digits.</p>
+      <h3>Is a square foot the same as a foot?</h3>
+      <p>No. A foot is a length and a square foot is an area: a square one foot on each side, 0.09290304 m². That is why the factor is squared.</p>
+      <h3>How many square feet are in an acre?</h3>
+      <p>43,560 sq ft, which is 4046.8564224 m². A hectare is 10,000 m², or about 2.471 acres.</p>
+      <h3>Why do property listings differ by a few square feet?</h3>
+      <p>Listings round, and some quote gross floor area while others quote usable area. The conversion here is exact; the difference comes from what was measured.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The numbers you type stay in this page. There is no server doing the sum, no account and no cookie, and nothing is kept after you close the tab.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="cm-to-inches.html">cm to inches
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="miles-to-km.html">Miles to km
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="mortgage-calculator.html">Mortgage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-ft2-m2');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var UNITS = [["m2", "Square metres (m²)", "m²", 1], ["ft2", "Square feet (ft²)", "ft²", 0.09290304], ["yd2", "Square yards (yd²)", "yd²", 0.83612736], ["in2", "Square inches (in²)", "in²", 0.00064516], ["ac", "Acres (ac)", "ac", 4046.8564224], ["ha", "Hectares (ha)", "ha", 10000], ["km2", "Square kilometres (km²)", "km²", 1000000]];
+  var F = {};
+  UNITS.forEach(function (u) { F[u[0]] = u[3]; });
+  var EXTRA = ["tp-ft2-m2-yd2", "tp-ft2-m2-ac", "tp-ft2-m2-ha"];
+  var valEl = root.querySelector('#tp-ft2-m2-value'),
+      fromEl = root.querySelector('#tp-ft2-m2-from'),
+      toEl = root.querySelector('#tp-ft2-m2-to'),
+      outEl = root.querySelector('#tp-ft2-m2-out'),
+      rateEl = root.querySelector('#tp-ft2-m2-rate'),
+      swapEl = root.querySelector('#tp-ft2-m2-swap'),
+      copyEl = root.querySelector('#tp-ft2-m2-copy'),
+      statusEl = root.querySelector('#tp-ft2-m2-status');
+
+  function toBase(code, v) { return v * F[code]; }
+  function fromBase(code, v) { return v / F[code]; }
+
+  function shortOf(code) {
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i][0] === code) return UNITS[i][2];
+    return code;
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return '—';
+    if (n === 0) return '0';
+    var abs = Math.abs(n);
+    if (abs >= 1e12 || abs < 1e-6) {
+      var e = n.toExponential(6).replace(/\.?0+e/, 'e');
+      return e.replace('e', ' × 10^').replace('^+', '^');
+    }
+    var s = String(parseFloat(n.toPrecision(8)));
+    if (s.indexOf('e') !== -1) return s;
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function update() {
+    var raw = valEl.value;
+    var v = parseFloat(raw);
+    if (raw === '' || isNaN(v)) {
+      outEl.textContent = '—';
+      rateEl.textContent = '';
+      EXTRA.forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = '—'; });
+      return;
+    }
+    var base = toBase(fromEl.value, v);
+    outEl.textContent = fmt(fromBase(toEl.value, base));
+
+    var one = fromBase(toEl.value, toBase(fromEl.value, 1));
+    rateEl.textContent = '1 ' + shortOf(fromEl.value) + ' = ' + fmt(one) + ' ' + shortOf(toEl.value) + '.';
+
+        (function(){ var el = document.getElementById('tp-ft2-m2-yd2'); if (el) el.textContent = fmt(fromBase('yd2', base)); })();
+    (function(){ var el = document.getElementById('tp-ft2-m2-ac'); if (el) el.textContent = fmt(fromBase('ac', base)); })();
+    (function(){ var el = document.getElementById('tp-ft2-m2-ha'); if (el) el.textContent = fmt(fromBase('ha', base)); })();
+  }
+
+  
+
+  function fillUnits() {
+    [fromEl, toEl].forEach(function (sel) {
+      sel.textContent = '';
+      UNITS.forEach(function (u) {
+        var o = document.createElement('option');
+        o.value = u[0];
+        o.textContent = u[1];
+        sel.appendChild(o);
+      });
+    });
+    fromEl.value = 'ft2';
+    toEl.value = 'm2';
+  }
+
+  fromEl.addEventListener('change', update);
+  toEl.addEventListener('change', update);
+  valEl.addEventListener('input', update);
+  swapEl.addEventListener('click', function () {
+    var a = fromEl.value;
+    fromEl.value = toEl.value;
+    toEl.value = a;
+    update();
+  });
+  copyEl.addEventListener('click', function () {
+    var line = outEl.textContent + ' ' + shortOf(toEl.value);
+    function ok() { statusEl.textContent = 'Copied: ' + line; statusEl.setAttribute('data-tone', 'ok'); }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result by hand.'; statusEl.removeAttribute('data-tone'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(ok, fail);
+    else fail();
+  });
+
+  fillUnits();
+  update();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many square feet are in a square metre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10.763910 sq ft. One square metre is 1 / 0.09290304 square feet, which follows from the foot being exactly 0.3048 m."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert 1000 square feet to square metres?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply by 0.09290304: 1000 ft² is 92.90304 m². The tool shows the same number to eight significant digits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a square foot the same as a foot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A foot is a length and a square foot is an area: a square one foot on each side, 0.09290304 m². That is why the factor is squared."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many square feet are in an acre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "43,560 sq ft, which is 4046.8564224 m². A hectare is 10,000 m², or about 2.471 acres."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do property listings differ by a few square feet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Listings round, and some quote gross floor area while others quote usable area. The conversion here is exact; the difference comes from what was measured."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Square feet to square meters",
+  "url": "https://toolpickhq.github.io/square-feet-to-square-meters.html",
+  "description": "Convert square feet to square metres and square metres to square feet, with square yards, acres and hectares alongside.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

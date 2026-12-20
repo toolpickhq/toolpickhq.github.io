@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel consumption converter (L/100km, mpg, km/L) | ToolPick</title>
+<meta name="description" content="Convert between litres per 100 km, miles per gallon (US and UK) and kilometres per litre. See why a US mpg figure looks worse than a UK one.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/fuel-consumption-converter.html">
+<meta property="og:title" content="Fuel consumption converter (L/100km, mpg, km/L) | ToolPick">
+<meta property="og:description" content="Convert between litres per 100 km, miles per gallon (US and UK) and kilometres per litre. See why a US mpg figure looks worse than a UK one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/fuel-consumption-converter.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Fuel consumption converter</span></li>
+      </ol>
+    </nav>
+
+    <h1>Fuel consumption converter</h1>
+    <p class="page-head__lede">Convert between litres per 100 km, US and imperial miles per gallon, and kilometres per litre.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+
+    <div class="tp" id="tp-fuel">
+
+      <div class="tp-panel">
+        <div class="tp-conv">
+          <div class="tp-field">
+            <label for="tp-fuel-value">From</label>
+            <input id="tp-fuel-value" type="number" inputmode="decimal" step="any" value="8">
+            <select id="tp-fuel-from" aria-label="Convert from unit">
+              <option value="l100">Litres per 100 km (L/100 km)</option>
+              <option value="kml">Kilometres per litre (km/L)</option>
+              <option value="mpgus">Miles per gallon, US (mpg)</option>
+              <option value="mpguk">Miles per gallon, imperial (mpg)</option>
+            </select>
+          </div>
+
+          <div class="tp-swap">
+            <button class="tp-mini" id="tp-fuel-swap" type="button" aria-label="Swap the two units">⇅</button>
+          </div>
+
+          <div class="tp-field">
+            <span class="tp-label" id="tp-fuel-to-label">To</span>
+            <output class="tp-out" id="tp-fuel-out" for="tp-fuel-value">—</output>
+            <select id="tp-fuel-to" aria-label="Convert to unit" aria-describedby="tp-fuel-to-label">
+              <option value="l100">Litres per 100 km (L/100 km)</option>
+              <option value="kml">Kilometres per litre (km/L)</option>
+              <option value="mpgus">Miles per gallon, US (mpg)</option>
+              <option value="mpguk">Miles per gallon, imperial (mpg)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="tp-rate" id="tp-fuel-rate"></p>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-fuel-uk">—</b><span>Imperial mpg</span></div>
+          <div class="tp-stat"><b id="tp-fuel-kml">—</b><span>Kilometres per litre</span></div>
+        </div>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--ghost" id="tp-fuel-copy" type="button">Copy result</button>
+        </div>
+        <p class="tp-status" id="tp-fuel-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="section" aria-labelledby="common-fuel">
+        <div class="section-head">
+          <h2 id="common-fuel" class="section-title">Common conversions</h2>
+        </div>
+        <div class="tp-scroll">
+          <table class="tp-table">
+            <thead><tr><th scope="col">Litres per 100 km</th><th scope="col">US miles per gallon</th></tr></thead>
+            <tbody>
+            <tr><td>4 L/100 km</td><td>58.803646 US mpg</td></tr>
+            <tr><td>5 L/100 km</td><td>47.042917 US mpg</td></tr>
+            <tr><td>6 L/100 km</td><td>39.20243 US mpg</td></tr>
+            <tr><td>7 L/100 km</td><td>33.602083 US mpg</td></tr>
+            <tr><td>8 L/100 km</td><td>29.401823 US mpg</td></tr>
+            <tr><td>10 L/100 km</td><td>23.521458 US mpg</td></tr>
+            <tr><td>12 L/100 km</td><td>19.601215 US mpg</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tp-note">Values rounded to eight significant digits.</p>
+      </section>
+    </div>
+
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Type the figure in <strong>From</strong> and pick the unit it is written in: L/100 km on a European car, mpg on a US or UK one.</li>
+        <li>The answer appears in <strong>To</strong>. Choose <strong>Miles per gallon, imperial</strong> if the figure came from Britain rather than the US.</li>
+        <li>Imperial mpg and km/L are shown underneath, so a car review in one system can be compared with a spec sheet in another.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Reading a car review from another country, comparing a rental's fuel economy with your own car, or working out consumption from a fill-up: litres used divided by kilometres driven, times 100.</p>
+      <p>The US and imperial gallon differ by about 20%, so the same car shows 39.2 mpg in Britain and 32.7 mpg in the US. Neither number is wrong.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Both mpg standards, named, so the 20% gallon difference cannot be missed.</li>
+        <li>L/100 km and km/L, which move in the opposite direction to mpg.</li>
+        <li>Handles the reciprocal maths properly: doubling mpg halves L/100 km, and the tool does that correctly in both directions.</li>
+        <li>Both directions with a swap button.</li>
+        <li>No upload and no network request.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How do I convert L/100 km to mpg?</h3>
+      <p>Divide 235.214583 by the L/100 km figure for US mpg, or 282.480936 for imperial mpg. So 8 L/100 km is 29.40 US mpg, or 35.31 imperial mpg.</p>
+      <h3>Why is a UK mpg figure higher than a US one?</h3>
+      <p>An imperial gallon is 4.54609 L and a US gallon is 3.785411784 L, about 20% larger, so the same car covers more miles on a gallon by the British measure.</p>
+      <h3>Is higher mpg better?</h3>
+      <p>Yes, but lower L/100 km is better. The two measures move in opposite directions, which is why the tool converts rather than just scaling.</p>
+      <h3>How do I work out my own fuel consumption?</h3>
+      <p>Fill the tank, note the kilometres, drive, fill again and divide the litres used by the kilometres driven, then multiply by 100. 40 L for 500 km is 8 L/100 km.</p>
+      <h3>What is a good L/100 km figure?</h3>
+      <p>For a petrol car, about 5 to 7 L/100 km is efficient, 8 to 10 is average and above 12 is thirsty. A hybrid often sits near 4 to 5.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The numbers you type stay in this page. There is no server doing the sum, no account and no cookie, and nothing is kept after you close the tab.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="miles-to-km.html">Miles to km
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="speed-converter.html">Speed Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="liters-to-gallons.html">Liters to gallons
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-fuel');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var UNITS = [["l100", "Litres per 100 km (L/100 km)", "L/100 km", 0], ["kml", "Kilometres per litre (km/L)", "km/L", 0], ["mpgus", "Miles per gallon, US (mpg)", "US mpg", 0], ["mpguk", "Miles per gallon, imperial (mpg)", "imp mpg", 0]];
+  var F = {};
+  UNITS.forEach(function (u) { F[u[0]] = u[3]; });
+  var EXTRA = ["tp-fuel-uk", "tp-fuel-kml"];
+  var valEl = root.querySelector('#tp-fuel-value'),
+      fromEl = root.querySelector('#tp-fuel-from'),
+      toEl = root.querySelector('#tp-fuel-to'),
+      outEl = root.querySelector('#tp-fuel-out'),
+      rateEl = root.querySelector('#tp-fuel-rate'),
+      swapEl = root.querySelector('#tp-fuel-swap'),
+      copyEl = root.querySelector('#tp-fuel-copy'),
+      statusEl = root.querySelector('#tp-fuel-status');
+
+  function toBase(code, v) { if (code === 'l100') return v; if (v === 0) return 0; if (code === 'kml') return 100 / v; if (code === 'mpgus') return 235.214583 / v; return 282.480936 / v; }
+  function fromBase(code, v) { if (code === 'l100') return v; if (v === 0) return 0; if (code === 'kml') return 100 / v; if (code === 'mpgus') return 235.214583 / v; return 282.480936 / v; }
+
+  function shortOf(code) {
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i][0] === code) return UNITS[i][2];
+    return code;
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return '—';
+    if (n === 0) return '0';
+    var abs = Math.abs(n);
+    if (abs >= 1e12 || abs < 1e-6) {
+      var e = n.toExponential(6).replace(/\.?0+e/, 'e');
+      return e.replace('e', ' × 10^').replace('^+', '^');
+    }
+    var s = String(parseFloat(n.toPrecision(8)));
+    if (s.indexOf('e') !== -1) return s;
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function update() {
+    var raw = valEl.value;
+    var v = parseFloat(raw);
+    if (raw === '' || isNaN(v)) {
+      outEl.textContent = '—';
+      rateEl.textContent = '';
+      EXTRA.forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = '—'; });
+      return;
+    }
+    var base = toBase(fromEl.value, v);
+    outEl.textContent = fmt(fromBase(toEl.value, base));
+
+    var one = fromBase(toEl.value, toBase(fromEl.value, 1));
+    rateEl.textContent = '1 ' + shortOf(fromEl.value) + ' = ' + fmt(one) + ' ' + shortOf(toEl.value) + '.';
+
+        (function(){ var el = document.getElementById('tp-fuel-uk'); if (el) el.textContent = fmt(fromBase('mpguk', base)); })();
+    (function(){ var el = document.getElementById('tp-fuel-kml'); if (el) el.textContent = fmt(fromBase('kml', base)); })();
+  }
+
+  
+
+  function fillUnits() {
+    [fromEl, toEl].forEach(function (sel) {
+      sel.textContent = '';
+      UNITS.forEach(function (u) {
+        var o = document.createElement('option');
+        o.value = u[0];
+        o.textContent = u[1];
+        sel.appendChild(o);
+      });
+    });
+    fromEl.value = 'l100';
+    toEl.value = 'mpgus';
+  }
+
+  fromEl.addEventListener('change', update);
+  toEl.addEventListener('change', update);
+  valEl.addEventListener('input', update);
+  swapEl.addEventListener('click', function () {
+    var a = fromEl.value;
+    fromEl.value = toEl.value;
+    toEl.value = a;
+    update();
+  });
+  copyEl.addEventListener('click', function () {
+    var line = outEl.textContent + ' ' + shortOf(toEl.value);
+    function ok() { statusEl.textContent = 'Copied: ' + line; statusEl.setAttribute('data-tone', 'ok'); }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result by hand.'; statusEl.removeAttribute('data-tone'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(ok, fail);
+    else fail();
+  });
+
+  fillUnits();
+  update();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert L/100 km to mpg?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide 235.214583 by the L/100 km figure for US mpg, or 282.480936 for imperial mpg. So 8 L/100 km is 29.40 US mpg, or 35.31 imperial mpg."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a UK mpg figure higher than a US one?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An imperial gallon is 4.54609 L and a US gallon is 3.785411784 L, about 20% larger, so the same car covers more miles on a gallon by the British measure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is higher mpg better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, but lower L/100 km is better. The two measures move in opposite directions, which is why the tool converts rather than just scaling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out my own fuel consumption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fill the tank, note the kilometres, drive, fill again and divide the litres used by the kilometres driven, then multiply by 100. 40 L for 500 km is 8 L/100 km."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good L/100 km figure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a petrol car, about 5 to 7 L/100 km is efficient, 8 to 10 is average and above 12 is thirsty. A hybrid often sits near 4 to 5."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fuel consumption converter",
+  "url": "https://toolpickhq.github.io/fuel-consumption-converter.html",
+  "description": "Convert between litres per 100 km, miles per gallon (US and UK) and kilometres per litre. See why a US mpg figure looks worse than a UK one.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

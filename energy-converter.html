@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy converter (kWh, kJ, kcal, BTU) | ToolPick</title>
+<meta name="description" content="Convert between joules, kilojoules, calories, kilocalories, watt hours, kWh and BTU. Type an amount of energy and read it in every unit.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/energy-converter.html">
+<meta property="og:title" content="Energy converter (kWh, kJ, kcal, BTU) | ToolPick">
+<meta property="og:description" content="Convert between joules, kilojoules, calories, kilocalories, watt hours, kWh and BTU. Type an amount of energy and read it in every unit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/energy-converter.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 43 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Energy converter</span></li>
+      </ol>
+    </nav>
+
+    <h1>Energy converter</h1>
+    <p class="page-head__lede">Convert between joules, kilojoules, calories, kilocalories, watt hours, kilowatt hours and BTU.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+
+    <div class="tp" id="tp-energy">
+
+      <div class="tp-panel">
+        <div class="tp-conv">
+          <div class="tp-field">
+            <label for="tp-energy-value">From</label>
+            <input id="tp-energy-value" type="number" inputmode="decimal" step="any" value="1">
+            <select id="tp-energy-from" aria-label="Convert from unit">
+              <option value="j">Joules (J)</option>
+              <option value="kj">Kilojoules (kJ)</option>
+              <option value="mj">Megajoules (MJ)</option>
+              <option value="cal">Calories (cal)</option>
+              <option value="kcal">Kilocalories (kcal)</option>
+              <option value="wh">Watt hours (Wh)</option>
+              <option value="kwh">Kilowatt hours (kWh)</option>
+              <option value="btu">British thermal units (BTU)</option>
+              <option value="ftlb">Foot-pounds (ft·lb)</option>
+            </select>
+          </div>
+
+          <div class="tp-swap">
+            <button class="tp-mini" id="tp-energy-swap" type="button" aria-label="Swap the two units">⇅</button>
+          </div>
+
+          <div class="tp-field">
+            <span class="tp-label" id="tp-energy-to-label">To</span>
+            <output class="tp-out" id="tp-energy-out" for="tp-energy-value">—</output>
+            <select id="tp-energy-to" aria-label="Convert to unit" aria-describedby="tp-energy-to-label">
+              <option value="j">Joules (J)</option>
+              <option value="kj">Kilojoules (kJ)</option>
+              <option value="mj">Megajoules (MJ)</option>
+              <option value="cal">Calories (cal)</option>
+              <option value="kcal">Kilocalories (kcal)</option>
+              <option value="wh">Watt hours (Wh)</option>
+              <option value="kwh">Kilowatt hours (kWh)</option>
+              <option value="btu">British thermal units (BTU)</option>
+              <option value="ftlb">Foot-pounds (ft·lb)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="tp-rate" id="tp-energy-rate"></p>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-energy-j">—</b><span>Joules</span></div>
+          <div class="tp-stat"><b id="tp-energy-btu">—</b><span>BTU</span></div>
+        </div>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--ghost" id="tp-energy-copy" type="button">Copy result</button>
+        </div>
+        <p class="tp-status" id="tp-energy-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <section class="section" aria-labelledby="common-energy">
+        <div class="section-head">
+          <h2 id="common-energy" class="section-title">Common conversions</h2>
+        </div>
+        <div class="tp-scroll">
+          <table class="tp-table">
+            <thead><tr><th scope="col">Kilowatt hours</th><th scope="col">Kilocalories</th></tr></thead>
+            <tbody>
+            <tr><td>1 kWh</td><td>860.42065 kcal</td></tr>
+            <tr><td>2 kWh</td><td>1,720.8413 kcal</td></tr>
+            <tr><td>5 kWh</td><td>4,302.1033 kcal</td></tr>
+            <tr><td>10 kWh</td><td>8,604.2065 kcal</td></tr>
+            <tr><td>20 kWh</td><td>17,208.413 kcal</td></tr>
+            <tr><td>50 kWh</td><td>43,021.033 kcal</td></tr>
+            <tr><td>100 kWh</td><td>86,042.065 kcal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tp-note">Values rounded to eight significant digits.</p>
+      </section>
+    </div>
+
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Type the amount in <strong>From</strong> and choose its unit, such as kWh for electricity or kcal for food.</li>
+        <li>The answer appears in <strong>To</strong>. Change that unit to compare an electricity bill with a calorie figure or a gas bill in BTU.</li>
+        <li>Joules and BTU are shown underneath, which covers physics homework and heating specs.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Comparing the energy in a meal with the electricity used to cook it, working out what an appliance costs to run, or reading a heater or air conditioner rated in BTU.</p>
+      <p>The calorie trap is the common one: a food label's 250 calories are 250 kcal, which is 250,000 cal and about 1,046,000 J.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Nine energy units, from the joule to the BTU, in one place.</li>
+        <li>Food kilocalories kept separate from the small calorie, which is where most food-energy mistakes come from.</li>
+        <li>Electricity in Wh and kWh, so an appliance's rating can be turned into a bill.</li>
+        <li>Both directions with a swap button.</li>
+        <li>No upload, no account, no network request.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How many kcal is 1 kWh?</h3>
+      <p>860.42 kcal. One kWh is 3,600,000 J and one kilocalorie is 4,184 J.</p>
+      <h3>Is a food calorie a calorie?</h3>
+      <p>No. A food label's calorie is a kilocalorie, 1000 small calories. So 250 calories on a packet is 250 kcal, or 1,046,000 J.</p>
+      <h3>How many joules is a kilowatt hour?</h3>
+      <p>3,600,000 J, because one watt is one joule per second and an hour has 3600 seconds.</p>
+      <h3>What is a BTU?</h3>
+      <p>The British thermal unit, 1055.06 J. It is the energy needed to raise one pound of water by one degree Fahrenheit, and air conditioners are still sold by BTU per hour.</p>
+      <h3>How do I work out what an appliance costs to run?</h3>
+      <p>Multiply its power in kW by the hours used to get kWh, then multiply by the price per kWh. A 2000 W heater on for 3 hours uses 6 kWh.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The numbers you type stay in this page. There is no server doing the sum, no account and no cookie, and nothing is kept after you close the tab.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="calorie-calculator.html">Calorie Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="pressure-converter.html">Pressure Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="celsius-to-fahrenheit.html">Celsius to Fahrenheit
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-energy');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var UNITS = [["j", "Joules (J)", "J", 1], ["kj", "Kilojoules (kJ)", "kJ", 1000], ["mj", "Megajoules (MJ)", "MJ", 1000000.0], ["cal", "Calories (cal)", "cal", 4.184], ["kcal", "Kilocalories (kcal)", "kcal", 4184], ["wh", "Watt hours (Wh)", "Wh", 3600], ["kwh", "Kilowatt hours (kWh)", "kWh", 3600000.0], ["btu", "British thermal units (BTU)", "BTU", 1055.05585262], ["ftlb", "Foot-pounds (ft·lb)", "ft·lb", 1.3558179483314003]];
+  var F = {};
+  UNITS.forEach(function (u) { F[u[0]] = u[3]; });
+  var EXTRA = ["tp-energy-j", "tp-energy-btu"];
+  var valEl = root.querySelector('#tp-energy-value'),
+      fromEl = root.querySelector('#tp-energy-from'),
+      toEl = root.querySelector('#tp-energy-to'),
+      outEl = root.querySelector('#tp-energy-out'),
+      rateEl = root.querySelector('#tp-energy-rate'),
+      swapEl = root.querySelector('#tp-energy-swap'),
+      copyEl = root.querySelector('#tp-energy-copy'),
+      statusEl = root.querySelector('#tp-energy-status');
+
+  function toBase(code, v) { return v * F[code]; }
+  function fromBase(code, v) { return v / F[code]; }
+
+  function shortOf(code) {
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i][0] === code) return UNITS[i][2];
+    return code;
+  }
+
+  function fmt(n) {
+    if (!isFinite(n)) return '—';
+    if (n === 0) return '0';
+    var abs = Math.abs(n);
+    if (abs >= 1e12 || abs < 1e-6) {
+      var e = n.toExponential(6).replace(/\.?0+e/, 'e');
+      return e.replace('e', ' × 10^').replace('^+', '^');
+    }
+    var s = String(parseFloat(n.toPrecision(8)));
+    if (s.indexOf('e') !== -1) return s;
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function update() {
+    var raw = valEl.value;
+    var v = parseFloat(raw);
+    if (raw === '' || isNaN(v)) {
+      outEl.textContent = '—';
+      rateEl.textContent = '';
+      EXTRA.forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = '—'; });
+      return;
+    }
+    var base = toBase(fromEl.value, v);
+    outEl.textContent = fmt(fromBase(toEl.value, base));
+
+    var one = fromBase(toEl.value, toBase(fromEl.value, 1));
+    rateEl.textContent = '1 ' + shortOf(fromEl.value) + ' = ' + fmt(one) + ' ' + shortOf(toEl.value) + '.';
+
+        (function(){ var el = document.getElementById('tp-energy-j'); if (el) el.textContent = fmt(fromBase('j', base)); })();
+    (function(){ var el = document.getElementById('tp-energy-btu'); if (el) el.textContent = fmt(fromBase('btu', base)); })();
+  }
+
+  
+
+  function fillUnits() {
+    [fromEl, toEl].forEach(function (sel) {
+      sel.textContent = '';
+      UNITS.forEach(function (u) {
+        var o = document.createElement('option');
+        o.value = u[0];
+        o.textContent = u[1];
+        sel.appendChild(o);
+      });
+    });
+    fromEl.value = 'kwh';
+    toEl.value = 'kcal';
+  }
+
+  fromEl.addEventListener('change', update);
+  toEl.addEventListener('change', update);
+  valEl.addEventListener('input', update);
+  swapEl.addEventListener('click', function () {
+    var a = fromEl.value;
+    fromEl.value = toEl.value;
+    toEl.value = a;
+    update();
+  });
+  copyEl.addEventListener('click', function () {
+    var line = outEl.textContent + ' ' + shortOf(toEl.value);
+    function ok() { statusEl.textContent = 'Copied: ' + line; statusEl.setAttribute('data-tone', 'ok'); }
+    function fail() { statusEl.textContent = 'Copying is blocked in this browser. Select the result by hand.'; statusEl.removeAttribute('data-tone'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(ok, fail);
+    else fail();
+  });
+
+  fillUnits();
+  update();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many kcal is 1 kWh?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "860.42 kcal. One kWh is 3,600,000 J and one kilocalorie is 4,184 J."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a food calorie a calorie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A food label's calorie is a kilocalorie, 1000 small calories. So 250 calories on a packet is 250 kcal, or 1,046,000 J."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many joules is a kilowatt hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3,600,000 J, because one watt is one joule per second and an hour has 3600 seconds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a BTU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The British thermal unit, 1055.06 J. It is the energy needed to raise one pound of water by one degree Fahrenheit, and air conditioners are still sold by BTU per hour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I work out what an appliance costs to run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply its power in kW by the hours used to get kWh, then multiply by the price per kWh. A 2000 W heater on for 3 hours uses 6 kWh."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Energy converter",
+  "url": "https://toolpickhq.github.io/energy-converter.html",
+  "description": "Convert between joules, kilojoules, calories, kilocalories, watt hours, kWh and BTU. Type an amount of energy and read it in every unit.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>
