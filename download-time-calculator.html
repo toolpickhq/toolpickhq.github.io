@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Time Calculator — how long will this file take | ToolPick</title>
+<meta name="description" content="Work out how long a download or upload takes from the file size and your connection speed, with bits and bytes kept straight.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/download-time-calculator.html">
+<meta property="og:title" content="Download Time Calculator — how long will this file take | ToolPick">
+<meta property="og:description" content="Work out how long a download or upload takes from the file size and your connection speed, with bits and bytes kept straight.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/download-time-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-download-time-calculator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-download-time-calculator *,#tp-download-time-calculator *::before,#tp-download-time-calculator *::after{box-sizing:border-box}
+#tp-download-time-calculator p{margin:0 0 1rem}
+#tp-download-time-calculator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-download-time-calculator .tp-panel + .tp-panel{margin-top:1rem}
+#tp-download-time-calculator label,#tp-download-time-calculator .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-download-time-calculator .tp-field{display:flex;flex-direction:column;min-width:0}
+#tp-download-time-calculator .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1rem;margin:0 0 1rem}
+#tp-download-time-calculator .tp-grid--2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#tp-download-time-calculator :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea){
+  width:100%;min-height:44px;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;line-height:1.5;
+}
+#tp-download-time-calculator textarea{min-height:150px;resize:vertical;line-height:1.6}
+#tp-download-time-calculator :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-download-time-calculator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-download-time-calculator .tp-btn:hover{background:var(--tp-soft)}
+#tp-download-time-calculator .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-download-time-calculator .tp-btn--primary:hover{filter:brightness(.94)}
+#tp-download-time-calculator .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-download-time-calculator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.35rem 0 0}
+#tp-download-time-calculator .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-download-time-calculator .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .55rem;cursor:pointer}
+#tp-download-time-calculator .tp-check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--tp-accent)}
+#tp-download-time-calculator .tp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-download-time-calculator .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.8rem .9rem;min-width:0}
+#tp-download-time-calculator .tp-stat b{display:block;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-download-time-calculator .tp-stat span{display:block;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-top:.15rem}
+#tp-download-time-calculator .tp-out{
+  display:block;width:100%;background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;
+  padding:.7rem .8rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:340px;overflow:auto;
+}
+#tp-download-time-calculator .tp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 0}
+#tp-download-time-calculator .tp-table th,#tp-download-time-calculator .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-download-time-calculator .tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-download-time-calculator .tp-table td:last-child,#tp-download-time-calculator .tp-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-download-time-calculator .tp-note{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-download-time-calculator .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  #tp-download-time-calculator .tp-panel{padding:1rem}
+  #tp-download-time-calculator .tp-grid{grid-template-columns:1fr}
+}
+#tp-download-time-calculator .tp-stat b{font-size:clamp(1.05rem,1rem + .5vw,1.3rem)}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 101 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Download Time Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Download Time Calculator</h1>
+    <p class="page-head__lede">Put in the file size and your connection speed and this says how long the transfer takes. It handles the confusing part for you: connection speeds are in bits, file sizes are in bytes, and there are eight bits to a byte.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-download-time-calculator">
+      <div class="tp-panel">
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-dl-size">File size</label>
+            <input id="tp-dl-size" type="number" min="0" step="any" inputmode="decimal" value="1">
+          </div>
+          <div class="tp-field">
+            <label for="tp-dl-size-unit">Size unit</label>
+            <select id="tp-dl-size-unit">
+              <option value="mb">MB (megabytes)</option>
+              <option value="gb">GB (gigabytes)</option>
+              <option value="tb">TB (terabytes)</option>
+              <option value="mib">MiB (mebibytes)</option>
+              <option value="gib">GiB (gibibytes)</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-dl-speed">Connection speed</label>
+            <input id="tp-dl-speed" type="number" min="0" step="any" inputmode="decimal" value="100">
+          </div>
+          <div class="tp-field">
+            <label for="tp-dl-speed-unit">Speed unit</label>
+            <select id="tp-dl-speed-unit">
+              <option value="mbps">Mbps (megabits per second)</option>
+              <option value="gbps">Gbps (gigabits per second)</option>
+              <option value="kbps">kbps (kilobits per second)</option>
+              <option value="mBs">MB/s (megabytes per second)</option>
+            </select>
+          </div>
+        </div>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-dl-go" type="button">Work it out</button>
+          <button class="tp-btn" id="tp-dl-copy" type="button">Copy result</button>
+        </div>
+        <div class="tp-results">
+          <div class="tp-stat"><b id="tp-dl-time">–</b><span>At full speed</span></div>
+          <div class="tp-stat"><b id="tp-dl-real">–</b><span>Realistic (80% of speed)</span></div>
+          <div class="tp-stat"><b id="tp-dl-bytes">–</b><span>File size in bytes</span></div>
+        </div>
+        <p class="tp-status" id="tp-dl-status" role="status" aria-live="polite">The realistic figure allows for the usual overhead on a home connection.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type the file size and pick its unit. If the file says 4.7 GB, use GB.</li>
+    <li>Type your connection speed and pick the unit your speed test shows. Most speed tests report Mbps, which is megabits, not megabytes.</li>
+    <li>Press <strong>Work it out</strong>. You get the time at full speed and a realistic time that allows for normal overhead.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Before starting a big download when you are on a slow or metered connection, or when you are deciding whether a file will finish before you have to leave. It is also useful for checking whether the speed you are paying for is the speed you are getting.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Keeps bits and bytes apart: Mbps means megabits per second, while file sizes are in bytes, and one byte is eight bits.</li>
+        <li>Handles MB and GB as well as MiB and GiB, which are the slightly larger units some programs show.</li>
+        <li>Shows a realistic time at 80% of the headline speed, which is closer to what a Wi-Fi connection actually delivers.</li>
+        <li>Works for uploads too: put the upload speed in and the maths is the same.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Why is the answer longer than I expected?</h3>
+      <p>Because a 100 Mbps line does not move 100 megabytes a second. It moves 100 megabits a second, and there are eight bits in a byte, so the real figure is about 12.5 MB per second. Almost every confusion about download speeds comes from that factor of eight.</p>
+      <h3>What is the difference between MB and MiB?</h3>
+      <p>A megabyte is 1,000,000 bytes and a mebibyte is 1,048,576 bytes. Hard drive makers use the first and some operating systems show the second, which is why a 1 TB drive shows as about 931 GB in Windows.</p>
+      <h3>Why show a realistic time as well?</h3>
+      <p>Headline speeds are measured in ideal conditions. Wi-Fi, other devices on the line and the server at the other end all slow things down, so a transfer at about 80% of the headline speed is a fair expectation.</p>
+      <h3>Does it work for uploads?</h3>
+      <p>Yes. Put your upload speed in instead of your download speed. Upload speeds are usually much lower than download speeds on a home connection.</p>
+      <h3>Is my data sent anywhere?</h3>
+      <p>No. The arithmetic runs in the page and nothing is uploaded or measured. No speed test is performed and no data leaves your browser.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything is worked out in your browser. The numbers are calculated on your own device and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="data-storage-converter.html">Data storage converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="world-clock.html">World Clock
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="price-per-unit-calculator.html">Price Per Unit Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-download-time-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var sizeEl = $('tp-dl-size'), sizeUnitEl = $('tp-dl-size-unit');
+  var speedEl = $('tp-dl-speed'), speedUnitEl = $('tp-dl-speed-unit');
+  var timeOut = $('tp-dl-time'), realOut = $('tp-dl-real'), bytesOut = $('tp-dl-bytes');
+  var statusEl = $('tp-dl-status');
+
+  var SIZE_BYTES = { mb: 1e6, gb: 1e9, tb: 1e12, mib: 1048576, gib: 1073741824 };
+  var SPEED_BPS = { mbps: 1e6, gbps: 1e9, kbps: 1e3, mBs: 8e6 };
+
+  function num(el) {
+    var n = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(n) && n > 0 ? n : NaN;
+  }
+
+  function clock(seconds) {
+    if (!isFinite(seconds)) return '–';
+    if (seconds < 1) return 'under a second';
+    var s = Math.round(seconds);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    var parts = [];
+    if (h) parts.push(h + ' h');
+    if (m) parts.push(m + ' min');
+    if (sec || parts.length === 0) parts.push(sec + ' s');
+    if (parts.length > 2) parts = parts.slice(0, 2);
+    return parts.join(' ');
+  }
+
+  function bytesLabel(n) {
+    if (n >= 1e12) return (n / 1e12).toFixed(2) + ' TB';
+    if (n >= 1e9) return (n / 1e9).toFixed(2) + ' GB';
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + ' MB';
+    if (n >= 1e3) return (n / 1e3).toFixed(2) + ' KB';
+    return Math.round(n) + ' bytes';
+  }
+
+  var last = null;
+
+  function run() {
+    var size = num(sizeEl), speed = num(speedEl);
+    if (!isFinite(size) || !isFinite(speed)) {
+      statusEl.textContent = 'Enter a file size and a speed, both above zero.';
+      last = null;
+      return;
+    }
+    var bytes = size * SIZE_BYTES[sizeUnitEl.value];
+    var bitsPerSecond = speed * SPEED_BPS[speedUnitEl.value];
+    var seconds = (bytes * 8) / bitsPerSecond;
+    var real = seconds / 0.8;
+
+    timeOut.textContent = clock(seconds);
+    realOut.textContent = clock(real);
+    bytesOut.textContent = bytesLabel(bytes);
+
+    last = { bytes: bytes, seconds: seconds, real: real };
+    statusEl.textContent = 'The transfer takes ' + clock(seconds) + ' at that speed. Over Wi-Fi with other traffic on the line, expect nearer ' + clock(real) + '.';
+  }
+
+  function copy() {
+    if (!last) { statusEl.textContent = 'Press Work it out first.'; return; }
+    var line = bytesLabel(last.bytes) + ' takes ' + clock(last.seconds) + ' at full speed, about ' + clock(last.real) + ' in practice.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(function () {
+        statusEl.textContent = 'Copied to your clipboard.';
+      }, function () {
+        statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+      });
+    } else {
+      statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+    }
+  }
+
+  [sizeEl, speedEl].forEach(function (el) { el.addEventListener('input', run); });
+  [sizeUnitEl, speedUnitEl].forEach(function (el) { el.addEventListener('change', run); });
+  $('tp-dl-go').addEventListener('click', run);
+  $('tp-dl-copy').addEventListener('click', copy);
+
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is the answer longer than I expected?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a 100 Mbps line does not move 100 megabytes a second. It moves 100 megabits a second, and there are eight bits in a byte, so the real figure is about 12.5 MB per second. Almost every confusion about download speeds comes from that factor of eight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between MB and MiB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A megabyte is 1,000,000 bytes and a mebibyte is 1,048,576 bytes. Hard drive makers use the first and some operating systems show the second, which is why a 1 TB drive shows as about 931 GB in Windows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why show a realistic time as well?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Headline speeds are measured in ideal conditions. Wi-Fi, other devices on the line and the server at the other end all slow things down, so a transfer at about 80% of the headline speed is a fair expectation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for uploads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Put your upload speed in instead of your download speed. Upload speeds are usually much lower than download speeds on a home connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The arithmetic runs in the page and nothing is uploaded or measured. No speed test is performed and no data leaves your browser."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Download Time Calculator",
+  "url": "https://toolpickhq.github.io/download-time-calculator.html",
+  "description": "Work out how long a download or upload takes from the file size and your connection speed, with bits and bytes kept straight.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pace Calculator — running pace, speed and splits | ToolPick</title>
+<meta name="description" content="Work out your running pace from a distance and a time, or find the finish time for a pace. Shows pace per km and per mile, speed and split times.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/pace-calculator.html">
+<meta property="og:title" content="Pace Calculator — running pace, speed and splits | ToolPick">
+<meta property="og:description" content="Work out your running pace from a distance and a time, or find the finish time for a pace. Shows pace per km and per mile, speed and split times.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/pace-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-pace-calculator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-pace-calculator *,#tp-pace-calculator *::before,#tp-pace-calculator *::after{box-sizing:border-box}
+#tp-pace-calculator p{margin:0 0 1rem}
+#tp-pace-calculator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-pace-calculator .tp-panel + .tp-panel{margin-top:1rem}
+#tp-pace-calculator label,#tp-pace-calculator .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-pace-calculator .tp-field{display:flex;flex-direction:column;min-width:0}
+#tp-pace-calculator .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1rem;margin:0 0 1rem}
+#tp-pace-calculator .tp-grid--2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#tp-pace-calculator :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea){
+  width:100%;min-height:44px;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;line-height:1.5;
+}
+#tp-pace-calculator textarea{min-height:150px;resize:vertical;line-height:1.6}
+#tp-pace-calculator :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-pace-calculator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-pace-calculator .tp-btn:hover{background:var(--tp-soft)}
+#tp-pace-calculator .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-pace-calculator .tp-btn--primary:hover{filter:brightness(.94)}
+#tp-pace-calculator .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-pace-calculator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.35rem 0 0}
+#tp-pace-calculator .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-pace-calculator .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .55rem;cursor:pointer}
+#tp-pace-calculator .tp-check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--tp-accent)}
+#tp-pace-calculator .tp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-pace-calculator .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.8rem .9rem;min-width:0}
+#tp-pace-calculator .tp-stat b{display:block;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-pace-calculator .tp-stat span{display:block;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-top:.15rem}
+#tp-pace-calculator .tp-out{
+  display:block;width:100%;background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;
+  padding:.7rem .8rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:340px;overflow:auto;
+}
+#tp-pace-calculator .tp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 0}
+#tp-pace-calculator .tp-table th,#tp-pace-calculator .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-pace-calculator .tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-pace-calculator .tp-table td:last-child,#tp-pace-calculator .tp-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-pace-calculator .tp-note{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-pace-calculator .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  #tp-pace-calculator .tp-panel{padding:1rem}
+  #tp-pace-calculator .tp-grid{grid-template-columns:1fr}
+}
+#tp-pace-calculator .tp-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tp-pace-calculator .tp-out{font-family:inherit;white-space:normal;padding:.2rem .4rem}
+#tp-pace-calculator .tp-splits-table{width:100%;border-collapse:collapse;font-size:.9rem}
+#tp-pace-calculator .tp-splits-table td{padding:.35rem .4rem;border-bottom:1px solid var(--tp-line)}
+#tp-pace-calculator .tp-splits-table td:nth-child(2),#tp-pace-calculator .tp-splits-table td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tp-pace-calculator .tp-splits-table td:nth-child(1),#tp-pace-calculator .tp-splits-table td:nth-child(3){white-space:nowrap;color:var(--tp-muted)}
+#tp-pace-calculator .tp-out{max-height:none}
+#tp-pace-calculator .tp-stat b{font-size:clamp(1.05rem,1rem + .45vw,1.3rem)}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 101 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Pace Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Pace Calculator</h1>
+    <p class="page-head__lede">Put in how far you ran and how long it took, and this gives your pace per kilometre and per mile, your speed, and a split for every kilometre. You can also work the other way: from a pace to a finish time.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-pace-calculator">
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-pace-mode">What do you want to work out?</label>
+          <select id="tp-pace-mode">
+            <option value="pace">My pace, from distance and time</option>
+            <option value="time">My finish time, from distance and pace</option>
+            <option value="distance">The distance, from pace and time</option>
+          </select>
+        </div>
+
+        <div class="tp-grid" id="tp-pace-dist-wrap">
+          <div class="tp-field">
+            <label for="tp-pace-dist">Distance</label>
+            <input id="tp-pace-dist" type="number" min="0" step="any" inputmode="decimal" value="10">
+          </div>
+          <div class="tp-field">
+            <label for="tp-pace-dist-unit">Distance in</label>
+            <select id="tp-pace-dist-unit">
+              <option value="km">Kilometres</option>
+              <option value="mi">Miles</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tp-pace-time-wrap">
+          <span class="tp-label">Time</span>
+          <div class="tp-grid tp-grid--3">
+            <div class="tp-field">
+              <label class="tp-sr" for="tp-pace-h">Hours</label>
+              <input id="tp-pace-h" type="number" min="0" max="99" step="1" inputmode="numeric" value="0" placeholder="h">
+            </div>
+            <div class="tp-field">
+              <label class="tp-sr" for="tp-pace-m">Minutes</label>
+              <input id="tp-pace-m" type="number" min="0" max="59" step="1" inputmode="numeric" value="50" placeholder="min">
+            </div>
+            <div class="tp-field">
+              <label class="tp-sr" for="tp-pace-s">Seconds</label>
+              <input id="tp-pace-s" type="number" min="0" max="59" step="1" inputmode="numeric" value="0" placeholder="s">
+            </div>
+          </div>
+        </div>
+
+        <div id="tp-pace-pace-wrap" hidden>
+          <span class="tp-label">Pace</span>
+          <div class="tp-grid tp-grid--3">
+            <div class="tp-field">
+              <label class="tp-sr" for="tp-pace-pm">Minutes per unit</label>
+              <input id="tp-pace-pm" type="number" min="0" max="99" step="1" inputmode="numeric" value="5" placeholder="min">
+            </div>
+            <div class="tp-field">
+              <label class="tp-sr" for="tp-pace-ps">Seconds per unit</label>
+              <input id="tp-pace-ps" type="number" min="0" max="59" step="1" inputmode="numeric" value="0" placeholder="s">
+            </div>
+            <div class="tp-field">
+              <label class="tp-sr" for="tp-pace-punit">Pace unit</label>
+              <select id="tp-pace-punit">
+                <option value="km">per kilometre</option>
+                <option value="mi">per mile</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-pace-go" type="button">Work it out</button>
+          <button class="tp-btn" id="tp-pace-copy" type="button">Copy result</button>
+        </div>
+
+        <div class="tp-results">
+          <div class="tp-stat"><b id="tp-pace-out-km">–</b><span>Pace per km</span></div>
+          <div class="tp-stat"><b id="tp-pace-out-mi">–</b><span>Pace per mile</span></div>
+          <div class="tp-stat"><b id="tp-pace-out-kmh">–</b><span>Speed</span></div>
+          <div class="tp-stat"><b id="tp-pace-out-time">–</b><span>Total time</span></div>
+        </div>
+
+        <div id="tp-pace-splits-wrap" style="margin-top:1.2rem" hidden>
+          <span class="tp-label">Splits</span>
+          <div class="tp-out" id="tp-pace-splits" style="max-height:260px"></div>
+        </div>
+        <p class="tp-status" id="tp-pace-status" role="status" aria-live="polite">Splits are even splits: the same pace all the way.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Pick what you know. The usual case is distance and time, which gives you your pace.</li>
+    <li>Type the distance and choose kilometres or miles. Then put the hours, minutes and seconds in the three time boxes.</li>
+    <li>Press <strong>Work it out</strong>. Pace per kilometre, pace per mile, speed and total time all appear, with a split for every kilometre or mile.</li>
+    <li>To plan a race instead, switch to finish time, put the distance and the pace you can hold, and read the time off.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>When you have just finished a run and want to know what pace that was, or when you are planning a race and want to see whether a target pace gets you in under a time. The splits show where you should be at each kilometre, which is what most people write on their hand for race day.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Works out pace from distance and time, finish time from distance and pace, or distance from pace and time.</li>
+        <li>Shows pace per kilometre and per mile at the same time, so a plan in one unit still makes sense in the other.</li>
+        <li>Gives a split for every kilometre or mile, plus the part-distance at the end, so a 10 mile run is split by the mile.</li>
+        <li>Accepts a pace in min/km or min/mi and converts between them for you.</li>
+        <li>Copy result puts the whole answer on your clipboard as one line.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What counts as a good pace?</h3>
+      <p>It depends on you, your distance and your training. A relaxed easy run is usually one where you can still hold a conversation. Use the calculator to compare your own runs over time rather than against a stranger's number.</p>
+      <h3>Are the splits realistic?</h3>
+      <p>They are even splits: the same pace for every kilometre. Most people run the first part faster and slow a little, so use them as the plan rather than a prediction. Hilly courses change the pace too.</p>
+      <h3>Can I use it for walking or cycling?</h3>
+      <p>Yes. The arithmetic is the same for any distance and time, and the speed figure is useful for a walk or a ride. Only the split sizes are fixed at a kilometre or a mile.</p>
+      <h3>Why does my watch show a slightly different pace?</h3>
+      <p>A watch measures the route with GPS, which drifts a little, and it smooths the pace over a moving window. Over a measured course, the calculator is the more exact answer.</p>
+      <h3>Does it store my runs?</h3>
+      <p>No. Nothing is saved, there is no account and no history. Each calculation happens in the page and is gone when you close the tab.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything is worked out in your browser. The numbers are calculated on your own device and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="heart-rate-zones-calculator.html">Heart Rate Zones Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="body-fat-calculator.html">Body Fat Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-pace-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var modeEl = $('tp-pace-mode');
+  var distWrap = $('tp-pace-dist-wrap'), timeWrap = $('tp-pace-time-wrap'), paceWrap = $('tp-pace-pace-wrap');
+  var distEl = $('tp-pace-dist'), distUnitEl = $('tp-pace-dist-unit');
+  var hEl = $('tp-pace-h'), mEl = $('tp-pace-m'), sEl = $('tp-pace-s');
+  var pmEl = $('tp-pace-pm'), psEl = $('tp-pace-ps'), punitEl = $('tp-pace-punit');
+  var outKm = $('tp-pace-out-km'), outMi = $('tp-pace-out-mi'), outSpeed = $('tp-pace-out-kmh'), outTime = $('tp-pace-out-time');
+  var splitsWrap = $('tp-pace-splits-wrap'), splitsEl = $('tp-pace-splits');
+  var statusEl = $('tp-pace-status');
+
+  var KM_IN_MI = 1.609344;
+
+  function n(el, d) {
+    var v = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(v) ? v : d;
+  }
+  function intOr(el, d) {
+    var v = parseInt(el.value, 10);
+    return isFinite(v) ? v : d;
+  }
+  function clock(totalSeconds) {
+    var s = Math.round(totalSeconds);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var out = '';
+    if (h > 0) out += h + ':';
+    out += (h > 0 ? String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0');
+    return out;
+  }
+  function paceClock(secondsPerUnit) {
+    var s = Math.round(secondsPerUnit);
+    var m = Math.floor(s / 60), sec = s % 60;
+    return m + ':' + String(sec).padStart(2, '0');
+  }
+
+  function syncMode() {
+    var mode = modeEl.value;
+    distWrap.hidden = mode === 'distance';
+    timeWrap.hidden = mode === 'time';
+    paceWrap.hidden = mode === 'pace';
+  }
+
+  var last = null;
+
+  function run() {
+    var mode = modeEl.value;
+    var km, seconds, secPerKm;
+
+    if (mode === 'pace') {
+      var dist = n(distEl, NaN);
+      var unit = distUnitEl.value;
+      if (!isFinite(dist) || dist <= 0) {
+        statusEl.textContent = 'Enter a distance above zero.';
+        last = null; return;
+      }
+      km = unit === 'mi' ? dist * KM_IN_MI : dist;
+      seconds = intOr(hEl, 0) * 3600 + intOr(mEl, 0) * 60 + intOr(sEl, 0);
+      if (seconds <= 0) { statusEl.textContent = 'Enter a time above zero.'; last = null; return; }
+      secPerKm = seconds / km;
+    } else if (mode === 'time') {
+      var dist2 = n(distEl, NaN);
+      if (!isFinite(dist2) || dist2 <= 0) { statusEl.textContent = 'Enter a distance above zero.'; last = null; return; }
+      km = distUnitEl.value === 'mi' ? dist2 * KM_IN_MI : dist2;
+      var per = intOr(pmEl, 0) * 60 + intOr(psEl, 0);
+      if (per <= 0) { statusEl.textContent = 'Enter a pace above zero.'; last = null; return; }
+      secPerKm = punitEl.value === 'mi' ? per / KM_IN_MI : per;
+      seconds = secPerKm * km;
+      hEl.value = Math.floor(seconds / 3600);
+      mEl.value = Math.floor((seconds % 3600) / 60);
+      sEl.value = Math.round(seconds % 60) % 60;
+    } else {
+      seconds = intOr(hEl, 0) * 3600 + intOr(mEl, 0) * 60 + intOr(sEl, 0);
+      if (seconds <= 0) { statusEl.textContent = 'Enter a time above zero.'; last = null; return; }
+      var per2 = intOr(pmEl, 0) * 60 + intOr(psEl, 0);
+      if (per2 <= 0) { statusEl.textContent = 'Enter a pace above zero.'; last = null; return; }
+      secPerKm = punitEl.value === 'mi' ? per2 / KM_IN_MI : per2;
+      km = seconds / secPerKm;
+      distEl.value = (distUnitEl.value === 'mi' ? km / KM_IN_MI : km).toFixed(2);
+    }
+
+    var secPerMile = secPerKm * KM_IN_MI;
+    outKm.textContent = paceClock(secPerKm) + ' /km';
+    outMi.textContent = paceClock(secPerMile) + ' /mi';
+    outSpeed.textContent = (3600 / secPerKm).toFixed(1) + ' km/h · ' + (3600 / secPerMile).toFixed(1) + ' mph';
+    outTime.textContent = clock(seconds);
+
+    last = { km: km, seconds: seconds, secPerKm: secPerKm, secPerMile: secPerMile };
+
+    // splits, one row per whole km or mile
+    var useMiles = distUnitEl.value === 'mi' && mode !== 'distance';
+    var unitLen = useMiles ? KM_IN_MI : 1;
+    var totalUnits = useMiles ? km / KM_IN_MI : km;
+    var whole = Math.floor(totalUnits + 1e-9);
+    var cells = [];
+    for (var i = 1; i <= whole; i++) {
+      cells.push([i + (useMiles ? ' mi' : ' km'), clock(i * unitLen * secPerKm)]);
+    }
+    if (totalUnits - whole > 0.01) {
+      cells.push([(Math.round((totalUnits - whole) * 100) / 100) + (useMiles ? ' mi' : ' km'), clock(seconds)]);
+    }
+    if (whole > 0 && whole <= 60) {
+      var perCol = cells.length > 8 ? Math.ceil(cells.length / 2) : cells.length;
+      var rows = '';
+      for (var r = 0; r < perCol; r++) {
+        rows += '<tr>';
+        for (var col = 0; col < (cells.length > 8 ? 2 : 1); col++) {
+          var cell = cells[r + col * perCol];
+          rows += cell ? '<td>' + cell[0] + '</td><td>' + cell[1] + '</td>' : '<td></td><td></td>';
+        }
+        rows += '</tr>';
+      }
+      splitsEl.innerHTML = '<table class="tp-splits-table"><tbody>' + rows + '</tbody></table>';
+      splitsWrap.hidden = false;
+    } else {
+      splitsWrap.hidden = true;
+      splitsEl.innerHTML = '';
+    }
+
+    statusEl.textContent = 'That is ' + (useMiles ? (km / KM_IN_MI).toFixed(2) + ' miles' : km.toFixed(2) + ' km') +
+      ' in ' + clock(seconds) + ', at ' + paceClock(secPerKm) + ' per kilometre.';
+  }
+
+  function copy() {
+    if (!last) { statusEl.textContent = 'Work something out first.'; return; }
+    var line = last.km.toFixed(2) + ' km in ' + clock(last.seconds) + ': ' + paceClock(last.secPerKm) + ' per km, ' +
+      paceClock(last.secPerMile) + ' per mile, ' + (3600 / last.secPerKm).toFixed(1) + ' km/h.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(function () {
+        statusEl.textContent = 'Copied to your clipboard.';
+      }, function () {
+        statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+      });
+    } else {
+      statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+    }
+  }
+
+  modeEl.addEventListener('change', function () { syncMode(); run(); });
+  [distEl, hEl, mEl, sEl, pmEl, psEl].forEach(function (el) { el.addEventListener('input', run); });
+  [distUnitEl, punitEl].forEach(function (el) { el.addEventListener('change', run); });
+  $('tp-pace-go').addEventListener('click', run);
+  $('tp-pace-copy').addEventListener('click', copy);
+
+  syncMode();
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a good pace?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on you, your distance and your training. A relaxed easy run is usually one where you can still hold a conversation. Use the calculator to compare your own runs over time rather than against a stranger's number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the splits realistic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are even splits: the same pace for every kilometre. Most people run the first part faster and slow a little, so use them as the plan rather than a prediction. Hilly courses change the pace too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for walking or cycling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The arithmetic is the same for any distance and time, and the speed figure is useful for a walk or a ride. Only the split sizes are fixed at a kilometre or a mile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my watch show a slightly different pace?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A watch measures the route with GPS, which drifts a little, and it smooths the pace over a moving window. Over a measured course, the calculator is the more exact answer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it store my runs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nothing is saved, there is no account and no history. Each calculation happens in the page and is gone when you close the tab."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pace Calculator",
+  "url": "https://toolpickhq.github.io/pace-calculator.html",
+  "description": "Work out your running pace from a distance and a time, or find the finish time for a pace. Shows pace per km and per mile, speed and split times.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

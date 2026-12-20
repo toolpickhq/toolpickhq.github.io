@@ -717,6 +717,102 @@
     "d": "Turn written English numbers back into digits: \"one hundred and twenty-three\" becomes 123.",
     "k": "and back becomes digits english hundred into number numbers one three turn twenty words written",
     "s": "words-to-number"
+  },
+  {
+    "n": "Recipe Scaler",
+    "u": "recipe-scaler.html",
+    "c": "calculators",
+    "d": "Scale a recipe up or down and keep the amounts in readable fractions.",
+    "k": "recipe scaler servings scale up down half double triple cooking baking ingredients fractions portions guests batch",
+    "s": "recipe-scaler"
+  },
+  {
+    "n": "Price Per Unit Calculator",
+    "u": "price-per-unit-calculator.html",
+    "c": "calculators",
+    "d": "Compare packs by price per 100 g, per litre or per item and see the best value.",
+    "k": "price per unit compare value pack size supermarket cheaper kg litre 100g bulk savings grocery shopping",
+    "s": "price-per-unit-calculator"
+  },
+  {
+    "n": "Salary Converter",
+    "u": "salary-converter.html",
+    "c": "calculators",
+    "d": "Turn an hourly rate into a salary, or a salary into an hourly rate.",
+    "k": "salary hourly rate annual yearly monthly weekly wage pay income convert job offer hours per week pro rata contractor freelance",
+    "s": "salary-converter"
+  },
+  {
+    "n": "Electricity Cost Calculator",
+    "u": "electricity-cost-calculator.html",
+    "c": "calculators",
+    "d": "See what an appliance costs to run per day, month and year.",
+    "k": "electricity cost appliance watts kwh energy bill heater air conditioner running cost power consumption units per day month year",
+    "s": "electricity-cost-calculator"
+  },
+  {
+    "n": "Download Time Calculator",
+    "u": "download-time-calculator.html",
+    "c": "time",
+    "d": "See how long a file takes to download at your connection speed.",
+    "k": "download time upload speed file size mbps mb gigabyte internet connection minutes hours estimate broadband transfer",
+    "s": "download-time-calculator"
+  },
+  {
+    "n": "Pace Calculator",
+    "u": "pace-calculator.html",
+    "c": "calculators",
+    "d": "Work out running pace, speed and split times from distance and time.",
+    "k": "pace running run marathon half 5k 10k splits speed min per km mile finish time training jogging race",
+    "s": "pace-calculator"
+  },
+  {
+    "n": "Heart Rate Zones Calculator",
+    "u": "heart-rate-zones-calculator.html",
+    "c": "calculators",
+    "d": "Find your maximum heart rate and five training zones in bpm.",
+    "k": "heart rate zones max maximum bpm training cardio fat burn running cycling exercise karvonen resting pulse fitness",
+    "s": "heart-rate-zones-calculator"
+  },
+  {
+    "n": "Body Fat Calculator",
+    "u": "body-fat-calculator.html",
+    "c": "calculators",
+    "d": "Estimate body fat percentage from a tape measure.",
+    "k": "body fat percentage navy tape measure waist neck hip lean mass composition fitness weight loss muscle",
+    "s": "body-fat-calculator"
+  },
+  {
+    "n": "Final Grade Calculator",
+    "u": "final-grade-calculator.html",
+    "c": "calculators",
+    "d": "Work out the score you need on the final to get the grade you want.",
+    "k": "final grade exam score needed weighted average course marks percentage target student university school semester results",
+    "s": "final-grade-calculator"
+  },
+  {
+    "n": "Paint Calculator",
+    "u": "paint-calculator.html",
+    "c": "calculators",
+    "d": "Work out the wall area and how many cans of paint to buy.",
+    "k": "paint calculator room walls litres gallons cans coats coverage decorating diy door window ceiling square metres",
+    "s": "paint-calculator"
+  },
+  {
+    "n": "Tile Calculator",
+    "u": "tile-calculator.html",
+    "c": "calculators",
+    "d": "Work out how many tiles and boxes a floor or wall needs.",
+    "k": "tile calculator tiles boxes floor wall bathroom kitchen square metres wastage cuts grout adhesive diy tiling",
+    "s": "tile-calculator"
+  },
+  {
+    "n": "Pet Age Calculator",
+    "u": "pet-age-calculator.html",
+    "c": "calculators",
+    "d": "Convert a dog's or cat's age into human years, by size.",
+    "k": "pet age dog cat human years puppy kitten senior lifespan how old is my dog converter size breed veterinary",
+    "s": "pet-age-calculator"
   }
 ];
   var CATS = [

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart Rate Zones Calculator — training zones from your age | ToolPick</title>
+<meta name="description" content="Work out your maximum heart rate and the five training zones in beats per minute, using your age and, if you know it, your resting heart rate.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/heart-rate-zones-calculator.html">
+<meta property="og:title" content="Heart Rate Zones Calculator — training zones from your age | ToolPick">
+<meta property="og:description" content="Work out your maximum heart rate and the five training zones in beats per minute, using your age and, if you know it, your resting heart rate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/heart-rate-zones-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-heart-rate-zones-calculator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-heart-rate-zones-calculator *,#tp-heart-rate-zones-calculator *::before,#tp-heart-rate-zones-calculator *::after{box-sizing:border-box}
+#tp-heart-rate-zones-calculator p{margin:0 0 1rem}
+#tp-heart-rate-zones-calculator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-heart-rate-zones-calculator .tp-panel + .tp-panel{margin-top:1rem}
+#tp-heart-rate-zones-calculator label,#tp-heart-rate-zones-calculator .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-heart-rate-zones-calculator .tp-field{display:flex;flex-direction:column;min-width:0}
+#tp-heart-rate-zones-calculator .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1rem;margin:0 0 1rem}
+#tp-heart-rate-zones-calculator .tp-grid--2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#tp-heart-rate-zones-calculator :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea){
+  width:100%;min-height:44px;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;line-height:1.5;
+}
+#tp-heart-rate-zones-calculator textarea{min-height:150px;resize:vertical;line-height:1.6}
+#tp-heart-rate-zones-calculator :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-heart-rate-zones-calculator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-heart-rate-zones-calculator .tp-btn:hover{background:var(--tp-soft)}
+#tp-heart-rate-zones-calculator .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-heart-rate-zones-calculator .tp-btn--primary:hover{filter:brightness(.94)}
+#tp-heart-rate-zones-calculator .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-heart-rate-zones-calculator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.35rem 0 0}
+#tp-heart-rate-zones-calculator .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-heart-rate-zones-calculator .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .55rem;cursor:pointer}
+#tp-heart-rate-zones-calculator .tp-check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--tp-accent)}
+#tp-heart-rate-zones-calculator .tp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-heart-rate-zones-calculator .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.8rem .9rem;min-width:0}
+#tp-heart-rate-zones-calculator .tp-stat b{display:block;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-heart-rate-zones-calculator .tp-stat span{display:block;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-top:.15rem}
+#tp-heart-rate-zones-calculator .tp-out{
+  display:block;width:100%;background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;
+  padding:.7rem .8rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:340px;overflow:auto;
+}
+#tp-heart-rate-zones-calculator .tp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 0}
+#tp-heart-rate-zones-calculator .tp-table th,#tp-heart-rate-zones-calculator .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-heart-rate-zones-calculator .tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-heart-rate-zones-calculator .tp-table td:last-child,#tp-heart-rate-zones-calculator .tp-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-heart-rate-zones-calculator .tp-note{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-heart-rate-zones-calculator .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  #tp-heart-rate-zones-calculator .tp-panel{padding:1rem}
+  #tp-heart-rate-zones-calculator .tp-grid{grid-template-columns:1fr}
+}
+#tp-heart-rate-zones-calculator .tp-out{max-height:none}
+#tp-heart-rate-zones-calculator .tp-zone-table{width:100%;border-collapse:collapse;font-size:.92rem}
+#tp-heart-rate-zones-calculator .tp-zone-table th{text-align:left;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);padding:.4rem .5rem;border-bottom:1px solid var(--tp-line)}
+#tp-heart-rate-zones-calculator .tp-zone-table td{padding:.55rem .5rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-heart-rate-zones-calculator .tp-zone-table td:nth-child(2),#tp-heart-rate-zones-calculator .tp-zone-table th:nth-child(2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tp-heart-rate-zones-calculator .tp-zone-table td:nth-child(3){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 101 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Heart Rate Zones Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Heart Rate Zones Calculator</h1>
+    <p class="page-head__lede">Your training zones are ranges of heart rate, and this works them out from your age. Add a resting heart rate and it uses the Karvonen method, which fits your own heart rather than a formula alone.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-heart-rate-zones-calculator">
+      <div class="tp-panel">
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-hr-age">Age</label>
+            <input id="tp-hr-age" type="number" min="10" max="100" step="1" inputmode="numeric" value="40">
+          </div>
+          <div class="tp-field">
+            <label for="tp-hr-rest">Resting heart rate (optional)</label>
+            <input id="tp-hr-rest" type="number" min="30" max="120" step="1" inputmode="numeric" placeholder="e.g. 60">
+          </div>
+          <div class="tp-field">
+            <label for="tp-hr-formula">Maximum heart rate from</label>
+            <select id="tp-hr-formula">
+              <option value="classic">220 minus age (the usual formula)</option>
+              <option value="tanaka">208 minus 0.7 x age (Tanaka)</option>
+            </select>
+          </div>
+        </div>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-hr-go" type="button">Work it out</button>
+          <button class="tp-btn" id="tp-hr-copy" type="button">Copy zones</button>
+        </div>
+        <div class="tp-results">
+          <div class="tp-stat"><b id="tp-hr-max">–</b><span>Max heart rate</span></div>
+          <div class="tp-stat"><b id="tp-hr-reserve">–</b><span>Heart rate reserve</span></div>
+        </div>
+        <div style="margin-top:1.2rem">
+          <span class="tp-label">Your zones</span>
+          <div class="tp-out" id="tp-hr-out" style="white-space:normal;font-family:inherit"></div>
+        </div>
+        <p class="tp-status" id="tp-hr-status" role="status" aria-live="polite">A formula is a starting point, not a measurement.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type your age. Pick the 220 minus age formula unless you know your measured maximum heart rate, in which case neither formula matters as much as the real number.</li>
+    <li>If you know your resting heart rate, add it. Take it lying down, first thing in the morning, before coffee.</li>
+    <li>Press <strong>Work it out</strong>. The five zones appear with a bpm range for each and what that zone is usually used for.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>When you start training with a heart rate monitor and need the numbers to set it up, or when a plan says run in zone 2 and you are not sure what that means in beats per minute. It is also a quick check that the zones your watch gave you make sense.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Five zones from 50% to 100%, with the bpm range for each and the usual purpose of the zone.</li>
+        <li>Two maximum heart rate formulas: the familiar 220 minus age and the Tanaka formula, which is a little more accurate for older adults.</li>
+        <li>Uses the Karvonen method when you enter a resting heart rate, so the zones are based on your heart rate reserve rather than a flat percentage.</li>
+        <li>Copy zones puts all five ranges on your clipboard as plain lines you can paste into a training app or a note.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Which maximum heart rate formula should I use?</h3>
+      <p>220 minus age is the one most watches use, so it keeps your numbers consistent with them. Tanaka (208 minus 0.7 x age) is closer to measured values for people over 40. Neither replaces a real measurement, and the two can differ by several beats.</p>
+      <h3>What is the Karvonen method?</h3>
+      <p>It works zones from your heart rate reserve, the gap between resting and maximum, instead of from your maximum alone. A fit person with a low resting rate gets higher zone numbers, which matches what they can actually hold. That is why adding your resting heart rate changes the ranges.</p>
+      <h3>What is zone 2 and why does everyone talk about it?</h3>
+      <p>Zone 2 is roughly 60 to 70% of your maximum: a pace where you can still speak in full sentences. A large part of endurance training sits there, because it builds fitness without the fatigue of hard sessions.</p>
+      <h3>My watch says something different. Which is right?</h3>
+      <p>Watches often use a different formula, a measured maximum, or a percentage of reserve. If your watch has a measured maximum from a test, use its numbers. Otherwise this is a reasonable starting point, and the talk test in the table is often more useful than any formula.</p>
+      <h3>Is this medical advice?</h3>
+      <p>No. It is arithmetic on a formula. If you have a heart condition, take medication that affects heart rate, or are starting from no training at all, talk to a doctor before training to heart rate targets.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything is worked out in your browser. The numbers are calculated on your own device and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="pace-calculator.html">Pace Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="body-fat-calculator.html">Body Fat Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="bmi-calculator.html">BMI Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="age-calculator.html">Age Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-heart-rate-zones-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var ageEl = $('tp-hr-age'), restEl = $('tp-hr-rest'), formulaEl = $('tp-hr-formula');
+  var maxOut = $('tp-hr-max'), reserveOut = $('tp-hr-reserve'), outEl = $('tp-hr-out'), statusEl = $('tp-hr-status');
+
+  var ZONES = [
+    { lo: 50, hi: 60, name: 'Zone 1', feel: 'Very easy, could talk all day', use: 'Warm up, recovery' },
+    { lo: 60, hi: 70, name: 'Zone 2', feel: 'Easy, full sentences', use: 'Long easy runs, base building' },
+    { lo: 70, hi: 80, name: 'Zone 3', feel: 'Steady, short sentences', use: 'Tempo and steady work' },
+    { lo: 80, hi: 90, name: 'Zone 4', feel: 'Hard, a few words', use: 'Threshold intervals' },
+    { lo: 90, hi: 100, name: 'Zone 5', feel: 'Very hard, no talking', use: 'Short efforts, sprints' }
+  ];
+
+  var lastLines = [];
+
+  function run() {
+    var age = parseInt(ageEl.value, 10);
+    if (!isFinite(age) || age < 10 || age > 100) {
+      statusEl.textContent = 'Enter an age between 10 and 100.';
+      maxOut.textContent = '–';
+      reserveOut.textContent = '–';
+      outEl.textContent = '';
+      lastLines = [];
+      return;
+    }
+    var max = formulaEl.value === 'tanaka' ? 208 - 0.7 * age : 220 - age;
+    max = Math.round(max);
+
+    var rest = parseInt(restEl.value, 10);
+    var useRest = isFinite(rest) && rest >= 30 && rest <= 120;
+    var reserve = useRest ? max - rest : 0;
+
+    maxOut.textContent = max + ' bpm';
+    reserveOut.textContent = useRest ? reserve + ' bpm' : 'add resting HR';
+
+    var html = '<table class="tp-zone-table"><thead><tr><th>Zone</th><th>% of ' + (useRest ? 'reserve' : 'max') +
+      '</th><th>bpm</th></tr></thead><tbody>';
+    var lines = [];
+    ZONES.forEach(function (z) {
+      var lo = useRest ? rest + (reserve * z.lo) / 100 : (max * z.lo) / 100;
+      var hi = useRest ? rest + (reserve * z.hi) / 100 : (max * z.hi) / 100;
+      var loR = Math.round(lo), hiR = Math.round(hi);
+      html += '<tr><td><strong>' + z.name + '</strong><br><span style="color:var(--tp-muted);font-size:.85rem">' +
+        z.feel + ' · ' + z.use + '</span></td><td>' + z.lo + '–' + z.hi + '%</td><td>' + loR + '–' + hiR + '</td></tr>';
+      lines.push(z.name + ' (' + z.lo + '–' + z.hi + '%): ' + loR + '–' + hiR + ' bpm');
+    });
+    html += '</tbody></table>';
+    outEl.innerHTML = html;
+    lastLines = ['Max heart rate ' + max + ' bpm (' + (formulaEl.value === 'tanaka' ? 'Tanaka' : '220 minus age') + ')'].concat(lines);
+    statusEl.textContent = useRest
+      ? 'Using the Karvonen method with a resting rate of ' + rest + ' bpm.'
+      : 'Using a straight percentage of your maximum. Add a resting heart rate for the Karvonen method.';
+  }
+
+  function copy() {
+    if (!lastLines.length) { statusEl.textContent = 'Work it out first.'; return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastLines.join('\n')).then(function () {
+        statusEl.textContent = 'Zones copied to your clipboard.';
+      }, function () {
+        statusEl.textContent = 'Copying is blocked in this browser. You can select the table by hand.';
+      });
+    } else {
+      statusEl.textContent = 'Copying is blocked in this browser. You can select the table by hand.';
+    }
+  }
+
+  [ageEl, restEl].forEach(function (el) { el.addEventListener('input', run); });
+  formulaEl.addEventListener('change', run);
+  $('tp-hr-go').addEventListener('click', run);
+  $('tp-hr-copy').addEventListener('click', copy);
+
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which maximum heart rate formula should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "220 minus age is the one most watches use, so it keeps your numbers consistent with them. Tanaka (208 minus 0.7 x age) is closer to measured values for people over 40. Neither replaces a real measurement, and the two can differ by several beats."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Karvonen method?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It works zones from your heart rate reserve, the gap between resting and maximum, instead of from your maximum alone. A fit person with a low resting rate gets higher zone numbers, which matches what they can actually hold. That is why adding your resting heart rate changes the ranges."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is zone 2 and why does everyone talk about it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zone 2 is roughly 60 to 70% of your maximum: a pace where you can still speak in full sentences. A large part of endurance training sits there, because it builds fitness without the fatigue of hard sessions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My watch says something different. Which is right?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Watches often use a different formula, a measured maximum, or a percentage of reserve. If your watch has a measured maximum from a test, use its numbers. Otherwise this is a reasonable starting point, and the talk test in the table is often more useful than any formula."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this medical advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is arithmetic on a formula. If you have a heart condition, take medication that affects heart rate, or are starting from no training at all, talk to a doctor before training to heart rate targets."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Heart Rate Zones Calculator",
+  "url": "https://toolpickhq.github.io/heart-rate-zones-calculator.html",
+  "description": "Work out your maximum heart rate and the five training zones in beats per minute, using your age and, if you know it, your resting heart rate.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

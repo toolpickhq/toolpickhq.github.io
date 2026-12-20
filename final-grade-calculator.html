@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Grade Calculator — what you need on the exam | ToolPick</title>
+<meta name="description" content="Work out the score you need on a final exam to reach the grade you want, and average weighted marks into one course grade.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/final-grade-calculator.html">
+<meta property="og:title" content="Final Grade Calculator — what you need on the exam | ToolPick">
+<meta property="og:description" content="Work out the score you need on a final exam to reach the grade you want, and average weighted marks into one course grade.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/final-grade-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-final-grade-calculator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-final-grade-calculator *,#tp-final-grade-calculator *::before,#tp-final-grade-calculator *::after{box-sizing:border-box}
+#tp-final-grade-calculator p{margin:0 0 1rem}
+#tp-final-grade-calculator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-final-grade-calculator .tp-panel + .tp-panel{margin-top:1rem}
+#tp-final-grade-calculator label,#tp-final-grade-calculator .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-final-grade-calculator .tp-field{display:flex;flex-direction:column;min-width:0}
+#tp-final-grade-calculator .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1rem;margin:0 0 1rem}
+#tp-final-grade-calculator .tp-grid--2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#tp-final-grade-calculator :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea){
+  width:100%;min-height:44px;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;line-height:1.5;
+}
+#tp-final-grade-calculator textarea{min-height:150px;resize:vertical;line-height:1.6}
+#tp-final-grade-calculator :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-final-grade-calculator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-final-grade-calculator .tp-btn:hover{background:var(--tp-soft)}
+#tp-final-grade-calculator .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-final-grade-calculator .tp-btn--primary:hover{filter:brightness(.94)}
+#tp-final-grade-calculator .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-final-grade-calculator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.35rem 0 0}
+#tp-final-grade-calculator .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-final-grade-calculator .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .55rem;cursor:pointer}
+#tp-final-grade-calculator .tp-check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--tp-accent)}
+#tp-final-grade-calculator .tp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-final-grade-calculator .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.8rem .9rem;min-width:0}
+#tp-final-grade-calculator .tp-stat b{display:block;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-final-grade-calculator .tp-stat span{display:block;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-top:.15rem}
+#tp-final-grade-calculator .tp-out{
+  display:block;width:100%;background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;
+  padding:.7rem .8rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:340px;overflow:auto;
+}
+#tp-final-grade-calculator .tp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 0}
+#tp-final-grade-calculator .tp-table th,#tp-final-grade-calculator .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-final-grade-calculator .tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-final-grade-calculator .tp-table td:last-child,#tp-final-grade-calculator .tp-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-final-grade-calculator .tp-note{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-final-grade-calculator .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  #tp-final-grade-calculator .tp-panel{padding:1rem}
+  #tp-final-grade-calculator .tp-grid{grid-template-columns:1fr}
+}
+#tp-final-grade-calculator .tp-panel__title{font-size:1.05rem;margin:0 0 1rem}
+#tp-final-grade-calculator .tp-pair{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#tp-final-grade-calculator .tp-stat b{font-size:clamp(1.05rem,1rem + .45vw,1.3rem)}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 101 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Final Grade Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Final Grade Calculator</h1>
+    <p class="page-head__lede">Two questions in one page: what do I need on the final to reach the grade I want, and what is my average when the marks carry different weights. Both answered from the numbers you already have.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-final-grade-calculator">
+      <div class="tp-panel">
+        <h2 class="tp-panel__title">What do I need on the final?</h2>
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-fg-current">Current grade (%)</label>
+            <input id="tp-fg-current" type="number" min="0" max="100" step="any" inputmode="decimal" value="78">
+          </div>
+          <div class="tp-field">
+            <label for="tp-fg-weight">Final is worth (%)</label>
+            <input id="tp-fg-weight" type="number" min="0" max="100" step="any" inputmode="decimal" value="30">
+          </div>
+          <div class="tp-field">
+            <label for="tp-fg-target">Grade you want (%)</label>
+            <input id="tp-fg-target" type="number" min="0" max="100" step="any" inputmode="decimal" value="80">
+          </div>
+        </div>
+        <div class="tp-results">
+          <div class="tp-stat"><b id="tp-fg-needed">–</b><span>Needed on the final</span></div>
+          <div class="tp-stat"><b id="tp-fg-best">–</b><span>Highest grade still possible</span></div>
+        </div>
+        <p class="tp-status" id="tp-fg-status" role="status" aria-live="polite">Press the button if you change a number.</p>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-fg-go" type="button">Work it out</button>
+          <button class="tp-btn" id="tp-fg-copy" type="button">Copy result</button>
+        </div>
+      </div>
+
+      <div class="tp-panel">
+        <h2 class="tp-panel__title">Weighted average</h2>
+        <p class="tp-help" style="margin-top:0">Put each mark and the weight it carries. Weights can be percentages that add to 100, or any numbers you like: only the ratio matters.</p>
+        <div class="tp-grid" id="tp-fg-rows">
+          <div class="tp-field">
+            <label for="tp-fg-s1">Mark 1</label>
+            <div class="tp-pair">
+              <input id="tp-fg-s1" type="number" min="0" step="any" inputmode="decimal" value="90">
+              <input id="tp-fg-w1" type="number" min="0" step="any" inputmode="decimal" value="40" aria-label="Weight of mark 1">
+            </div>
+          </div>
+          <div class="tp-field">
+            <label for="tp-fg-s2">Mark 2</label>
+            <div class="tp-pair">
+              <input id="tp-fg-s2" type="number" min="0" step="any" inputmode="decimal" value="80">
+              <input id="tp-fg-w2" type="number" min="0" step="any" inputmode="decimal" value="60" aria-label="Weight of mark 2">
+            </div>
+          </div>
+          <div class="tp-field">
+            <label for="tp-fg-s3">Mark 3</label>
+            <div class="tp-pair">
+              <input id="tp-fg-s3" type="number" min="0" step="any" inputmode="decimal" placeholder="mark">
+              <input id="tp-fg-w3" type="number" min="0" step="any" inputmode="decimal" placeholder="weight" aria-label="Weight of mark 3">
+            </div>
+          </div>
+          <div class="tp-field">
+            <label for="tp-fg-s4">Mark 4</label>
+            <div class="tp-pair">
+              <input id="tp-fg-s4" type="number" min="0" step="any" inputmode="decimal" placeholder="mark">
+              <input id="tp-fg-w4" type="number" min="0" step="any" inputmode="decimal" placeholder="weight" aria-label="Weight of mark 4">
+            </div>
+          </div>
+        </div>
+        <div class="tp-results">
+          <div class="tp-stat"><b id="tp-fg-average">–</b><span>Weighted average</span></div>
+          <div class="tp-stat"><b id="tp-fg-weight-sum">–</b><span>Total weight</span></div>
+        </div>
+        <p class="tp-status" id="tp-fg-avg-status" role="status" aria-live="polite">Marks left empty are ignored.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>For the final exam question, put in the grade you have now, the percentage the final is worth, and the grade you want overall.</li>
+    <li>Press <strong>Work it out</strong>. If the answer is above 100, the target is out of reach and the page tells you the highest grade still possible.</li>
+    <li>For the weighted average, type each mark with the weight it carries and the average appears as you type.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Near the end of a term, when you want to know whether the grade you want is still reachable and how much the final matters. It also settles the argument about whether skipping one small assignment would change anything.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Works out the score needed on the final from your current grade, the weight of the final and your target.</li>
+        <li>Says plainly when a target is impossible and shows the highest grade a perfect final would still give you.</li>
+        <li>Averages up to four weighted marks, with weights as percentages or any other numbers.</li>
+        <li>Ignores empty rows, so you only fill in what you have.</li>
+        <li>Copy result puts the answer on your clipboard as one sentence.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How is the needed score worked out?</h3>
+      <p>Your final grade is the current grade times the weight of everything else, plus the exam score times the weight of the exam. Rearranged, the score you need is the target minus your current grade times the rest, all divided by the weight of the final. The page does that division for you.</p>
+      <h3>What if the final is worth 50%?</h3>
+      <p>Put 50 in the weight box. A final worth half the course moves the grade a lot: with a current grade of 78 and a target of 80, you would need 82% on the final.</p>
+      <h3>Can the weight be something other than a percentage?</h3>
+      <p>In the weighted average panel, yes. Two marks weighted 3 and 1 behave the same as 75% and 25%. Only the ratio between the weights matters.</p>
+      <h3>Does this include extra credit or rounding rules?</h3>
+      <p>No. It is straight arithmetic. Schools differ on rounding and on whether a final replaces a lower mark, so check your course handbook before you rely on the exact figure.</p>
+      <h3>Is my grade stored?</h3>
+      <p>No. Everything is calculated in the page and nothing is sent anywhere. There is no account and no history.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything is worked out in your browser. The numbers are calculated on your own device and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="age-calculator.html">Age Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="salary-converter.html">Salary Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-final-grade-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var curEl = $('tp-fg-current'), wEl = $('tp-fg-weight'), targetEl = $('tp-fg-target');
+  var neededOut = $('tp-fg-needed'), bestOut = $('tp-fg-best'), statusEl = $('tp-fg-status');
+  var avgOut = $('tp-fg-average'), sumOut = $('tp-fg-weight-sum'), avgStatus = $('tp-fg-avg-status');
+
+  function num(el) {
+    var n = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(n) ? n : NaN;
+  }
+
+  var lastNeeded = null;
+
+  function runFinal() {
+    var cur = num(curEl), w = num(wEl), target = num(targetEl);
+    if (!isFinite(cur) || !isFinite(w) || !isFinite(target)) {
+      statusEl.textContent = 'All three boxes need a number.';
+      lastNeeded = null;
+      return;
+    }
+    if (w <= 0 || w > 100) {
+      statusEl.textContent = 'The weight of the final has to be above 0 and no more than 100.';
+      lastNeeded = null;
+      return;
+    }
+    var frac = w / 100;
+    var needed = (target - cur * (1 - frac)) / frac;
+    var best = cur * (1 - frac) + 100 * frac;
+
+    bestOut.textContent = best.toFixed(1) + '%';
+
+    if (needed <= 0) {
+      neededOut.textContent = '0%';
+      statusEl.textContent = 'You already have the grade you want, even with a zero on the final.';
+      lastNeeded = 0;
+    } else if (needed > 100) {
+      neededOut.textContent = 'not possible';
+      statusEl.textContent = 'Even a perfect final only reaches ' + best.toFixed(1) + '%. A lower target is reachable.';
+      lastNeeded = needed;
+    } else {
+      neededOut.textContent = needed.toFixed(1) + '%';
+      statusEl.textContent = 'Score ' + needed.toFixed(1) + '% or better on the final to finish at ' + target + '%.';
+      lastNeeded = needed;
+    }
+  }
+
+  function runAverage() {
+    var sum = 0, weights = 0, rows = 0;
+    for (var i = 1; i <= 4; i++) {
+      var s = num($('tp-fg-s' + i)), w = num($('tp-fg-w' + i));
+      if (!isFinite(s) && !isFinite(w)) continue;
+      if (!isFinite(s) || !isFinite(w)) {
+        avgStatus.textContent = 'Row ' + i + ' needs both a mark and a weight, or leave it empty.';
+        avgOut.textContent = '–';
+        sumOut.textContent = '–';
+        return;
+      }
+      if (w <= 0) continue;
+      sum += s * w;
+      weights += w;
+      rows++;
+    }
+    if (weights <= 0) {
+      avgOut.textContent = '–';
+      sumOut.textContent = '–';
+      avgStatus.textContent = 'Enter at least one mark with a weight above zero.';
+      return;
+    }
+    avgOut.textContent = (sum / weights).toFixed(2) + '%';
+    sumOut.textContent = String(Math.round(weights * 100) / 100);
+    avgStatus.textContent = 'Across ' + rows + (rows === 1 ? ' mark' : ' marks') + ' with a total weight of ' +
+      (Math.round(weights * 100) / 100) + '.';
+  }
+
+  function copy() {
+    if (lastNeeded === null) { statusEl.textContent = 'Work out the final grade first.'; return; }
+    var line = lastNeeded > 100
+      ? 'A perfect final gives ' + bestOut.textContent + ', so that target is out of reach.'
+      : 'You need ' + lastNeeded.toFixed(1) + '% on the final to reach ' + num(targetEl) + '%.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(function () {
+        statusEl.textContent = 'Copied to your clipboard.';
+      }, function () {
+        statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+      });
+    } else {
+      statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+    }
+  }
+
+  [curEl, wEl, targetEl].forEach(function (el) { el.addEventListener('input', runFinal); });
+  for (var i = 1; i <= 4; i++) {
+    $('tp-fg-s' + i).addEventListener('input', runAverage);
+    $('tp-fg-w' + i).addEventListener('input', runAverage);
+  }
+  $('tp-fg-go').addEventListener('click', runFinal);
+  $('tp-fg-copy').addEventListener('click', copy);
+
+  runFinal();
+  runAverage();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the needed score worked out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your final grade is the current grade times the weight of everything else, plus the exam score times the weight of the exam. Rearranged, the score you need is the target minus your current grade times the rest, all divided by the weight of the final. The page does that division for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the final is worth 50%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Put 50 in the weight box. A final worth half the course moves the grade a lot: with a current grade of 78 and a target of 80, you would need 82% on the final."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the weight be something other than a percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the weighted average panel, yes. Two marks weighted 3 and 1 behave the same as 75% and 25%. Only the ratio between the weights matters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this include extra credit or rounding rules?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is straight arithmetic. Schools differ on rounding and on whether a final replaces a lower mark, so check your course handbook before you rely on the exact figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my grade stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Everything is calculated in the page and nothing is sent anywhere. There is no account and no history."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Final Grade Calculator",
+  "url": "https://toolpickhq.github.io/final-grade-calculator.html",
+  "description": "Work out the score you need on a final exam to reach the grade you want, and average weighted marks into one course grade.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

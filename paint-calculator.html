@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Calculator — how much paint a room needs | ToolPick</title>
+<meta name="description" content="Work out the wall area of a room and how many litres and cans of paint it takes, allowing for doors, windows, a ceiling and more than one coat.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/paint-calculator.html">
+<meta property="og:title" content="Paint Calculator — how much paint a room needs | ToolPick">
+<meta property="og:description" content="Work out the wall area of a room and how many litres and cans of paint it takes, allowing for doors, windows, a ceiling and more than one coat.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/paint-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-paint-calculator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-paint-calculator *,#tp-paint-calculator *::before,#tp-paint-calculator *::after{box-sizing:border-box}
+#tp-paint-calculator p{margin:0 0 1rem}
+#tp-paint-calculator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-paint-calculator .tp-panel + .tp-panel{margin-top:1rem}
+#tp-paint-calculator label,#tp-paint-calculator .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-paint-calculator .tp-field{display:flex;flex-direction:column;min-width:0}
+#tp-paint-calculator .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1rem;margin:0 0 1rem}
+#tp-paint-calculator .tp-grid--2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#tp-paint-calculator :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea){
+  width:100%;min-height:44px;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;line-height:1.5;
+}
+#tp-paint-calculator textarea{min-height:150px;resize:vertical;line-height:1.6}
+#tp-paint-calculator :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-paint-calculator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-paint-calculator .tp-btn:hover{background:var(--tp-soft)}
+#tp-paint-calculator .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-paint-calculator .tp-btn--primary:hover{filter:brightness(.94)}
+#tp-paint-calculator .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-paint-calculator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.35rem 0 0}
+#tp-paint-calculator .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-paint-calculator .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .55rem;cursor:pointer}
+#tp-paint-calculator .tp-check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--tp-accent)}
+#tp-paint-calculator .tp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-paint-calculator .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.8rem .9rem;min-width:0}
+#tp-paint-calculator .tp-stat b{display:block;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-paint-calculator .tp-stat span{display:block;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-top:.15rem}
+#tp-paint-calculator .tp-out{
+  display:block;width:100%;background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;
+  padding:.7rem .8rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:340px;overflow:auto;
+}
+#tp-paint-calculator .tp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 0}
+#tp-paint-calculator .tp-table th,#tp-paint-calculator .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-paint-calculator .tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-paint-calculator .tp-table td:last-child,#tp-paint-calculator .tp-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-paint-calculator .tp-note{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-paint-calculator .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  #tp-paint-calculator .tp-panel{padding:1rem}
+  #tp-paint-calculator .tp-grid{grid-template-columns:1fr}
+}
+
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 101 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Paint Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Paint Calculator</h1>
+    <p class="page-head__lede">Measure the room once and this works out the wall area, the litres of paint and how many cans to buy, with a deduction for each door and window and an allowance for a second coat.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-paint-calculator">
+      <div class="tp-panel">
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-pa-unit">Measurements in</label>
+            <select id="tp-pa-unit">
+              <option value="m">Metres</option>
+              <option value="ft">Feet</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-pa-len">Room length</label>
+            <input id="tp-pa-len" type="number" min="0" step="any" inputmode="decimal" value="4">
+          </div>
+          <div class="tp-field">
+            <label for="tp-pa-wid">Room width</label>
+            <input id="tp-pa-wid" type="number" min="0" step="any" inputmode="decimal" value="5">
+          </div>
+          <div class="tp-field">
+            <label for="tp-pa-hgt">Wall height</label>
+            <input id="tp-pa-hgt" type="number" min="0" step="any" inputmode="decimal" value="2.5">
+          </div>
+          <div class="tp-field">
+            <label for="tp-pa-coats">Coats</label>
+            <input id="tp-pa-coats" type="number" min="1" max="5" step="1" inputmode="numeric" value="2">
+          </div>
+          <div class="tp-field">
+            <label for="tp-pa-cov">Coverage (m² per litre)</label>
+            <input id="tp-pa-cov" type="number" min="1" step="any" inputmode="decimal" value="10">
+          </div>
+          <div class="tp-field">
+            <label for="tp-pa-doors">Doors</label>
+            <input id="tp-pa-doors" type="number" min="0" max="20" step="1" inputmode="numeric" value="1">
+          </div>
+          <div class="tp-field">
+            <label for="tp-pa-windows">Windows</label>
+            <input id="tp-pa-windows" type="number" min="0" max="20" step="1" inputmode="numeric" value="1">
+          </div>
+        </div>
+        <label class="tp-check"><input type="checkbox" id="tp-pa-ceiling"> Paint the ceiling as well</label>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-pa-go" type="button">Work it out</button>
+          <button class="tp-btn" id="tp-pa-copy" type="button">Copy result</button>
+        </div>
+        <div class="tp-results">
+          <div class="tp-stat"><b id="tp-pa-area">–</b><span>Area to paint</span></div>
+          <div class="tp-stat"><b id="tp-pa-litres">–</b><span>Paint needed</span></div>
+          <div class="tp-stat"><b id="tp-pa-cans5">–</b><span>5 litre cans</span></div>
+          <div class="tp-stat"><b id="tp-pa-cans25">–</b><span>2.5 litre cans</span></div>
+        </div>
+        <p class="tp-status" id="tp-pa-status" role="status" aria-live="polite">A door is counted as 1.6 m² and a window as 1.5 m².</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Measure the room: the length and width along the floor, and the height from the floor to the ceiling.</li>
+    <li>Count the doors and windows. The calculator takes off a standard 1.6 m² for each door and 1.5 m² for each window.</li>
+    <li>Put in the number of coats and the coverage printed on the tin, which is usually around 10 to 12 m² per litre.</li>
+    <li>Press <strong>Work it out</strong> to see the area, the litres and how many 5 litre or 2.5 litre cans to buy.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Before you buy paint, so you come home with the right number of cans instead of one too few and a second trip. It is also the quickest way to compare a cheap paint with poor coverage against a better one that covers in one coat.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Works out the wall area from the room's length, width and height, and can add the ceiling.</li>
+        <li>Takes off a standard door and window size for each one you count, so you are not buying paint for the door.</li>
+        <li>Multiplies by the number of coats and divides by the coverage on the tin.</li>
+        <li>Shows the litres as well as the number of 5 litre and 2.5 litre cans, which is how paint is actually sold.</li>
+        <li>Works in metres or feet and always reports square metres.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How much area does a litre of paint cover?</h3>
+      <p>Most wall paint covers about 10 to 12 square metres per litre in one coat. The tin always says, and it differs between brands and finishes, so use the figure on your own tin. Matt paints usually cover more than gloss.</p>
+      <h3>Why subtract doors and windows?</h3>
+      <p>You do not paint them. A standard internal door is about 1.6 square metres and a window about 1.5, so counting them keeps the estimate from being too high. If your doors or windows are much bigger, adjust the count.</p>
+      <h3>Should I add a bit extra?</h3>
+      <p>Yes, especially for a strong colour over a light wall, or for a textured surface that drinks paint. Buying one extra can is cheaper than a second trip, and unopened paint keeps. The calculator already rounds up to whole cans.</p>
+      <h3>Does it work for a ceiling?</h3>
+      <p>Tick the ceiling box and the floor area is added. Ceilings usually take a different paint and often two coats, so run the calculator twice if you are buying them separately.</p>
+      <h3>Is my room data saved?</h3>
+      <p>No. The numbers stay in the page, nothing is sent anywhere, and there is no account or cookie.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything is worked out in your browser. The numbers are calculated on your own device and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="tile-calculator.html">Tile Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="price-per-unit-calculator.html">Price Per Unit Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-paint-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var unitEl = $('tp-pa-unit'), lenEl = $('tp-pa-len'), widEl = $('tp-pa-wid'), hgtEl = $('tp-pa-hgt');
+  var coatsEl = $('tp-pa-coats'), covEl = $('tp-pa-cov'), doorsEl = $('tp-pa-doors'), winEl = $('tp-pa-windows');
+  var ceilEl = $('tp-pa-ceiling');
+  var areaOut = $('tp-pa-area'), litresOut = $('tp-pa-litres'), cans5Out = $('tp-pa-cans5'), cans25Out = $('tp-pa-cans25');
+  var statusEl = $('tp-pa-status');
+
+  var FT = 0.3048;
+
+  function num(el) {
+    var n = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(n) && n >= 0 ? n : NaN;
+  }
+
+  var last = null;
+
+  function run() {
+    var len = num(lenEl), wid = num(widEl), hgt = num(hgtEl);
+    var coats = num(coatsEl), cov = num(covEl), doors = num(doorsEl), wins = num(winEl);
+    if (!isFinite(len) || !isFinite(wid) || !isFinite(hgt) || !isFinite(coats) || !isFinite(cov) ||
+        !isFinite(doors) || !isFinite(wins)) {
+      statusEl.textContent = 'Every box needs a number.';
+      last = null;
+      return;
+    }
+    if (len <= 0 || wid <= 0 || hgt <= 0) {
+      statusEl.textContent = 'Length, width and height all have to be more than zero.';
+      last = null;
+      return;
+    }
+    if (coats < 1) { statusEl.textContent = 'At least one coat is needed.'; last = null; return; }
+    if (cov <= 0) { statusEl.textContent = 'Coverage has to be more than zero.'; last = null; return; }
+
+    var k = unitEl.value === 'ft' ? FT : 1;
+    var L = len * k, W = wid * k, H = hgt * k;
+
+    var walls = 2 * (L + W) * H;
+    var openings = doors * 1.6 + wins * 1.5;
+    var ceiling = ceilEl.checked ? L * W : 0;
+    var net = walls - openings;
+    if (net < 1) net = Math.max(walls * 0.1, 0.5);
+    var total = (net + ceiling) * coats;
+    var litres = total / cov;
+
+    var cans5 = Math.ceil(litres / 5);
+    var cans25 = Math.ceil(litres / 2.5);
+
+    areaOut.textContent = (Math.round(total * 10) / 10) + ' m²';
+    litresOut.textContent = (Math.round(litres * 100) / 100) + ' L';
+    cans5Out.textContent = cans5 + (cans5 === 1 ? ' can' : ' cans');
+    cans25Out.textContent = cans25 + (cans25 === 1 ? ' can' : ' cans');
+
+    last = { total: total, litres: litres, cans5: cans5, cans25: cans25 };
+    statusEl.textContent = 'Walls ' + (Math.round(walls * 10) / 10) + ' m², minus ' + (Math.round(openings * 10) / 10) +
+      ' m² of doors and windows' + (ceilEl.checked ? ', plus the ceiling' : '') + ', over ' + coats +
+      (coats === 1 ? ' coat' : ' coats') + '.';
+  }
+
+  function copy() {
+    if (!last) { statusEl.textContent = 'Press Work it out first.'; return; }
+    var line = 'Area ' + (Math.round(last.total * 10) / 10) + ' m², about ' + (Math.round(last.litres * 100) / 100) +
+      ' litres of paint: ' + last.cans5 + ' x 5 L cans, or ' + last.cans25 + ' x 2.5 L cans.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(function () {
+        statusEl.textContent = 'Copied to your clipboard.';
+      }, function () {
+        statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+      });
+    } else {
+      statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+    }
+  }
+
+  [lenEl, widEl, hgtEl, coatsEl, covEl, doorsEl, winEl].forEach(function (el) { el.addEventListener('input', run); });
+  unitEl.addEventListener('change', run);
+  ceilEl.addEventListener('change', run);
+  $('tp-pa-go').addEventListener('click', run);
+  $('tp-pa-copy').addEventListener('click', copy);
+
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much area does a litre of paint cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most wall paint covers about 10 to 12 square metres per litre in one coat. The tin always says, and it differs between brands and finishes, so use the figure on your own tin. Matt paints usually cover more than gloss."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why subtract doors and windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do not paint them. A standard internal door is about 1.6 square metres and a window about 1.5, so counting them keeps the estimate from being too high. If your doors or windows are much bigger, adjust the count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I add a bit extra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, especially for a strong colour over a light wall, or for a textured surface that drinks paint. Buying one extra can is cheaper than a second trip, and unopened paint keeps. The calculator already rounds up to whole cans."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work for a ceiling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tick the ceiling box and the floor area is added. Ceilings usually take a different paint and often two coats, so run the calculator twice if you are buying them separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my room data saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The numbers stay in the page, nothing is sent anywhere, and there is no account or cookie."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Paint Calculator",
+  "url": "https://toolpickhq.github.io/paint-calculator.html",
+  "description": "Work out the wall area of a room and how many litres and cans of paint it takes, allowing for doors, windows, a ceiling and more than one coat.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

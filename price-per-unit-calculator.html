@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Per Unit Calculator — which pack is cheaper | ToolPick</title>
+<meta name="description" content="Compare up to three packs by price per 100 g, per kilogram, per litre or per item, so you can see which one is really the better value.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/price-per-unit-calculator.html">
+<meta property="og:title" content="Price Per Unit Calculator — which pack is cheaper | ToolPick">
+<meta property="og:description" content="Compare up to three packs by price per 100 g, per kilogram, per litre or per item, so you can see which one is really the better value.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/price-per-unit-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-price-per-unit-calculator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-price-per-unit-calculator *,#tp-price-per-unit-calculator *::before,#tp-price-per-unit-calculator *::after{box-sizing:border-box}
+#tp-price-per-unit-calculator p{margin:0 0 1rem}
+#tp-price-per-unit-calculator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-price-per-unit-calculator .tp-panel + .tp-panel{margin-top:1rem}
+#tp-price-per-unit-calculator label,#tp-price-per-unit-calculator .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-price-per-unit-calculator .tp-field{display:flex;flex-direction:column;min-width:0}
+#tp-price-per-unit-calculator .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1rem;margin:0 0 1rem}
+#tp-price-per-unit-calculator .tp-grid--2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#tp-price-per-unit-calculator :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea){
+  width:100%;min-height:44px;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;line-height:1.5;
+}
+#tp-price-per-unit-calculator textarea{min-height:150px;resize:vertical;line-height:1.6}
+#tp-price-per-unit-calculator :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-price-per-unit-calculator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-price-per-unit-calculator .tp-btn:hover{background:var(--tp-soft)}
+#tp-price-per-unit-calculator .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-price-per-unit-calculator .tp-btn--primary:hover{filter:brightness(.94)}
+#tp-price-per-unit-calculator .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-price-per-unit-calculator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.35rem 0 0}
+#tp-price-per-unit-calculator .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-price-per-unit-calculator .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .55rem;cursor:pointer}
+#tp-price-per-unit-calculator .tp-check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--tp-accent)}
+#tp-price-per-unit-calculator .tp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-price-per-unit-calculator .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.8rem .9rem;min-width:0}
+#tp-price-per-unit-calculator .tp-stat b{display:block;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-price-per-unit-calculator .tp-stat span{display:block;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-top:.15rem}
+#tp-price-per-unit-calculator .tp-out{
+  display:block;width:100%;background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;
+  padding:.7rem .8rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:340px;overflow:auto;
+}
+#tp-price-per-unit-calculator .tp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 0}
+#tp-price-per-unit-calculator .tp-table th,#tp-price-per-unit-calculator .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-price-per-unit-calculator .tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-price-per-unit-calculator .tp-table td:last-child,#tp-price-per-unit-calculator .tp-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-price-per-unit-calculator .tp-note{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-price-per-unit-calculator .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  #tp-price-per-unit-calculator .tp-panel{padding:1rem}
+  #tp-price-per-unit-calculator .tp-grid{grid-template-columns:1fr}
+}
+#tp-price-per-unit-calculator .tp-pair{display:grid;grid-template-columns:1fr 6.5rem;gap:.5rem}
+#tp-price-per-unit-calculator .tp-table td.tp-best{font-weight:700;color:var(--ok)}
+#tp-price-per-unit-calculator .tp-out{font-family:inherit;font-size:.92rem;white-space:normal;max-height:none}
+@media (max-width:520px){#tp-price-per-unit-calculator .tp-pair{grid-template-columns:1fr 5.5rem}}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 101 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Price Per Unit Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Price Per Unit Calculator</h1>
+    <p class="page-head__lede">Two packs, different sizes, different prices. Put them in and this works out the price per 100 g, per litre or per item, so you can see which one is actually cheaper instead of guessing from the pack size.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-price-per-unit-calculator">
+      <div class="tp-panel">
+        <div class="tp-grid" style="margin-bottom:1rem">
+          <div class="tp-field">
+            <label for="tp-ppu-cur">Currency</label>
+            <input id="tp-ppu-cur" type="text" maxlength="4" value="$" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="tp-grid tp-grid--2">
+          <div class="tp-field">
+            <label for="tp-ppu-p1">Pack 1 price</label>
+            <input id="tp-ppu-p1" type="number" min="0" step="any" inputmode="decimal" value="2.50">
+          </div>
+          <div class="tp-field">
+            <label for="tp-ppu-s1">Pack 1 size</label>
+            <div class="tp-pair">
+              <input id="tp-ppu-s1" type="number" min="0" step="any" inputmode="decimal" value="500">
+              <select id="tp-ppu-u1" aria-label="Pack 1 unit">
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="oz">oz</option>
+                <option value="lb">lb</option>
+                <option value="ml">ml</option>
+                <option value="l">L</option>
+                <option value="floz">fl oz</option>
+                <option value="count">items</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tp-field">
+            <label for="tp-ppu-p2">Pack 2 price</label>
+            <input id="tp-ppu-p2" type="number" min="0" step="any" inputmode="decimal" value="4.20">
+          </div>
+          <div class="tp-field">
+            <label for="tp-ppu-s2">Pack 2 size</label>
+            <div class="tp-pair">
+              <input id="tp-ppu-s2" type="number" min="0" step="any" inputmode="decimal" value="1">
+              <select id="tp-ppu-u2" aria-label="Pack 2 unit">
+                <option value="g">g</option>
+                <option value="kg" selected>kg</option>
+                <option value="oz">oz</option>
+                <option value="lb">lb</option>
+                <option value="ml">ml</option>
+                <option value="l">L</option>
+                <option value="floz">fl oz</option>
+                <option value="count">items</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tp-field">
+            <label for="tp-ppu-p3">Pack 3 price</label>
+            <input id="tp-ppu-p3" type="number" min="0" step="any" inputmode="decimal" placeholder="optional">
+          </div>
+          <div class="tp-field">
+            <label for="tp-ppu-s3">Pack 3 size</label>
+            <div class="tp-pair">
+              <input id="tp-ppu-s3" type="number" min="0" step="any" inputmode="decimal" placeholder="optional">
+              <select id="tp-ppu-u3" aria-label="Pack 3 unit">
+                <option value="g">g</option>
+                <option value="kg">kg</option>
+                <option value="oz">oz</option>
+                <option value="lb">lb</option>
+                <option value="ml">ml</option>
+                <option value="l">L</option>
+                <option value="floz">fl oz</option>
+                <option value="count">items</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-ppu-go" type="button">Compare</button>
+          <button class="tp-btn" id="tp-ppu-copy" type="button">Copy result</button>
+        </div>
+
+        <div class="tp-out" id="tp-ppu-out" style="margin-top:1.1rem">Fill in the prices and sizes, then press Compare.</div>
+        <p class="tp-status" id="tp-ppu-status" role="status" aria-live="polite">Leave pack 3 empty if you are only comparing two.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Type the price and the pack size for the first two packs, and pick the unit for each size.</li>
+    <li>If you are comparing a third pack, fill in its row too. Leave a row completely empty to ignore it.</li>
+    <li>Press <strong>Compare</strong>. The table shows the price for 100 g, per litre or per item, and marks the best value.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>In the supermarket aisle, when one pack is 500 g and another is 1 kg and the prices look close. Unit pricing is the only fair comparison when the sizes differ, and it is also how you spot a big pack that is not actually cheaper.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Compares by weight (g, kg, oz, lb), by volume (ml, L, fl oz) or by item, and converts the units for you.</li>
+        <li>Marks the best value in each group and says how much cheaper it is per unit than the dearest pack.</li>
+        <li>Compares two or three packs, and keeps weight and volume groups separate instead of mixing grams with millilitres.</li>
+        <li>Shows the price per 100 g and per kilogram (or per 100 ml and per litre), which is the same figure most supermarket shelf labels use.</li>
+        <li>Copy result gives you the unit prices as plain lines you can paste into a note while you shop.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>What is a unit price?</h3>
+      <p>The price divided by the amount in the pack. Shops quote it per 100 g or per kilogram so that packs of different sizes can be compared. A 500 g pack at $2.50 is $5.00 per kilogram; a 1 kg pack at $4.20 is $4.20 per kilogram, so the bigger pack is cheaper per gram.</p>
+      <h3>Why does it separate weight and volume?</h3>
+      <p>A gram and a millilitre are different things, so a price per 100 g cannot be compared with a price per 100 ml. When you enter both kinds, each group gets its own best value rather than a misleading single winner.</p>
+      <h3>Does it handle items like nappies or tea bags?</h3>
+      <p>Yes. Pick items as the unit and the calculator gives the price per item, which is the right comparison for anything sold in countable pieces.</p>
+      <h3>What if the pack says 1 lb 2 oz?</h3>
+      <p>Convert it to one unit first. 1 lb 2 oz is 18 oz, so enter 18 with oz, or 510.3 with g. The calculator only reads a single number per pack.</p>
+      <h3>Is the cheapest unit price always the best buy?</h3>
+      <p>Not always. A bigger pack can be cheaper per gram and still waste money if you do not finish it before it goes off. Use the unit price as the fair comparison, then weigh it against how much you will actually use.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything is worked out in your browser. The numbers are calculated on your own device and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="recipe-scaler.html">Recipe Scaler
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="split-the-bill.html">Split the Bill
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-price-per-unit-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var curEl = $('tp-ppu-cur');
+  var outEl = $('tp-ppu-out'), statusEl = $('tp-ppu-status');
+
+  var ROWS = [1, 2, 3].map(function (i) {
+    return { price: $('tp-ppu-p' + i), size: $('tp-ppu-s' + i), unit: $('tp-ppu-u' + i) };
+  });
+
+  // grams / millilitres per unit, and which family the unit belongs to
+  var UNITS = {
+    g: { f: 1, dim: 'weight' },
+    kg: { f: 1000, dim: 'weight' },
+    oz: { f: 28.349523125, dim: 'weight' },
+    lb: { f: 453.59237, dim: 'weight' },
+    ml: { f: 1, dim: 'volume' },
+    l: { f: 1000, dim: 'volume' },
+    floz: { f: 29.5735295625, dim: 'volume' },
+    count: { f: 1, dim: 'count' }
+  };
+
+  function num(el) {
+    var n = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(n) && n > 0 ? n : NaN;
+  }
+  function money(n) {
+    var cur = (curEl.value || '').trim();
+    if (n < 0.1) return cur + n.toFixed(3);
+    return cur + n.toFixed(2);
+  }
+  function trim(v) {
+    return String(Math.round(v * 1000) / 1000);
+  }
+
+  var lastLines = [];
+
+  function unitLabel(dim) {
+    if (dim === 'weight') return { base: '100 g', alt: 'kg', baseQty: 100, altQty: 1000 };
+    if (dim === 'volume') return { base: '100 ml', alt: 'litre', baseQty: 100, altQty: 1000 };
+    return { base: 'item', alt: 'item', baseQty: 1, altQty: 1 };
+  }
+
+  function run() {
+    var rows = [];
+    for (var i = 0; i < ROWS.length; i++) {
+      var r = ROWS[i];
+      var p = num(r.price), s = num(r.size);
+      if (!isFinite(p) && !isFinite(s)) continue;
+      if (!isFinite(p) || !isFinite(s)) {
+        statusEl.textContent = 'Pack ' + (i + 1) + ' needs both a price and a size, or leave it completely empty.';
+        outEl.textContent = '';
+        lastLines = [];
+        return;
+      }
+      var u = UNITS[r.unit.value];
+      var base = s * u.f; // grams, millilitres or items
+      rows.push({ n: i + 1, price: p, size: s, unit: r.unit.value, dim: u.dim, base: base, perBase: p / base });
+    }
+
+    if (rows.length < 2) {
+      statusEl.textContent = 'Enter at least two packs to compare them.';
+      outEl.textContent = '';
+      lastLines = [];
+      return;
+    }
+
+    var html = '<table class="tp-table"><thead><tr><th>Pack</th><th>Price</th><th>Size</th><th>Unit price</th></tr></thead><tbody>';
+    var lines = [];
+    var groups = {};
+    rows.forEach(function (row) { (groups[row.dim] = groups[row.dim] || []).push(row); });
+
+    var winners = {};
+    Object.keys(groups).forEach(function (dim) {
+      var list = groups[dim];
+      var best = list[0];
+      list.forEach(function (row) { if (row.perBase < best.perBase) best = row; });
+      // only call it best value when it is at least half a percent cheaper
+      var closeTie = list.some(function (row) { return row !== best && row.perBase <= best.perBase * 1.005; });
+      if (!closeTie) winners[best.n] = best;
+    });
+
+    rows.forEach(function (row) {
+      var lab = unitLabel(row.dim);
+      var perBase = row.perBase * lab.baseQty;
+      var perAlt = row.perBase * lab.altQty;
+      var isBest = winners[row.n] === row && groups[row.dim].length > 1;
+      var cell = money(perBase) + ' / ' + lab.base;
+      if (row.dim !== 'count') cell += ' (' + money(perAlt) + ' / ' + lab.alt + ')';
+      html += '<tr><td>Pack ' + row.n + '</td><td>' + money(row.price) + '</td><td>' + trim(row.size) + ' ' +
+        row.unit.replace('count', 'items') + '</td><td class="' + (isBest ? 'tp-best' : '') + '">' + cell +
+        (isBest ? ' · best value' : '') + '</td></tr>';
+      lines.push('Pack ' + row.n + ': ' + cell);
+    });
+    html += '</tbody></table>';
+
+    // a plain sentence for the winner when every pack is the same kind of thing
+    var sentence = '';
+    if (Object.keys(groups).length === 1) {
+      var all = rows;
+      var bestRow = all[0];
+      all.forEach(function (r) { if (r.perBase < bestRow.perBase) bestRow = r; });
+      var worstRow = all[0];
+      all.forEach(function (r) { if (r.perBase > worstRow.perBase) worstRow = r; });
+      var saving = (1 - bestRow.perBase / worstRow.perBase) * 100;
+      sentence = 'Pack ' + bestRow.n + ' is the best value';
+      if (saving > 0.05) sentence += ', about ' + saving.toFixed(1) + '% cheaper per unit than pack ' + worstRow.n + '.';
+      else sentence += '; all the packs cost about the same per unit.';
+    } else {
+      sentence = 'The packs are in different kinds of unit, so each group is compared separately.';
+    }
+
+    outEl.innerHTML = html + '<p class="tp-note" id="tp-ppu-sentence">' + sentence + '</p>';
+    statusEl.textContent = 'Unit prices use the pack sizes exactly as you typed them.';
+    lastLines = lines.concat([sentence]);
+  }
+
+  function copy() {
+    if (!lastLines.length) { statusEl.textContent = 'Press Compare first.'; return; }
+    var text = lastLines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        statusEl.textContent = 'Copied to your clipboard.';
+      }, function () {
+        statusEl.textContent = 'Copying is blocked in this browser. You can select the table by hand.';
+      });
+    } else {
+      statusEl.textContent = 'Copying is blocked in this browser. You can select the table by hand.';
+    }
+  }
+
+  ROWS.forEach(function (r) {
+    r.price.addEventListener('input', run);
+    r.size.addEventListener('input', run);
+    r.unit.addEventListener('change', run);
+  });
+  curEl.addEventListener('input', run);
+  $('tp-ppu-go').addEventListener('click', run);
+  $('tp-ppu-copy').addEventListener('click', copy);
+
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a unit price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The price divided by the amount in the pack. Shops quote it per 100 g or per kilogram so that packs of different sizes can be compared. A 500 g pack at $2.50 is $5.00 per kilogram; a 1 kg pack at $4.20 is $4.20 per kilogram, so the bigger pack is cheaper per gram."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it separate weight and volume?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A gram and a millilitre are different things, so a price per 100 g cannot be compared with a price per 100 ml. When you enter both kinds, each group gets its own best value rather than a misleading single winner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it handle items like nappies or tea bags?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Pick items as the unit and the calculator gives the price per item, which is the right comparison for anything sold in countable pieces."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the pack says 1 lb 2 oz?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Convert it to one unit first. 1 lb 2 oz is 18 oz, so enter 18 with oz, or 510.3 with g. The calculator only reads a single number per pack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the cheapest unit price always the best buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not always. A bigger pack can be cheaper per gram and still waste money if you do not finish it before it goes off. Use the unit price as the fair comparison, then weigh it against how much you will actually use."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Price Per Unit Calculator",
+  "url": "https://toolpickhq.github.io/price-per-unit-calculator.html",
+  "description": "Compare up to three packs by price per 100 g, per kilogram, per litre or per item, so you can see which one is really the better value.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

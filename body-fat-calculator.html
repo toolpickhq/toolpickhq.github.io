@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Fat Calculator — US Navy tape method | ToolPick</title>
+<meta name="description" content="Estimate body fat percentage from a tape measure using the US Navy method, with fat mass and lean mass, in centimetres or inches.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/body-fat-calculator.html">
+<meta property="og:title" content="Body Fat Calculator — US Navy tape method | ToolPick">
+<meta property="og:description" content="Estimate body fat percentage from a tape measure using the US Navy method, with fat mass and lean mass, in centimetres or inches.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/body-fat-calculator.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+#tp-body-fat-calculator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-body-fat-calculator *,#tp-body-fat-calculator *::before,#tp-body-fat-calculator *::after{box-sizing:border-box}
+#tp-body-fat-calculator p{margin:0 0 1rem}
+#tp-body-fat-calculator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-body-fat-calculator .tp-panel + .tp-panel{margin-top:1rem}
+#tp-body-fat-calculator label,#tp-body-fat-calculator .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-body-fat-calculator .tp-field{display:flex;flex-direction:column;min-width:0}
+#tp-body-fat-calculator .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.9rem 1rem;margin:0 0 1rem}
+#tp-body-fat-calculator .tp-grid--2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+#tp-body-fat-calculator :is(input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea){
+  width:100%;min-height:44px;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;line-height:1.5;
+}
+#tp-body-fat-calculator textarea{min-height:150px;resize:vertical;line-height:1.6}
+#tp-body-fat-calculator :is(button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-body-fat-calculator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-body-fat-calculator .tp-btn:hover{background:var(--tp-soft)}
+#tp-body-fat-calculator .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:var(--accent-ink)}
+#tp-body-fat-calculator .tp-btn--primary:hover{filter:brightness(.94)}
+#tp-body-fat-calculator .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-body-fat-calculator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.35rem 0 0}
+#tp-body-fat-calculator .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+#tp-body-fat-calculator .tp-check{display:flex;align-items:center;gap:.5rem;font-weight:500;font-size:.92rem;margin:0 0 .55rem;cursor:pointer}
+#tp-body-fat-calculator .tp-check input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--tp-accent)}
+#tp-body-fat-calculator .tp-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-body-fat-calculator .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.8rem .9rem;min-width:0}
+#tp-body-fat-calculator .tp-stat b{display:block;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#tp-body-fat-calculator .tp-stat span{display:block;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-top:.15rem}
+#tp-body-fat-calculator .tp-out{
+  display:block;width:100%;background:var(--tp-soft);border:1px solid var(--tp-line);border-radius:10px;
+  padding:.7rem .8rem;font-family:var(--font-mono);font-size:.92rem;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;max-height:340px;overflow:auto;
+}
+#tp-body-fat-calculator .tp-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 0}
+#tp-body-fat-calculator .tp-table th,#tp-body-fat-calculator .tp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--tp-line);vertical-align:top}
+#tp-body-fat-calculator .tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+#tp-body-fat-calculator .tp-table td:last-child,#tp-body-fat-calculator .tp-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#tp-body-fat-calculator .tp-note{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-body-fat-calculator .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:520px){
+  #tp-body-fat-calculator .tp-panel{padding:1rem}
+  #tp-body-fat-calculator .tp-grid{grid-template-columns:1fr}
+}
+#tp-body-fat-calculator .tp-stat b{font-size:clamp(1.05rem,1rem + .45vw,1.3rem)}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 101 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Body Fat Calculator</span></li>
+      </ol>
+    </nav>
+
+    <h1>Body Fat Calculator</h1>
+    <p class="page-head__lede">An estimate of body fat from three tape measurements, using the US Navy formula. No scales that claim to read composition, no gym visit: a tape measure and this page.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private — Your files/data never leave your browser.
+    </p>
+    <div id="tp-body-fat-calculator">
+      <div class="tp-panel">
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-bf-sex">Sex</label>
+            <select id="tp-bf-sex">
+              <option value="m">Male</option>
+              <option value="f">Female</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-bf-unit">Measurements in</label>
+            <select id="tp-bf-unit">
+              <option value="cm">Centimetres</option>
+              <option value="in">Inches</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-bf-height">Height</label>
+            <input id="tp-bf-height" type="number" min="0" step="any" inputmode="decimal" value="180">
+          </div>
+          <div class="tp-field">
+            <label for="tp-bf-neck">Neck</label>
+            <input id="tp-bf-neck" type="number" min="0" step="any" inputmode="decimal" value="38">
+          </div>
+          <div class="tp-field">
+            <label for="tp-bf-waist">Waist</label>
+            <input id="tp-bf-waist" type="number" min="0" step="any" inputmode="decimal" value="90">
+          </div>
+          <div class="tp-field" id="tp-bf-hip-wrap">
+            <label for="tp-bf-hip">Hip</label>
+            <input id="tp-bf-hip" type="number" min="0" step="any" inputmode="decimal" placeholder="for women">
+          </div>
+          <div class="tp-field">
+            <label for="tp-bf-weight">Weight (optional)</label>
+            <input id="tp-bf-weight" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 75">
+          </div>
+          <div class="tp-field">
+            <label for="tp-bf-weight-unit">Weight in</label>
+            <select id="tp-bf-weight-unit">
+              <option value="kg">Kilograms</option>
+              <option value="lb">Pounds</option>
+            </select>
+          </div>
+        </div>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-bf-go" type="button">Work it out</button>
+          <button class="tp-btn" id="tp-bf-copy" type="button">Copy result</button>
+        </div>
+        <div class="tp-results">
+          <div class="tp-stat"><b id="tp-bf-pct">–</b><span>Body fat</span></div>
+          <div class="tp-stat"><b id="tp-bf-cat">–</b><span>Category</span></div>
+          <div class="tp-stat"><b id="tp-bf-fat">–</b><span>Fat mass</span></div>
+          <div class="tp-stat"><b id="tp-bf-lean">–</b><span>Lean mass</span></div>
+        </div>
+        <p class="tp-status" id="tp-bf-status" role="status" aria-live="polite">Measure at the navel for the waist, at the widest point for the hip.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Choose centimetres or inches, and pick it before you measure: the boxes do not convert between them.</li>
+    <li>Measure your neck at its narrowest point, your waist at the navel, and for women the hip at its widest point. Keep the tape level and snug but not tight.</li>
+    <li>Press <strong>Work it out</strong>. Add your weight if you also want the fat mass and lean mass in kilograms.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>When you want a number for body composition that is not just the bathroom scale, and when you are tracking a change over weeks. Measuring the same way each time shows progress that the scale hides, especially when you are gaining muscle and losing fat at the same time.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Uses the US Navy circumference formula, the one most fitness apps and military fitness tests use.</li>
+        <li>Works in centimetres or inches, and kilograms or pounds.</li>
+        <li>Shows a category next to the percentage, so the number means something without looking it up.</li>
+        <li>Gives fat mass and lean mass when you add a weight, which is the pair that actually changes as you train.</li>
+        <li>Copy result puts the estimate on your clipboard as one line for a training log.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How accurate is this?</h3>
+      <p>For most people it lands within a few percentage points of a proper measurement such as a DEXA scan. It is more reliable for people with an average build and less reliable for very muscular or very lean people, because the formula only knows circumferences.</p>
+      <h3>Where exactly do I measure?</h3>
+      <p>Neck at its narrowest, just below the larynx. Waist at the navel for men, and at the narrowest point of the torso for women. Hip at the widest point of the buttocks. Keep the tape parallel to the floor and breathe out normally before reading.</p>
+      <h3>What body fat should I aim for?</h3>
+      <p>Common reference ranges put athletic men around 6 to 13% and athletic women around 14 to 20%, with average around 18 to 24% for men and 25 to 31% for women. Women carry more essential fat by biology, so the ranges are not the same and should not be compared directly.</p>
+      <h3>Why does my smart scale disagree?</h3>
+      <p>Scales estimate body fat by sending a small current through your feet, and the reading moves with hydration, time of day and even room temperature. The tape method does not care about hydration, which is why it is steadier for tracking a trend.</p>
+      <h3>Are my measurements stored?</h3>
+      <p>No. Nothing is saved and nothing is sent. There is no account, no history and no cookie, so write the number down if you want to compare next month.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything is worked out in your browser. The numbers are calculated on your own device and nothing is sent anywhere. No accounts, no cookies, no tracking.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="bmi-calculator.html">BMI Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="heart-rate-zones-calculator.html">Heart Rate Zones Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="pace-calculator.html">Pace Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="age-calculator.html">Age Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-body-fat-calculator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var $ = function (id) { return root.querySelector('#' + id); };
+  var sexEl = $('tp-bf-sex'), unitEl = $('tp-bf-unit');
+  var heightEl = $('tp-bf-height'), neckEl = $('tp-bf-neck'), waistEl = $('tp-bf-waist');
+  var hipEl = $('tp-bf-hip'), hipWrap = $('tp-bf-hip-wrap');
+  var weightEl = $('tp-bf-weight'), weightUnitEl = $('tp-bf-weight-unit');
+  var pctOut = $('tp-bf-pct'), catOut = $('tp-bf-cat'), fatOut = $('tp-bf-fat'), leanOut = $('tp-bf-lean');
+  var statusEl = $('tp-bf-status');
+
+  var MALE = [
+    { max: 5, name: 'Essential' }, { max: 13, name: 'Athletic' }, { max: 17, name: 'Fitness' },
+    { max: 24, name: 'Average' }, { max: 200, name: 'Above average' }
+  ];
+  var FEMALE = [
+    { max: 13, name: 'Essential' }, { max: 20, name: 'Athletic' }, { max: 24, name: 'Fitness' },
+    { max: 31, name: 'Average' }, { max: 200, name: 'Above average' }
+  ];
+
+  function num(el) {
+    var n = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(n) && n > 0 ? n : NaN;
+  }
+
+  var last = null;
+
+  function run() {
+    var male = sexEl.value === 'm';
+    hipWrap.hidden = male;
+    var h = num(heightEl), neck = num(neckEl), waist = num(waistEl), hip = num(hipEl);
+    if (!isFinite(h) || !isFinite(neck) || !isFinite(waist) || (!male && !isFinite(hip))) {
+      statusEl.textContent = male
+        ? 'Enter height, neck and waist, all above zero.'
+        : 'Enter height, neck, waist and hip, all above zero.';
+      last = null;
+      pctOut.textContent = '–'; catOut.textContent = '–'; fatOut.textContent = '–'; leanOut.textContent = '–';
+      return;
+    }
+
+    var toIn = unitEl.value === 'cm' ? 1 / 2.54 : 1;
+    var hi = h * toIn, ni = neck * toIn, wi = waist * toIn, hp = hip * toIn;
+
+    var pct;
+    if (male) {
+      var inner = wi - ni;
+      if (inner <= 0) { statusEl.textContent = 'Waist has to be bigger than neck for the formula to work.'; last = null; return; }
+      pct = 495 / (1.0324 - 0.19077 * Math.log10(inner) + 0.15456 * Math.log10(hi)) - 450;
+    } else {
+      var inner2 = wi + hp - ni;
+      if (inner2 <= 0) { statusEl.textContent = 'Waist plus hip has to be bigger than neck for the formula to work.'; last = null; return; }
+      pct = 495 / (1.29579 - 0.35004 * Math.log10(inner2) + 0.22100 * Math.log10(hi)) - 450;
+    }
+
+    if (!isFinite(pct) || pct <= 0 || pct > 70) {
+      statusEl.textContent = 'Those measurements give a figure outside the range the formula can handle. Check them and try again.';
+      last = null;
+      return;
+    }
+
+    var list = male ? MALE : FEMALE;
+    var cat = list[list.length - 1].name;
+    for (var i = 0; i < list.length; i++) {
+      if (pct <= list[i].max) { cat = list[i].name; break; }
+    }
+
+    pctOut.textContent = pct.toFixed(1) + '%';
+    catOut.textContent = cat;
+
+    var w = num(weightEl);
+    var fatLine = '', leanLine = '';
+    if (isFinite(w)) {
+      var kg = weightUnitEl.value === 'lb' ? w * 0.45359237 : w;
+      var fat = (kg * pct) / 100;
+      var lean = kg - fat;
+      fatOut.textContent = fat.toFixed(1) + ' kg';
+      leanOut.textContent = lean.toFixed(1) + ' kg';
+      fatLine = fat.toFixed(1); leanLine = lean.toFixed(1);
+    } else {
+      fatOut.textContent = 'add weight';
+      leanOut.textContent = 'add weight';
+    }
+
+    last = { pct: pct, cat: cat, fat: fatLine, lean: leanLine };
+    statusEl.textContent = 'Estimate only. The Navy formula is usually within a few points of a proper measurement, and it is most accurate for people with an average build.';
+  }
+
+  function copy() {
+    if (!last) { statusEl.textContent = 'Work it out first.'; return; }
+    var line = 'Body fat ' + last.pct.toFixed(1) + '% (' + last.cat + ')' +
+      (last.fat ? ', fat mass ' + last.fat + ' kg and lean mass ' + last.lean + ' kg.' : '.');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(function () {
+        statusEl.textContent = 'Copied to your clipboard.';
+      }, function () {
+        statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+      });
+    } else {
+      statusEl.textContent = 'Copying is blocked in this browser. You can select the numbers by hand.';
+    }
+  }
+
+  [heightEl, neckEl, waistEl, hipEl, weightEl].forEach(function (el) { el.addEventListener('input', run); });
+  [sexEl, unitEl, weightUnitEl].forEach(function (el) { el.addEventListener('change', run); });
+  $('tp-bf-go').addEventListener('click', run);
+  $('tp-bf-copy').addEventListener('click', copy);
+
+  run();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How accurate is this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most people it lands within a few percentage points of a proper measurement such as a DEXA scan. It is more reliable for people with an average build and less reliable for very muscular or very lean people, because the formula only knows circumferences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where exactly do I measure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neck at its narrowest, just below the larynx. Waist at the navel for men, and at the narrowest point of the torso for women. Hip at the widest point of the buttocks. Keep the tape parallel to the floor and breathe out normally before reading."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What body fat should I aim for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common reference ranges put athletic men around 6 to 13% and athletic women around 14 to 20%, with average around 18 to 24% for men and 25 to 31% for women. Women carry more essential fat by biology, so the ranges are not the same and should not be compared directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my smart scale disagree?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scales estimate body fat by sending a small current through your feet, and the reading moves with hydration, time of day and even room temperature. The tape method does not care about hydration, which is why it is steadier for tracking a trend."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my measurements stored?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Nothing is saved and nothing is sent. There is no account, no history and no cookie, so write the number down if you want to compare next month."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Body Fat Calculator",
+  "url": "https://toolpickhq.github.io/body-fat-calculator.html",
+  "description": "Estimate body fat percentage from a tape measure using the US Navy method, with fat mass and lean mass, in centimetres or inches.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>
