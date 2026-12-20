@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Test: Check Your WPM and Accuracy | ToolPick</title>
+<meta name="description" content="Take a 15, 30, 60 or 120 second typing test and see your words per minute, accuracy and mistakes. Runs in your browser, no sign-up.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/typing-test.html">
+<meta property="og:title" content="Typing Test: Check Your WPM and Accuracy | ToolPick">
+<meta property="og:description" content="Take a 15, 30, 60 or 120 second typing test and see your words per minute, accuracy and mistakes. Runs in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/typing-test.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+@media (max-width:560px){.tp-grid2{grid-template-columns:1fr}.tp-btn{width:100%}}
+
+
+#tp-typing-test .tp-chips{display:flex;gap:.4rem;flex-wrap:wrap}
+#tp-typing-test .tp-chip{min-height:44px;padding:.45rem 1rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+#tp-typing-test .tp-chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#tp-typing-test .tp-type{margin-top:1.2rem}
+#tp-typing-test .tp-passage-wrap{position:relative}
+#tp-typing-test .tp-passage-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.8rem;
+  pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,var(--surface) 100%);transition:opacity .15s}
+#tp-typing-test .tp-passage-wrap.is-end::after{opacity:0}
+#tp-typing-test .tp-passage{position:relative;max-height:9.6rem;overflow:hidden;white-space:pre-wrap;word-spacing:0;
+  font-size:1.05rem;line-height:1.9;letter-spacing:.01em;color:var(--ink-3);padding:.2rem 0}
+#tp-typing-test .tp-word{display:inline-block}
+#tp-typing-test .tp-ch{position:relative;border-radius:2px}
+#tp-typing-test .tp-ch--ok{color:var(--ok)}
+#tp-typing-test .tp-ch--bad{color:var(--bad);background:#fdeaea;text-decoration:underline}
+#tp-typing-test .tp-ch--now{background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+@media (prefers-color-scheme: dark){
+  #tp-typing-test .tp-ch--bad{background:#331112}
+  #tp-typing-test .tp-ch--now{background:#18224a}
+}
+#tp-typing-test .tp-input{margin-top:.9rem;min-height:84px;font-size:1rem;line-height:1.6}
+#tp-typing-test .tp-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#tp-typing-test .tp-finish{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.2rem}
+#tp-typing-test .tp-finish__title{margin:0 0 .8rem;font-size:1.05rem}
+#tp-typing-test .tp-stats--live{margin-top:1rem}
+@media (max-width:560px){
+  #tp-typing-test .tp-chip{flex:1 1 auto}
+}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 18 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Typing Test</span></li>
+      </ol>
+    </nav>
+
+    <h1>Typing Test</h1>
+    <p class="page-head__lede">Measure how fast and how accurately you type. Pick a length, start typing, and see your words per minute and accuracy the moment the time is up.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+    <div class="tp" id="tp-typing-test">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <span class="tp-label" id="tp-tt-dur-label">Test length</span>
+          <div class="tp-chips" role="group" aria-labelledby="tp-tt-dur-label">
+            <button class="tp-chip" type="button" data-dur="15" aria-pressed="false">15s</button>
+            <button class="tp-chip" type="button" data-dur="30" aria-pressed="false">30s</button>
+            <button class="tp-chip" type="button" data-dur="60" aria-pressed="true">60s</button>
+            <button class="tp-chip" type="button" data-dur="120" aria-pressed="false">120s</button>
+          </div>
+        </div>
+
+        <div class="tp-stats tp-stats--live">
+          <div class="tp-stat"><b id="tp-tt-wpm">0</b><span>WPM</span></div>
+          <div class="tp-stat"><b id="tp-tt-acc">100%</b><span>Accuracy</span></div>
+          <div class="tp-stat"><b id="tp-tt-time">60s</b><span>Time left</span></div>
+          <div class="tp-stat"><b id="tp-tt-chars">0</b><span>Characters</span></div>
+        </div>
+
+        <div class="tp-type">
+          <div class="tp-passage-wrap" id="tp-tt-wrap">
+            <div class="tp-passage" id="tp-tt-passage" aria-hidden="true"></div>
+          </div>
+          <label class="tp-sr" for="tp-tt-input">Type the text here</label>
+          <textarea id="tp-tt-input" class="tp-input" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing here and the timer starts with your first letter."></textarea>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-tt-restart" type="button">Restart</button>
+          <button class="tp-btn tp-btn--ghost" id="tp-tt-new" type="button">New text</button>
+        </div>
+        <p class="tp-status" id="tp-tt-status" role="status" aria-live="polite">The timer starts when you type the first letter.</p>
+
+        <div class="tp-finish" id="tp-tt-finish" hidden>
+          <h2 class="tp-finish__title">Your result</h2>
+          <div class="tp-stats">
+            <div class="tp-stat"><b id="tp-tt-f-wpm">0</b><span>Words per minute</span></div>
+            <div class="tp-stat"><b id="tp-tt-f-acc">0%</b><span>Accuracy</span></div>
+            <div class="tp-stat"><b id="tp-tt-f-raw">0</b><span>Raw WPM</span></div>
+            <div class="tp-stat"><b id="tp-tt-f-err">0</b><span>Mistakes</span></div>
+          </div>
+          <p class="tp-note" id="tp-tt-f-note"></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Pick a length: 15, 30, 60 or 120 seconds.</li>
+    <li>Click the box under the text and start typing. The timer starts with your first letter.</li>
+    <li>Watch the words turn green as you get them right and red where you slip. Backspace works if you want to fix a word.</li>
+    <li>When the time is up you get your words per minute, accuracy, raw speed and the number of mistakes.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>Before a typing test for a job, when you want to know where you stand. Also useful if you are learning to touch type and want a number to compare week to week, or if you just want to know whether your usual speed is normal.</p>
+      <p>Take it a few times rather than once: the first attempt includes finding the keys and reading the passage, so the second and third runs are usually closer to your real speed.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Four lengths, from a quick 15 second check to a two minute run.</li>
+        <li>Live words per minute, accuracy, characters typed and time left while you type.</li>
+        <li>Every character is marked as you go: green for right, red for wrong, so you can see where you slip.</li>
+        <li>A final score with words per minute, accuracy, raw speed and mistakes, plus how your speed compares with the average of about 40 words per minute.</li>
+        <li>Restart for another go on the same text, or New text for a different passage.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>How is words per minute calculated?</h3>
+      <p>The standard way: every five characters you type correctly counts as one word, and that is divided by the minutes elapsed. Five characters is the usual average word length, so the number matches what other typing tests report.</p>
+      <h3>What counts as accuracy?</h3>
+      <p>The share of keys you got right across the whole test. Fixing a mistake with backspace still counts as a key typed, so a corrected word does not hide the slip, which is why accuracy can be below 100% even when the text ends up perfect.</p>
+      <h3>What is raw WPM?</h3>
+      <p>Your speed counting every character you typed, mistakes included. The gap between raw and net WPM is roughly how much the errors cost you.</p>
+      <h3>Is 40 words per minute good?</h3>
+      <p>It is about average for an adult typing on a keyboard. Around 60 is comfortable for most office work, and 80 or more is fast. Speed without accuracy is not much use, so keep an eye on the accuracy figure.</p>
+      <h3>Does it work on a phone?</h3>
+      <p>Yes, though a phone keyboard is slower for most people, so treat a phone score as its own thing rather than comparing it with a keyboard result.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The test runs entirely in the page. What you type is compared with the text in your browser, nothing is uploaded, and no score is stored or shared.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="word-counter.html">Word &amp; Character Counter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="case-converter.html">Case Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="password-generator.html">Password Generator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="spin-the-wheel.html">Spin the Wheel
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-typing-test');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var passageEl = root.querySelector('#tp-tt-passage'),
+      wrapEl = root.querySelector('#tp-tt-wrap'),
+      inputEl = root.querySelector('#tp-tt-input'),
+      wpmEl = root.querySelector('#tp-tt-wpm'),
+      accEl = root.querySelector('#tp-tt-acc'),
+      timeEl = root.querySelector('#tp-tt-time'),
+      charsEl = root.querySelector('#tp-tt-chars'),
+      statusEl = root.querySelector('#tp-tt-status'),
+      finishEl = root.querySelector('#tp-tt-finish'),
+      fWpm = root.querySelector('#tp-tt-f-wpm'),
+      fAcc = root.querySelector('#tp-tt-f-acc'),
+      fRaw = root.querySelector('#tp-tt-f-raw'),
+      fErr = root.querySelector('#tp-tt-f-err'),
+      fNote = root.querySelector('#tp-tt-f-note'),
+      restartBtn = root.querySelector('#tp-tt-restart'),
+      newBtn = root.querySelector('#tp-tt-new');
+
+  var PARAGRAPHS = [
+    "The morning light came through the window and settled on the table where the letters had been left the night before. A cup of tea went cold beside them while the house woke up one room at a time. Outside a bus stopped and pulled away again with three people on board.",
+    "There is a certain kind of quiet that only happens in a kitchen before anyone else is awake. The fridge hums the clock on the wall moves its hand and the day has not yet asked anything of you. It is a good time to think about what matters and what can wait until later.",
+    "Most of the work of a day is small. A list gets shorter a message gets answered a page gets read twice because the first time it did not make sense. None of it looks like much from the outside but it adds up in the same way that short walks add up to a long one.",
+    "By the evening the table is clear again the cup has been washed and the window shows the same street it showed at breakfast only darker. Tomorrow the light will come back and the whole thing will start again which is either comforting or tiring depending on the day you have had."
+  ];
+
+  var duration = 60;
+  var text = '';
+  var chars = [];
+  var started = false;
+  var finished = false;
+  var startAt = 0;
+  var timerId = null;
+  var typedTotal = 0;
+  var mistakes = 0;
+  var lastLen = 0;
+  var currentEl = null;
+
+  function pickText(offset) {
+    var n = PARAGRAPHS.length;
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(PARAGRAPHS[(i + offset) % n]);
+    return out.join(' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function buildText(offset) {
+    text = pickText(offset || 0);
+    passageEl.textContent = '';
+    var frag = document.createDocumentFragment();
+    var wordEl = null;
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charAt(i);
+      if (c === ' ') {
+        var sp = document.createElement('span');
+        sp.className = 'tp-ch';
+        sp.textContent = ' ';
+        frag.appendChild(sp);
+        wordEl = null;
+        continue;
+      }
+      if (!wordEl) {
+        wordEl = document.createElement('span');
+        wordEl.className = 'tp-word';
+        frag.appendChild(wordEl);
+      }
+      var ch = document.createElement('span');
+      ch.className = 'tp-ch';
+      ch.textContent = c;
+      wordEl.appendChild(ch);
+    }
+    passageEl.appendChild(frag);
+    chars = passageEl.querySelectorAll('.tp-ch');
+  }
+
+  function paint(value) {
+    var correct = 0;
+    var prevCurrent = currentEl;
+    for (var i = 0; i < chars.length; i++) {
+      var el = chars[i];
+      var cls = 'tp-ch';
+      if (i < value.length) {
+        if (value.charAt(i) === text.charAt(i)) { cls += ' tp-ch--ok'; correct++; }
+        else { cls += ' tp-ch--bad'; }
+      } else if (i === value.length) {
+        cls += ' tp-ch--now';
+      }
+      if (el.className !== cls) el.className = cls;
+    }
+    currentEl = chars[Math.min(value.length, chars.length - 1)];
+    if (currentEl !== prevCurrent && currentEl) {
+      var top = currentEl.offsetTop - passageEl.clientHeight / 2;
+      if (top > 0) passageEl.scrollTop = top;
+    }
+    updateFade();
+    return correct;
+  }
+
+  function updateFade() {
+    var atEnd = passageEl.scrollTop + passageEl.clientHeight >= passageEl.scrollHeight - 2;
+    wrapEl.classList.toggle('is-end', atEnd);
+  }
+
+  function elapsedSec() {
+    if (!started) return 0;
+    var end = finished ? finishAt : performance.now();
+    return Math.min(duration, (end - startAt) / 1000);
+  }
+  var finishAt = 0;
+
+  function stats() {
+    var value = inputEl.value;
+    var correct = 0;
+    for (var i = 0; i < value.length && i < text.length; i++) {
+      if (value.charAt(i) === text.charAt(i)) correct++;
+    }
+    var secs = elapsedSec();
+    var minutes = secs / 60;
+    var wpm = minutes > 0 ? Math.round((correct / 5) / minutes) : 0;
+    var raw = minutes > 0 ? Math.round((value.length / 5) / minutes) : 0;
+    var acc = typedTotal > 0 ? Math.max(0, Math.round(((typedTotal - mistakes) / typedTotal) * 100)) : 100;
+    return { correct: correct, wpm: wpm, raw: raw, acc: acc, secs: secs };
+  }
+
+  function showLive() {
+    var s = stats();
+    wpmEl.textContent = s.wpm;
+    accEl.textContent = s.acc + '%';
+    charsEl.textContent = s.correct;
+    timeEl.textContent = Math.max(0, Math.ceil(duration - s.secs)) + 's';
+  }
+
+  function tick() {
+    if (finished) return;
+    if (elapsedSec() >= duration) { finish(); return; }
+    showLive();
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    startAt = performance.now();
+    timerId = setInterval(tick, 100);
+    statusEl.textContent = 'Go. The timer is running.';
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    finishAt = startAt + duration * 1000;
+    clearInterval(timerId);
+    inputEl.disabled = true;
+    var s = stats();
+    fWpm.textContent = s.wpm;
+    fAcc.textContent = s.acc + '%';
+    fRaw.textContent = s.raw;
+    fErr.textContent = mistakes;
+    var level = s.wpm >= 60 ? 'That is above the average typing speed of about 40 words per minute.'
+      : s.wpm >= 40 ? 'That is around the average typing speed of about 40 words per minute.'
+      : 'The average is about 40 words per minute, so there is room to climb.';
+    fNote.textContent = level + ' Accuracy is the share of keys you got right; raw WPM counts every key, mistakes included.';
+    finishEl.hidden = false;
+    showLive();
+    statusEl.textContent = 'Time is up. Press Restart for another go.';
+    finishEl.scrollIntoView({ block: 'nearest' });
+  }
+
+  function reset(offset) {
+    clearInterval(timerId);
+    started = false;
+    finished = false;
+    typedTotal = 0;
+    mistakes = 0;
+    lastLen = 0;
+    startAt = 0;
+    finishAt = 0;
+    inputEl.disabled = false;
+    inputEl.value = '';
+    finishEl.hidden = true;
+    buildText(offset);
+    paint('');
+    wpmEl.textContent = '0';
+    accEl.textContent = '100%';
+    charsEl.textContent = '0';
+    timeEl.textContent = duration + 's';
+    statusEl.textContent = 'The timer starts when you type the first letter.';
+  }
+
+  inputEl.addEventListener('input', function () {
+    if (finished) return;
+    var value = inputEl.value;
+
+    if (!started && value.length > 0) start();
+
+    if (value.length > lastLen) {
+      for (var i = lastLen; i < value.length; i++) {
+        typedTotal++;
+        if (value.charAt(i) !== text.charAt(i)) mistakes++;
+      }
+    }
+    lastLen = value.length;
+
+    if (value.length > text.length) {
+      inputEl.value = value = value.slice(0, text.length);
+      lastLen = value.length;
+    }
+
+    paint(value);
+    showLive();
+
+    if (value.length >= text.length) finish();
+  });
+
+  inputEl.addEventListener('paste', function (e) {
+    e.preventDefault();
+    statusEl.textContent = 'Typing it yourself is the only way to get a real score.';
+  });
+
+  restartBtn.addEventListener('click', function () {
+    reset(0);
+    inputEl.focus();
+  });
+
+  newBtn.addEventListener('click', function () {
+    var offset = Math.floor(Math.random() * PARAGRAPHS.length);
+    reset(offset);
+    inputEl.focus();
+  });
+
+  Array.prototype.forEach.call(root.querySelectorAll('.tp-chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      duration = parseInt(btn.getAttribute('data-dur'), 10);
+      Array.prototype.forEach.call(root.querySelectorAll('.tp-chip'), function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      reset(0);
+      inputEl.focus();
+    });
+  });
+
+  reset(0);
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is words per minute calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard way: every five characters you type correctly counts as one word, and that is divided by the minutes elapsed. Five characters is the usual average word length, so the number matches what other typing tests report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What counts as accuracy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The share of keys you got right across the whole test. Fixing a mistake with backspace still counts as a key typed, so a corrected word does not hide the slip, which is why accuracy can be below 100% even when the text ends up perfect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is raw WPM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your speed counting every character you typed, mistakes included. The gap between raw and net WPM is roughly how much the errors cost you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 40 words per minute good?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is about average for an adult typing on a keyboard. Around 60 is comfortable for most office work, and 80 or more is fast. Speed without accuracy is not much use, so keep an eye on the accuracy figure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, though a phone keyboard is slower for most people, so treat a phone score as its own thing rather than comparing it with a keyboard result."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Typing Test",
+  "url": "https://toolpickhq.github.io/typing-test.html",
+  "description": "Take a 15, 30, 60 or 120 second typing test and see your words per minute, accuracy and mistakes. Runs in your browser, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolPick — free browser tools</title>
+<meta name="description" content="ToolPick — free browser tools: compress and resize images, convert WebP to PNG, make QR codes, count words, convert cursive text, spin a wheel and work out percentages. Nothing is uploaded, no sign-up, no tracking.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/">
+<meta property="og:title" content="ToolPick — free browser tools">
+<meta property="og:description" content="ToolPick — free browser tools: compress and resize images, convert WebP to PNG, make QR codes, count words, convert cursive text, spin a wheel and work out percentages. Nothing is uploaded, no sign-up, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/">
+<meta property="og:site_name" content="ToolPick">
+</head>
+<body id="top" data-page="home">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 18 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="container hero">
+    <h1>Tools that do one thing well.</h1>
+    <p class="hero__lede">Free tools that run in your browser. Nothing is uploaded. No sign-up. Search any tool from the box above.</p>
+  </section>
+
+  <!-- tp:tools:start -->  <section id="tools" class="container section" aria-labelledby="tools-heading">
+    <div class="section-head">
+      <h2 id="tools-heading" class="section-title">Tools</h2>
+      <p class="section-meta">18 tools · all free</p>
+    </div>
+
+    <ul class="tool-grid">
+
+<li data-tp-tool="image-compressor">
+        <a class="tool-card" href="image-compressor.html" aria-labelledby="card-image">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="4.5" width="18" height="15" rx="2.5"/>
+              <circle cx="8.6" cy="9.6" r="1.5"/>
+              <path d="M3.6 17.4 9 12l4 4 2.8-2.8 4.6 4.6"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-image">Image Compressor</h3>
+          <span class="tool-card__desc">Shrink JPG and PNG images in your browser, then download them.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="image-resizer">
+        <a class="tool-card" href="image-resizer.html" aria-labelledby="card-resize">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+              <path d="M8 9.5h8v5H8z"/>
+              <path d="M8 4v3M16 17v3M3 9.5h3M18 14.5h3"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-resize">Image Resizer</h3>
+          <span class="tool-card__desc">Change an image's width and height and save a smaller copy.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="webp-to-png">
+        <a class="tool-card" href="webp-to-png.html" aria-labelledby="card-webp">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="8" height="14" rx="2"/>
+              <path d="M13 12h6M16.5 8.5 20 12l-3.5 3.5"/>
+              <path d="M5.5 8.5h3M5.5 12h3M5.5 15.5h2"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-webp">WebP to PNG</h3>
+          <span class="tool-card__desc">Convert WebP images to PNG files that open anywhere, without uploading them.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="word-counter">
+        <a class="tool-card" href="word-counter.html" aria-labelledby="card-words">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M4 12h11M4 17h7"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-words">Word &amp; Character Counter</h3>
+          <span class="tool-card__desc">Count words, characters, sentences, and reading time as you type.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="case-converter">
+        <a class="tool-card" href="case-converter.html" aria-labelledby="card-case">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <text x="1.5" y="17.5" font-family="inherit" font-size="13.5" font-weight="650" letter-spacing="-0.4" fill="currentColor">Aa</text>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-case">Case Converter</h3>
+          <span class="tool-card__desc">Switch text between upper, lower, title, and sentence case.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="cursive-text-generator">
+        <a class="tool-card" href="cursive-text-generator.html" aria-labelledby="card-cursive">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <text x="1" y="18" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="16" font-weight="600" fill="currentColor">Ab</text>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-cursive">Cursive Text Generator</h3>
+          <span class="tool-card__desc">Turn plain text into cursive and other Unicode styles you can copy anywhere.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="qr-code-generator">
+        <a class="tool-card" href="qr-code-generator.html" aria-labelledby="card-qr">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="7" height="7" rx="1.6"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.6"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.6"/>
+              <rect x="14" y="14" width="3" height="3" rx=".6" fill="currentColor" stroke="none"/>
+              <rect x="18.6" y="14" width="2.4" height="2.4" rx=".6" fill="currentColor" stroke="none"/>
+              <rect x="14" y="18.6" width="2.4" height="2.4" rx=".6" fill="currentColor" stroke="none"/>
+              <rect x="18.6" y="18.6" width="2.4" height="2.4" rx=".6" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-qr">QR Code Generator</h3>
+          <span class="tool-card__desc">Turn a link or a line of text into a QR code you can download.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="password-generator">
+        <a class="tool-card" href="password-generator.html" aria-labelledby="card-password">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="4" y="10" width="16" height="10.5" rx="2.5"/>
+              <path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>
+              <path d="M12 14.4v2.2"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-password">Password Generator</h3>
+          <span class="tool-card__desc">Generate strong random passwords with the character rules you choose.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="spin-the-wheel">
+        <a class="tool-card" href="spin-the-wheel.html" aria-labelledby="card-wheel">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.6"/>
+              <path d="M12 3.4v3.2M20.6 12h-3.2M12 20.6v-3.2M3.4 12h3.2"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-wheel">Spin the Wheel</h3>
+          <span class="tool-card__desc">Put your options on a wheel and let it pick one for you.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="percentage-calculator">
+        <a class="tool-card" href="percentage-calculator.html" aria-labelledby="card-percent">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M18.5 5.5 5.5 18.5"/>
+              <circle cx="7.5" cy="7.5" r="2.6"/>
+              <circle cx="16.5" cy="16.5" r="2.6"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-percent">Percentage Calculator</h3>
+          <span class="tool-card__desc">Work out a percentage of a number, a share of a total, or a change.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="age-calculator">
+        <a class="tool-card" href="age-calculator.html" aria-labelledby="card-age">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4.5 20.5h15"/>
+              <path d="M6 20.5v-6.2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6.2"/>
+              <path d="M9.5 12.3V9M14.5 12.3V9"/>
+              <path d="M9.5 6.6V5M14.5 6.6V5"/>
+              <path d="M6 16.2c1.3 1 2.6 1 3.9 0s2.6-1 3.9 0 2.6 1 3.9 0"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-age">Age Calculator</h3>
+          <span class="tool-card__desc">Work out an exact age in years, months and days, plus days to the next birthday.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+<li data-tp-tool="invoice-generator">
+        <a class="tool-card" href="invoice-generator.html" aria-labelledby="card-invoice">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/>
+              <path d="M15 3.5v4h4"/>
+              <path d="M8.5 12h7M8.5 15.5h7M8.5 8.5h2.5"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-invoice">Invoice Generator</h3>
+          <span class="tool-card__desc">Fill in your details and download a clean invoice as a PDF. No sign-up, nothing uploaded.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+
+      <li data-tp-tool="jpg-to-pdf">
+        <a class="tool-card" href="jpg-to-pdf.html" aria-labelledby="card-jpgpdf">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6.6 3.5h6.9l4.9 4.9v11.1a1.5 1.5 0 0 1-1.5 1.5H6.6a1.5 1.5 0 0 1-1.5-1.5v-14a1.5 1.5 0 0 1 1.5-1.5z"/>
+              <path d="M13.5 3.5v4.9h4.9"/>
+              <path d="M9.2 13.6h5.6M12 10.8v5.6"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-jpgpdf">JPG to PDF</h3>
+          <span class="tool-card__desc">Put photos and scans into one PDF, in the order you choose.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+      <li data-tp-tool="bmi-calculator">
+        <a class="tool-card" href="bmi-calculator.html" aria-labelledby="card-bmi">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="6.2" r="2.6"/>
+              <path d="M12 9.2v6.2"/>
+              <path d="M8.4 21v-3.1a3.6 3.6 0 0 1 7.2 0V21"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-bmi">BMI Calculator</h3>
+          <span class="tool-card__desc">Get your BMI, the category, and the healthy weight range for your height.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+      <li data-tp-tool="unit-converter">
+        <a class="tool-card" href="unit-converter.html" aria-labelledby="card-units">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M3.6 8.2h13.2M13.2 4.6l3.6 3.6-3.6 3.6"/>
+              <path d="M20.4 15.8H7.2M10.8 12.2 7.2 15.8l3.6 3.6"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-units">Unit Converter</h3>
+          <span class="tool-card__desc">Convert length, weight, volume, area, speed, time and temperature.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+      <li data-tp-tool="date-calculator">
+        <a class="tool-card" href="date-calculator.html" aria-labelledby="card-date">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="5.2" width="17" height="15.3" rx="2.5"/>
+              <path d="M3.5 9.6h17"/>
+              <path d="M8.2 3.4v3.4M15.8 3.4v3.4"/>
+              <path d="M7.8 13.4h2.6M13.6 13.4h2.6M7.8 17h2.6"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-date">Date Calculator</h3>
+          <span class="tool-card__desc">Count the days between two dates, or add and subtract days and months.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+      <li data-tp-tool="countdown-timer">
+        <a class="tool-card" href="countdown-timer.html" aria-labelledby="card-timer">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.6"/>
+              <path d="M12 7.2V12l3.4 2.1"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-timer">Countdown Timer</h3>
+          <span class="tool-card__desc">Set a countdown in hours, minutes and seconds, with a beep at zero.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+      <li data-tp-tool="typing-test">
+        <a class="tool-card" href="typing-test.html" aria-labelledby="card-typing">
+          <span class="tool-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="2.6" y="6.2" width="18.8" height="11.6" rx="2.4"/>
+              <path d="M6 10.2h.9M9.4 10.2h.9M12.8 10.2h.9M16.2 10.2h.9M6 13.6h.9M9.4 13.6h.9M12.8 13.6h.9M16.2 13.6h.9"/>
+              <path d="M8.4 16.6h7.2"/>
+            </svg>
+          </span>
+          <h3 class="tool-card__title" id="card-typing">Typing Test</h3>
+          <span class="tool-card__desc">Take a 15, 30, 60 or 120 second test and see your WPM and accuracy.</span>
+          <span class="tool-card__cta">Open tool
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="container section" id="tp-no-results" hidden>
+    <div class="empty-state">
+      <p class="empty-state__title">No tool matches that.</p>
+      <p class="empty-state__body">Try a shorter word, or <a href="index.html#tools" data-tp-clear>see all 18 tools</a>.</p>
+    </div>
+  </section>
+  <!-- tp:tools:end -->
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Eighteen tools, one page each, with no dashboard to learn and no menu inside a tool.</li>
+        <li>Nothing is uploaded: every tool runs in the tab you already have open.</li>
+        <li>No account, no cookie and no analytics on any page.</li>
+        <li>Each page loads its own small stylesheet and script, so a tool keeps working with the network off once it is open.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Are the tools free?</h3>
+      <p>Yes, all of them, with no account, no trial and no daily limit. The pages are static files, so there is no server doing the work and nothing to pay for each use.</p>
+      <h3>Do my files or text get uploaded?</h3>
+      <p>No. Every tool runs in your browser, so a photo you compress or a document you convert stays on your device. There is no upload step and no server to upload to.</p>
+      <h3>Do I need to install anything?</h3>
+      <p>No. Each tool is a page you open in the browser you already have. Nothing is added to your computer or phone.</p>
+      <h3>Does it work offline?</h3>
+      <p>Once a tool page has loaded, yes. The pages carry their own stylesheet and script, so the tool keeps working with the network off, as long as you do not close the tab.</p>
+      <h3>Is there tracking or advertising?</h3>
+      <p>No analytics, no advertising, no third-party requests. GitHub Pages serves the files and, like any host, logs ordinary request data such as an IP address.</p>
+      <h3>Can I use these tools on a phone?</h3>
+      <p>Yes. Every page is built for a small screen: the tool sits under the title, the buttons are sized for a thumb, and nothing scrolls sideways at phone width.</p>
+      <h3>Why is there one page per tool?</h3>
+      <p>Because a page that does one thing loads faster and is easier to find. There is no dashboard to learn and no menu to hunt through once you are inside a tool.</p>
+    </div>
+  </section>
+
+  <section id="about" class="container section" aria-labelledby="about-heading">
+    <div class="section-head">
+      <h2 id="about-heading" class="section-title">About</h2>
+    </div>
+    <div class="prose">
+      <p>ToolPick is a small set of browser tools for the jobs that come up every week: shrinking a photo before you email it, counting the words in a draft, making a QR code for a poster. Every tool runs on your own device, so there is no account to make, nothing to install, and no file or text that leaves your browser.</p>
+      <p><a href="about.html">More about ToolPick</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">All tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are the tools free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, all of them, with no account, no trial and no daily limit. The pages are static files, so there is no server doing the work and nothing to pay for each use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my files or text get uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every tool runs in your browser, so a photo you compress or a document you convert stays on your device. There is no upload step and no server to upload to."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Each tool is a page you open in the browser you already have. Nothing is added to your computer or phone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once a tool page has loaded, yes. The pages carry their own stylesheet and script, so the tool keeps working with the network off, as long as you do not close the tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there tracking or advertising?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No analytics, no advertising, no third-party requests. GitHub Pages serves the files and, like any host, logs ordinary request data such as an IP address."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these tools on a phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every page is built for a small screen: the tool sits under the title, the buttons are sized for a thumb, and nothing scrolls sideways at phone width."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there one page per tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a page that does one thing loads faster and is easier to find. There is no dashboard to learn and no menu to hunt through once you are inside a tool."
+      }
+    }
+  ]
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>
