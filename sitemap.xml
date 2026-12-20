@@ -84,4 +84,40 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://toolpickhq.github.io/jpg-to-pdf.html</loc>
+    <lastmod>2026-12-21T00:55:00+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/bmi-calculator.html</loc>
+    <lastmod>2026-12-21T00:55:00+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/unit-converter.html</loc>
+    <lastmod>2026-12-21T00:55:00+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/date-calculator.html</loc>
+    <lastmod>2026-12-21T00:55:00+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/countdown-timer.html</loc>
+    <lastmod>2026-12-21T00:55:00+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://toolpickhq.github.io/typing-test.html</loc>
+    <lastmod>2026-12-21T00:55:00+02:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

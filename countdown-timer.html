@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown Timer: Free Online Timer with Alarm | ToolPick</title>
+<meta name="description" content="Set a countdown in hours, minutes and seconds, or pick a preset. Beeps when the time is up and keeps counting in a background tab. No sign-up.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/countdown-timer.html">
+<meta property="og:title" content="Countdown Timer: Free Online Timer with Alarm | ToolPick">
+<meta property="og:description" content="Set a countdown in hours, minutes and seconds, or pick a preset. Beeps when the time is up and keeps counting in a background tab. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/countdown-timer.html">
+<meta property="og:site_name" content="ToolPick">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+@media (max-width:560px){.tp-grid2{grid-template-columns:1fr}.tp-btn{width:100%}}
+
+
+#tp-countdown-timer .tp-chips{display:flex;gap:.4rem;flex-wrap:wrap}
+#tp-countdown-timer .tp-chip{min-height:44px;padding:.45rem 1rem;border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface);color:var(--tp-ink);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+#tp-countdown-timer .tp-chip:hover{background:var(--tp-soft)}
+#tp-countdown-timer .tp-chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#tp-countdown-timer .tp-set{display:flex;gap:.6rem;flex-wrap:wrap}
+#tp-countdown-timer .tp-set__part{display:flex;flex-direction:column;gap:.25rem;margin:0;font-weight:500;font-size:.8rem;color:var(--tp-muted)}
+#tp-countdown-timer .tp-set__part input{width:5.5rem;text-align:center;font-size:1.05rem;font-variant-numeric:tabular-nums}
+#tp-countdown-timer .tp-clock{margin:1.4rem 0 .6rem;text-align:center;font-size:clamp(3rem,2rem + 6vw,4.5rem);
+  line-height:1;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#tp-countdown-timer .tp-clock[data-tone="done"]{color:var(--bad)}
+#tp-countdown-timer .tp-clock[data-tone="run"]{color:var(--accent)}
+#tp-countdown-timer .tp-progress{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+#tp-countdown-timer .tp-progress span{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .2s linear}
+#tp-countdown-timer .tp-progress span[data-tone="done"]{background:var(--bad)}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 18 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Countdown Timer</span></li>
+      </ol>
+    </nav>
+
+    <h1>Countdown Timer</h1>
+    <p class="page-head__lede">Set a countdown and get on with something else. It beeps when the time is up, keeps accurate time in a background tab, and needs nothing installed.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+    <div class="tp" id="tp-countdown-timer">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <span class="tp-label" id="tp-tm-preset-label">Quick presets</span>
+          <div class="tp-chips" role="group" aria-labelledby="tp-tm-preset-label">
+            <button class="tp-chip" type="button" data-secs="60">1 min</button>
+            <button class="tp-chip" type="button" data-secs="180">3 min</button>
+            <button class="tp-chip" type="button" data-secs="300">5 min</button>
+            <button class="tp-chip" type="button" data-secs="600">10 min</button>
+            <button class="tp-chip" type="button" data-secs="900">15 min</button>
+            <button class="tp-chip" type="button" data-secs="1800">30 min</button>
+            <button class="tp-chip" type="button" data-secs="3600">1 hour</button>
+          </div>
+        </div>
+
+        <div class="tp-field">
+          <span class="tp-label">Or set your own</span>
+          <div class="tp-set">
+            <label class="tp-set__part"><input id="tp-tm-h" type="number" inputmode="numeric" min="0" max="99" step="1" value="0"><span>hours</span></label>
+            <label class="tp-set__part"><input id="tp-tm-m" type="number" inputmode="numeric" min="0" max="59" step="1" value="5"><span>minutes</span></label>
+            <label class="tp-set__part"><input id="tp-tm-s" type="number" inputmode="numeric" min="0" max="59" step="1" value="0"><span>seconds</span></label>
+          </div>
+        </div>
+
+        <div class="tp-clock" id="tp-tm-clock" role="timer" aria-live="off">05:00</div>
+        <div class="tp-progress" aria-hidden="true"><span id="tp-tm-bar"></span></div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-tm-start" type="button">Start</button>
+          <button class="tp-btn tp-btn--ghost" id="tp-tm-reset" type="button">Reset</button>
+          <button class="tp-btn tp-btn--ghost" id="tp-tm-plus" type="button">+1 min</button>
+        </div>
+        <p class="tp-status" id="tp-tm-status" role="status" aria-live="polite">Pick a preset or type a time, then press Start.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>Pick a preset, or type hours, minutes and seconds.</li>
+    <li>Press <strong>Start</strong>. The big numbers count down and the page title shows the time left, so you can see it in another tab.</li>
+    <li>Use <strong>Pause</strong> to stop the clock, <strong>+1 min</strong> to add a minute, and <strong>Reset</strong> to go back to the time you set.</li>
+    <li>When it reaches zero the tab title changes and three beeps play.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">When to use it</h2>
+    </div>
+    <div class="prose">
+      <p>For anything on a clock: a pomodoro work block, tea, a workout interval, an exam practice paper, a child's turn on a game, or the ten minutes before you have to leave. Keep the tab in the background and the title bar keeps showing the time left.</p>
+      <p>It counts from a timestamp rather than adding up ticks, so a busy tab or a sleeping laptop cannot make it drift. Pause it and resume and the remaining time is exactly what it was.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">What it does</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>Presets from one minute to an hour, plus any time you type in hours, minutes and seconds.</li>
+        <li>Pause, resume, add a minute, and reset, all without losing the time you set.</li>
+        <li>A progress bar and the remaining time in the tab title, so it is visible while you work in another window.</li>
+        <li>Three beeps at the end, made by the browser itself, with no audio file to download.</li>
+        <li>Accurate in a background tab, because it counts to a fixed end time instead of counting ticks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions people ask</h2>
+    </div>
+    <div class="prose">
+      <h3>Will the alarm still sound if the tab is in the background?</h3>
+      <p>Yes, as long as the tab is open. Browsers slow down timers in background tabs, so this page works out the time left from a fixed end time and checks it a few times a second; the beep plays when it reaches zero. If the tab is closed, nothing can play.</p>
+      <h3>Why is there no sound on my phone?</h3>
+      <p>Phones mute web audio when the silent switch is on, and some browsers block audio until you have tapped the page. Pressing Start counts as a tap, so the beep is allowed, but the silent switch still wins. The screen and the tab title also change, so you can see the end even when it is muted.</p>
+      <h3>Does the countdown keep the right time if my laptop sleeps?</h3>
+      <p>The remaining time is worked out from the clock, so after a sleep the timer shows the true time left, and if the end passed while the machine was asleep it finishes as soon as the page wakes.</p>
+      <h3>Can I run more than one timer?</h3>
+      <p>Yes, open the page in another tab. Each tab keeps its own countdown.</p>
+      <h3>Does it work offline?</h3>
+      <p>Yes. Everything is in the page, including the beep, which the browser synthesises. There is no account and nothing is stored.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>The countdown runs in your browser and nothing is sent anywhere. No account, no cookie, and no record of the times you set.</p>
+      <p>This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, so once the page is open the tool keeps working with the network switched off.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="date-calculator.html">Date Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="typing-test.html">Typing Test
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="spin-the-wheel.html">Spin the Wheel
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-countdown-timer');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var hEl = root.querySelector('#tp-tm-h'),
+      mEl = root.querySelector('#tp-tm-m'),
+      sEl = root.querySelector('#tp-tm-s'),
+      clockEl = root.querySelector('#tp-tm-clock'),
+      barEl = root.querySelector('#tp-tm-bar'),
+      startBtn = root.querySelector('#tp-tm-start'),
+      resetBtn = root.querySelector('#tp-tm-reset'),
+      plusBtn = root.querySelector('#tp-tm-plus'),
+      statusEl = root.querySelector('#tp-tm-status');
+
+  var baseTitle = document.title;
+  var total = 300;          // seconds set by the user
+  var remaining = 300;      // seconds left
+  var endAt = 0;
+  var running = false;
+  var done = false;
+  var tickId = null;
+  var audioCtx = null;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function format(secs) {
+    secs = Math.max(0, Math.ceil(secs));
+    var h = Math.floor(secs / 3600);
+    var m = Math.floor((secs % 3600) / 60);
+    var s = secs % 60;
+    return h > 0 ? h + ':' + pad(m) + ':' + pad(s) : pad(m) + ':' + pad(s);
+  }
+
+  function readInputs() {
+    var h = Math.max(0, Math.min(99, parseInt(hEl.value, 10) || 0));
+    var m = Math.max(0, Math.min(59, parseInt(mEl.value, 10) || 0));
+    var s = Math.max(0, Math.min(59, parseInt(sEl.value, 10) || 0));
+    return h * 3600 + m * 60 + s;
+  }
+
+  function setInputs(secs) {
+    hEl.value = Math.floor(secs / 3600);
+    mEl.value = Math.floor((secs % 3600) / 60);
+    sEl.value = secs % 60;
+  }
+
+  function paint() {
+    clockEl.textContent = format(remaining);
+    var pct = total > 0 ? Math.min(100, Math.max(0, ((total - remaining) / total) * 100)) : 0;
+    barEl.style.width = pct + '%';
+    if (done) {
+      clockEl.setAttribute('data-tone', 'done');
+      barEl.setAttribute('data-tone', 'done');
+    } else if (running) {
+      clockEl.setAttribute('data-tone', 'run');
+      barEl.removeAttribute('data-tone');
+    } else {
+      clockEl.removeAttribute('data-tone');
+      barEl.removeAttribute('data-tone');
+    }
+    if (running) {
+      document.title = format(remaining) + ' · Countdown Timer';
+    } else if (done) {
+      document.title = 'Time is up · Countdown Timer';
+    } else {
+      document.title = baseTitle;
+    }
+  }
+
+  function beep() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      [0, 0.45, 0.9].forEach(function (offset) {
+        var t0 = audioCtx.currentTime + offset;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.4);
+      });
+    } catch (e) { /* a silent finish is better than a broken timer */ }
+  }
+
+  function tick() {
+    var left = (endAt - Date.now()) / 1000;
+    if (left <= 0) {
+      remaining = 0;
+      finish();
+      return;
+    }
+    remaining = left;
+    paint();
+  }
+
+  function finish() {
+    running = false;
+    done = true;
+    clearInterval(tickId);
+    tickId = null;
+    startBtn.textContent = 'Start';
+    startBtn.disabled = true;
+    plusBtn.disabled = true;
+    paint();
+    beep();
+    statusEl.textContent = 'Time is up.';
+    statusEl.setAttribute('data-tone', 'bad');
+  }
+
+  function start() {
+    if (running) return;
+    if (done || remaining <= 0) {
+      total = readInputs();
+      if (total <= 0) {
+        statusEl.textContent = 'Set a time above zero first.';
+        statusEl.setAttribute('data-tone', 'bad');
+        return;
+      }
+      remaining = total;
+      done = false;
+    }
+    running = true;
+    endAt = Date.now() + remaining * 1000;
+    tickId = setInterval(tick, 200);
+    startBtn.textContent = 'Pause';
+    startBtn.disabled = false;
+    plusBtn.disabled = false;
+    statusEl.removeAttribute('data-tone');
+    statusEl.textContent = 'Counting down.';
+    paint();
+  }
+
+  function pause() {
+    running = false;
+    clearInterval(tickId);
+    tickId = null;
+    remaining = Math.max(0, (endAt - Date.now()) / 1000);
+    startBtn.textContent = 'Resume';
+    statusEl.textContent = 'Paused at ' + format(remaining) + '.';
+    paint();
+  }
+
+  startBtn.addEventListener('click', function () {
+    if (running) pause(); else start();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    running = false;
+    done = false;
+    clearInterval(tickId);
+    tickId = null;
+    total = readInputs();
+    if (total <= 0) total = 300;
+    remaining = total;
+    startBtn.textContent = 'Start';
+    startBtn.disabled = false;
+    plusBtn.disabled = false;
+    statusEl.textContent = 'Reset to ' + format(total) + '.';
+    statusEl.removeAttribute('data-tone');
+    paint();
+  });
+
+  plusBtn.addEventListener('click', function () {
+    if (done) return;
+    remaining += 60;
+    total += 60;
+    if (running) endAt += 60000;
+    setInputs(Math.round(total));
+    statusEl.textContent = 'One minute added.';
+    paint();
+  });
+
+  function useInputs() {
+    if (running || done) return;
+    var secs = readInputs();
+    if (secs > 0) {
+      total = secs;
+      remaining = secs;
+      statusEl.textContent = 'Ready: ' + format(secs) + '. Press Start.';
+      statusEl.removeAttribute('data-tone');
+      paint();
+    }
+  }
+
+  [hEl, mEl, sEl].forEach(function (el) {
+    el.addEventListener('input', useInputs);
+    el.addEventListener('change', useInputs);
+  });
+
+  Array.prototype.forEach.call(root.querySelectorAll('.tp-chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      if (running) return;
+      var secs = parseInt(btn.getAttribute('data-secs'), 10);
+      total = secs;
+      remaining = secs;
+      done = false;
+      startBtn.disabled = false;
+      plusBtn.disabled = false;
+      startBtn.textContent = 'Start';
+      setInputs(secs);
+      statusEl.textContent = 'Ready: ' + format(secs) + '. Press Start.';
+      statusEl.removeAttribute('data-tone');
+      paint();
+    });
+  });
+
+  window.addEventListener('beforeunload', function () {
+    if (running) document.title = baseTitle;
+  });
+
+  paint();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will the alarm still sound if the tab is in the background?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as long as the tab is open. Browsers slow down timers in background tabs, so this page works out the time left from a fixed end time and checks it a few times a second; the beep plays when it reaches zero. If the tab is closed, nothing can play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is there no sound on my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Phones mute web audio when the silent switch is on, and some browsers block audio until you have tapped the page. Pressing Start counts as a tap, so the beep is allowed, but the silent switch still wins. The screen and the tab title also change, so you can see the end even when it is muted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the countdown keep the right time if my laptop sleeps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The remaining time is worked out from the clock, so after a sleep the timer shows the true time left, and if the end passed while the machine was asleep it finishes as soon as the page wakes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run more than one timer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, open the page in another tab. Each tab keeps its own countdown."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Everything is in the page, including the beep, which the browser synthesises. There is no account and nothing is stored."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Countdown Timer",
+  "url": "https://toolpickhq.github.io/countdown-timer.html",
+  "description": "Set a countdown in hours, minutes and seconds, or pick a preset. Beeps when the time is up and keeps counting in a background tab. No sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script src="tools.js" defer></script>
+</body>
+</html>

@@ -101,7 +101,55 @@
     "d": "Fill in the lines, add tax, then print to PDF or copy the text.",
     "k": "invoice bill receipt tax pdf print freelance quote client",
     "s": "invoice-generator"
-  }
+  },
+  {
+    "n": "JPG to PDF",
+    "u": "jpg-to-pdf.html",
+    "c": "documents",
+    "d": "Put photos and scans into one PDF, in the order you choose.",
+    "k": "jpg jpeg png pdf image photo scan convert document combine merge",
+    "s": "jpg-to-pdf"
+  },
+  {
+    "n": "BMI Calculator",
+    "u": "bmi-calculator.html",
+    "c": "calculators",
+    "d": "Get your BMI, the category, and the healthy weight range for your height.",
+    "k": "bmi body mass index weight height healthy obese underweight metric imperial",
+    "s": "bmi-calculator"
+  },
+  {
+    "n": "Unit Converter",
+    "u": "unit-converter.html",
+    "c": "calculators",
+    "d": "Convert length, weight, volume, area, speed, time and temperature.",
+    "k": "convert units length weight kg lbs cm inches km miles temperature celsius fahrenheit volume gallons litres",
+    "s": "unit-converter"
+  },
+  {
+    "n": "Date Calculator",
+    "u": "date-calculator.html",
+    "c": "calculators",
+    "d": "Count the days between two dates, or add and subtract days and months.",
+    "k": "date days between add subtract weeks months years deadline business days countdown",
+    "s": "date-calculator"
+  },
+  {
+    "n": "Countdown Timer",
+    "u": "countdown-timer.html",
+    "c": "time",
+    "d": "Set a countdown in hours, minutes and seconds, with a beep at zero.",
+    "k": "timer countdown alarm clock minutes seconds egg pomodoro deadline stopwatch",
+    "s": "countdown-timer"
+  },
+  {
+    "n": "Typing Test",
+    "u": "typing-test.html",
+    "c": "text",
+    "d": "Take a 15, 30, 60 or 120 second test and see your WPM and accuracy.",
+    "k": "typing test wpm words per minute speed accuracy keyboard practice touch typing",
+    "s": "typing-test"
+  },
 ];
   var CATS = [
   {
@@ -123,6 +171,10 @@
   {
     "id": "documents",
     "n": "Documents"
+  },
+  {
+    "id": "time",
+    "n": "Time"
   }
 ];
 
