@@ -43,6 +43,26 @@ def write(p, s):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(s)
 
+# ---------- hard-coded counts in prose ----------
+# Sentences like "49 tools, one page each" are prose, not placeholders, so they need
+# their own rules. Every rule is an exact phrase: nothing here rewrites a number that
+# is not a tool count.
+PROSE_COUNT_RULES = [
+    (r'\b\d{1,3} tools, one page each', '%d tools, one page each'),
+    (r'\b\d{1,3} tools \u00b7 all free', '%d tools \u00b7 all free'),
+    (r'\bholds \d{1,3} tools\b', 'holds %d tools'),
+    (r'\bsee all \d{1,3} tools\b', 'see all %d tools'),
+    (r'\ball \d{1,3} tools\b', 'all %d tools'),
+    (r'\b\d{1,3} free tools\b', '%d free tools'),
+    (r'\bbrowse \d{1,3} tools\b', 'browse %d tools'),
+    (r'\b\d{1,3} tools and counting\b', '%d tools and counting'),
+]
+
+def fix_prose_counts(text):
+    for pattern, replacement in PROSE_COUNT_RULES:
+        text = re.sub(pattern, replacement % N, text)
+    return text
+
 # ---------- metadata for pages missing a tools.js entry ----------
 CAT_RULES = [
     ('images', r'image|photo|webp|png|jpg|favicon|meme|watermark|crop|rotate|split|base64'),
@@ -177,6 +197,7 @@ new_idx = re.sub(r'placeholder="Search \d+ tools"', 'placeholder="Search %d tool
 new_idx = re.sub(r'<p class="section-meta">\d+ tools · all free</p>',
                  '<p class="section-meta">%d tools · all free</p>' % N, new_idx)
 new_idx = re.sub(r'see all \d+ tools', 'see all %d tools' % N, new_idx)
+new_idx = fix_prose_counts(new_idx)
 
 # ---------- sitemap ----------
 sm = read('sitemap.xml')
@@ -218,12 +239,14 @@ sitemap_urls_count = len(kept) + len(extra)
 ab = read('about.html')
 new_ab = re.sub(r'Today the site holds \d+ tools', 'Today the site holds %d tools' % N, ab)
 new_ab = re.sub(r'placeholder="Search \d+ tools"', 'placeholder="Search %d tools"' % N, new_ab)
+new_ab = fix_prose_counts(new_ab)
 
 # ---------- header placeholder on every page ----------
 changed_ph = []
 for p in pages + ['index.html', 'about.html']:
     s = read(p)
     s2 = re.sub(r'placeholder="Search \d+ tools"', 'placeholder="Search %d tools"' % N, s)
+    s2 = fix_prose_counts(s2)
     if s2 != s:
         changed_ph.append(p)
         write(p, s2)
@@ -232,6 +255,16 @@ write('tools.js', new_tools_js)
 write('index.html', new_idx)
 write('sitemap.xml', new_sm)
 write('about.html', new_ab)
+
+leftovers = []
+for p in pages + ['index.html', 'about.html']:
+    for line in read(p).splitlines():
+        if 'placeholder="Search' in line:
+            continue
+        for m3 in re.finditer(r'\b(\d{1,3}) (?:free )?tools\b', line):
+            if m3.group(1) != str(N):
+                leftovers.append('%s: %s' % (p, line.strip()[:120]))
+                break
 
 dups = [f for f in os.listdir(ROOT) if is_dup(f)]
 print(json.dumps({
@@ -247,4 +280,5 @@ print(json.dumps({
     'about_count_updated': new_ab != ab,
     'placeholder_updated_pages': len(changed_ph),
     'duplicate_files_to_delete': dups,
+    'counts_left_behind': sorted(set(leftovers)),
 }, indent=1, ensure_ascii=False))
