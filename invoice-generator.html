@@ -44,7 +44,7 @@
   border-radius:10px;padding:.5rem .6rem;min-height:44px;
 }
 #tp-invoice textarea{resize:vertical;min-height:60px}
-#tp-invoice .tp-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem}
+#tp-invoice .tp-row2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 #tp-invoice .tp-item{display:grid;grid-template-columns:minmax(0,1fr) 4.2rem 5.2rem auto auto;gap:.4rem;align-items:center;margin-bottom:.4rem}
 #tp-invoice .tp-item__amt{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right;white-space:nowrap}
 #tp-invoice .tp-item__del{
@@ -81,7 +81,7 @@
 
 @media (max-width:860px){
   #tp-invoice .tp-layout{grid-template-columns:minmax(0,1fr)}
-  #tp-invoice .tp-row3{grid-template-columns:1fr}
+  #tp-invoice .tp-row2{grid-template-columns:1fr 1fr}
   #tp-invoice .tp-item{grid-template-columns:minmax(0,1fr) 3.6rem 4.6rem auto}
   #tp-invoice .tp-item__del{grid-column:4;grid-row:1}
   #tp-invoice .tp-panel{padding:1rem}
@@ -176,11 +176,9 @@
 
             <fieldset>
               <legend>Invoice</legend>
-              <div class="tp-row3">
-                <div>
-                  <label for="tp-inv-number">Number</label>
-                  <input id="tp-inv-number" type="text" value="INV-0001">
-                </div>
+              <label for="tp-inv-number">Number</label>
+              <input id="tp-inv-number" type="text" value="INV-0001">
+              <div class="tp-row2">
                 <div>
                   <label for="tp-inv-date">Issue date</label>
                   <input id="tp-inv-date" type="date">
