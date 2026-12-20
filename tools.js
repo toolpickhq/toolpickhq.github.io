@@ -350,6 +350,166 @@
     "k": "hours worked timesheet time card payroll break shift overnight overtime pay calculator",
     "s": "hours-calculator"
   },
+  {
+    "n": "Image Cropper",
+    "u": "image-cropper.html",
+    "c": "images",
+    "d": "Drag a box over the picture, or type the exact pixel edges, and save just that part. Everything happens in this tab.",
+    "k": "crop cut trim square aspect ratio photo picture avatar profile header cover",
+    "s": "image-cropper"
+  },
+  {
+    "n": "Rotate & Flip Image",
+    "u": "image-rotator.html",
+    "c": "images",
+    "d": "Turn a sideways photo the right way up, straighten a tilted scan, or mirror a picture. Pick an angle and save the copy.",
+    "k": "rotate turn flip mirror straighten angle 90 180 270 sideways orientation photo scan",
+    "s": "image-rotator"
+  },
+  {
+    "n": "Image Converter",
+    "u": "image-format-converter.html",
+    "c": "images",
+    "d": "Change a picture from one format to another: PNG for sharp edges, JPEG for a small photo, WebP for the smallest file.",
+    "k": "convert png jpg jpeg webp format change heic bmp image photo transparent quality",
+    "s": "image-format-converter"
+  },
+  {
+    "n": "Image to Base64",
+    "u": "image-to-base64.html",
+    "c": "images",
+    "d": "Encode a small picture as text so it can live inside a stylesheet or an HTML file, with no extra request.",
+    "k": "base64 data uri encode embed inline css html image convert string",
+    "s": "image-to-base64"
+  },
+  {
+    "n": "Base64 to Image",
+    "u": "base64-to-image.html",
+    "c": "images",
+    "d": "Paste the base64 string or data URI you were given and turn it back into a picture you can save.",
+    "k": "base64 decode data uri image png jpg restore convert string paste",
+    "s": "base64-to-image"
+  },
+  {
+    "n": "Favicon Generator",
+    "u": "favicon-generator.html",
+    "c": "images",
+    "d": "One square image in, a complete set of icons out: the tab icon, the Apple touch icon, the Android sizes and a real favicon.ico.",
+    "k": "favicon ico icon website png apple touch android generator site logo browser tab",
+    "s": "favicon-generator"
+  },
+  {
+    "n": "Color Picker from Image",
+    "u": "image-color-picker.html",
+    "c": "images",
+    "d": "Pick a colour straight out of a photo, screenshot or logo, and see the colours the picture is built from.",
+    "k": "color picker eyedropper hex rgb hsl palette extract dominant from image screenshot logo",
+    "s": "image-color-picker"
+  },
+  {
+    "n": "Add Watermark to Image",
+    "u": "image-watermark.html",
+    "c": "images",
+    "d": "Mark a photo as yours, or stamp a draft, with a text watermark you can place and fade exactly.",
+    "k": "watermark copyright logo text mark photo protect draft preview tile stamp brand",
+    "s": "image-watermark"
+  },
+  {
+    "n": "Meme Generator",
+    "u": "meme-generator.html",
+    "c": "images",
+    "d": "Pick a picture, add the caption, and get a finished image with the text burned in.",
+    "k": "meme caption text image funny top bottom impact generator picture joke",
+    "s": "meme-generator"
+  },
+  {
+    "n": "Image Splitter",
+    "u": "image-splitter.html",
+    "c": "images",
+    "d": "Cut one picture into a grid for an Instagram carousel, a puzzle, or a wall of tiles, with every piece the same size.",
+    "k": "split cut grid tiles strips carousel instagram puzzle divide image photo slice",
+    "s": "image-splitter"
+  },
+  {
+    "n": "Barcode Generator",
+    "u": "barcode-generator.html",
+    "c": "generators",
+    "d": "Type a product number or a line of text and get a clean, scannable barcode to download as an image or a vector.",
+    "k": "barcode code 128 ean 13 ean 8 upc a product label scanner sku generate",
+    "s": "barcode-generator"
+  },
+  {
+    "n": "Password Strength Checker",
+    "u": "password-strength-checker.html",
+    "c": "utilities",
+    "d": "Type a password and see how long it would really take to break, and which habit is letting it down.",
+    "k": "password strength checker secure weak entropy crack time security passphrase test",
+    "s": "password-strength-checker"
+  },
+  {
+    "n": "Passphrase Generator",
+    "u": "passphrase-generator.html",
+    "c": "generators",
+    "d": "A password you can actually remember: random words, joined the way you like, generated in this tab.",
+    "k": "passphrase password diceware random words memorable generate secure phrase",
+    "s": "passphrase-generator"
+  },
+  {
+    "n": "Dice Roller",
+    "u": "dice-roller.html",
+    "c": "generators",
+    "d": "Roll a handful of dice for a game, a decision or a random number, and see every die face.",
+    "k": "dice roll d20 d6 dnd rpg random number tabletop game modifier advantage",
+    "s": "dice-roller"
+  },
+  {
+    "n": "Coin Flip",
+    "u": "coin-flip.html",
+    "c": "generators",
+    "d": "Settle it with a coin toss, or run a hundred tosses to see how lopsided a small sample really is.",
+    "k": "coin flip toss heads tails random decide yes no bet",
+    "s": "coin-flip"
+  },
+  {
+    "n": "Random Team Picker",
+    "u": "random-team-picker.html",
+    "c": "generators",
+    "d": "Paste the names, choose how many teams, and get a fair split with the sizes as even as they can be.",
+    "k": "random team picker shuffle split names groups generator draw pairs classroom",
+    "s": "random-team-picker"
+  },
+  {
+    "n": "World Clock",
+    "u": "world-clock.html",
+    "c": "time",
+    "d": "The time in another city, right now, next to yours, with the date and how far ahead or behind it is.",
+    "k": "world clock time zone cities current time abroad meeting timezone converter",
+    "s": "world-clock"
+  },
+  {
+    "n": "Countdown to a Date",
+    "u": "countdown-to-date.html",
+    "c": "time",
+    "d": "Pick the date and watch the days, hours and seconds count down to it, live.",
+    "k": "countdown date days until timer days left deadline event birthday holiday trip weeks",
+    "s": "countdown-to-date"
+  },
+  {
+    "n": "Split the Bill",
+    "u": "split-the-bill.html",
+    "c": "calculators",
+    "d": "Work out the tip, the total and what each person owes, without arguing over the arithmetic.",
+    "k": "split bill tip restaurant share per person dinner group payment calculator",
+    "s": "split-the-bill"
+  },
+  {
+    "n": "Fuel Cost Calculator",
+    "u": "fuel-cost-calculator.html",
+    "c": "calculators",
+    "d": "How much fuel a journey will burn and what it costs, from your own economy figure and the price at the pump.",
+    "k": "fuel cost calculator petrol diesel trip mpg l/100km consumption road trip litres gallons price per person",
+    "s": "fuel-cost-calculator"
+  },
 ];
   var CATS = [
   {
@@ -375,6 +535,10 @@
   {
     "id": "time",
     "n": "Time"
+  },
+  {
+    "id": "utilities",
+    "n": "Utilities"
   }
 ];
 
@@ -387,11 +551,18 @@
   var list = document.getElementById("tp-search-results");
   if (!input) return;
 
+  /* the counts follow the catalogue and the grid, so pages never go stale */
+  input.placeholder = "Search " + TOOLS.length + " tools";
+
   var homeRoot = document.getElementById("tools");
   var items = homeRoot ? [].slice.call(homeRoot.querySelectorAll("[data-tp-tool]")) : [];
   var homeMode = items.length > 0;
   var singleMeta = homeMode ? homeRoot.querySelector(".section-meta") : null;
   var metaText = singleMeta ? singleMeta.textContent : "";
+  if (singleMeta && items.length) {
+    metaText = items.length + " tools · all free";
+    singleMeta.textContent = metaText;
+  }
   var emptyState = document.getElementById("tp-no-results");
   var active = -1;
   var matches = [];
