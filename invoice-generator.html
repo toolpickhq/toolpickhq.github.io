@@ -45,8 +45,9 @@
 }
 #tp-invoice textarea{resize:vertical;min-height:60px}
 #tp-invoice .tp-row2{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-#tp-invoice .tp-item{display:grid;grid-template-columns:minmax(0,1fr) 4.2rem 5.2rem auto auto;gap:.4rem;align-items:center;margin-bottom:.4rem}
-#tp-invoice .tp-item__amt{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right;white-space:nowrap}
+#tp-invoice .tp-item{display:grid;grid-template-columns:4.6rem 5.6rem minmax(0,1fr) auto;gap:.4rem;align-items:center;margin-bottom:.7rem;padding-bottom:.6rem;border-bottom:1px dashed var(--tp-line)}
+#tp-invoice .tp-item__desc{grid-column:1 / -1}
+#tp-invoice .tp-item__amt{font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right;white-space:nowrap;color:var(--tp-muted)}
 #tp-invoice .tp-item__del{
   min-width:36px;min-height:36px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);
   color:var(--tp-muted);font-size:1.1rem;line-height:1;cursor:pointer;
@@ -82,8 +83,7 @@
 @media (max-width:860px){
   #tp-invoice .tp-layout{grid-template-columns:minmax(0,1fr)}
   #tp-invoice .tp-row2{grid-template-columns:1fr 1fr}
-  #tp-invoice .tp-item{grid-template-columns:minmax(0,1fr) 3.6rem 4.6rem auto}
-  #tp-invoice .tp-item__del{grid-column:4;grid-row:1}
+  #tp-invoice .tp-item{grid-template-columns:4.2rem 5.2rem minmax(0,1fr) auto}
   #tp-invoice .tp-panel{padding:1rem}
 }
 
@@ -400,7 +400,7 @@
     qty.type = 'text';
     qty.inputMode = 'decimal';
     qty.className = 'tp-item__qty';
-    qty.placeholder = '1';
+    qty.placeholder = 'Qty';
     qty.value = '1';
     qty.setAttribute('aria-label', 'Item ' + n + ' quantity');
 
@@ -408,7 +408,7 @@
     rate.type = 'text';
     rate.inputMode = 'decimal';
     rate.className = 'tp-item__rate';
-    rate.placeholder = '0.00';
+    rate.placeholder = 'Rate';
     rate.setAttribute('aria-label', 'Item ' + n + ' rate');
 
     var amount = document.createElement('span');
