@@ -11,7 +11,7 @@ run by hand:  python3 scripts/sync_catalogue.py
 Files matching " (N)" (browser-download duplicates) are ignored, never deleted.
 Only the Python standard library and git are used.
 """
-import os, re, sys, glob, subprocess, json, html
+import os, re, sys, glob, subprocess, json, html, hashlib
 
 WRITE = True
 ROOT = os.getcwd()
@@ -242,6 +242,57 @@ new_ab = re.sub(r'Today the site holds \d+ tools', 'Today the site holds %d tool
 new_ab = re.sub(r'placeholder="Search \d+ tools"', 'placeholder="Search %d tools"' % N, new_ab)
 new_ab = fix_prose_counts(new_ab)
 
+
+# ---------- PWA: manifest link, registration, service worker build stamp ----------
+PWA_HEAD = ('    <link rel="manifest" href="manifest.webmanifest">\n'
+            '    <link rel="apple-touch-icon" href="icon-192.png">\n')
+PWA_SCRIPT = '<script src="pwa.js" defer></script>\n'
+
+def ensure_pwa(html_text):
+    if '<link rel="manifest"' not in html_text:
+        m2 = re.search(r'[ \t]*<link rel="canonical"[^>]*>\n', html_text)
+        if m2:
+            html_text = html_text[:m2.end()] + PWA_HEAD + html_text[m2.end():]
+    if 'apple-touch-icon' not in html_text:
+        m2 = re.search(r'[ \t]*<link rel="manifest"[^>]*>\n', html_text)
+        if m2:
+            html_text = html_text[:m2.end()] + '    <link rel="apple-touch-icon" href="icon-192.png">\n' + html_text[m2.end():]
+    if 'src="pwa.js"' not in html_text:
+        html_text = html_text.replace('</body>', PWA_SCRIPT + '</body>', 1)
+    return html_text
+
+for p in pages + ['index.html', 'about.html']:
+    src = read(p)
+    out = ensure_pwa(src)
+    if out != src:
+        write(p, out)
+
+def build_id():
+    # Everything the service worker serves has to be in here, or an edit to it would
+    # not change the cache name and the old copy would stay in front of visitors.
+    h = hashlib.sha256()
+    root_html = sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and not is_dup(f))
+    names = root_html + ['site.css', 'tools.js', 'pwa.js', 'manifest.webmanifest',
+                         'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
+    for name in names:
+        fn = name if '.' in name else name + '.html'
+        try:
+            with open(os.path.join(ROOT, fn), 'rb') as f:
+                h.update(name.encode('utf-8'))
+                h.update(hashlib.sha256(f.read()).digest())
+        except FileNotFoundError:
+            continue
+    return h.hexdigest()[:12]
+
+if os.path.exists(os.path.join(ROOT, 'sw.js')):
+    build = build_id()
+    page_list = json.dumps(['/%s.html' % s2 for s2 in sorted(slugs)])
+    sw = read('sw.js')
+    sw2 = re.sub(r"const BUILD = '[^']*';", "const BUILD = '%s';" % build, sw, count=1)
+    sw2 = re.sub(r'const PAGES = (\[.*?\]|__PAGES__);', lambda m: 'const PAGES = %s;' % page_list, sw2, count=1, flags=re.S)
+    if sw2 != sw:
+        write('sw.js', sw2)
+
 # ---------- header placeholder on every page ----------
 changed_ph = []
 for p in pages + ['index.html', 'about.html']:
@@ -253,9 +304,9 @@ for p in pages + ['index.html', 'about.html']:
         write(p, s2)
 
 write('tools.js', new_tools_js)
-write('index.html', new_idx)
+write('index.html', ensure_pwa(new_idx))
 write('sitemap.xml', new_sm)
-write('about.html', new_ab)
+write('about.html', ensure_pwa(new_ab))
 
 leftovers = []
 for p in pages + ['index.html', 'about.html']:
@@ -282,4 +333,6 @@ print(json.dumps({
     'placeholder_updated_pages': len(changed_ph),
     'duplicate_files_to_delete': dups,
     'counts_left_behind': sorted(set(leftovers)),
+    'pwa_links_missing': [q for q in pages + ['index.html', 'about.html']
+                          if '<link rel="manifest"' not in read(q) or 'src="pwa.js"' not in read(q)],
 }, indent=1, ensure_ascii=False))

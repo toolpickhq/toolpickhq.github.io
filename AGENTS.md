@@ -132,6 +132,34 @@ git add -A && git commit -m "Sync catalogue" && git push
 
 The script is idempotent: a second run with nothing new prints zeros.
 
+## The app shell
+
+The site installs as an app and works offline. Six files do that:
+
+- `manifest.webmanifest` plus `icon-192.png`, `icon-512.png` and
+  `icon-maskable-512.png`, all generated from the logo mark in the header;
+- `pwa.js`, the registration script;
+- `sw.js`, the service worker.
+
+Every page carries three lines the sync script adds for you: the manifest link, the
+apple touch icon, and `<script src="pwa.js" defer></script>`. Do not add them by
+hand; a page added tomorrow gets them from the first push. A page without them
+still works, it just does not install or run offline.
+
+`sw.js` is generated. `const BUILD` and `const PAGES` are stamped from the tree on
+every push, so never edit those two lines. The rest of the file is normal code. The
+build id changes whenever any page, `site.css`, `tools.js`, `pwa.js`, the manifest
+or an icon changes, which is what stops a visitor sitting on an old cache.
+
+What is cached, and what it costs: the shell (home, about, stylesheet, search
+index, icons, about 340 KB) is precached on install; the tool pages (about 2.5 MB)
+are fetched in the background straight after, skipped on Save-Data or a 2G
+connection; `vendor/` libraries (up to 3.6 MB) are cached the first time a tool
+loads one. That last point is the one to remember: a PDF or Word tool needs one
+visit with a connection before it works offline, and `pwa.js` says so on the page
+when the library is missing. If you add a library to `vendor/`, add its global to
+`VENDOR_GLOBALS` in `pwa.js` so that notice keeps working.
+
 ## Naming
 
 - Slug: lowercase words joined with hyphens, e.g. `price-per-unit-calculator.html`,
