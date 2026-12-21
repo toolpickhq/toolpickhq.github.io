@@ -813,6 +813,14 @@
     "d": "Convert a dog's or cat's age into human years, by size.",
     "k": "pet age dog cat human years puppy kitten senior lifespan how old is my dog converter size breed veterinary",
     "s": "pet-age-calculator"
+  },
+  {
+    "n": "Arabic OCR",
+    "u": "arabic-ocr.html",
+    "c": "calculators",
+    "d": "Read Arabic text from a screenshot or photo, right to left, in your browser. Arabic first, English one click away, and nothing is ever uploaded.",
+    "k": "arabic ocr",
+    "s": "arabic-ocr"
   }
 ];
   var CATS = [
