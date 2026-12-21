@@ -56,7 +56,7 @@
  },
  "case-converter": {
   "category": "text",
-  "sig": "3fb0c0acb8be5d7c",
+  "sig": "3f3db7cb2c3b538e",
   "title": "Case Converter"
  },
  "celsius-to-fahrenheit": {
@@ -66,8 +66,8 @@
  },
  "cm-to-inches": {
   "category": "calculators",
-  "sig": "1f610614b2bfc886",
-  "title": "cm to inches converter"
+  "sig": "c68079daa35ce51c",
+  "title": "cm to Inches Converter"
  },
  "coin-flip": {
   "category": "generators",
@@ -96,12 +96,12 @@
  },
  "currency-converter": {
   "category": "calculators",
-  "sig": "ac35b96c96075993",
+  "sig": "5cd754ff48889a5d",
   "title": "Currency Converter"
  },
  "cursive-text-generator": {
   "category": "text",
-  "sig": "51fdd5a5a9c21275",
+  "sig": "e5bbc9b7eb7fabae",
   "title": "Cursive Text Generator"
  },
  "cv-builder": {
@@ -276,8 +276,8 @@
  },
  "merge-pdf": {
   "category": "documents",
-  "sig": "d1c7fc51e828e3a1",
-  "title": "Merge PDF"
+  "sig": "84aae1ba74f63dc7",
+  "title": "Merge PDF Files Free"
  },
  "miles-to-km": {
   "category": "calculators",
@@ -336,7 +336,7 @@
  },
  "percentage-calculator": {
   "category": "calculators",
-  "sig": "4d126f86fe93105b",
+  "sig": "615729bc4a9508a2",
   "title": "Percentage Calculator"
  },
  "pet-age-calculator": {
@@ -356,7 +356,7 @@
  },
  "qr-code-generator": {
   "category": "generators",
-  "sig": "c6efb435831b9906",
+  "sig": "5bb55175c56a44be",
   "title": "QR Code Generator"
  },
  "random-number-generator": {
@@ -436,8 +436,8 @@
  },
  "split-the-bill": {
   "category": "calculators",
-  "sig": "d4a38b4a7f68afee",
-  "title": "Split the Bill"
+  "sig": "58b569edfdfb8ecc",
+  "title": "Split the Bill Calculator"
  },
  "square-feet-to-square-meters": {
   "category": "calculators",
@@ -501,8 +501,8 @@
  },
  "word-counter": {
   "category": "text",
-  "sig": "c0449ba699504840",
-  "title": "Word & Character Counter"
+  "sig": "7775b754177b62dd",
+  "title": "Word Counter and Character Counter"
  },
  "word-frequency-counter": {
   "category": "text",
