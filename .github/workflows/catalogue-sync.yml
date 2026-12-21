@@ -30,6 +30,12 @@ jobs:
       - name: Rewrite the catalogue from the pages on disk
         run: python3 scripts/sync_catalogue.py
 
+      - name: Install Pillow for the Open Graph cards
+        run: pip install --disable-pip-version-check "pillow==12.3.0"
+
+      - name: Draw Open Graph cards and tag the pages
+        run: python3 scripts/gen_og.py
+
       - name: Commit back if anything changed
         run: |
           if [ -z "$(git status --porcelain)" ]; then
