@@ -559,5 +559,23 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      start: { id: 'ci-start', kind: 'number', min: 0, max: 1000000000 },
+      monthly: { id: 'ci-monthly', kind: 'number', min: 0, max: 1000000000 },
+      rate: { id: 'ci-rate', kind: 'number', min: -50, max: 100 },
+      years: { id: 'ci-years', kind: 'number', min: 0, max: 100 },
+      cur: { id: 'ci-cur', kind: 'text', maxLength: 8 },
+      freq: { id: 'ci-freq', kind: 'select', values: ['1', '2', '4', '12', '365'] }
+    },
+    order: ['start', 'monthly', 'rate', 'years', 'cur', 'freq']
+  });
+});
+</script>
 </body>
 </html>

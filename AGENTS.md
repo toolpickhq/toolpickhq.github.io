@@ -246,6 +246,43 @@ does not do its job.
 - `scripts/sync_catalogue.py` adds the script to any page that calls
   `ToolPickLink.mount(`, so new tools need nothing else.
 
+### Tools that do not get a share link
+
+Recorded here so nobody adds one later thinking it was forgotten. The reason is
+the same every time: the link would carry something that is not ours to move.
+
+- `invoice-generator` — a client name and an amount in a URL that gets pasted
+  into WhatsApp is a leak, and it is the client's data, not ours.
+- Health tools: `bmi-calculator`, `body-fat-calculator`, `calorie-calculator`,
+  `heart-rate-zones-calculator`, `due-date-calculator`. A personal health figure
+  in a link someone forwards is not a share, it is a disclosure.
+- `age-calculator` and anything else that would put a date of birth in a URL.
+- `password-generator`, `passphrase-generator`, `password-strength-checker` — a
+  generated password must never be written anywhere, least of all a URL.
+- `qr-code-generator`, `barcode-generator`, `meme-generator`, `image-*`,
+  `*-to-pdf`, `merge-pdf`, `compress-pdf` — file contents and uploads stay out.
+- Text tools (`word-counter`, `case-converter`, `find-and-replace`, …) — the text
+  someone pastes is theirs, and it does not go in a link.
+- `hours-calculator` — its rows are built at runtime and have no stable ids;
+  giving it a link would mean rewriting the tool, not adding a mount call.
+- `unit-converter` and `time-zone-converter` — their unit and city lists are
+  built at runtime, so a link would have to encode a category and two dynamic
+  lists. Revisit only with a deliberate rewrite.
+
+## Reference rates
+
+- `rates.js` holds the dated table the currency converter reads. It is written by
+  `scripts/fetch_rates.py` from the European Central Bank's daily feed, and the
+  workflow refreshes it on every push and once a day at 05:20 UTC.
+- Never edit `rates.js` by hand: the next run overwrites it.
+- The page must always print the date of the table it is using, and must say the
+  numbers are reference rates rather than the rate a bank gives you.
+- Never fetch a rate from the visitor's browser. The table ships with the site,
+  which is also what keeps the tool working offline.
+- The Central Bank of Egypt is deliberately not a source: its site permits
+  personal use and links, not republication, and it blocks automated requests.
+  Currencies it or the ECB do not publish are covered by the visitor's own rate.
+
 ## Keyboard
 
 - `/` focuses the header search box, which filters the grid on the home page and

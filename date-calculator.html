@@ -580,5 +580,21 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      dc_start: { id: 'tp-dc-start', kind: 'text', pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$', maxLength: 10 },
+      dc_end: { id: 'tp-dc-end', kind: 'text', pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$', maxLength: 10 },
+      dc_base: { id: 'tp-dc-base', kind: 'text', pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$', maxLength: 10 },
+      dc_amount: { id: 'tp-dc-amount', kind: 'number', min: 0, max: 100000 }
+    },
+    order: ['dc_start', 'dc_end', 'dc_base', 'dc_amount']
+  });
+});
+</script>
 </body>
 </html>

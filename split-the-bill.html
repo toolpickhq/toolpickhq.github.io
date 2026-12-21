@@ -467,5 +467,22 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      bill: { id: 'sb-bill', kind: 'number', min: 0, max: 100000000 },
+      tip: { id: 'sb-tip', kind: 'number', min: 0, max: 50 },
+      people: { id: 'sb-people', kind: 'number', min: 1, max: 100 },
+      round: { id: 'sb-round', kind: 'select', values: ['none', 'unit', 'half', 'ten'] },
+      cur: { id: 'sb-currency', kind: 'select', pairs: [['USD', '$'], ['EUR', '\u20ac'], ['GBP', '\u00a3'], ['EGP', 'EGP '], ['AED', 'AED '], ['SAR', 'SAR '], ['INR', '\u20b9']] }
+    },
+    order: ['bill', 'tip', 'people', 'round', 'cur']
+  });
+});
+</script>
 </body>
 </html>

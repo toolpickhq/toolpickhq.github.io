@@ -506,5 +506,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      cm_in_value: { id: 'tp-cm-in-value', kind: 'number', min: 0, max: 1000000000 },
+      cm_in_from: { id: 'tp-cm-in-from', kind: 'select', values: ['mm', 'cm', 'm', 'km', 'in', 'ft', 'yd', 'mi'] },
+      cm_in_to: { id: 'tp-cm-in-to', kind: 'select', values: ['mm', 'cm', 'm', 'km', 'in', 'ft', 'yd', 'mi'] }
+    },
+    order: ['cm_in_value', 'cm_in_from', 'cm_in_to']
+  });
+});
+</script>
 </body>
 </html>

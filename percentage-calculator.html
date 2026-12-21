@@ -408,5 +408,23 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      pct: { id: 'tp-pc-a1', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      total: { id: 'tp-pc-a2', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      part: { id: 'tp-pc-b1', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      whole: { id: 'tp-pc-b2', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      start: { id: 'tp-pc-c1', kind: 'text', pattern: '^-?[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      end: { id: 'tp-pc-c2', kind: 'text', pattern: '^-?[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 }
+    },
+    order: ['pct', 'total', 'part', 'whole', 'start', 'end']
+  });
+});
+</script>
 </body>
 </html>

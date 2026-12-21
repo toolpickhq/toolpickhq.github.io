@@ -448,5 +448,22 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      loan_amount: { id: 'tp-loan-amount', kind: 'number', min: 0, max: 1000000000 },
+      loan_rate: { id: 'tp-loan-rate', kind: 'number', min: 0, max: 100 },
+      loan_term: { id: 'tp-loan-term', kind: 'number', min: 0, max: 600 },
+      loan_extra: { id: 'tp-loan-extra', kind: 'number', min: 0, max: 1000000000 },
+      loan_unit: { id: 'tp-loan-unit', kind: 'select', values: ['months', 'years'] }
+    },
+    order: ['loan_amount', 'loan_rate', 'loan_term', 'loan_extra', 'loan_unit']
+  });
+});
+</script>
 </body>
 </html>

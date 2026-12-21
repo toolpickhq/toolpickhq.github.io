@@ -490,5 +490,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      mi_km_value: { id: 'tp-mi-km-value', kind: 'number', min: 0, max: 1000000000 },
+      mi_km_from: { id: 'tp-mi-km-from', kind: 'select', values: ['m', 'km', 'mi', 'yd', 'ft', 'nmi'] },
+      mi_km_to: { id: 'tp-mi-km-to', kind: 'select', values: ['m', 'km', 'mi', 'yd', 'ft', 'nmi'] }
+    },
+    order: ['mi_km_value', 'mi_km_from', 'mi_km_to']
+  });
+});
+</script>
 </body>
 </html>

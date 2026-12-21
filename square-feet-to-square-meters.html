@@ -492,5 +492,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      ft2_m2_value: { id: 'tp-ft2-m2-value', kind: 'number', min: 0, max: 1000000000 },
+      ft2_m2_from: { id: 'tp-ft2-m2-from', kind: 'select', values: ['m2', 'ft2', 'yd2', 'in2', 'ac', 'ha', 'km2'] },
+      ft2_m2_to: { id: 'tp-ft2-m2-to', kind: 'select', values: ['m2', 'ft2', 'yd2', 'in2', 'ac', 'ha', 'km2'] }
+    },
+    order: ['ft2_m2_value', 'ft2_m2_from', 'ft2_m2_to']
+  });
+});
+</script>
 </body>
 </html>

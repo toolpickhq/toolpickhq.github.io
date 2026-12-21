@@ -498,5 +498,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      data_value: { id: 'tp-data-value', kind: 'number', min: 0, max: 1000000000 },
+      data_from: { id: 'tp-data-from', kind: 'select', values: ['bit', 'byte', 'kb', 'mb', 'gb', 'tb', 'kib', 'mib', 'gib', 'tib'] },
+      data_to: { id: 'tp-data-to', kind: 'select', values: ['bit', 'byte', 'kb', 'mb', 'gb', 'tb', 'kib', 'mib', 'gib', 'tib'] }
+    },
+    order: ['data_value', 'data_from', 'data_to']
+  });
+});
+</script>
 </body>
 </html>

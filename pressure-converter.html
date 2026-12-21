@@ -492,5 +492,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      press_value: { id: 'tp-press-value', kind: 'number', min: 0, max: 1000000000 },
+      press_from: { id: 'tp-press-from', kind: 'select', values: ['psi', 'bar', 'kpa', 'mpa', 'atm', 'mbar', 'mmhg', 'torr'] },
+      press_to: { id: 'tp-press-to', kind: 'select', values: ['psi', 'bar', 'kpa', 'mpa', 'atm', 'mbar', 'mmhg', 'torr'] }
+    },
+    order: ['press_value', 'press_from', 'press_to']
+  });
+});
+</script>
 </body>
 </html>

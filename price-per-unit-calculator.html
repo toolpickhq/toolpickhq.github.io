@@ -547,5 +547,27 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      ppu_cur: { id: 'tp-ppu-cur', kind: 'text', maxLength: 8 },
+      ppu_p1: { id: 'tp-ppu-p1', kind: 'number', min: 0, max: 1000000000 },
+      ppu_s1: { id: 'tp-ppu-s1', kind: 'number', min: 0, max: 1000000000 },
+      ppu_u1: { id: 'tp-ppu-u1', kind: 'select', values: ['g', 'kg', 'oz', 'lb', 'ml', 'l', 'floz', 'count'] },
+      ppu_p2: { id: 'tp-ppu-p2', kind: 'number', min: 0, max: 1000000000 },
+      ppu_s2: { id: 'tp-ppu-s2', kind: 'number', min: 0, max: 1000000000 },
+      ppu_u2: { id: 'tp-ppu-u2', kind: 'select', values: ['g', 'kg', 'oz', 'lb', 'ml', 'l', 'floz', 'count'] },
+      ppu_p3: { id: 'tp-ppu-p3', kind: 'number', min: 0, max: 1000000000 },
+      ppu_s3: { id: 'tp-ppu-s3', kind: 'number', min: 0, max: 1000000000 },
+      ppu_u3: { id: 'tp-ppu-u3', kind: 'select', values: ['g', 'kg', 'oz', 'lb', 'ml', 'l', 'floz', 'count'] }
+    },
+    order: ['ppu_cur', 'ppu_p1', 'ppu_s1', 'ppu_u1', 'ppu_p2', 'ppu_s2', 'ppu_u2', 'ppu_p3', 'ppu_s3', 'ppu_u3']
+  });
+});
+</script>
 </body>
 </html>

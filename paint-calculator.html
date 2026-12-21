@@ -456,5 +456,25 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      pa_len: { id: 'tp-pa-len', kind: 'number', min: 0, max: 1000000000 },
+      pa_wid: { id: 'tp-pa-wid', kind: 'number', min: 0, max: 1000000000 },
+      pa_hgt: { id: 'tp-pa-hgt', kind: 'number', min: 0, max: 1000000000 },
+      pa_coats: { id: 'tp-pa-coats', kind: 'number', min: 0, max: 10 },
+      pa_cov: { id: 'tp-pa-cov', kind: 'number', min: 0, max: 1000000000 },
+      pa_doors: { id: 'tp-pa-doors', kind: 'number', min: 0, max: 50 },
+      pa_windows: { id: 'tp-pa-windows', kind: 'number', min: 0, max: 50 },
+      pa_unit: { id: 'tp-pa-unit', kind: 'select', values: ['m', 'ft'] }
+    },
+    order: ['pa_len', 'pa_wid', 'pa_hgt', 'pa_coats', 'pa_cov', 'pa_doors', 'pa_windows', 'pa_unit']
+  });
+});
+</script>
 </body>
 </html>

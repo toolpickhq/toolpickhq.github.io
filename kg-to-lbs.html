@@ -502,5 +502,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      kg_lb_value: { id: 'tp-kg-lb-value', kind: 'number', min: 0, max: 1000000000 },
+      kg_lb_from: { id: 'tp-kg-lb-from', kind: 'select', values: ['mg', 'g', 'kg', 't', 'oz', 'lb', 'st'] },
+      kg_lb_to: { id: 'tp-kg-lb-to', kind: 'select', values: ['mg', 'g', 'kg', 't', 'oz', 'lb', 'st'] }
+    },
+    order: ['kg_lb_value', 'kg_lb_from', 'kg_lb_to']
+  });
+});
+</script>
 </body>
 </html>

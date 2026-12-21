@@ -169,7 +169,20 @@
     });
 
     // the copy button
+    function commonAncestor(nodes) {
+      var el = nodes[0];
+      while (el && el.parentNode && el !== document.body) {
+        var holds = nodes.every(function (node) { return el.contains(node); });
+        if (holds) return el;
+        el = el.parentNode;
+      }
+      return null;
+    }
+
+    var present = keys.map(function (key) { return els[key]; }).filter(Boolean);
     var anchor = config.anchor ? document.querySelector(config.anchor) : null;
+    if (!anchor) anchor = document.querySelector('.tp') || document.querySelector('.tp-panel');
+    if (!anchor && present.length) anchor = commonAncestor(present);
     if (anchor && anchor.parentNode) {
       var button = document.createElement("button");
       button.type = "button";

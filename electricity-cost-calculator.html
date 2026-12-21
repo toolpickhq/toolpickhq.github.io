@@ -446,5 +446,23 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      el_power: { id: 'tp-el-power', kind: 'number', min: 0, max: 1000000000 },
+      el_hours: { id: 'tp-el-hours', kind: 'number', min: 0, max: 24 },
+      el_price: { id: 'tp-el-price', kind: 'number', min: 0, max: 1000000000 },
+      el_days: { id: 'tp-el-days', kind: 'number', min: 0, max: 31 },
+      el_cur: { id: 'tp-el-cur', kind: 'text', maxLength: 8 },
+      el_power_unit: { id: 'tp-el-power-unit', kind: 'select', values: ['w', 'kw'] }
+    },
+    order: ['el_power', 'el_hours', 'el_price', 'el_days', 'el_cur', 'el_power_unit']
+  });
+});
+</script>
 </body>
 </html>

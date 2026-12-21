@@ -473,5 +473,25 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      distance: { id: 'fc-distance', kind: 'number', min: 0, max: 1000000 },
+      economy: { id: 'fc-economy', kind: 'number', min: 0, max: 1000 },
+      price: { id: 'fc-price', kind: 'number', min: 0, max: 100000 },
+      people: { id: 'fc-people', kind: 'number', min: 1, max: 20 },
+      dunit: { id: 'fc-dunit', kind: 'select', values: ['km', 'mi'] },
+      eunit: { id: 'fc-eunit', kind: 'select', values: ['l100', 'kml', 'mpgus', 'mpguk'] },
+      punit: { id: 'fc-punit', kind: 'select', values: ['l', 'g', 'gi'] },
+      cur: { id: 'fc-currency', kind: 'select', pairs: [['USD', '$'], ['EUR', '\u20ac'], ['GBP', '\u00a3'], ['EGP', 'EGP '], ['AED', 'AED '], ['SAR', 'SAR '], ['INR', '\u20b9']] }
+    },
+    order: ['distance', 'economy', 'price', 'people', 'dunit', 'eunit', 'punit', 'cur']
+  });
+});
+</script>
 </body>
 </html>

@@ -431,5 +431,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      mort_amount: { id: 'tp-mort-amount', kind: 'number', min: 0, max: 1000000000 },
+      mort_rate: { id: 'tp-mort-rate', kind: 'number', min: 0, max: 100 },
+      mort_years: { id: 'tp-mort-years', kind: 'number', min: 0, max: 60 }
+    },
+    order: ['mort_amount', 'mort_rate', 'mort_years']
+  });
+});
+</script>
 </body>
 </html>

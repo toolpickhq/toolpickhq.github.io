@@ -483,5 +483,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      c_f_value: { id: 'tp-c-f-value', kind: 'number', min: 0, max: 1000000000 },
+      c_f_from: { id: 'tp-c-f-from', kind: 'select', values: ['C', 'F', 'K'] },
+      c_f_to: { id: 'tp-c-f-to', kind: 'select', values: ['C', 'F', 'K'] }
+    },
+    order: ['c_f_value', 'c_f_from', 'c_f_to']
+  });
+});
+</script>
 </body>
 </html>

@@ -484,5 +484,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      fuel_value: { id: 'tp-fuel-value', kind: 'number', min: 0, max: 1000000000 },
+      fuel_from: { id: 'tp-fuel-from', kind: 'select', values: ['l100', 'kml', 'mpgus', 'mpguk'] },
+      fuel_to: { id: 'tp-fuel-to', kind: 'select', values: ['l100', 'kml', 'mpgus', 'mpguk'] }
+    },
+    order: ['fuel_value', 'fuel_from', 'fuel_to']
+  });
+});
+</script>
 </body>
 </html>

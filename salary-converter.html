@@ -455,5 +455,23 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      sal_amount: { id: 'tp-sal-amount', kind: 'number', min: 0, max: 1000000000 },
+      sal_cur: { id: 'tp-sal-cur', kind: 'text', maxLength: 8 },
+      sal_hours: { id: 'tp-sal-hours', kind: 'number', min: 0, max: 24 },
+      sal_days: { id: 'tp-sal-days', kind: 'number', min: 0, max: 7 },
+      sal_weeks: { id: 'tp-sal-weeks', kind: 'number', min: 0, max: 52 },
+      sal_period: { id: 'tp-sal-period', kind: 'select', values: ['hour', 'day', 'week', 'month', 'year'] }
+    },
+    order: ['sal_amount', 'sal_cur', 'sal_hours', 'sal_days', 'sal_weeks', 'sal_period']
+  });
+});
+</script>
 </body>
 </html>

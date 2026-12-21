@@ -500,5 +500,20 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      l_gal_value: { id: 'tp-l-gal-value', kind: 'number', min: 0, max: 1000000000 },
+      l_gal_from: { id: 'tp-l-gal-from', kind: 'select', values: ['ml', 'l', 'm3', 'tsp', 'tbsp', 'floz', 'cup', 'pt', 'qt', 'gal', 'impgal'] },
+      l_gal_to: { id: 'tp-l-gal-to', kind: 'select', values: ['ml', 'l', 'm3', 'tsp', 'tbsp', 'floz', 'cup', 'pt', 'qt', 'gal', 'impgal'] }
+    },
+    order: ['l_gal_value', 'l_gal_from', 'l_gal_to']
+  });
+});
+</script>
 </body>
 </html>

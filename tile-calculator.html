@@ -449,5 +449,25 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      ti_len: { id: 'tp-ti-len', kind: 'number', min: 0, max: 1000000000 },
+      ti_wid: { id: 'tp-ti-wid', kind: 'number', min: 0, max: 1000000000 },
+      ti_tw: { id: 'tp-ti-tw', kind: 'number', min: 0, max: 1000000000 },
+      ti_th: { id: 'tp-ti-th', kind: 'number', min: 0, max: 1000000000 },
+      ti_waste: { id: 'tp-ti-waste', kind: 'number', min: 0, max: 100 },
+      ti_perbox: { id: 'tp-ti-perbox', kind: 'number', min: 0, max: 1000 },
+      ti_room_unit: { id: 'tp-ti-room-unit', kind: 'select', values: ['m', 'ft'] },
+      ti_tile_unit: { id: 'tp-ti-tile-unit', kind: 'select', values: ['cm', 'mm', 'in'] }
+    },
+    order: ['ti_len', 'ti_wid', 'ti_tw', 'ti_th', 'ti_waste', 'ti_perbox', 'ti_room_unit', 'ti_tile_unit']
+  });
+});
+</script>
 </body>
 </html>
