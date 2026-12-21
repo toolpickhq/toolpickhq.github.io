@@ -817,7 +817,7 @@
   {
     "n": "Arabic OCR",
     "u": "arabic-ocr.html",
-    "c": "calculators",
+    "c": "images",
     "d": "Read Arabic text from a screenshot or photo, right to left, in your browser. Arabic first, English one click away, and nothing is ever uploaded.",
     "k": "arabic ocr",
     "s": "arabic-ocr"

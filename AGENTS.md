@@ -221,6 +221,19 @@ does not do its job.
   rules, tax rates, legal limits. Name the body and the year, in the page text.
 - Say what the tool does not do. Honest limits read better than promises.
 
+## Link previews
+
+Every page carries a 1200x630 Open Graph card at `og/<slug>.png`, with the
+`og:image` and `twitter:*` tags pointing at it, so a link shared on WhatsApp,
+Telegram or Facebook shows the tool name instead of a blank box.
+
+- `scripts/gen_og.py` draws them (Pillow, system fonts) and writes the tags. It
+  skips cards whose page title or description has not changed.
+- The Action runs it on every push, so a new page gets a card without anyone
+  doing anything. Never hand-draw a card, and never hand-edit `og/cards.json`.
+- Nothing external is involved: the images are committed here and served from
+  this site.
+
 ## After you push
 
 1. Open the Actions tab and look at the "Sync tool catalogue" run for your commit.

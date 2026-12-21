@@ -65,7 +65,7 @@ def fix_prose_counts(text):
 
 # ---------- metadata for pages missing a tools.js entry ----------
 CAT_RULES = [
-    ('images', r'image|photo|webp|png|jpg|favicon|meme|watermark|crop|rotate|split|base64'),
+    ('images', r'image|photo|webp|png|jpg|favicon|meme|watermark|crop|rotate|split|base64|ocr|scan'),
     ('documents', r'pdf|word-to|merge|compress-|data-storage|jpg-to'),
     ('text', r'word-count|case-|cursive|text|character|password-strength|passphrase'),
     ('time', r'timer|clock|stopwatch|countdown|date|due-date|hours|time-zone'),
@@ -138,6 +138,7 @@ ICONS = {
 }
 
 ICON_BY_SLUG = {
+ 'arabic-ocr': '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8.5 10.5h7M8.5 14h4.5"/>',
  'barcode-generator': '<path d="M4 5v14M7.5 5v14M11 5v10M14.5 5v14M18 5v10M20.5 5v14"/>',
  'coin-flip': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
  'countdown-to-date': '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3.5v3M16 3.5v3"/>',

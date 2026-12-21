@@ -1,0 +1,522 @@
+{
+ "about": {
+  "category": "calculators",
+  "sig": "5485af582b003463",
+  "title": "About ToolPick"
+ },
+ "acronym-generator": {
+  "category": "text",
+  "sig": "7ba6c5ff800ea932",
+  "title": "Acronym Generator"
+ },
+ "age-calculator": {
+  "category": "calculators",
+  "sig": "00f35bd09b024190",
+  "title": "Age Calculator"
+ },
+ "anagram-finder": {
+  "category": "text",
+  "sig": "bba677f7e12bd7bd",
+  "title": "Anagram Finder"
+ },
+ "arabic-ocr": {
+  "category": "images",
+  "sig": "08e4d0435dac86c0",
+  "title": "Arabic OCR"
+ },
+ "barcode-generator": {
+  "category": "generators",
+  "sig": "30979b246aa9ba25",
+  "title": "Barcode Generator"
+ },
+ "base64-encoder": {
+  "category": "text",
+  "sig": "6be7a361fbd7c814",
+  "title": "Base64 Encoder and Decoder"
+ },
+ "base64-to-image": {
+  "category": "images",
+  "sig": "f5c975101a80dfef",
+  "title": "Base64 to Image"
+ },
+ "bmi-calculator": {
+  "category": "calculators",
+  "sig": "bad9829f865e60e3",
+  "title": "BMI Calculator"
+ },
+ "body-fat-calculator": {
+  "category": "calculators",
+  "sig": "f396a4abf4024cdb",
+  "title": "Body Fat Calculator"
+ },
+ "calorie-calculator": {
+  "category": "calculators",
+  "sig": "cf05b31807b4bdce",
+  "title": "Calorie calculator"
+ },
+ "case-converter": {
+  "category": "text",
+  "sig": "3fb0c0acb8be5d7c",
+  "title": "Case Converter"
+ },
+ "celsius-to-fahrenheit": {
+  "category": "calculators",
+  "sig": "6dee9f0c9c9fd0b2",
+  "title": "Celsius to Fahrenheit converter"
+ },
+ "cm-to-inches": {
+  "category": "calculators",
+  "sig": "1f610614b2bfc886",
+  "title": "cm to inches converter"
+ },
+ "coin-flip": {
+  "category": "generators",
+  "sig": "029c1697de7ecf13",
+  "title": "Coin Flip"
+ },
+ "compound-interest-calculator": {
+  "category": "calculators",
+  "sig": "01010188d8444e24",
+  "title": "Compound Interest Calculator"
+ },
+ "compress-pdf": {
+  "category": "documents",
+  "sig": "133decc3a7efc407",
+  "title": "Compress PDF"
+ },
+ "countdown-timer": {
+  "category": "time",
+  "sig": "ca86ef58606f051c",
+  "title": "Countdown Timer"
+ },
+ "countdown-to-date": {
+  "category": "time",
+  "sig": "56d658f56279bdba",
+  "title": "Countdown to a Date"
+ },
+ "cursive-text-generator": {
+  "category": "text",
+  "sig": "51fdd5a5a9c21275",
+  "title": "Cursive Text Generator"
+ },
+ "cv-builder": {
+  "category": "documents",
+  "sig": "76c445ea09c61828",
+  "title": "Free CV Builder Online"
+ },
+ "data-storage-converter": {
+  "category": "calculators",
+  "sig": "adc6e7aedea1c71b",
+  "title": "Data storage converter"
+ },
+ "date-calculator": {
+  "category": "calculators",
+  "sig": "e628608564be419a",
+  "title": "Date Calculator"
+ },
+ "dice-roller": {
+  "category": "generators",
+  "sig": "2306c8ca884aae4b",
+  "title": "Dice Roller"
+ },
+ "discount-calculator": {
+  "category": "calculators",
+  "sig": "9dbef232a3970b88",
+  "title": "Discount calculator"
+ },
+ "download-time-calculator": {
+  "category": "time",
+  "sig": "c97af49d7cd0e8e0",
+  "title": "Download Time Calculator"
+ },
+ "due-date-calculator": {
+  "category": "calculators",
+  "sig": "16a5077d0f67649a",
+  "title": "Due date calculator"
+ },
+ "electricity-cost-calculator": {
+  "category": "calculators",
+  "sig": "12d0c9cba039e852",
+  "title": "Electricity Cost Calculator"
+ },
+ "energy-converter": {
+  "category": "calculators",
+  "sig": "e28e7e7b265a9fdd",
+  "title": "Energy converter"
+ },
+ "favicon-generator": {
+  "category": "images",
+  "sig": "6372e0a49300fe0e",
+  "title": "Favicon Generator"
+ },
+ "final-grade-calculator": {
+  "category": "calculators",
+  "sig": "6a29880fea7fca11",
+  "title": "Final Grade Calculator"
+ },
+ "find-and-replace": {
+  "category": "text",
+  "sig": "26544b81260f99b0",
+  "title": "Find and Replace"
+ },
+ "fuel-consumption-converter": {
+  "category": "calculators",
+  "sig": "458e76b00437f47a",
+  "title": "Fuel consumption converter"
+ },
+ "fuel-cost-calculator": {
+  "category": "calculators",
+  "sig": "afca757a1fb0d552",
+  "title": "Fuel Cost Calculator"
+ },
+ "gpa-calculator": {
+  "category": "calculators",
+  "sig": "4e1f0308497a5dff",
+  "title": "GPA calculator"
+ },
+ "heart-rate-zones-calculator": {
+  "category": "calculators",
+  "sig": "5949dfb687a01080",
+  "title": "Heart Rate Zones Calculator"
+ },
+ "hours-calculator": {
+  "category": "calculators",
+  "sig": "7e9deb34f2dc34db",
+  "title": "Hours calculator"
+ },
+ "image-color-picker": {
+  "category": "images",
+  "sig": "43296881bf322dd4",
+  "title": "Color Picker from Image"
+ },
+ "image-compressor": {
+  "category": "images",
+  "sig": "5148046614131f52",
+  "title": "Image Compressor"
+ },
+ "image-cropper": {
+  "category": "images",
+  "sig": "5054f23676775841",
+  "title": "Image Cropper"
+ },
+ "image-format-converter": {
+  "category": "images",
+  "sig": "950a2dd79861f8de",
+  "title": "Image Converter"
+ },
+ "image-resizer": {
+  "category": "images",
+  "sig": "37cfeff8e4d6faf8",
+  "title": "Image Resizer"
+ },
+ "image-rotator": {
+  "category": "images",
+  "sig": "a0f1ccd50aa4ce45",
+  "title": "Rotate & Flip Image"
+ },
+ "image-splitter": {
+  "category": "images",
+  "sig": "568a3b65f41865ca",
+  "title": "Image Splitter"
+ },
+ "image-to-base64": {
+  "category": "images",
+  "sig": "cb98c2481e40f073",
+  "title": "Image to Base64"
+ },
+ "image-watermark": {
+  "category": "images",
+  "sig": "21c68fc02dbb7e1b",
+  "title": "Add Watermark to Image"
+ },
+ "index": {
+  "category": "calculators",
+  "sig": "d359915487078a51",
+  "title": "ToolPick"
+ },
+ "invoice-generator": {
+  "category": "documents",
+  "sig": "f87d70aad06c7854",
+  "title": "Free Invoice Generator Online, No Sign-Up"
+ },
+ "jpg-to-pdf": {
+  "category": "documents",
+  "sig": "880a51afc004dff6",
+  "title": "JPG to PDF Converter"
+ },
+ "kg-to-lbs": {
+  "category": "calculators",
+  "sig": "cab30757b5c7fa9e",
+  "title": "kg to lbs converter"
+ },
+ "liters-to-gallons": {
+  "category": "calculators",
+  "sig": "508c9aef244b6847",
+  "title": "Liters to gallons converter"
+ },
+ "loan-calculator": {
+  "category": "calculators",
+  "sig": "4479e89cb9592b37",
+  "title": "Loan calculator with extra payments"
+ },
+ "lorem-ipsum-generator": {
+  "category": "text",
+  "sig": "43f252da1c19e2f0",
+  "title": "Lorem Ipsum Generator"
+ },
+ "meme-generator": {
+  "category": "images",
+  "sig": "b78bce75c208cac5",
+  "title": "Meme Generator"
+ },
+ "merge-pdf": {
+  "category": "documents",
+  "sig": "d1c7fc51e828e3a1",
+  "title": "Merge PDF"
+ },
+ "miles-to-km": {
+  "category": "calculators",
+  "sig": "5164ad45cebae066",
+  "title": "Miles to km converter"
+ },
+ "morse-code-translator": {
+  "category": "text",
+  "sig": "6f89a2616a391e49",
+  "title": "Morse Code Translator"
+ },
+ "mortgage-calculator": {
+  "category": "calculators",
+  "sig": "8177c911757becf3",
+  "title": "Mortgage calculator"
+ },
+ "numbers-to-words": {
+  "category": "text",
+  "sig": "ae1b36595381fe6f",
+  "title": "Numbers to Words"
+ },
+ "pace-calculator": {
+  "category": "calculators",
+  "sig": "92ebe4dd6086b0e3",
+  "title": "Pace Calculator"
+ },
+ "paint-calculator": {
+  "category": "calculators",
+  "sig": "eda1b28b7d7f38b7",
+  "title": "Paint Calculator"
+ },
+ "palindrome-checker": {
+  "category": "text",
+  "sig": "b08eb8de95d3777b",
+  "title": "Palindrome Checker"
+ },
+ "passphrase-generator": {
+  "category": "generators",
+  "sig": "7fb0dec0b2a6cc90",
+  "title": "Passphrase Generator"
+ },
+ "password-generator": {
+  "category": "generators",
+  "sig": "c063abd748a8c5ac",
+  "title": "Password Generator"
+ },
+ "password-strength-checker": {
+  "category": "utilities",
+  "sig": "3416f8d21c9c3fa9",
+  "title": "Password Strength Checker"
+ },
+ "pdf-to-jpg": {
+  "category": "documents",
+  "sig": "b5184ba9c6a78448",
+  "title": "PDF to JPG"
+ },
+ "percentage-calculator": {
+  "category": "calculators",
+  "sig": "4d126f86fe93105b",
+  "title": "Percentage Calculator"
+ },
+ "pet-age-calculator": {
+  "category": "calculators",
+  "sig": "dcbd55d432c9296f",
+  "title": "Pet Age Calculator"
+ },
+ "pressure-converter": {
+  "category": "calculators",
+  "sig": "cb594d1ef151cdc9",
+  "title": "Pressure converter"
+ },
+ "price-per-unit-calculator": {
+  "category": "calculators",
+  "sig": "1c633c49aa2d5b77",
+  "title": "Price Per Unit Calculator"
+ },
+ "qr-code-generator": {
+  "category": "generators",
+  "sig": "c6efb435831b9906",
+  "title": "QR Code Generator"
+ },
+ "random-number-generator": {
+  "category": "generators",
+  "sig": "6f573275f2d7915a",
+  "title": "Random Number Generator"
+ },
+ "random-team-picker": {
+  "category": "generators",
+  "sig": "8fb8264c3bd05cc3",
+  "title": "Random Team Picker"
+ },
+ "readability-checker": {
+  "category": "text",
+  "sig": "62c3451e6bf63256",
+  "title": "Readability Checker"
+ },
+ "recipe-scaler": {
+  "category": "calculators",
+  "sig": "233b10104e2a431f",
+  "title": "Recipe Scaler"
+ },
+ "remove-duplicate-lines": {
+  "category": "text",
+  "sig": "7293af6eca022a75",
+  "title": "Remove Duplicate Lines"
+ },
+ "remove-line-breaks": {
+  "category": "text",
+  "sig": "77bb3ec118dfde71",
+  "title": "Remove Line Breaks"
+ },
+ "reverse-text": {
+  "category": "text",
+  "sig": "47fa3c22cfa88efd",
+  "title": "Reverse Text"
+ },
+ "roman-numerals-converter": {
+  "category": "calculators",
+  "sig": "c338c7a27d847992",
+  "title": "Roman Numerals Converter"
+ },
+ "salary-converter": {
+  "category": "calculators",
+  "sig": "32612349262b57d9",
+  "title": "Salary Converter"
+ },
+ "scientific-calculator": {
+  "category": "calculators",
+  "sig": "400f3068da052287",
+  "title": "Scientific Calculator"
+ },
+ "slug-generator": {
+  "category": "text",
+  "sig": "5e07c0dba837a5a3",
+  "title": "Slug Generator"
+ },
+ "social-media-character-counter": {
+  "category": "text",
+  "sig": "69e2096e4d05fe27",
+  "title": "Social Media Character Counter"
+ },
+ "sort-lines": {
+  "category": "text",
+  "sig": "2206becb25da39e5",
+  "title": "Sort Lines"
+ },
+ "speed-converter": {
+  "category": "calculators",
+  "sig": "055b718c06f8ab0b",
+  "title": "Speed converter"
+ },
+ "spin-the-wheel": {
+  "category": "generators",
+  "sig": "c91975ff752bad51",
+  "title": "Spin the Wheel"
+ },
+ "split-the-bill": {
+  "category": "calculators",
+  "sig": "d4a38b4a7f68afee",
+  "title": "Split the Bill"
+ },
+ "square-feet-to-square-meters": {
+  "category": "calculators",
+  "sig": "71e2ead4e35ba917",
+  "title": "Square feet to square meters converter"
+ },
+ "stopwatch": {
+  "category": "time",
+  "sig": "e36ebe9c1fcbcf2f",
+  "title": "Online Stopwatch with Laps"
+ },
+ "text-compare": {
+  "category": "text",
+  "sig": "941ca4ce65d26a2b",
+  "title": "Text Compare"
+ },
+ "text-to-list": {
+  "category": "text",
+  "sig": "ef08f74430697734",
+  "title": "Text to List Converter"
+ },
+ "tile-calculator": {
+  "category": "calculators",
+  "sig": "d27638343f7b5e5b",
+  "title": "Tile Calculator"
+ },
+ "time-zone-converter": {
+  "category": "calculators",
+  "sig": "c1c8c1552d89c460",
+  "title": "Time zone converter"
+ },
+ "tip-calculator": {
+  "category": "calculators",
+  "sig": "8ecf8bebcfa12aac",
+  "title": "Tip Calculator"
+ },
+ "typing-test": {
+  "category": "text",
+  "sig": "97862b8a37704342",
+  "title": "Typing Test"
+ },
+ "unit-converter": {
+  "category": "calculators",
+  "sig": "fe254541525ee365",
+  "title": "Unit Converter"
+ },
+ "vat-calculator": {
+  "category": "calculators",
+  "sig": "c9fbe99f821976db",
+  "title": "VAT calculator"
+ },
+ "webp-to-png": {
+  "category": "images",
+  "sig": "8004274108a19629",
+  "title": "WebP to PNG Converter"
+ },
+ "whitespace-cleaner": {
+  "category": "text",
+  "sig": "419718f7485cd372",
+  "title": "Whitespace Cleaner"
+ },
+ "word-counter": {
+  "category": "text",
+  "sig": "c0449ba699504840",
+  "title": "Word & Character Counter"
+ },
+ "word-frequency-counter": {
+  "category": "text",
+  "sig": "0487480e870f1655",
+  "title": "Word Frequency Counter"
+ },
+ "word-to-pdf": {
+  "category": "documents",
+  "sig": "f44efd3fe27b866d",
+  "title": "Word to PDF"
+ },
+ "words-to-number": {
+  "category": "text",
+  "sig": "149ce4e8064da86b",
+  "title": "Words to Number"
+ },
+ "world-clock": {
+  "category": "time",
+  "sig": "6bbc864afe79e8e4",
+  "title": "World Clock"
+ }
+}
