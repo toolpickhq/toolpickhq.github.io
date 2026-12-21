@@ -823,6 +823,8 @@
     "s": "arabic-ocr"
   }
 ];
+  /* palette.js reads this same list, so the Ctrl+K palette never fetches anything */
+  window.TOOLPICK_TOOLS = TOOLS;
   var CATS = [
   {
     "id": "images",

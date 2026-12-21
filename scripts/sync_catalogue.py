@@ -248,6 +248,7 @@ new_ab = fix_prose_counts(new_ab)
 PWA_HEAD = ('    <link rel="manifest" href="manifest.webmanifest">\n'
             '    <link rel="apple-touch-icon" href="icon-192.png">\n')
 PWA_SCRIPT = '<script src="pwa.js" defer></script>\n'
+PALETTE_SCRIPT = '<script src="palette.js" defer></script>\n'
 
 def ensure_pwa(html_text):
     if '<link rel="manifest"' not in html_text:
@@ -260,6 +261,8 @@ def ensure_pwa(html_text):
             html_text = html_text[:m2.end()] + '    <link rel="apple-touch-icon" href="icon-192.png">\n' + html_text[m2.end():]
     if 'src="pwa.js"' not in html_text:
         html_text = html_text.replace('</body>', PWA_SCRIPT + '</body>', 1)
+    if 'src="palette.js"' not in html_text:
+        html_text = html_text.replace('</body>', PALETTE_SCRIPT + '</body>', 1)
     return html_text
 
 for p in pages + ['index.html', 'about.html']:
@@ -273,7 +276,7 @@ def build_id():
     # not change the cache name and the old copy would stay in front of visitors.
     h = hashlib.sha256()
     root_html = sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and not is_dup(f))
-    names = root_html + ['site.css', 'tools.js', 'pwa.js', 'manifest.webmanifest',
+    names = root_html + ['site.css', 'tools.js', 'pwa.js', 'palette.js', 'manifest.webmanifest',
                          'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
     for name in names:
         fn = name if '.' in name else name + '.html'

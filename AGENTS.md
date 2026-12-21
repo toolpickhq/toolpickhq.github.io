@@ -221,6 +221,23 @@ does not do its job.
   rules, tax rates, legal limits. Name the body and the year, in the page text.
 - Say what the tool does not do. Honest limits read better than promises.
 
+## Keyboard
+
+- `/` focuses the header search box, which filters the grid on the home page and
+  offers a dropdown everywhere else. `tools.js` owns it.
+- `Ctrl+K` (`Cmd+K` on a Mac) opens the command palette: a search over every tool
+  by name and description that runs from the keyboard alone. Type, `ArrowUp` /
+  `ArrowDown` to move, `Enter` to open, `Escape` to close. `palette.js` owns it.
+- The palette reads `window.TOOLPICK_TOOLS`, which `tools.js` publishes, so it
+  never fetches anything: no request, no search service, no index download.
+- Matching is by whole words, never raw substrings: "word" must not match
+  "password", and "word pdf" must find Word to PDF. A hit in the tool name always
+  ranks above a hit in its description.
+- The palette is one script tag on every page, added by
+  `scripts/sync_catalogue.py`. Never hand-add it to a page.
+- A new keyboard shortcut has to be listed here and must not take a key the
+  browser or the header search already uses.
+
 ## Link previews
 
 Every page carries a 1200x630 Open Graph card at `og/<slug>.png`, with the
