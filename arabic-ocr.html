@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arabic OCR — Image to Text, Free, No Upload</title>
-<meta name="description" content="Turn an Arabic photo or screenshot into text you can copy, right to left, in your browser. English one click away, and nothing is ever uploaded.">
+<title>Arabic OCR — Image or PDF to Text, No Upload</title>
+<meta name="description" content="Turn Arabic pages and photos into text you can copy, right to left: a screenshot, a photo, or a PDF of up to 30 pages, read in your browser with nothing uploaded.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
@@ -12,8 +12,8 @@
 <link rel="canonical" href="https://toolpickhq.github.io/arabic-ocr.html">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:title" content="Arabic OCR — Image to Text, Free, No Upload">
-<meta property="og:description" content="Turn an Arabic photo or screenshot into text you can copy, right to left, in your browser. English one click away, and nothing is ever uploaded.">
+<meta property="og:title" content="Arabic OCR — Image or PDF to Text, No Upload">
+<meta property="og:description" content="Turn Arabic pages and photos into text you can copy, right to left: a screenshot, a photo, or a PDF of up to 30 pages, read in your browser with nothing uploaded.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolpickhq.github.io/arabic-ocr.html">
 <meta property="og:site_name" content="ToolPick">
@@ -21,10 +21,10 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arabic OCR — Turn an Arabic photo or screenshot into text you can copy, right to left, in your browser. English one click away, and nothing is ever uploaded.">
+<meta property="og:image:alt" content="Arabic OCR — Turn Arabic pages and photos into text you can copy, right to left: a screenshot, a photo, or a PDF of up to 30 pages, read in your browser with nothing uploaded.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Arabic OCR">
-<meta name="twitter:description" content="Turn an Arabic photo or screenshot into text you can copy, right to left, in your browser. English one click away, and nothing is ever uploaded.">
+<meta name="twitter:description" content="Turn Arabic pages and photos into text you can copy, right to left: a screenshot, a photo, or a PDF of up to 30 pages, read in your browser with nothing uploaded.">
 <meta name="twitter:image" content="https://toolpickhq.github.io/og/arabic-ocr.png">
 <style>
 .tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
@@ -45,6 +45,7 @@
 #tp-arabic-ocr .tp-drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:1rem;text-align:center;color:var(--ink-2);background:var(--surface-2);margin-bottom:1rem}
 #tp-arabic-ocr .tp-drop.is-over{border-color:var(--accent);background:var(--accent-soft)}
 #tp-arabic-ocr .tp-drop img{max-width:100%;max-height:220px;border-radius:8px;margin-top:.6rem;display:none}
+#tp-arabic-ocr .tp-fileinfo{margin:.6rem 0 0;font-size:.92rem;color:var(--ink-2);word-break:break-word}
 #tp-arabic-ocr .tp-progress{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:.2rem 0 1rem}
 #tp-arabic-ocr .tp-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
 #tp-arabic-ocr .tp-status{margin:.6rem 0 0;font-size:.95rem;color:var(--ink-2);min-height:1.4em}
@@ -104,7 +105,7 @@
       </ol>
     </nav>
     <h1>Arabic OCR</h1>
-    <p class="page-head__lede">Read Arabic text from a screenshot or a photo: image to text, in your browser, in reading order and right to left. Arabic is the default language and English is one click away, and the image is never uploaded.</p>
+    <p class="page-head__lede">Read Arabic text from a screenshot, a photo, or a PDF of up to 30 pages: the pages are read in your browser, in reading order and right to left. Arabic is the default language, English is one click away, and nothing is uploaded.</p>
   </div>
 
   <div class="container">
@@ -125,13 +126,14 @@
             </select>
           </div>
           <div class="tp-field">
-            <label for="tp-ocr-file">Image</label>
-            <input id="tp-ocr-file" type="file" accept="image/*" style="min-height:44px">
+            <label for="tp-ocr-file">Image or PDF</label>
+            <input id="tp-ocr-file" type="file" accept="image/*,.pdf,application/pdf" style="min-height:44px">
           </div>
         </div>
 
         <div class="tp-drop" id="tp-ocr-drop">
-          <p style="margin:0">Choose a file above, drop one here, or paste an image with <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p>
+          <p style="margin:0">Choose a file above, drop one here, or paste an image with <kbd>Ctrl</kbd>+<kbd>V</kbd>. A PDF is read page by page, up to 30 pages.</p>
+          <p id="tp-ocr-fileinfo" class="tp-fileinfo" hidden></p>
           <img id="tp-ocr-preview" alt="The picture you chose, shown before reading">
         </div>
 
@@ -148,7 +150,7 @@
           <label for="tp-ocr-out">Recognised text</label>
           <textarea id="tp-ocr-out" dir="auto" spellcheck="false" placeholder="The text the page reads appears here, ready to edit."></textarea>
         </div>
-        <p class="tp-stat" id="tp-ocr-stats" hidden><span>Confidence <b id="tp-ocr-conf">–</b></span><span>·</span><span>Took <b id="tp-ocr-time">–</b></span></p>
+        <p class="tp-stat" id="tp-ocr-stats" hidden><span id="tp-ocr-pages-wrap" hidden>Pages <b id="tp-ocr-pages">–</b></span><span id="tp-ocr-pages-sep" hidden>·</span><span>Confidence <b id="tp-ocr-conf">–</b></span><span>·</span><span>Took <b id="tp-ocr-time">–</b></span></p>
       </div>
     </div>
   </div>
@@ -160,8 +162,8 @@
     <div class="prose">
       <ol>
         <li>Pick the language. Arabic is already selected; choose English, or both, if the picture mixes them.</li>
-        <li>Choose the image, drop it on the box, or paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd>. A screenshot or a photo of a printed page both work.</li>
-        <li>Press <strong>Read the text</strong>. The first read downloads the reader, which takes a few seconds; the words appear in the box in reading order.</li>
+        <li>Choose the image or the PDF, drop it on the box, or paste a screenshot with <kbd>Ctrl</kbd>+<kbd>V</kbd>. A screenshot, a photo of a printed page and a scanned PDF all work.</li>
+        <li>Press <strong>Read the text</strong>. The first read downloads the reader, which takes a few seconds; the words appear in the box in reading order. A PDF is read one page at a time, up to 30 pages, and each page starts with a <code>[page N]</code> line.</li>
         <li>Fix anything the reader got wrong straight in the box, then press <strong>Copy text</strong>.</li>
       </ol>
     </div>
@@ -172,6 +174,7 @@
       <h2 id="arabic-heading" class="section-title">تحويل صورة إلى نص عربي</h2>
     </div>
     <div class="prose" style="text-align:right">
+      <p>تقرأ الأداة أيضًا ملفات PDF: تُحوَّل كل صفحة إلى صورة داخل المتصفح ثم تُقرأ بالترتيب، حتى ٣٠ صفحة في الملف الواحد، ويبدأ نص كل صفحة بسطر <span dir="ltr">[page N]</span> يمكنك حذفه بعد النسخ.</p>
       <p>تحوّل هذه الأداة صورة أو لقطة شاشة فيها نص عربي إلى نص يمكنك تعديله ونسخه. كل شيء يحدث داخل المتصفح: الصورة تبقى على جهازك ولا تُرفع إلى أي خادم، ولا تحتاج إلى حساب أو بريد إلكتروني. النص يخرج بترتيب القراءة من اليمين إلى اليسار في مربع يمكنك تصحيحه قبل النسخ، واللغة الافتراضية هي العربية مع الإنجليزية على بُعد نقرة واحدة.</p>
       <p>أفضل نتيجة تأتي من لقطة شاشة واضحة أو مسح ضوئي بجودة عالية: نص داكن على خلفية فاتحة، بلا ميل ولا ظل. الصور المائلة أو الضبابية أو ذات الإضاءة غير المتساوية تعطي نتيجة أضعف، ويمكنك تدوير الصورة قبل القراءة. المحرك يُنزَّل مرة واحدة عند أول استخدام (حوالي ٥ ميجابايت)، وبعد ذلك تعمل الأداة دون اتصال بالإنترنت.</p>
       <details>
@@ -213,7 +216,7 @@
         <li>Reads right to left: the text keeps its logical order, so it pastes correctly into Arabic documents and chats.</li>
         <li>Editable output: the recognised text lands in a plain box you can correct before copying.</li>
         <li>English as a second language, alone or together with Arabic for mixed pages.</li>
-        <li>Paste, drop or choose a file. Images wider than 2000 pixels are shrunk in the page before reading.</li>
+        <li>Paste, drop or choose a file: an image, or a PDF read page by page up to 30 pages. Anything wider than 2000 pixels is shrunk in the page before reading.</li>
         <li>Nothing is uploaded. The reader is Tesseract compiled to WebAssembly, served from this site, and the language data stays on your device after the first read.</li>
         <li>Printed Arabic is what it does best. Arabic-Indic digits and handwriting are not reliable: read the numbers back before you use them.</li>
       </ul>
@@ -240,6 +243,10 @@
       <details>
         <summary>What image should I give it?</summary>
         <p>A straight, evenly lit picture with the text filling most of the frame works best. The page shrinks anything wider than 2000 pixels before reading, and it reads the whole picture, so crop out what you do not need.</p>
+      </details>
+      <details>
+        <summary>Can it read a PDF?</summary>
+        <p>Yes, up to 30 pages per file. Each page is turned into a picture inside the browser and read in order, and the text lands in one box with a <code>[page N]</code> line at the start of every page. A scanned page takes a few seconds, so a 30-page file runs for a couple of minutes; keep the tab open. If the PDF already carries a text layer, <a href="arabic-pdf-to-text.html">Arabic PDF to Text</a> copies that text exactly instead of reading a picture of it.</p>
       </details>
       <details>
         <summary>Why is the first read slow?</summary>
@@ -304,35 +311,97 @@
       confEl = root.querySelector('#tp-ocr-conf'),
       timeEl = root.querySelector('#tp-ocr-time');
 
-  var picked = null, worker = null, workerLang = null, libPromise = null;
+  var infoEl = root.querySelector('#tp-ocr-fileinfo'),
+      pagesEl = root.querySelector('#tp-ocr-pages'),
+      pagesWrap = root.querySelector('#tp-ocr-pages-wrap'),
+      pagesSep = root.querySelector('#tp-ocr-pages-sep');
+
+  var MAX_PAGES = 30;
+
+  var picked = null, pdfFile = null, worker = null, workerLang = null,
+      libPromise = null, pdfLibPromise = null, running = false,
+      pageBase = 0, pageSpan = 100;
 
   function setStatus(text, isError) {
     statusEl.textContent = text;
     statusEl.classList.toggle('tp-error', !!isError);
   }
 
-  function loadLib() {
-    if (libPromise) return libPromise;
-    libPromise = new Promise(function (resolve, reject) {
+  function setBar(pct) {
+    barEl.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  }
+
+  function loadScript(src, globalName) {
+    return new Promise(function (resolve, reject) {
+      if (window[globalName]) { resolve(window[globalName]); return; }
       var s = document.createElement('script');
-      s.src = 'vendor/tesseract/tesseract.min.js';
-      s.onload = function () { resolve(window.Tesseract); };
-      s.onerror = function () { reject(new Error('the reader could not be loaded')); };
+      s.src = src;
+      s.onload = function () { resolve(window[globalName]); };
+      s.onerror = function () { reject(new Error(src + ' could not be loaded')); };
       document.head.appendChild(s);
     });
+  }
+
+  function loadLib() {
+    if (!libPromise) libPromise = loadScript('vendor/tesseract/tesseract.min.js', 'Tesseract');
     return libPromise;
+  }
+
+  function loadPdfLib() {
+    if (!pdfLibPromise) pdfLibPromise = loadScript('vendor/pdfjs/pdf.min.js', 'pdfjsLib');
+    return pdfLibPromise;
+  }
+
+  async function getWorker(lang) {
+    var T = await loadLib();
+    if (worker && workerLang === lang) return worker;
+    if (worker) { try { await worker.terminate(); } catch (e) {} }
+    setStatus('Loading the reader. The first read takes a few seconds.');
+    worker = await T.createWorker(lang, 1, {
+      workerPath: 'vendor/tesseract/worker.min.js',
+      corePath: 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
+      langPath: 'vendor/tesseract/',
+      gzip: false,
+      cacheMethod: 'none',
+      logger: function (m) {
+        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+          setBar(pageBase + m.progress * pageSpan);
+        }
+      }
+    });
+    workerLang = lang;
+    return worker;
+  }
+
+  function showInfo(text) {
+    infoEl.textContent = text || '';
+    infoEl.hidden = !text;
   }
 
   function setImage(blob) {
     if (!blob) return;
     if (blob.type && blob.type.indexOf('image/') !== 0) {
-      setStatus('That is not an image. Choose a PNG, a JPEG or a screenshot.', true);
+      setStatus('That is not an image or a PDF. Choose a PNG, a JPEG, a screenshot or a .pdf file.', true);
       return;
     }
+    pdfFile = null;
+    showInfo('');
     picked = blob;
     previewEl.src = URL.createObjectURL(blob);
     previewEl.style.display = 'block';
     setStatus('Image ready. Press Read the text.');
+  }
+
+  function setFile(file) {
+    if (!file) return;
+    var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    if (!isPdf) { setImage(file); return; }
+    picked = null;
+    pdfFile = file;
+    previewEl.style.display = 'none';
+    previewEl.removeAttribute('src');
+    showInfo('');
+    setStatus('PDF ready. Press Read the text: every page is read in order, up to ' + MAX_PAGES + ' pages.');
   }
 
   function shrink(blob) {
@@ -353,59 +422,122 @@
     });
   }
 
-  async function run() {
-    if (!picked) { setStatus('Choose an image first.', true); return; }
-    goEl.disabled = true; copyEl.disabled = true; statsEl.hidden = true;
+  /* A page is drawn at twice its size, or as large as 2000 pixels on its long
+     side, whichever comes first. Arabic letters are small and joined, so the
+     reader needs the pixels; anything larger only costs time. */
+  function renderPage(page) {
+    var base = page.getViewport({ scale: 1 });
+    var scale = Math.min(2.4, 2000 / Math.max(base.width, base.height));
+    var viewport = page.getViewport({ scale: scale });
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    var ctx = canvas.getContext('2d');
+    return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+      return canvas;
+    });
+  }
+
+  function finish(started, pages) {
+    outEl.dir = langEl.value === 'eng' ? 'ltr' : 'rtl';
+    timeEl.textContent = ((Date.now() - started) / 1000).toFixed(1) + ' s';
+    if (pages) {
+      pagesEl.textContent = String(pages);
+      pagesWrap.hidden = false;
+      pagesSep.hidden = false;
+    } else {
+      pagesWrap.hidden = true;
+      pagesSep.hidden = true;
+    }
+    statsEl.hidden = false;
+    copyEl.disabled = !outEl.value;
+  }
+
+  async function runImage() {
     var started = Date.now();
+    pageBase = 0; pageSpan = 100;
+    setBar(8);
+    var w = await getWorker(langEl.value);
+    setBar(70);
+    setStatus('Reading the picture.');
+    var res = await w.recognize(await shrink(picked));
+    setBar(100);
+    outEl.value = (res.data.text || '').replace(/\n{3,}/g, '\n\n').trim();
+    outEl.dir = 'auto';
+    confEl.textContent = Math.round(res.data.confidence || 0) + '%';
+    finish(started, 0);
+    setStatus(outEl.value ? 'Done. Fix anything that looks wrong, then copy.' : 'No text found in that picture. Try a straighter, brighter image.');
+  }
+
+  async function runPdf() {
+    var started = Date.now();
+    var pdfjsLib = await loadPdfLib();
+    setStatus('Opening the PDF…');
+    var buffer = await pdfFile.arrayBuffer();
+    var pdf = await pdfjsLib.getDocument({
+      data: buffer,
+      standardFontDataUrl: 'vendor/pdfjs/standard_fonts/',
+      isEvalSupported: false
+    }).promise;
+    var total = pdf.numPages;
+    showInfo(total + (total === 1 ? ' page' : ' pages'));
+    if (total > MAX_PAGES) {
+      setBar(0);
+      setStatus('This PDF has ' + total + ' pages. The limit is ' + MAX_PAGES + ' pages, because every page has to be drawn and read one after another. Split the file and read it in parts.', true);
+      return;
+    }
+    var w = await getWorker(langEl.value);
+    var chunks = [], confSum = 0, confPages = 0;
+    pageSpan = 100 / total;
+    for (var n = 1; n <= total; n++) {
+      pageBase = (n - 1) * pageSpan;
+      setBar(pageBase);
+      setStatus('Page ' + n + ' of ' + total + ' — turning the page into a picture…');
+      var page = await pdf.getPage(n);
+      var canvas = await renderPage(page);
+      setStatus('Page ' + n + ' of ' + total + ' — reading the Arabic… ' + (total - n ? (total - n) + ' pages left.' : 'this is the last page.'));
+      var res = await w.recognize(canvas);
+      var text = (res.data.text || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      chunks.push((total > 1 ? '[page ' + n + ']\n' : '') + text);
+      if (typeof res.data.confidence === 'number') { confSum += res.data.confidence; confPages++; }
+      outEl.value = chunks.join('\n\n');
+      setBar(pageBase + pageSpan);
+    }
+    confEl.textContent = confPages ? Math.round(confSum / confPages) + '%' : '–';
+    finish(started, total);
+    setStatus(total === 1 ? 'Done. One page read. Fix anything that looks wrong, then copy.' : 'Done. ' + total + ' pages read in order. Fix anything that looks wrong, then copy.');
+  }
+
+  async function run() {
+    if (running) return;
+    if (!picked && !pdfFile) { setStatus('Choose an image or a PDF first.', true); return; }
+    running = true;
+    goEl.disabled = true;
+    copyEl.disabled = true;
+    statsEl.hidden = true;
     try {
-      var T = await loadLib();
-      var lang = langEl.value;
-      if (!worker || workerLang !== lang) {
-        if (worker) { try { await worker.terminate(); } catch (e) {} }
-        setStatus('Loading the reader. The first read takes a few seconds.');
-        barEl.style.width = '15%';
-        worker = await T.createWorker(lang, 1, {
-          workerPath: 'vendor/tesseract/worker.min.js',
-          corePath: 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
-          langPath: 'vendor/tesseract/',
-          gzip: false,
-          cacheMethod: 'none',
-          logger: function (m) {
-            if (m.progress && m.status && /loading|initializ/i.test(m.status)) {
-              barEl.style.width = Math.max(20, Math.round(m.progress * 60)) + '%';
-            }
-          }
-        });
-        workerLang = lang;
-      }
-      barEl.style.width = '70%';
-      setStatus('Reading the picture.');
-      var res = await worker.recognize(await shrink(picked));
-      barEl.style.width = '100%';
-      outEl.value = (res.data.text || '').replace(/\n{3,}/g, '\n\n').trim();
-      outEl.dir = 'auto';
-      confEl.textContent = Math.round(res.data.confidence || 0) + '%';
-      timeEl.textContent = ((Date.now() - started) / 1000).toFixed(1) + ' s';
-      statsEl.hidden = false;
-      copyEl.disabled = !outEl.value;
-      setStatus(outEl.value ? 'Done. Fix anything that looks wrong, then copy.' : 'No text found in that picture. Try a straighter, brighter image.');
+      if (pdfFile) { await runPdf(); } else { await runImage(); }
     } catch (e) {
-      barEl.style.width = '0';
+      setBar(0);
       setStatus('The reader could not run: ' + (e && e.message ? e.message : 'unknown error') + '. Reload the page and try again.', true);
     } finally {
+      running = false;
       goEl.disabled = false;
-      setTimeout(function () { barEl.style.width = '0'; }, 1200);
+      setTimeout(function () { setBar(0); }, 1200);
     }
   }
 
-  fileEl.addEventListener('change', function () { if (fileEl.files && fileEl.files[0]) setImage(fileEl.files[0]); });
+  fileEl.addEventListener('change', function () { if (fileEl.files && fileEl.files[0]) setFile(fileEl.files[0]); });
   goEl.addEventListener('click', run);
   copyEl.addEventListener('click', async function () {
     try { await navigator.clipboard.writeText(outEl.value); setStatus('Copied to the clipboard.'); }
     catch (e) { outEl.select(); setStatus('Select the text and copy it with Ctrl+C.'); }
   });
   clearEl.addEventListener('click', function () {
-    picked = null; outEl.value = ''; previewEl.style.display = 'none'; previewEl.removeAttribute('src');
+    picked = null; pdfFile = null;
+    outEl.value = ''; outEl.dir = 'auto';
+    previewEl.style.display = 'none'; previewEl.removeAttribute('src');
+    showInfo('');
     fileEl.value = ''; copyEl.disabled = true; statsEl.hidden = true;
     setStatus('Cleared. Nothing was uploaded at any point.');
   });
@@ -417,7 +549,7 @@
   });
   dropEl.addEventListener('drop', function (e) {
     var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (f) setImage(f);
+    if (f) setFile(f);
   });
   document.addEventListener('paste', function (e) {
     var items = (e.clipboardData && e.clipboardData.items) || [];
@@ -467,6 +599,14 @@
     },
     {
       "@type": "Question",
+      "name": "Can it read a PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, up to 30 pages per file. Each page is turned into a picture inside the browser and read in order, and the text lands in one box with a [page N] line at the start of every page. A scanned page takes a few seconds, so a 30-page file runs for a couple of minutes; keep the tab open. If the PDF already carries a text layer, Arabic PDF to Text copies that text exactly instead of reading a picture of it."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Why is the first read slow?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -482,7 +622,7 @@
   "@type": "WebApplication",
   "name": "Arabic OCR",
   "url": "https://toolpickhq.github.io/arabic-ocr.html",
-  "description": "Read Arabic text from a screenshot or photo, right to left, in your browser. Arabic first, English one click away, and nothing is ever uploaded.",
+  "description": "Read Arabic text from a screenshot, a photo or a PDF of up to 30 pages, right to left, in your browser. Arabic first, English one click away, and nothing is ever uploaded.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any device with a modern web browser",
   "browserRequirements": "Requires JavaScript and WebAssembly",

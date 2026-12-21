@@ -8,6 +8,25 @@ Nothing is uploaded. There is no account, no analytics, no cookie, no ad and no
 third-party request: the site is static HTML, CSS and JavaScript served from
 GitHub Pages. Files a visitor opens are read on their own device.
 
+## Arabic OCR
+
+Arabic OCR is the one tool here that does what most free OCR sites do not:
+
+- Arabic is the default language, not an extra you have to find in a list.
+- The text comes out in logical order, so it pastes into an Arabic document or
+  a chat the right way round, with the letters still joined.
+- It takes a screenshot, a photo, or a PDF of up to 30 pages, and reads the
+  pages one after another in the same box.
+- Nothing is uploaded. The recogniser and the Arabic language data are served
+  from this site and run in the page, so it also works with the connection off
+  after the first read.
+
+The engine is Tesseract, which is trained on printed text: handwriting and
+Arabic-Indic digits are not reliable, and the page says so rather than promising
+otherwise. A PDF that already carries a real text layer is better handled by
+`arabic-pdf-to-text.html`, which copies that text instead of reading a picture
+of it.
+
 ## Run it locally
 
 ```sh
