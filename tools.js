@@ -829,6 +829,14 @@
     "d": "Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.",
     "k": "vat calculator add remove any rate currency converter",
     "s": "currency-converter"
+  },
+  {
+    "n": "VAT calculator (add or remove VAT at any rate)",
+    "u": "arabic-pdf-to-text.html",
+    "c": "documents",
+    "d": "Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.",
+    "k": "vat calculator add remove any rate arabic pdf text",
+    "s": "arabic-pdf-to-text"
   }
 ];
   /* palette.js reads this same list, so the Ctrl+K palette never fetches anything */

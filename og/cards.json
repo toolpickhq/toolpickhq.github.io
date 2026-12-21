@@ -24,6 +24,11 @@
   "sig": "d9cbe6eedf452d97",
   "title": "Arabic OCR"
  },
+ "arabic-pdf-to-text": {
+  "category": "documents",
+  "sig": "6825aa9999f1b6aa",
+  "title": "Arabic PDF to Text"
+ },
  "barcode-generator": {
   "category": "generators",
   "sig": "30979b246aa9ba25",
@@ -236,7 +241,7 @@
  },
  "index": {
   "category": "calculators",
-  "sig": "53ceaa683eae51ad",
+  "sig": "ee09725ec5f3e373",
   "title": "ToolPick"
  },
  "invoice-generator": {
