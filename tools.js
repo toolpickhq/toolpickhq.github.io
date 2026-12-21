@@ -281,7 +281,7 @@
   {
     "n": "Time zone converter",
     "u": "time-zone-converter.html",
-    "c": "calculators",
+    "c": "time",
     "d": "Convert a time between 28 cities, with daylight saving for that date.",
     "k": "time zone converter world clock utc gmt daylight saving meeting call travel",
     "s": "time-zone-converter"
@@ -489,7 +489,7 @@
   {
     "n": "Password Strength Checker",
     "u": "password-strength-checker.html",
-    "c": "utilities",
+    "c": "generators",
     "d": "Type a password and see how long it would really take to break, and which habit is letting it down.",
     "k": "password strength checker secure weak entropy crack time security passphrase test",
     "s": "password-strength-checker"
@@ -847,10 +847,6 @@
   {
     "id": "time",
     "n": "Time"
-  },
-  {
-    "id": "utilities",
-    "n": "Utilities"
   }
 ];
 

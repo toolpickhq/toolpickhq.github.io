@@ -48,7 +48,6 @@ CAT_LABEL = {
     'time': 'Time tools',
     'generators': 'Generators',
     'calculators': 'Calculators',
-    'utilities': 'Utilities',
 }
 
 FONT_CANDIDATES = {

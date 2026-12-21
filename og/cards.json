@@ -320,8 +320,8 @@
   "title": "Password Generator"
  },
  "password-strength-checker": {
-  "category": "utilities",
-  "sig": "3416f8d21c9c3fa9",
+  "category": "generators",
+  "sig": "934b8223682577e9",
   "title": "Password Strength Checker"
  },
  "pdf-to-jpg": {
@@ -460,8 +460,8 @@
   "title": "Tile Calculator"
  },
  "time-zone-converter": {
-  "category": "calculators",
-  "sig": "c1c8c1552d89c460",
+  "category": "time",
+  "sig": "61623f5fb60618f6",
   "title": "Time zone converter"
  },
  "tip-calculator": {
