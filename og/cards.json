@@ -94,6 +94,11 @@
   "sig": "56d658f56279bdba",
   "title": "Countdown to a Date"
  },
+ "currency-converter": {
+  "category": "calculators",
+  "sig": "c9fbe99f821976db",
+  "title": "VAT calculator"
+ },
  "cursive-text-generator": {
   "category": "text",
   "sig": "51fdd5a5a9c21275",
@@ -231,7 +236,7 @@
  },
  "index": {
   "category": "calculators",
-  "sig": "d359915487078a51",
+  "sig": "53ceaa683eae51ad",
   "title": "ToolPick"
  },
  "invoice-generator": {

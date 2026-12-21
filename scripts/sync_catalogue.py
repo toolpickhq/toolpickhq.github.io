@@ -280,7 +280,7 @@ def build_id():
     # not change the cache name and the old copy would stay in front of visitors.
     h = hashlib.sha256()
     root_html = sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and not is_dup(f))
-    names = root_html + ['site.css', 'tools.js', 'pwa.js', 'palette.js', 'link-state.js', 'manifest.webmanifest',
+    names = root_html + ['site.css', 'tools.js', 'pwa.js', 'palette.js', 'link-state.js', 'rates.js', 'manifest.webmanifest',
                          'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
     for name in names:
         fn = name if '.' in name else name + '.html'

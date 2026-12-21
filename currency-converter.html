@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAT calculator (add or remove VAT at any rate) | ToolPick</title>
+<meta name="description" content="Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://toolpickhq.github.io/currency-converter.html">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Currency converter with dated reference rates | ToolPick">
+<meta property="og:description" content="Convert an amount between 30 currencies with European Central Bank reference rates, dated on the page. Type your own rate when your bank gives you something different.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/currency-converter.html">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/currency-converter.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VAT calculator — Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VAT calculator">
+<meta name="twitter:description" content="Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/currency-converter.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+.tp-status.tp-error{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:.6rem .7rem;margin-top:.9rem}
+input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
+#tp-cur .tp-conv .tp-help{display:block;margin:.35rem 0 0}
+#tp-cur .tp-status{margin:.7rem 0 0}
+#tp-cur .tp-share__row{margin-top:.9rem}
+#tp-cur .tp-conv .tp-field{min-width:0}
+#tp-cur #tp-cur-out{font-size:1.6rem;padding:.65rem .8rem;margin-top:.2rem}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ToolPick home">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="index.html" method="get">
+      <label class="visually-hidden" for="tp-search">Search tools</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="Search 103 tools" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">Type to filter the tools. Press Enter to open the first match.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="Matching tools" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#tools">Tools</a></li>
+        <li><span aria-current="page">Currency converter</span></li>
+      </ol>
+    </nav>
+
+    <h1>Currency converter</h1>
+    <p class="page-head__lede">Convert an amount between 30 currencies using the European Central Bank's reference rates. The page always says which day the rates are from, and you can type your own rate when your bank's is different.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      100% Client-Side &amp; Private &mdash; Your files/data never leave your browser.
+    </p>
+
+    <div class="tp" id="tp-cur">
+      <div class="tp-panel">
+
+        <div class="tp-field">
+          <label for="tp-cur-amount">Amount</label>
+          <input id="tp-cur-amount" type="number" inputmode="decimal" min="0" step="any" value="100">
+        </div>
+
+        <div class="tp-conv">
+          <div class="tp-field">
+            <label for="tp-cur-from">From</label>
+            <input id="tp-cur-from" type="text" list="tp-cur-list" autocomplete="off" spellcheck="false" value="USD" aria-describedby="tp-cur-codes-help">
+          </div>
+          <div class="tp-field tp-swap">
+            <button class="tp-mini" type="button" id="tp-cur-swap" aria-label="Swap the two currencies">&#8646;</button>
+          </div>
+          <div class="tp-field">
+            <label for="tp-cur-to">To</label>
+            <input id="tp-cur-to" type="text" list="tp-cur-list" autocomplete="off" spellcheck="false" value="EUR">
+          </div>
+        </div>
+        <datalist id="tp-cur-list"></datalist>
+        <p class="tp-help" id="tp-cur-codes-help">Three-letter code, or start typing a currency name and pick it from the list.</p>
+
+        <p class="tp-rate" id="tp-cur-rate"></p>
+
+        <div class="tp-out" id="tp-cur-out" role="status" aria-live="polite">&mdash;</div>
+
+        <p class="tp-note" id="tp-cur-source"></p>
+
+        <div class="tp-field" style="margin-top:1.1rem">
+          <label for="tp-cur-own">Use your own rate (optional)</label>
+          <input id="tp-cur-own" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 54.10" aria-describedby="tp-cur-own-help">
+          <span class="tp-help" id="tp-cur-own-help">Type the rate your bank or exchange office gives you, in units of the second currency per one unit of the first.</span>
+        </div>
+
+        <p class="tp-status" id="tp-cur-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">How to use</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>Type the amount, then the two currencies as a three-letter code or by picking from the list: USD, EUR, GBP, EGP is not in the reference table, JPY, and so on.</li>
+        <li>Read the converted amount. The line under it shows the rate that was used and the day the European Central Bank published it.</li>
+        <li>If your bank gives you a different rate, type it in <em>Use your own rate</em>. The conversion switches to your number and says so.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="rates">
+    <div class="section-head">
+      <h2 id="rates" class="section-title">Where the rates come from</h2>
+    </div>
+    <div class="prose">
+      <p>The table is the European Central Bank's daily reference rates: 29 currencies plus the euro, published on each working day at around 16:00 CET. The page prints the date of the table it is using, and that date does not move until a new table is published. Nothing is fetched while you are on the page: the table is a file that ships with the site, so the converter also works offline.</p>
+      <p>These are reference rates, not the rate you will be offered. A bank, a card or an exchange office adds a margin and its own buy and sell prices, and often a fee. When the exact figure matters, take the rate from the place that will actually make the exchange and put it in <em>Use your own rate</em>.</p>
+      <p>The converter does not cover every currency in the world. If yours is missing, convert with your own rate: type the rate you were quoted, and the arithmetic is still right.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">Key features and privacy</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>30 currencies from the European Central Bank's reference table, with the publication date shown on the page.</li>
+        <li>Your own rate, for the bank or office you are actually dealing with.</li>
+        <li>Nothing is fetched from the internet while you use it, and no request goes anywhere from your browser.</li>
+        <li>No sign-up, no account, no tracking, no ads.</li>
+        <li>The inputs live in the link, so you can send someone the exact conversion you did.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">Questions</h2>
+    </div>
+    <div class="prose">
+      <details>
+        <summary>Why is the rate dated instead of live?</summary>
+        <p>Because a reference rate is published once a day, not every second, and pretending otherwise would be a lie about the number. The page tells you the day the table is from so you can judge whether it is good enough for what you are doing.</p>
+      </details>
+      <details>
+        <summary>Why is my currency not in the list?</summary>
+        <p>The European Central Bank publishes 29 currencies against the euro. Anything outside that list, including the Egyptian pound, has to come from your own bank or exchange office: put their rate in <em>Use your own rate</em> and the conversion is exact for that rate.</p>
+      </details>
+      <details>
+        <summary>How is the conversion calculated?</summary>
+        <p>Every rate in the table is quoted against the euro, so the converter goes through the euro: amount divided by the first currency's rate, multiplied by the second currency's rate. With your own rate it is simply amount times your rate.</p>
+      </details>
+      <details>
+        <summary>Does the amount I type get sent anywhere?</summary>
+        <p>No. The conversion happens in your browser with a table that is part of the page. Nothing is uploaded, and no request leaves your device while you use the tool.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">Privacy</h2>
+    </div>
+    <div class="prose">
+      <p>Everything happens on your device. The rate table is a file served from this site along with the page, and the conversion is arithmetic in your browser. There is no account, no analytics, no cookie and no third-party script on this page.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">Related tools</h2>
+    </div>
+    <nav class="related" aria-label="Related tools">
+      <a href="unit-converter.html">Unit Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="percentage-calculator.html">Percentage Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="vat-calculator.html">VAT Calculator
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="time-zone-converter.html">Time Zone Converter
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. Free browser tools. Nothing is uploaded, and there is no sign-up.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html#tools">Tools</a>
+      <a href="about.html">About</a>
+      <a href="#top">Top</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="rates.js"></script>
+<script>
+(function () {
+  var root = document.getElementById('tp-cur');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var amountEl = root.querySelector('#tp-cur-amount'),
+      fromEl = root.querySelector('#tp-cur-from'),
+      toEl = root.querySelector('#tp-cur-to'),
+      ownEl = root.querySelector('#tp-cur-own'),
+      outEl = root.querySelector('#tp-cur-out'),
+      rateEl = root.querySelector('#tp-cur-rate'),
+      sourceEl = root.querySelector('#tp-cur-source'),
+      statusEl = root.querySelector('#tp-cur-status'),
+      listEl = document.getElementById('tp-cur-list'),
+      swapEl = root.querySelector('#tp-cur-swap');
+
+  var table = window.TOOLPICK_RATES || null;
+  var codes = [];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+
+  function number(value) {
+    var n = parseFloat(String(value).replace(/,/g, ''));
+    return isFinite(n) ? n : NaN;
+  }
+
+  function money(value, code) {
+    if (!isFinite(value)) return '—';
+    var digits = Math.abs(value) >= 100 ? 2 : Math.abs(value) >= 1 ? 4 : 6;
+    var text = value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: digits });
+    return text + ' ' + code;
+  }
+
+  function prettyDate(iso) {
+    var parts = String(iso || '').split('-');
+    if (parts.length !== 3) return iso;
+    return parseInt(parts[2], 10) + ' ' + MONTHS[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
+  }
+
+  function fillList() {
+    if (!table || !table.rates) return;
+    codes = Object.keys(table.rates).sort();
+    var names = table.names || {};
+    listEl.innerHTML = '';
+    codes.forEach(function (code) {
+      var option = document.createElement('option');
+      option.value = code;
+      option.label = names[code] || code;
+      listEl.appendChild(option);
+    });
+  }
+
+  function resolve(text) {
+    var raw = String(text || '').trim();
+    if (!raw) return null;
+    var upper = raw.toUpperCase();
+    if (table && table.rates && Object.prototype.hasOwnProperty.call(table.rates, upper)) return upper;
+    if (!table || !table.names) return null;
+    for (var code in table.names) {
+      if (String(table.names[code]).toLowerCase() === raw.toLowerCase()) return code;
+    }
+    return null;
+  }
+
+  /* a currency the table does not carry is fine when the visitor brings the rate */
+  function loose(text) {
+    var raw = String(text || '').trim();
+    return /^[A-Za-z]{3}$/.test(raw) ? raw.toUpperCase() : null;
+  }
+
+  function update() {
+    var amount = number(amountEl.value);
+    var own = number(ownEl.value);
+    var usingOwn = ownEl.value.trim() !== '' && isFinite(own) && own > 0;
+    var from = resolve(fromEl.value) || (usingOwn ? loose(fromEl.value) : null);
+    var to = resolve(toEl.value) || (usingOwn ? loose(toEl.value) : null);
+    var bad = '';
+
+    if (fromEl.value && !from) bad = 'That first currency is not in the table. Try a three-letter code such as USD.';
+    else if (toEl.value && !to) bad = 'That second currency is not in the table. Try a three-letter code such as EUR.';
+    else if (isFinite(amount) && amount < 0) bad = 'Enter an amount of 0 or more.';
+    else if (ownEl.value && (!isFinite(own) || own <= 0)) bad = 'Your own rate has to be a number greater than zero.';
+
+    fromEl.setAttribute('aria-invalid', fromEl.value && !from ? 'true' : 'false');
+    toEl.setAttribute('aria-invalid', toEl.value && !to ? 'true' : 'false');
+    ownEl.setAttribute('aria-invalid', ownEl.value && (!isFinite(own) || own <= 0) ? 'true' : 'false');
+
+    if (bad || !isFinite(amount) || !from || !to) {
+      outEl.textContent = '—';
+      rateEl.textContent = '';
+      statusEl.textContent = bad;
+      statusEl.classList.toggle('tp-error', !!bad);
+      return;
+    }
+    statusEl.textContent = '';
+    statusEl.classList.remove('tp-error');
+
+    var rate;
+    if (!usingOwn && !table) {
+      outEl.textContent = '—';
+      rateEl.textContent = '';
+      statusEl.textContent = 'The reference table did not load. Type a rate under "Use your own rate" to convert anyway.';
+      statusEl.classList.add('tp-error');
+      sourceEl.textContent = '';
+      return;
+    }
+    if (usingOwn) {
+      rate = own;
+      rateEl.textContent = '1 ' + from + ' = ' + money(rate, to) + ', the rate you typed.';
+    } else {
+      rate = table.rates[to] / table.rates[from];
+      rateEl.textContent = '1 ' + from + ' = ' + money(rate, to);
+    }
+
+    outEl.textContent = money(amount * rate, to);
+
+    if (!table) {
+      sourceEl.textContent = 'The reference table did not load, so only your own rate can be used here.';
+    } else if (usingOwn) {
+      sourceEl.textContent = 'Your own rate. The reference table (European Central Bank, ' + prettyDate(table.date) + ') is not being used for this conversion.';
+    } else {
+      sourceEl.textContent = 'Reference rates: European Central Bank, ' + prettyDate(table.date) + '. Not the rate your bank gives you.';
+    }
+  }
+
+  [amountEl, fromEl, toEl, ownEl].forEach(function (el) {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  fromEl.addEventListener('blur', function () {
+    var code = resolve(fromEl.value);
+    if (code) fromEl.value = code;
+    update();
+  });
+  toEl.addEventListener('blur', function () {
+    var code = resolve(toEl.value);
+    if (code) toEl.value = code;
+    update();
+  });
+
+  swapEl.addEventListener('click', function () {
+    var a = fromEl.value;
+    fromEl.value = toEl.value;
+    toEl.value = a;
+    update();
+  });
+
+  fillList();
+  update();
+})();
+</script>
+
+<script src="tools.js" defer></script>
+<script src="pwa.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Currency converter",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "url": "https://toolpickhq.github.io/currency-converter.html",
+  "description": "Convert an amount between 30 currencies with European Central Bank reference rates, dated on the page. Type your own rate when your bank gives you something different.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is the rate dated instead of live?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A reference rate is published once a day, not every second. The page shows the day the table is from so you can judge whether it is good enough for your purpose." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my currency not in the list?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The European Central Bank publishes 29 currencies against the euro. For anything else, including the Egyptian pound, type the rate your bank or exchange office quotes in the Use your own rate field." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the conversion calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Every reference rate is quoted against the euro, so the converter goes through the euro: amount divided by the first currency's rate, then multiplied by the second currency's rate. With your own rate it is amount times your rate." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the amount I type get sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The table ships with the page and the conversion happens in your browser. Nothing is uploaded and no request leaves your device." }
+    }
+  ]
+}
+</script>
+<script>
+/* the inputs travel in the link, so a conversion can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      amount: { id: 'tp-cur-amount', kind: 'number', min: 0, max: 1000000000 },
+      from: { id: 'tp-cur-from', kind: 'text', pattern: '^[A-Za-z]{3}$', values: ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'AUD', 'CAD', 'CNY', 'INR', 'TRY', 'SEK', 'NOK', 'DKK', 'PLN', 'CZK', 'HUF', 'RON', 'ISK', 'ILS', 'KRW', 'MXN', 'BRL', 'ZAR', 'HKD', 'SGD', 'NZD', 'THB', 'MYR', 'PHP', 'IDR'] },
+      to: { id: 'tp-cur-to', kind: 'text', pattern: '^[A-Za-z]{3}$', values: ['USD', 'EUR', 'GBP', 'JPY', 'CHF', 'AUD', 'CAD', 'CNY', 'INR', 'TRY', 'SEK', 'NOK', 'DKK', 'PLN', 'CZK', 'HUF', 'RON', 'ISK', 'ILS', 'KRW', 'MXN', 'BRL', 'ZAR', 'HKD', 'SGD', 'NZD', 'THB', 'MYR', 'PHP', 'IDR'] },
+      own: { id: 'tp-cur-own', kind: 'number', min: 0, max: 1000000 }
+    },
+    order: ['amount', 'from', 'to', 'own'],
+    anchor: '#tp-cur-status'
+  });
+});
+</script>
+<script src="palette.js" defer></script>
+<script src="link-state.js" defer></script>
+</body>
+</html>

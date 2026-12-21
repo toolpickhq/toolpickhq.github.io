@@ -821,6 +821,14 @@
     "d": "Read Arabic text from a screenshot or photo, right to left, in your browser. Arabic first, English one click away, and nothing is ever uploaded.",
     "k": "arabic ocr",
     "s": "arabic-ocr"
+  },
+  {
+    "n": "VAT calculator (add or remove VAT at any rate)",
+    "u": "currency-converter.html",
+    "c": "calculators",
+    "d": "Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.",
+    "k": "vat calculator add remove any rate currency converter",
+    "s": "currency-converter"
   }
 ];
   /* palette.js reads this same list, so the Ctrl+K palette never fetches anything */

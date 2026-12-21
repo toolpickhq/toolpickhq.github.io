@@ -44,6 +44,12 @@
 
   function readField(el, spec) {
     if (!el) return null;
+    if (spec.kind === "text") {
+      var raw = clean(el.value);
+      if (!raw || raw.length > (spec.maxLength || 40)) return null;
+      if (spec.pattern && !new RegExp(spec.pattern).test(raw)) return null;
+      return raw;
+    }
     if (spec.kind === "select") {
       var current = clean(el.value);
       if (spec.pairs) {
@@ -65,6 +71,15 @@
 
   function writeField(el, spec, value) {
     if (!el) return false;
+    if (spec.kind === "text") {
+      var text = clean(value);
+      if (!text || text.length > (spec.maxLength || 40)) return false;
+      if (spec.pattern && !new RegExp(spec.pattern).test(text)) return false;
+      el.value = text;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }
     if (spec.kind === "select") {
       var target = null;
       if (spec.pairs) {
