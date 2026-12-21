@@ -818,7 +818,7 @@
     "n": "Arabic OCR",
     "u": "arabic-ocr.html",
     "c": "images",
-    "d": "Read Arabic text from a screenshot or photo, right to left, in your browser. Arabic first, English one click away, and nothing is ever uploaded.",
+    "d": "Turn Arabic pages and photos into text you can copy, right to left: a screenshot, a photo, or a PDF of up to 30 pages, read in your browser with...",
     "k": "arabic ocr",
     "s": "arabic-ocr"
   },
