@@ -1280,7 +1280,47 @@ html.cmdk-open body {
   }
 }
 
-/* 16. Motion / print ------------------------------------------------------- */
+/* 16. Share links ---------------------------------------------------------- */
+
+.tp-share__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+  margin: 1rem 0 0;
+}
+
+.tp-share {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tp-share:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tp-share:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.tp-share__note {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  word-break: break-all;
+}
+
+/* 17. Motion / print ------------------------------------------------------- */
+
 
 
 @media (prefers-reduced-motion: reduce) {

@@ -417,5 +417,22 @@
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script>
+/* the inputs travel in the link, so a discount can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      price: { id: 'tp-disc-price', kind: 'number', min: 0, max: 1000000000 },
+      pct: { id: 'tp-disc-pct', kind: 'number', min: 0, max: 100 },
+      orig: { id: 'tp-disc-orig', kind: 'number', min: 0, max: 1000000000 },
+      sale: { id: 'tp-disc-sale', kind: 'number', min: 0, max: 1000000000 }
+    },
+    order: ['price', 'pct', 'orig', 'sale'],
+    anchor: '#tp-disc .tp-stats'
+  });
+});
+</script>
+<script src="link-state.js" defer></script>
 </body>
 </html>

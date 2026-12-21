@@ -436,5 +436,21 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 <script src="palette.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished sum can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      mode: { id: 'tp-vat-mode', kind: 'select', values: ['add', 'remove'] },
+      amount: { id: 'tp-vat-amount', kind: 'number', min: 0, max: 1000000000 },
+      rate: { id: 'tp-vat-rate', kind: 'number', min: 0, max: 100 }
+    },
+    order: ['mode', 'amount', 'rate'],
+    anchor: '#tp-vat .tp-stats'
+  });
+});
+</script>
+<script src="link-state.js" defer></script>
 </body>
 </html>

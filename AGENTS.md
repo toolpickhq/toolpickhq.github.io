@@ -221,6 +221,31 @@ does not do its job.
   rules, tax rates, legal limits. Name the body and the year, in the page text.
 - Say what the tool does not do. Honest limits read better than promises.
 
+## Shareable results
+
+- A tool can put its inputs in the URL fragment, so a finished result can be sent
+  to someone as a link that opens the tool already filled in. `link-state.js`
+  does the work; a tool opts in with one `ToolPickLink.mount({...})` call at the
+  end of its page.
+- The state lives only in the fragment (`#amount=250&rate=14`). A browser never
+  sends a fragment to a server, so there is no shortener, no id, no backend and
+  nothing stored: the link is the whole state.
+- Share values a person deliberately chose: amounts, rates, dates, unit and
+  currency codes. Never file contents, uploaded bytes, pasted text, names or
+  anything else personal. If a tool cannot describe its state in a few short
+  keys, it does not get a share link.
+- Keys are short and readable (`amount`, `rate`, `mode`), values are plain
+  (`add`, `14`, `USD`), and a link stays well under 100 characters so it survives
+  being pasted into WhatsApp.
+- Every value is checked against the tool's own limits on the way in. A
+  truncated, hand-edited or hostile link drops the bad fields, leaves the tool in
+  its normal state and never throws. Try a garbage hash on the page before
+  shipping it.
+- Typing keeps the address bar in step through `history.replaceState`, so there
+  are no stray history entries, and the copy button hands over the same URL.
+- `scripts/sync_catalogue.py` adds the script to any page that calls
+  `ToolPickLink.mount(`, so new tools need nothing else.
+
 ## Keyboard
 
 - `/` focuses the header search box, which filters the grid on the home page and
