@@ -21,7 +21,7 @@
  },
  "arabic-ocr": {
   "category": "images",
-  "sig": "08e4d0435dac86c0",
+  "sig": "d9cbe6eedf452d97",
   "title": "Arabic OCR"
  },
  "barcode-generator": {
@@ -81,8 +81,8 @@
  },
  "compress-pdf": {
   "category": "documents",
-  "sig": "133decc3a7efc407",
-  "title": "Compress PDF"
+  "sig": "c6d66b134ae305bb",
+  "title": "Compress PDF Without Uploading It"
  },
  "countdown-timer": {
   "category": "time",
@@ -491,7 +491,7 @@
  },
  "webp-to-png": {
   "category": "images",
-  "sig": "8004274108a19629",
+  "sig": "02dcbebe9f133f36",
   "title": "WebP to PNG Converter"
  },
  "whitespace-cleaner": {
