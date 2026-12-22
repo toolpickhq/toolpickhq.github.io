@@ -300,6 +300,31 @@ the same every time: the link would carry something that is not ours to move.
 - A new keyboard shortcut has to be listed here and must not take a key the
   browser or the header search already uses.
 
+## Search
+
+The header box is the whole site's search: it filters the grid on the home page
+and offers a dropdown of five links everywhere else. It is answered in two
+stages.
+
+- `tools.js` does the word search. Every word typed has to match the start of a
+  word in a tool's name, its keywords or its description, and a name hit ranks
+  above a description hit. "word" never matches "password".
+- `search.js` answers what the word search cannot: a misspelt word (`resiz`,
+  `convrt`) and a word in Arabic (`ضغط`, `حاسبة`). It builds two Fuse.js indexes
+  over the catalogue, one for each tool's name and one for its description, from
+  `window.TOOLPICK_TOOLS`, and tops the word matches up to five. A tool has to be
+  close to every word typed, so `convrt csv` finds the one tool that is about
+  both. The tool names are English, so Arabic words are mapped to the English
+  words the catalogue uses; that list is `ARABIC_WORDS` in `search.js`, and a new
+  tool that someone would search for in Arabic needs its word added there.
+- Nothing is fetched for the index: it comes from `tools.js`, so it cannot drift,
+  and `vendor/fuse.min.mjs` is served from this site like every other library.
+- `tools.js` imports `search.js` itself (a dynamic `import()`), so no page
+  carries a second script tag and a page added tomorrow gets fuzzy search for
+  free. Until the module lands, the word search answers.
+- No matches says so: one line in the dropdown (`.search-empty`), and the home
+  page's own no-results block.
+
 ## Link previews
 
 Every page carries a 1200x630 Open Graph card at `og/<slug>.png`, with the

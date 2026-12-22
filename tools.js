@@ -823,19 +823,19 @@
     "s": "arabic-ocr"
   },
   {
-    "n": "VAT calculator (add or remove VAT at any rate)",
+    "n": "Currency Converter",
     "u": "currency-converter.html",
     "c": "calculators",
-    "d": "Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.",
-    "k": "vat calculator add remove any rate currency converter",
+    "d": "Convert between 30 currencies at European Central Bank reference rates, dated on the page.",
+    "k": "currency exchange rate convert money euro dollar pound sterling ecb reference rates",
     "s": "currency-converter"
   },
   {
-    "n": "VAT calculator (add or remove VAT at any rate)",
+    "n": "Arabic PDF to Text",
     "u": "arabic-pdf-to-text.html",
     "c": "documents",
-    "d": "Add VAT to a price or take VAT out of a total, at any rate. Shows the net, the tax and the gross side by side, with common rates one click away.",
-    "k": "vat calculator add remove any rate arabic pdf text",
+    "d": "Get the Arabic text out of a PDF in your browser: exact text layers, or OCR for scans.",
+    "k": "arabic pdf text extract ocr right to left scanned document copy",
     "s": "arabic-pdf-to-text"
   }
 ];
@@ -933,7 +933,7 @@
   }
 
   /* every word typed has to match somewhere; a name hit outranks a description hit */
-  function search(query) {
+  function wordSearch(query) {
     var tokens = words(query);
     if (!tokens.length) return [];
     var found = [];
@@ -955,6 +955,15 @@
     return found.map(function (hit) {
       return hit.tool;
     });
+  }
+
+  /* The word search above needs the start of a word, so it cannot answer "resiz"
+     or an Arabic word. search.js adds Fuse.js over every tool's name and
+     description, and tops these matches up to five. Without it, or before it has
+     loaded, the word search answers on its own. */
+  function search(query) {
+    var hits = wordSearch(query);
+    return window.ToolPickFuzzy ? window.ToolPickFuzzy.rank(query, hits) : hits;
   }
 
   /* ---- home page: filter the grid ---- */
@@ -1002,11 +1011,18 @@
   }
 
   function openList(query) {
-    matches = search(query).slice(0, 6);
+    matches = search(query).slice(0, 5);
     list.innerHTML = "";
     active = -1;
     if (!matches.length) {
-      closeList();
+      /* an empty panel under the field reads as a broken search: say so */
+      var none = document.createElement("li");
+      none.className = "search-empty";
+      none.setAttribute("role", "presentation");
+      none.textContent = "No tool matches \u201c" + query.trim() + "\u201d.";
+      list.appendChild(none);
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
       return;
     }
     matches.forEach(function (tool, i) {
@@ -1117,4 +1133,12 @@
       filterGrid(q);
     }
   }
+
+  /* search.js holds the fuzzy matching and is a module, so this file imports it
+     instead of every page carrying a second script tag: a page added tomorrow
+     gets it for free. Until it lands the word search above answers on its own,
+     and once it has landed the box is re-run, so a query typed in the meantime
+     picks up its fuzzy matches. A browser that cannot load it keeps the word
+     search, and nothing throws. */
+  import("./search.js").then(update).catch(function () {});
 })();

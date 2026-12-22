@@ -440,6 +440,14 @@ main {
   text-transform: uppercase;
 }
 
+/* No matches: one quiet line inside the panel, not an empty box. */
+.search-empty {
+  padding: 0.5rem 0.625rem;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
 /* 5c. Category navigation -------------------------------------------------- */
 
 .site-nav a[aria-current="true"] {
