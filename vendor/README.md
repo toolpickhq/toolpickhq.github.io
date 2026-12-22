@@ -12,6 +12,7 @@ external requests.
 | `html2canvas.min.js` | html2canvas 1.4.1 | MIT (`html2canvas.LICENSE`) | https://www.npmjs.com/package/html2canvas/v/1.4.1 |
 | `jspdf.umd.min.js` | jsPDF 2.5.2 | MIT (`jspdf.LICENSE`) | https://www.npmjs.com/package/jspdf/v/2.5.2 |
 | `jszip.min.js` | JSZip 3.10.1 | MIT or GPLv3, used here under MIT (`jszip.LICENSE.md`) | https://www.npmjs.com/package/jszip/v/3.10.1 |
+| `fuse.min.mjs` | Fuse.js 7.5.0 | Apache-2.0 (`fuse.LICENSE`) | https://www.npmjs.com/package/fuse.js/v/7.5.0 |
 | `noto-naskh-arabic-subset.ttf`, `cv-arabic-font.js` | Noto Naskh Arabic 2.021, subset | SIL OFL 1.1 (`noto-naskh-arabic-OFL.txt`) | https://github.com/notofonts/notofonts.github.io/tree/main/fonts/NotoNaskhArabic |
 
 Notes
@@ -22,6 +23,10 @@ Notes
 - `pdfjs/standard_fonts/` holds the fourteen Foxit font files pdf.js needs for
   PDFs that use the standard fonts without embedding them. The CJK `cmaps`
   folder is not shipped; PDFs that depend on it may show missing glyphs.
+- `fuse.min.mjs` is the published ES module: 7.5.0 ships no UMD build. `search.js`
+  imports it, so it sets no global and is deliberately not in `VENDOR_GLOBALS` in
+  `pwa.js`; if it cannot load, the search falls back to the word search in
+  `tools.js` rather than showing the offline note.
 - Each tool page loads only what it uses. `pdf-lib` and `pdf.js` are loaded
   inside the tool's worker, not on the page.
 - `noto-naskh-arabic-subset.ttf` is the same font cut down to the Arabic block and the
