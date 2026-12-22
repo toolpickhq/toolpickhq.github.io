@@ -281,7 +281,7 @@ def build_id():
     h = hashlib.sha256()
     root_html = sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and not is_dup(f))
     names = root_html + ['site.css', 'tools.js', 'pwa.js', 'palette.js', 'link-state.js', 'rates.js', 'manifest.webmanifest',
-                         'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
+                         'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'search.js', 'vendor/fuse.min.mjs']
     for name in names:
         fn = name if '.' in name else name + '.html'
         try:
