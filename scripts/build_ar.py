@@ -250,6 +250,9 @@ def replace_related(doc, related, pages):
 
 def add_switcher(doc, slug):
     """The English/Arabic switch in the header of an Arabic page."""
+    # The English page the Arabic one is built from already carries a switch of
+    # its own; drop it here so the Arabic page has exactly one.
+    doc = re.sub(r'[ \t]*<a class="lang-switch"[^>]*>[^<]*</a>\n', '', doc)
     link = ('      <a class="lang-switch" href="/%s.html" hreflang="en" lang="en" '
             'aria-label="Read this page in English">English</a>' % slug)
     return doc.replace('    </nav>\n  </div>\n</header>', link + '\n    </nav>\n  </div>\n</header>', 1)
