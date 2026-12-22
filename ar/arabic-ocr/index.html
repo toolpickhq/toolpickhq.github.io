@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التعرّف الضوئي على العربية — صورة إلى نص | ToolPick</title>
+<meta name="description" content="اقرأ النص العربي من لقطة شاشة أو صورة أو ملف PDF حتى 30 صفحة. القراءة تجري داخل متصفحك بترتيب القراءة ومن اليمين إلى اليسار، ولا يُرفع أي شيء.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/arabic-ocr/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/arabic-ocr/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/arabic-ocr.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/arabic-ocr.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="التعرّف الضوئي على العربية — صورة إلى نص | ToolPick">
+<meta property="og:description" content="اقرأ النص العربي من لقطة شاشة أو صورة أو ملف PDF حتى 30 صفحة. القراءة تجري داخل متصفحك بترتيب القراءة ومن اليمين إلى اليسار، ولا يُرفع أي شيء.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/arabic-ocr/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/arabic-ocr.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="التعرّف الضوئي على العربية — حوّل صورة أو لقطة شاشة إلى نص عربي قابل للتعديل.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="التعرّف الضوئي العربي">
+<meta name="twitter:description" content="اقرأ النص العربي من لقطة شاشة أو صورة أو ملف PDF حتى 30 صفحة. القراءة تجري داخل متصفحك بترتيب القراءة ومن اليمين إلى اليسار، ولا يُرفع أي شيء.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/arabic-ocr.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+#tp-arabic-ocr{font-size:inherit;line-height:inherit}
+#tp-arabic-ocr .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.25rem,1rem + 1vw,1.75rem)}
+#tp-arabic-ocr label,#tp-arabic-ocr .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-arabic-ocr .tp-field{display:flex;flex-direction:column;min-width:0;margin-bottom:1rem}
+#tp-arabic-ocr .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem 1rem;margin-bottom:1rem}
+#tp-arabic-ocr select,#tp-arabic-ocr textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:.55rem .7rem;min-height:44px}
+#tp-arabic-ocr textarea{min-height:170px;line-height:1.7;resize:vertical}
+#tp-arabic-ocr :is(select,textarea,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-arabic-ocr .tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.05rem;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+#tp-arabic-ocr .tp-btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+#tp-arabic-ocr .tp-btn:disabled{opacity:.55;cursor:not-allowed}
+#tp-arabic-ocr .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:.2rem 0 1rem}
+#tp-arabic-ocr .tp-drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:1rem;text-align:center;color:var(--ink-2);background:var(--surface-2);margin-bottom:1rem}
+#tp-arabic-ocr .tp-drop.is-over{border-color:var(--accent);background:var(--accent-soft)}
+#tp-arabic-ocr .tp-drop img{max-width:100%;max-height:220px;border-radius:8px;margin-top:.6rem;display:none}
+#tp-arabic-ocr .tp-fileinfo{margin:.6rem 0 0;font-size:.92rem;color:var(--ink-2);word-break:break-word}
+#tp-arabic-ocr .tp-progress{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:.2rem 0 1rem}
+#tp-arabic-ocr .tp-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+#tp-arabic-ocr .tp-status{margin:.6rem 0 0;font-size:.95rem;color:var(--ink-2);min-height:1.4em}
+#tp-arabic-ocr .tp-status.tp-error{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:.6rem .7rem}
+#tp-arabic-ocr .tp-stat{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.92rem;color:var(--ink-2);margin-bottom:.6rem}
+#tp-arabic-ocr .tp-stat b{color:var(--ink)}
+@media (max-width:640px){#tp-arabic-ocr .tp-row .tp-btn{width:100%}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/arabic-ocr/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/arabic-ocr.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">التعرّف الضوئي على العربية</span></li>
+      </ol>
+    </nav>
+    <h1>التعرّف الضوئي على العربية</h1>
+    <p class="page-head__lede">اقرأ نصًا عربيًا من لقطة شاشة أو صورة أو ملف PDF حتى 30 صفحة: تُقرأ الصفحات داخل متصفحك بترتيب القراءة ومن اليمين إلى اليسار. العربية هي اللغة الافتراضية، والإنجليزية على بُعد نقرة، ولا يُرفع أي شيء.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+
+    <div id="tp-arabic-ocr">
+      <div class="tp-panel">
+        <div class="tp-grid">
+          <div class="tp-field">
+            <label for="tp-ocr-lang">اللغة</label>
+            <select id="tp-ocr-lang">
+              <option value="ara" selected>العربية</option>
+              <option value="eng">الإنجليزية</option>
+              <option value="ara+eng">العربية والإنجليزية</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-ocr-file">صورة أو PDF</label>
+            <input id="tp-ocr-file" type="file" accept="image/*,.pdf,application/pdf" style="min-height:44px">
+          </div>
+        </div>
+
+        <div class="tp-drop" id="tp-ocr-drop">
+          <p style="margin:0">اختر ملفًا من الأعلى، أو أفلته هنا، أو الصق صورة بـ <kbd>Ctrl</kbd>+<kbd>V</kbd>. ويُقرأ ملف PDF صفحة بعد صفحة، حتى 30 صفحة.</p>
+          <p id="tp-ocr-fileinfo" class="tp-fileinfo" hidden></p>
+          <img id="tp-ocr-preview" alt="الصورة التي اخترتها، معروضة قبل القراءة">
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-ocr-go" type="button">اقرأ النص</button>
+          <button class="tp-btn" id="tp-ocr-copy" type="button" disabled>انسخ النص</button>
+          <button class="tp-btn" id="tp-ocr-clear" type="button">امسح</button>
+        </div>
+
+        <div class="tp-progress" aria-hidden="true"><span id="tp-ocr-bar"></span></div>
+        <p class="tp-status" id="tp-ocr-status" role="status" aria-live="polite">لا يُرفع أي شيء. القارئ يعمل داخل هذه الصفحة.</p>
+
+        <div class="tp-field" style="margin-top:1rem">
+          <label for="tp-ocr-out">النص المتعرَّف عليه</label>
+          <textarea id="tp-ocr-out" dir="auto" spellcheck="false" placeholder="يظهر هنا النص الذي تقرأه الصفحة، جاهزًا للتعديل."></textarea>
+        </div>
+        <p class="tp-stat" id="tp-ocr-stats" hidden><span id="tp-ocr-pages-wrap" hidden>الصفحات <b id="tp-ocr-pages">–</b></span><span id="tp-ocr-pages-sep" hidden>·</span><span>درجة الثقة <b id="tp-ocr-conf">–</b></span><span>·</span><span>استغرق <b id="tp-ocr-time">–</b></span></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>اختر اللغة. العربية محدَّدة سلفًا؛ اختر الإنجليزية أو الاثنتين إن كانت الصورة تخلط بينهما.</li>
+        <li>اختر الصورة أو ملف PDF، أو أفلته في الخانة، أو الصق لقطة شاشة بـ <kbd>Ctrl</kbd>+<kbd>V</kbd>. ولقطة الشاشة وصورة صفحة مطبوعة وملف PDF ممسوح، كلها تعمل.</li>
+        <li>اضغط <strong>اقرأ النص</strong>. أول قراءة تُنزّل القارئ، وهذا يستغرق ثوانٍ، ثم تظهر الكلمات في المربع بترتيب القراءة. ويُقرأ ملف PDF صفحة تلو الأخرى حتى 30 صفحة، وتبدأ كل صفحة بسطر <code>[صفحة N]</code> .</li>
+        <li>صحّح ما أخطأ فيه القارئ في المربع مباشرة، ثم اضغط <strong>انسخ النص</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" id="arabic" lang="ar" dir="rtl" aria-labelledby="arabic-heading">
+    <div class="section-head">
+      <h2 id="arabic-heading" class="section-title">حوّل صورة إلى نص عربي</h2>
+    </div>
+    <div class="prose" style="text-align:right">
+      <p>تقرأ الأداة أيضًا ملفات PDF: تُحوَّل كل صفحة إلى صورة داخل المتصفح ثم تُقرأ بالترتيب، حتى ٣٠ صفحة في الملف الواحد، ويبدأ نص كل صفحة بسطر <span dir="ltr">[صفحة N]</span> يمكنك حذفه بعد النسخ.</p>
+      <p>تحوّل هذه الأداة صورة أو لقطة شاشة فيها نص عربي إلى نص يمكنك تعديله ونسخه. كل شيء يحدث داخل المتصفح: الصورة تبقى على جهازك ولا تُرفع إلى أي خادم، ولا تحتاج إلى حساب أو بريد إلكتروني. النص يخرج بترتيب القراءة من اليمين إلى اليسار في مربع يمكنك تصحيحه قبل النسخ، واللغة الافتراضية هي العربية مع الإنجليزية على بُعد نقرة واحدة.</p>
+      <p>أفضل نتيجة تأتي من لقطة شاشة واضحة أو مسح ضوئي بجودة عالية: نص داكن على خلفية فاتحة، بلا ميل ولا ظل. الصور المائلة أو الضبابية أو ذات الإضاءة غير المتساوية تعطي نتيجة أضعف، ويمكنك تدوير الصورة قبل القراءة. المحرك يُنزَّل مرة واحدة عند أول استخدام (حوالي ٥ ميجابايت)، وبعد ذلك تعمل الأداة دون اتصال بالإنترنت.</p>
+      <details>
+        <summary>هل تُرفع الصورة إلى الإنترنت؟</summary>
+        <p>لا. القراءة تتم داخل المتصفح على جهازك، والصورة لا تُرسل إلى أي خادم. لا يوجد رفع ولا تخزين ولا حساب.</p>
+      </details>
+      <details>
+        <summary>هل يقرأ الخط اليدوي؟</summary>
+        <p>قراءة الخط اليدوي غير موثوقة. الأداة مصممة للنص المطبوع: لقطة شاشة، أو مسح ضوئي، أو صفحة محوّلة إلى صورة. الخط اليدوي الواضح قد تُقرأ منه كلمات متفرقة، لكن النتيجة تحتاج تصحيحًا في الغالب.</p>
+      </details>
+      <details>
+        <summary>هل يقرأ الأرقام؟</summary>
+        <p>الأرقام العربية (٠١٢٣٤٥٦٧٨٩) هي أضعف نقطة في الأداة. جرّبناها على أكثر من إصدار من محرك القراءة، وكلها تخلط بين ٤ و٣، و٥ و٠، و٦ و٧. راجع أي رقم مهم بنفسك، خصوصًا في الفواتير والتواريخ والمبالغ.</p>
+      </details>
+      <details>
+        <summary>ما الذي لا يعمل؟</summary>
+        <p>النص المائل بشدة، والصور منخفضة الدقة، والخلفيات المزخرفة أو ذات التدرّج، والجداول المعقّدة حيث قد يختلط ترتيب الأعمدة. الأداة تدعم العربية والإنجليزية فقط، ولا تدعم اللغات الأخرى حاليًا.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>النص العربي يصل صورةً أكثر مما يصل نصًا: لقطة شاشة لرسالة، أو صورة إيصال، أو صفحة كتاب مصوّرة على مكتب، أو لوحة مكتوبة. ونسخه يدويًا يعني إعادة كتابة حروف يتغيّر شكلها بحسب ما يجاورها، ثم الوصول بترتيب خاطئ عند لصقه في مكان يتوقع اتجاهًا من اليسار إلى اليمين.</p>
+      <p>هذه الصفحة تقرأ الصورة وتعيد الحروف بترتيبها المنطقي، فيتصرف النص بشكل صحيح عند لصقه في رسالة أو مستند أو نموذج. وتحتفظ أيضًا بنسخة من بيانات اللغة على جهازك، فالقراءة الثانية لا تكلّف شيئًا وتعمل دون اتصال.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">أهم المزايا والخصوصية</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>العربية أولًا: نموذج العربية هو الافتراضي، لا إضافة تبحث عنها.</li>
+        <li>يقرأ من اليمين إلى اليسار: يحتفظ النص بترتيبه المنطقي، فيُلصق صحيحًا في المستندات والمحادثات العربية.</li>
+        <li>ناتج قابل للتعديل: يصل النص المتعرَّف عليه في مربع بسيط تصحّحه قبل النسخ.</li>
+        <li>الإنجليزية كلغة ثانية، وحدها أو مع العربية للصفحات المختلطة.</li>
+        <li>الصق أو أفلت أو اختر ملفًا: صورة، أو ملف PDF يُقرأ صفحة بصفحة حتى 30 صفحة. وكل ما يزيد عرضه على 2000 بكسل يُصغَّر داخل الصفحة قبل القراءة.</li>
+        <li>لا يُرفع شيء. القارئ هو Tesseract مترجمًا إلى WebAssembly، يُقدَّم من هذا الموقع، وبيانات اللغة تبقى على جهازك بعد أول قراءة.</li>
+        <li>النص العربي المطبوع هو أفضل ما يفعله. أما الأرقام العربية الهندية والخط اليدوي فغير موثوقين: راجع الأرقام قبل استخدامها.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <details>
+        <summary>ما مدى دقة النص العربي؟</summary>
+        <p>في لقطة شاشة نظيفة لنص عربي مطبوع عادي تعيد الأداة الكلمات كما هي. أما في صورة صفحة بكاميرا الهاتف فتُخطئ عادة في بعض الكلمات وبعض الحروف، لأن الحروف العربية تتغيّر أشكالها عند الاتصال وضباب صغير يدمجها. اقرأ النتيجة قبل الاعتماد عليها، وتعامل مع الأسماء والأرقام والتواريخ كغير مؤكدة. والأرقام العربية الهندية (٤٥٦) أضعف جزء: في الاختبار عادت بأرقام لاتينية أو برقم خطأ، فافحص كل رقم يدويًا.</p>
+      </details>
+      <details>
+        <summary>هل يعمل دون إنترنت؟</summary>
+        <p>نعم، بعد تحميل المحرك. تجلب الصفحة نسختها من Tesseract ومن بيانات اللغة العربية من هذا الموقع، وتحتفظ بهما، ثم تعمل دون اتصال. ولا يُرسل شيء إلى أي خادم في أي لحظة، فلا يوجد رفع تنتظره.</p>
+      </details>
+      <details>
+        <summary>هل يقرأ الخط اليدوي؟</summary>
+        <p>ليس بموثوقية. نموذج اللغة مدرَّب على العربية المطبوعة: الكتب واللوحات والإيصالات ولقطات الشاشة. أما الخط اليدوي والخطوط الزخرفية الشديدة فتخرج تخمينًا.</p>
+      </details>
+      <details>
+        <summary>أي صورة أعطيه؟</summary>
+        <p>أفضل صورة هي المستقيمة ذات الإضاءة المتساوية والنص فيها يملأ معظم الإطار. والصفحة تصغّر كل ما يزيد عرضه على 2000 بكسل قبل القراءة، وتقرأ الصورة كاملة، فاقتطع ما لا تحتاجه.</p>
+      </details>
+      <details>
+        <summary>هل يقرأ ملف PDF؟</summary>
+        <p>نعم، حتى 30 صفحة للملف. تتحول كل صفحة إلى صورة داخل المتصفح وتُقرأ بالترتيب، ويصل النص في مربع واحد مع سطر <code>[صفحة N]</code> في بداية كل صفحة. والصفحة الممسوحة تستغرق ثوانٍ، فملف من 30 صفحة يعمل دقيقتين تقريبًا؛ أبقِ التبويب مفتوحًا. وإذا كان الملف يحتوي طبقة نص أصلًا، فأداة <a href="/ar/arabic-pdf-to-text/">PDF عربي إلى نص</a> تنسخ ذلك النص بدقة بدلًا من قراءة صورة له.</p>
+      </details>
+      <details>
+        <summary>لماذا تكون أول قراءة بطيئة؟</summary>
+        <p>أول ضغطة تُنزّل أداة التعرّف: نحو 3.9 ميجابايت من WebAssembly و1.4 ميجابايت من بيانات اللغة العربية، من هذا الموقع لا من شبكة توصيل. وبعد ذلك يحتفظ بها التبويب نفسه في الذاكرة، فتستغرق القراءات التالية جزءًا من الثانية.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/arabic-pdf-to-text/">PDF عربي إلى نص
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/pdf-to-jpg/">PDF إلى JPG
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/image-resizer/">تصغير الصور
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/image-compressor/">ضغط الصور
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-arabic-ocr');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var langEl = root.querySelector('#tp-ocr-lang'),
+      fileEl = root.querySelector('#tp-ocr-file'),
+      dropEl = root.querySelector('#tp-ocr-drop'),
+      previewEl = root.querySelector('#tp-ocr-preview'),
+      goEl = root.querySelector('#tp-ocr-go'),
+      copyEl = root.querySelector('#tp-ocr-copy'),
+      clearEl = root.querySelector('#tp-ocr-clear'),
+      barEl = root.querySelector('#tp-ocr-bar'),
+      statusEl = root.querySelector('#tp-ocr-status'),
+      outEl = root.querySelector('#tp-ocr-out'),
+      statsEl = root.querySelector('#tp-ocr-stats'),
+      confEl = root.querySelector('#tp-ocr-conf'),
+      timeEl = root.querySelector('#tp-ocr-time');
+
+  var infoEl = root.querySelector('#tp-ocr-fileinfo'),
+      pagesEl = root.querySelector('#tp-ocr-pages'),
+      pagesWrap = root.querySelector('#tp-ocr-pages-wrap'),
+      pagesSep = root.querySelector('#tp-ocr-pages-sep');
+
+  var MAX_PAGES = 30;
+
+  var picked = null, pdfFile = null, worker = null, workerLang = null,
+      libPromise = null, pdfLibPromise = null, running = false,
+      pageBase = 0, pageSpan = 100;
+
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle('tp-error', !!isError);
+  }
+
+  function setBar(pct) {
+    barEl.style.width = Math.max(0, Math.min(100, pct)) + '%';
+  }
+
+  function loadScript(src, globalName) {
+    return new Promise(function (resolve, reject) {
+      if (window[globalName]) { resolve(window[globalName]); return; }
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(window[globalName]); };
+      s.onerror = function () { reject(new Error(src + ' تعذّر تحميله')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function loadLib() {
+    if (!libPromise) libPromise = loadScript('vendor/tesseract/tesseract.min.js', 'Tesseract');
+    return libPromise;
+  }
+
+  function loadPdfLib() {
+    if (!pdfLibPromise) pdfLibPromise = loadScript('vendor/pdfjs/pdf.min.js', 'pdfjsLib');
+    return pdfLibPromise;
+  }
+
+  async function getWorker(lang) {
+    var T = await loadLib();
+    if (worker && workerLang === lang) return worker;
+    if (worker) { try { await worker.terminate(); } catch (e) {} }
+    setStatus('جارٍ تحميل القارئ. أول قراءة تستغرق ثوانٍ.');
+    worker = await T.createWorker(lang, 1, {
+      workerPath: 'vendor/tesseract/worker.min.js',
+      corePath: 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
+      langPath: 'vendor/tesseract/',
+      gzip: false,
+      cacheMethod: 'none',
+      logger: function (m) {
+        if (m.status === 'جارٍ التعرّف على النص' && typeof m.progress === 'number') {
+          setBar(pageBase + m.progress * pageSpan);
+        }
+      }
+    });
+    workerLang = lang;
+    return worker;
+  }
+
+  function showInfo(text) {
+    infoEl.textContent = text || '';
+    infoEl.hidden = !text;
+  }
+
+  function setImage(blob) {
+    if (!blob) return;
+    if (blob.type && blob.type.indexOf('image/') !== 0) {
+      setStatus('هذا ليس صورة ولا ملف PDF. اختر صورة PNG أو JPEG أو لقطة شاشة أو ملفًا بامتداد .pdf.', true);
+      return;
+    }
+    pdfFile = null;
+    showInfo('');
+    picked = blob;
+    previewEl.src = URL.createObjectURL(blob);
+    previewEl.style.display = 'block';
+    setStatus('الصورة جاهزة. اضغط «اقرأ النص».');
+  }
+
+  function setFile(file) {
+    if (!file) return;
+    var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    if (!isPdf) { setImage(file); return; }
+    picked = null;
+    pdfFile = file;
+    previewEl.style.display = 'none';
+    previewEl.removeAttribute('src');
+    showInfo('');
+    setStatus('ملف PDF جاهز. اضغط «اقرأ النص»: تُقرأ كل صفحة بالترتيب، حتى ' + MAX_PAGES + ' صفحة.');
+  }
+
+  function shrink(blob) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        var max = 2000;
+        if (img.naturalWidth <= max && img.naturalHeight <= max) { resolve(blob); return; }
+        var scale = max / Math.max(img.naturalWidth, img.naturalHeight);
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * scale);
+        c.height = Math.round(img.naturalHeight * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { resolve(b || blob); }, 'image/png');
+      };
+      img.onerror = function () { resolve(blob); };
+      img.src = URL.createObjectURL(blob);
+    });
+  }
+
+  /* A page is drawn at twice its size, or as large as 2000 pixels on its long
+     side, whichever comes first. Arabic letters are small and joined, so the
+     reader needs the pixels; anything larger only costs time. */
+  function renderPage(page) {
+    var base = page.getViewport({ scale: 1 });
+    var scale = Math.min(2.4, 2000 / Math.max(base.width, base.height));
+    var viewport = page.getViewport({ scale: scale });
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    var ctx = canvas.getContext('2d');
+    return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+      return canvas;
+    });
+  }
+
+  function finish(started, pages) {
+    outEl.dir = langEl.value === 'eng' ? 'ltr' : 'rtl';
+    timeEl.textContent = ((Date.now() - started) / 1000).toFixed(1) + ' s';
+    if (pages) {
+      pagesEl.textContent = String(pages);
+      pagesWrap.hidden = false;
+      pagesSep.hidden = false;
+    } else {
+      pagesWrap.hidden = true;
+      pagesSep.hidden = true;
+    }
+    statsEl.hidden = false;
+    copyEl.disabled = !outEl.value;
+  }
+
+  async function runImage() {
+    var started = Date.now();
+    pageBase = 0; pageSpan = 100;
+    setBar(8);
+    var w = await getWorker(langEl.value);
+    setBar(70);
+    setStatus('جارٍ قراءة الصورة.');
+    var res = await w.recognize(await shrink(picked));
+    setBar(100);
+    outEl.value = (res.data.text || '').replace(/\n{3,}/g, '\n\n').trim();
+    outEl.dir = 'auto';
+    confEl.textContent = Math.round(res.data.confidence || 0) + '%';
+    finish(started, 0);
+    setStatus(outEl.value ? 'تم. صحّح ما يبدو خطأ، ثم انسخ.' : 'لم يُعثر على نص في هذه الصورة. جرّب صورة أكثر استقامة وإضاءة.');
+  }
+
+  async function runPdf() {
+    var started = Date.now();
+    var pdfjsLib = await loadPdfLib();
+    setStatus('جارٍ فتح الملف…');
+    var buffer = await pdfFile.arrayBuffer();
+    var pdf = await pdfjsLib.getDocument({
+      data: buffer,
+      standardFontDataUrl: 'vendor/pdfjs/standard_fonts/',
+      isEvalSupported: false
+    }).promise;
+    var total = pdf.numPages;
+    showInfo(total + (total === 1 ? ' صفحة' : ' صفحات'));
+    if (total > MAX_PAGES) {
+      setBar(0);
+      setStatus('هذا الملف به ' + total + ' صفحة. والحد هو ' + MAX_PAGES + ' صفحة، لأن كل صفحة يجب أن تُرسم وتُقرأ واحدة بعد الأخرى. قسّم الملف واقرأه على أجزاء.', true);
+      return;
+    }
+    var w = await getWorker(langEl.value);
+    var chunks = [], confSum = 0, confPages = 0;
+    pageSpan = 100 / total;
+    for (var n = 1; n <= total; n++) {
+      pageBase = (n - 1) * pageSpan;
+      setBar(pageBase);
+      setStatus('صفحة ' + n + ' من ' + total + ' — جارٍ تحويل الصفحة إلى صورة…');
+      var page = await pdf.getPage(n);
+      var canvas = await renderPage(page);
+      setStatus('صفحة ' + n + ' من ' + total + ' — جارٍ قراءة العربية… ' + (total - n ? (total - n) + ' صفحات متبقية.' : 'هذه آخر صفحة.'));
+      var res = await w.recognize(canvas);
+      var text = (res.data.text || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      chunks.push((total > 1 ? '[page ' + n + ']\n' : '') + text);
+      if (typeof res.data.confidence === 'number') { confSum += res.data.confidence; confPages++; }
+      outEl.value = chunks.join('\n\n');
+      setBar(pageBase + pageSpan);
+    }
+    confEl.textContent = confPages ? Math.round(confSum / confPages) + '%' : '–';
+    finish(started, total);
+    setStatus(total === 1 ? 'تم. قُرئت صفحة واحدة. صحّح ما يبدو خطأ، ثم انسخ.' : 'تم. ' + total + ' صفحات قُرئت بالترتيب. صحّح ما يبدو خطأ، ثم انسخ.');
+  }
+
+  async function run() {
+    if (running) return;
+    if (!picked && !pdfFile) { setStatus('اختر صورة أو ملف PDF أولًا.', true); return; }
+    running = true;
+    goEl.disabled = true;
+    copyEl.disabled = true;
+    statsEl.hidden = true;
+    try {
+      if (pdfFile) { await runPdf(); } else { await runImage(); }
+    } catch (e) {
+      setBar(0);
+      setStatus('تعذّر تشغيل القارئ: ' + (e && e.message ? e.message : 'خطأ غير معروف') + '. Reload the page and try again.', true);
+    } finally {
+      running = false;
+      goEl.disabled = false;
+      setTimeout(function () { setBar(0); }, 1200);
+    }
+  }
+
+  fileEl.addEventListener('change', function () { if (fileEl.files && fileEl.files[0]) setFile(fileEl.files[0]); });
+  goEl.addEventListener('click', run);
+  copyEl.addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(outEl.value); setStatus('تم النسخ إلى الحافظة.'); }
+    catch (e) { outEl.select(); setStatus('حدّد النص وانسخه بـ Ctrl+C.'); }
+  });
+  clearEl.addEventListener('click', function () {
+    picked = null; pdfFile = null;
+    outEl.value = ''; outEl.dir = 'auto';
+    previewEl.style.display = 'none'; previewEl.removeAttribute('src');
+    showInfo('');
+    fileEl.value = ''; copyEl.disabled = true; statsEl.hidden = true;
+    setStatus('تم المسح. لم يُرفع أي شيء في أي لحظة.');
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.add('is-over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.remove('is-over'); });
+  });
+  dropEl.addEventListener('drop', function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) setFile(f);
+  });
+  document.addEventListener('paste', function (e) {
+    var items = (e.clipboardData && e.clipboardData.items) || [];
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf('image/') === 0) { setImage(items[i].getAsFile()); break; }
+    }
+  });
+})();
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ما مدى دقة النص العربي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a clean screenshot of ordinary printed Arabic the tool returns the words exactly. On a phone photo of a page it usually gets most words and some letters wrong, because Arabic letters change shape when they join and a small blur merges them. Read the result before you rely on it, and treat names, numbers and dates as unverified."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يعمل دون إنترنت؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، بعد تحميل المحرك. تجلب الصفحة نسختها من Tesseract ومن بيانات اللغة العربية من هذا الموقع، وتحتفظ بهما، ثم تعمل دون اتصال. ولا يُرسل شيء إلى أي خادم في أي لحظة، فلا يوجد رفع تنتظره."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يقرأ الخط اليدوي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ليس بموثوقية. نموذج اللغة مدرَّب على العربية المطبوعة: الكتب واللوحات والإيصالات ولقطات الشاشة. أما الخط اليدوي والخطوط الزخرفية الشديدة فتخرج تخمينًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "أي صورة أعطيه؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أفضل صورة هي المستقيمة ذات الإضاءة المتساوية والنص فيها يملأ معظم الإطار. والصفحة تصغّر كل ما يزيد عرضه على 2000 بكسل قبل القراءة، وتقرأ الصورة كاملة، فاقتطع ما لا تحتاجه."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يقرأ ملف PDF؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, up to 30 pages per file. Each page is turned into a picture inside the browser and read in order, and the text lands in one box with a [page N] line at the start of every page. A scanned page takes a few seconds, so a 30-page file runs for a couple of minutes; keep the tab open. If the PDF already carries a text layer, Arabic PDF to Text copies that text exactly instead of reading a picture of it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا تكون أول قراءة بطيئة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "أول ضغطة تُنزّل أداة التعرّف: نحو 3.9 ميجابايت من WebAssembly و1.4 ميجابايت من بيانات اللغة العربية، من هذا الموقع لا من شبكة توصيل. وبعد ذلك يحتفظ بها التبويب نفسه في الذاكرة، فتستغرق القراءات التالية جزءًا من الثانية."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "التعرّف الضوئي العربي",
+  "url": "https://toolpickhq.github.io/ar/arabic-ocr/",
+  "description": "اقرأ النص العربي من لقطة شاشة أو صورة أو ملف PDF حتى 30 صفحة. القراءة تجري داخل متصفحك بترتيب القراءة ومن اليمين إلى اليسار، ولا يُرفع أي شيء.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript and WebAssembly",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

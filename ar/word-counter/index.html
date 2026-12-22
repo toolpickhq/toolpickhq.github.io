@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عدّاد الكلمات والحروف — عدد الكلمات أثناء الكتابة | ToolPick</title>
+<meta name="description" content="احسب عدد الكلمات والحروف والجمل والفقرات أثناء الكتابة، واعرف زمن قراءة النص. مفيد للمقالات والمنشورات المحدودة بعدد الحروف.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/word-counter/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/word-counter/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/word-counter.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/word-counter.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="عدّاد الكلمات والحروف — عدد الكلمات أثناء الكتابة | ToolPick">
+<meta property="og:description" content="احسب عدد الكلمات والحروف والجمل والفقرات أثناء الكتابة، واعرف زمن قراءة النص. مفيد للمقالات والمنشورات المحدودة بعدد الحروف.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/word-counter/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/word-counter.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="عدّاد الكلمات والحروف — أعداد تتحدث أثناء الكتابة مع زمن القراءة.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="عدّاد الكلمات والحروف">
+<meta name="twitter:description" content="احسب عدد الكلمات والحروف والجمل والفقرات أثناء الكتابة، واعرف زمن قراءة النص. مفيد للمقالات والمنشورات المحدودة بعدد الحروف.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/word-counter.png">
+<style>
+#tp-word-counter{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-word-counter *,#tp-word-counter *::before,#tp-word-counter *::after{box-sizing:border-box}
+#tp-word-counter p{margin:0 0 1rem}
+#tp-word-counter .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-word-counter label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-word-counter textarea{
+  width:100%;min-height:200px;resize:vertical;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line-strong);border-radius:10px;padding:.7rem .8rem;line-height:1.6;
+}
+#tp-word-counter :is(button,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-word-counter .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-word-counter .tp-btn:hover{background:var(--tp-soft)}
+#tp-word-counter .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem;align-items:center}
+#tp-word-counter .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-word-counter .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-word-counter .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-word-counter .tp-stat b{display:block;font-size:1.4rem;line-height:1.2;font-variant-numeric:tabular-nums}
+#tp-word-counter .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-word-counter .tp-status{font-size:.85rem;color:var(--tp-muted);margin:.8rem 0 0}
+@media (max-width:520px){
+    #tp-word-counter .tp-panel{padding:1rem}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/word-counter/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/word-counter.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">عدّ الكلمات والحروف</span></li>
+      </ol>
+    </nav>
+
+    <h1>عدّاد الكلمات والحروف</h1>
+    <p class="page-head__lede">احسب الكلمات والحروف والجمل والفقرات أثناء الكتابة، واعرف كم يستغرق النص من وقت للقراءة. مفيد في المقالات والمنشورات التي لها حد أقصى.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+    <div id="tp-word-counter">
+
+      <div class="tp-panel">
+        <label for="tp-wc-text">نصّك</label>
+        <textarea id="tp-wc-text" rows="10" spellcheck="true" placeholder="ابدأ الكتابة أو الصق نصك هنا..."></textarea>
+
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-wc-words">0</b><span>الكلمات</span></div>
+          <div class="tp-stat"><b id="tp-wc-chars">0</b><span>الحروف</span></div>
+          <div class="tp-stat"><b id="tp-wc-chars-ns">0</b><span>بلا مسافات</span></div>
+          <div class="tp-stat"><b id="tp-wc-sentences">0</b><span>الجمل</span></div>
+          <div class="tp-stat"><b id="tp-wc-paragraphs">0</b><span>الفقرات</span></div>
+          <div class="tp-stat"><b id="tp-wc-reading">0 دقيقة</b><span>زمن القراءة</span></div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-wc-copy" type="button">انسخ الإحصاءات</button>
+          <button class="tp-btn" id="tp-wc-clear" type="button">امسح النص</button>
+        </div>
+        <p class="tp-status" id="tp-wc-status" role="status" aria-live="polite">زمن القراءة محسوب على أساس 200 كلمة في الدقيقة.</p>
+      </div>
+
+  
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>اكتب نصك أو الصقه في الخانة. كل رقم يتحدّث أثناء الكتابة.</li>
+    <li>راقب <strong>الكلمات</strong> لمعرفة حد الكلمات، و <strong>زمن القراءة</strong> لمعرفة كم يستغرق من وقت للقراءة.</li>
+    <li>اضغط <strong>انسخ الإحصاءات</strong> إذا أردت لصق الإجماليات في ملاحظة أو رسالة بريد.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>استخدمه أثناء الكتابة: مسودة لها حد للكلمات، أو مقال، أو خطاب تقديم، أو منشور يجب أن يلتزم بعدد حروف. الأرقام تتحدّث أثناء الكتابة، فترى الحد قبل الوصول إليه بدلًا من العد بعد الانتهاء.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>ستة أرقام تتحدّث أثناء الكتابة: الكلمات، والحروف، والحروف بلا مسافات، والجمل، والفقرات، وزمن القراءة.</li>
+        <li>يُحسب زمن القراءة على أساس 200 كلمة في الدقيقة، وهو المعدل المعتاد للقراءة على الشاشة.</li>
+        <li>زر النسخ يضع جملة واحدة بكل الأرقام الستة في الحافظة، جاهزة لملاحظة أو رسالة.</li>
+        <li>زر المسح يفرّغ الخانة ويعيد المؤشر إليها، فيبدأ اللصق التالي على نظافة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>كيف تُحسب الكلمة؟</h3>
+      <p>كل ما بين مسافتين يُحسب كلمة، فالكلمة المختصرة تُحسب كلمة واحدة، وكذلك الكلمة المركّبة بشرطة. وهذا يطابق ما تعرضه معظم برامج معالجة النصوص، ولذلك تتوافق الأرقام عادة مع Word أو Google Docs.</p>
+      <h3>على أي أساس يُحسب زمن القراءة؟</h3>
+      <p>على 200 كلمة في الدقيقة، وهو متوسط شائع لشخص بالغ يقرأ على الشاشة. مقال من 600 كلمة يظهر بنحو 3 دقائق. وهو تقدير للتخطيط، لا قياس لسرعة قراءتك.</p>
+      <h3>هل يُحسب عدد الحروف بمسافات أم بدونها؟</h3>
+      <p>الاثنان معًا. «الحروف» يحسب كل ما في الخانة، و«بلا مسافات» يستبعد المسافات، وهو الرقم الذي تقصده منصات التواصل عادة حين تضع حدًا.</p>
+      <h3>كيف تُحسب الجمل والفقرات؟</h3>
+      <p>تنتهي الجملة بنقطة أو علامة استفهام أو تعجّب يتبعها مسافة أو نهاية النص. أما الفقرة فهي كتلة نص يفصلها عن التالية سطر فارغ.</p>
+      <h3>هل يُخزَّن نصّي في أي مكان؟</h3>
+      <p>لا. يجري العد داخل الصفحة أثناء الكتابة، ولا يُرسل شيء إلى أي مكان، ولا يوجد حساب ولا ملف تعريف. أغلق التبويب ويختفي النص.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يعمل داخل متصفحك. يُعدّ نصك على جهازك ولا يُرسل إلى أي مكان. لا حسابات ولا ملفات تعريف ولا تتبّع.</p>
+      <p>هذه الصفحة بلا أي أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمَّل ورقة أنماط واحدة من الموقع نفسه، فبمجرد أن تُفتح الصفحة يستمر عمل الأداة حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/qr-code-generator/">مولّد رمز QR
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/arabic-ocr/">التعرّف الضوئي العربي
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/percentage-calculator/">حاسبة النسبة المئوية
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/compress-pdf/">ضغط PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-word-counter');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var textEl = root.querySelector('#tp-wc-text'),
+      wordsEl = root.querySelector('#tp-wc-words'),
+      charsEl = root.querySelector('#tp-wc-chars'),
+      charsNsEl = root.querySelector('#tp-wc-chars-ns'),
+      sentencesEl = root.querySelector('#tp-wc-sentences'),
+      paragraphsEl = root.querySelector('#tp-wc-paragraphs'),
+      readingEl = root.querySelector('#tp-wc-reading'),
+      copyBtn = root.querySelector('#tp-wc-copy'),
+      clearBtn = root.querySelector('#tp-wc-clear'),
+      statusEl = root.querySelector('#tp-wc-status');
+
+  var WPM = 200;
+
+  function countWords(text) {
+    var trimmed = text.trim();
+    if (!trimmed) return 0;
+    var matches = trimmed.match(/[^\s]+/g);
+    return matches ? matches.length : 0;
+  }
+  function countSentences(text) {
+    var t = text.trim();
+    if (!t) return 0;
+    var parts = t.split(/[.!?]+(?=\s|$)/);
+    var n = 0;
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].trim().length > 0) n++;
+    }
+    return n || (countWords(t) > 0 ? 1 : 0);
+  }
+  function countParagraphs(text) {
+    var t = text.trim();
+    if (!t) return 0;
+    var blocks = t.split(/\n\s*\n/);
+    var n = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].trim().length > 0) n++;
+    }
+    return n || 1;
+  }
+  function readingTime(words) {
+    if (words === 0) return '0 دقيقة';
+    var minutes = words / WPM;
+    if (minutes < 1) return 'أقل من دقيقة';
+    return Math.max(1, Math.round(minutes)) + ' دقيقة';
+  }
+
+  var last = { words: 0, chars: 0, charsNoSpace: 0, sentences: 0, paragraphs: 0, reading: '0 دقيقة' };
+
+  function update() {
+    var text = textEl.value;
+    var words = countWords(text);
+    var chars = text.length;
+    var charsNoSpace = text.replace(/\s/g, '').length;
+    var sentences = countSentences(text);
+    var paragraphs = countParagraphs(text);
+    var reading = readingTime(words);
+
+    last = { words: words, chars: chars, charsNoSpace: charsNoSpace, sentences: sentences, paragraphs: paragraphs, reading: reading };
+
+    wordsEl.textContent = words;
+    charsEl.textContent = chars;
+    charsNsEl.textContent = charsNoSpace;
+    sentencesEl.textContent = sentences;
+    paragraphsEl.textContent = paragraphs;
+    readingEl.textContent = reading;
+  }
+
+  function copyStats() {
+    var line = last.words + ' كلمة، ' + last.chars + ' حرفًا، ' + last.charsNoSpace +
+               ' بلا مسافات، ' + last.sentences + ' جملة، ' + last.paragraphs +
+               ' فقرة، ونحو ' + last.reading + ' للقراءة.';
+    function ok() { statusEl.textContent = 'تم نسخ الإحصاءات إلى الحافظة.'; }
+    function fail() { statusEl.textContent = 'النسخ محظور في هذا المتصفح. يمكنك تحديد الأرقام يدويًا.'; }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(line).then(ok, fail);
+    } else {
+      fail();
+    }
+  }
+
+  textEl.addEventListener('input', update);
+  copyBtn.addEventListener('click', copyStats);
+  clearBtn.addEventListener('click', function () {
+    textEl.value = '';
+    update();
+    textEl.focus();
+    statusEl.textContent = 'تم مسح النص.';
+  });
+
+  update();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "كيف تُحسب الكلمة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "كل ما بين مسافتين يُحسب كلمة، فالكلمة المختصرة تُحسب كلمة واحدة، وكذلك الكلمة المركّبة بشرطة. وهذا يطابق ما تعرضه معظم برامج معالجة النصوص، ولذلك تتوافق الأرقام عادة مع Word أو Google Docs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "على أي أساس يُحسب زمن القراءة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "على 200 كلمة في الدقيقة، وهو متوسط شائع لشخص بالغ يقرأ على الشاشة. مقال من 600 كلمة يظهر بنحو 3 دقائق. وهو تقدير للتخطيط، لا قياس لسرعة قراءتك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يُحسب عدد الحروف بمسافات أم بدونها؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الاثنان معًا. «الحروف» يحسب كل ما في الخانة، و«بلا مسافات» يستبعد المسافات، وهو الرقم الذي تقصده منصات التواصل عادة حين تضع حدًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف تُحسب الجمل والفقرات؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تنتهي الجملة بنقطة أو علامة استفهام أو تعجّب يتبعها مسافة أو نهاية النص. أما الفقرة فهي كتلة نص يفصلها عن التالية سطر فارغ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يُخزَّن نصّي في أي مكان؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. يجري العد داخل الصفحة أثناء الكتابة، ولا يُرسل شيء إلى أي مكان، ولا يوجد حساب ولا ملف تعريف. أغلق التبويب ويختفي النص."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "عدّاد الكلمات والحروف",
+  "url": "https://toolpickhq.github.io/ar/word-counter/",
+  "description": "احسب عدد الكلمات والحروف والجمل والفقرات أثناء الكتابة، واعرف زمن قراءة النص. مفيد للمقالات والمنشورات المحدودة بعدد الحروف.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

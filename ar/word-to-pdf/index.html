@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل Word إلى PDF — ملف docx إلى PDF | ToolPick</title>
+<meta name="description" content="حوّل مستند Word إلى ملف PDF يفتحه أي جهاز دون رفعه إلى أي مكان. العناوين والقوائم والجداول والصور والنص العربي تحتفظ بتنسيقها.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/word-to-pdf/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/word-to-pdf/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/word-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/word-to-pdf.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="تحويل Word إلى PDF — ملف docx إلى PDF | ToolPick">
+<meta property="og:description" content="حوّل مستند Word إلى ملف PDF يفتحه أي جهاز دون رفعه إلى أي مكان. العناوين والقوائم والجداول والصور والنص العربي تحتفظ بتنسيقها.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/word-to-pdf/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/word-to-pdf.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تحويل Word إلى PDF — حوّل ملف docx داخل متصفحك دون رفعه.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Word إلى PDF">
+<meta name="twitter:description" content="حوّل مستند Word إلى ملف PDF يفتحه أي جهاز دون رفعه إلى أي مكان. العناوين والقوائم والجداول والصور والنص العربي تحتفظ بتنسيقها.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/word-to-pdf.png">
+
+<style>
+/* Shared chrome for the PDF tools. Everything is scoped under .tp-tool so the
+   four pages can use one set of controls without leaking into the site. */
+.tp-tool{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover); --tp-soft:var(--surface-2); --tp-radius:var(--r-lg);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+.tp-tool *,.tp-tool *::before,.tp-tool *::after{box-sizing:border-box}
+.tp-tool p{margin:0 0 1rem}
+.tp-tool .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:1.25rem}
+.tp-tool .tp-field{margin-bottom:1.1rem}
+.tp-tool label,.tp-tool .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp-tool input[type=file],.tp-tool input[type=number],.tp-tool select{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px;
+}
+.tp-tool input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp-tool :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-tool .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+.tp-tool .tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-tool .tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-tool .tp-btn--ghost{background:transparent;color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-tool .tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-tool .tp-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-tool .tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.5em}
+.tp-tool .tp-status--error{color:var(--danger,#b3261e)}
+.tp-tool .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-tool .tp-stat b{display:block;font-size:1.2rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-tool .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-tool .tp-progress{height:8px;margin:1rem 0 0;border-radius:999px;background:var(--tp-soft);overflow:hidden}
+.tp-tool .tp-progress__bar{height:100%;width:0;border-radius:999px;background:var(--tp-accent);transition:width .18s ease}
+.tp-tool .tp-filelist{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.5rem}
+.tp-tool .tp-file{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);flex-wrap:wrap}
+.tp-tool .tp-file__num{flex:none;width:1.6rem;height:1.6rem;border-radius:999px;background:var(--surface);border:1px solid var(--tp-line);display:grid;place-items:center;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__name{flex:1 1 12rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:.95rem}
+.tp-tool .tp-file__meta{flex:none;font-size:.82rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__ctrl{flex:none;display:flex;gap:.25rem}
+.tp-tool .tp-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:.95rem;cursor:pointer}
+.tp-tool .tp-icon:hover{background:var(--tp-soft)}
+.tp-tool .tp-icon[disabled]{opacity:.35;cursor:not-allowed}
+.tp-tool .tp-note{margin:1rem 0 0;padding:.75rem .9rem;border:1px solid var(--line);border-left:4px solid var(--tp-accent);border-radius:8px;background:var(--tp-soft);font-size:.9rem}
+.tp-tool .tp-note--warn{border-left-color:#b3261e}
+.tp-tool .tp-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.tp-tool .tp-thumb{border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);padding:.5rem;display:grid;gap:.4rem;justify-items:center}
+.tp-tool .tp-thumb img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.tp-tool .tp-thumb span{font-size:.8rem;color:var(--tp-muted)}
+.tp-tool .tp-thumb a{font-size:.85rem;font-weight:600}
+@media (max-width:520px){
+  .tp-tool .tp-panel{padding:1rem}
+  .tp-tool .tp-btn{width:100%}
+  .tp-tool .tp-actions{gap:.5rem}
+}
+/* Word to PDF page styles: the tool chrome plus the off-screen document sheet
+   that gets laid out and drawn into the PDF. */
+#tp-word-to-pdf .tp-note{margin-top:1rem}
+
+/* The sheet is kept off-screen: html2canvas measures and draws it, the reader
+   never sees it. */
+.tp-doc{
+  position:fixed; top:0; left:-20000px;
+  margin:0; padding:0; background:#ffffff; color:#111111;
+  font-family:Calibri,Carlito,"Liberation Sans",Arial,"Noto Sans","Noto Naskh Arabic",sans-serif;
+  font-size:11pt; line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+}
+.tp-doc > *:first-child{margin-top:0}
+.tp-doc h1{font-size:21pt;line-height:1.2;margin:0 0 10pt;font-weight:700}
+.tp-doc h2{font-size:16pt;line-height:1.25;margin:14pt 0 8pt;font-weight:700}
+.tp-doc h3{font-size:13pt;line-height:1.3;margin:12pt 0 6pt;font-weight:700}
+.tp-doc h4,.tp-doc h5,.tp-doc h6{font-size:11.5pt;line-height:1.3;margin:10pt 0 6pt;font-weight:700}
+.tp-doc p{margin:0 0 8pt}
+.tp-doc ul,.tp-doc ol{margin:0 0 8pt;padding-left:22pt}
+.tp-doc li{margin:0 0 3pt}
+.tp-doc table{border-collapse:collapse;width:100%;margin:0 0 10pt}
+.tp-doc td,.tp-doc th{border:1px solid #8a8a8a;padding:4pt 6pt;font-size:10.5pt;vertical-align:top}
+.tp-doc th{background:#f2f2f2;font-weight:700}
+.tp-doc img{max-width:100%;height:auto}
+.tp-doc .doc-title{font-size:24pt;line-height:1.15;margin:0 0 4pt;font-weight:700}
+.tp-doc .doc-subtitle{font-size:13pt;line-height:1.3;margin:0 0 12pt;color:#444}
+.tp-doc td p,.tp-doc th p,.tp-doc li p{margin:0 0 2pt}
+.tp-doc td p:last-child,.tp-doc th p:last-child,.tp-doc li p:last-child{margin:0}
+.tp-doc blockquote{margin:0 0 8pt;padding-left:10pt;border-left:3px solid #cccccc;color:#333}
+.tp-doc a{color:#1a4ed8;text-decoration:underline}
+.tp-doc [dir="rtl"]{text-align:right}
+</style>
+
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/word-to-pdf/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/word-to-pdf.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">Word إلى PDF</span></li>
+      </ol>
+    </nav>
+
+    <h1>Word إلى PDF</h1>
+    <p class="page-head__lede">حوّل مستند Word إلى ملف PDF يفتحه أي شخص، دون رفعه إلى أي مكان. العناوين والقوائم والجداول والصور والنص العربي أو العبري تحتفظ بتنسيقها.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+
+    <div class="tp-tool" id="tp-word-to-pdf">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-wp-file">مستند Word (.docx)</label>
+          <input id="tp-wp-file" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <p class="tp-help">مستند واحد في كل مرة. لا يوجد حد للحجم إلا ما يستطيع متصفحك استيعابه؛ ويُقرأ المستند في الخلفية أولًا.</p>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-wp-page">مقاس الصفحة</label>
+          <select id="tp-wp-page">
+            <option value="A4" selected>A4 (210 × 297 مم)</option>
+            <option value="Letter">US Letter (8.5 × 11 بوصة)</option>
+          </select>
+        </div>
+
+        <div class="tp-actions">
+          <button class="tp-btn" id="tp-wp-go" type="button" disabled>حوّل إلى PDF</button>
+        </div>
+
+        <div class="tp-progress" id="tp-wp-progress" hidden><div class="tp-progress__bar" id="tp-wp-bar"></div></div>
+        <p class="tp-status" id="tp-wp-status" role="status" aria-live="polite">اختر ملف .docx للبدء.</p>
+
+        <div id="tp-wp-result" hidden>
+          <div class="tp-stats">
+            <div class="tp-stat"><b id="tp-wp-pages">&ndash;</b><span>الصفحات</span></div>
+            <div class="tp-stat"><b id="tp-wp-size">&ndash;</b><span>الحجم</span></div>
+          </div>
+          <div class="tp-actions">
+            <button class="tp-btn" id="tp-wp-dl" type="button">نزّل ملف PDF</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>اختر ملف .docx. أما ملفات .doc القديمة فيجب حفظها بصيغة .docx أولًا من Word أو LibreOffice.</li>
+        <li>اختر A4 أو US Letter حسب المكان الذي ستُطبع فيه الصفحات.</li>
+        <li>اضغط <strong>حوّل إلى PDF</strong> وانتظر حتى تُرتَّب الصفحات.</li>
+        <li>اضغط <strong>نزّل ملف PDF</strong> وافحص النتيجة قبل إرسالها.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>السيرة الذاتية أو عرض السعر أو التقرير يجب أن يُرسل بصيغة PDF، ليظهر بالشكل نفسه على جهاز الطرف الآخر ولا يُعدَّل بالخطأ. وهذه هي الطريقة السريعة لذلك على هاتف أو حاسوب عمل لا يوجد عليه Word.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>يقرأ ملف .docx ويحافظ على بنيته: العناوين والفقرات والخط العريض والمائل والقوائم النقطية والمرقّمة والجداول والصور.</li>
+        <li>يضبط الفقرات من اليمين إلى اليسار بشكل صحيح، فيُقرأ النص العربي والعبري سليمًا بدلًا من أن يُدفع إلى اليسار.</li>
+        <li>يرتّب المستند على صفحات A4 أو Letter بهوامش 20 مم، ويقسم الصفحات بين الكتل، فلا تُقطع الفقرة في منتصفها.</li>
+        <li>يعرض شريط تقدّم أثناء العمل ويُبقي الصفحة قابلة للاستخدام، حتى مع مستند طويل.</li>
+        <li>لا يرفع الملف أبدًا. يُبنى ملف PDF في هذا التبويب.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>هل أستطيع تحديد النص في ملف PDF؟</h3>
+      <p>لا. تُرسم الصفحات كما تظهر على الشاشة، فيبدو ملف PDF صحيحًا لكن النص داخله صورة للكلمات. وإذا كنت تحتاج نصًا قابلًا للتحديد، فاحتفظ بملف .docx أو حوّل ببرنامج على الحاسوب.</p>
+      <h3>هل سيبدو مطابقًا تمامًا لـ Word؟</h3>
+      <p>قريبًا، لا مطابقًا. تُطابَق الخطوط بما هو متاح على جهازك، فمستند بخط Calibri قد يخرج بخط مشابه. أما العناوين والقوائم والجداول والصور والمحاذاة فتبقى، بينما لا تنتقل عناصر مثل مربعات النص والحواشي والتعليقات والتغييرات المتعقّبة.</p>
+      <h3>هل يعمل مع العربية؟</h3>
+      <p>نعم. الفقرات التي تحتوي عربية أو عبرية تُرتَّب من اليمين إلى اليسار، وتتصل الحروف بشكل صحيح لأن المتصفح هو الذي يرسم النص.</p>
+      <h3>لماذا يُرفض ملف .doc؟</h3>
+      <p>صيغة .doc صيغة أقدم ومختلفة لا يمكن قراءتها هنا. افتح الملف في Word أو LibreOffice أو Google Docs، واحفظه أو نزّله بصيغة .docx، ثم حوّل تلك النسخة.</p>
+      <h3>وماذا عن الرؤوس والتذييلات وأرقام الصفحات؟</h3>
+      <p>لا تنتقل. يُحوَّل متن المستند فقط، وتُضاف أرقام الصفحات من عارض PDF لا من المستند نفسه.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يُقرأ مستندك ويُرتَّب على جهازك. لا يُرفع شيء ولا يُخزَّن شيء، وملف PDF موجود في هذا التبويب فقط حتى تنزّله.</p>
+      <p>هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة ونسخًا محلية من المكتبات التي تستخدمها وملف معالجة، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/compress-pdf/">ضغط PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/merge-pdf/">دمج ملفات PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/jpg-to-pdf/">JPG إلى PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/pdf-to-jpg/">PDF إلى JPG
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+
+<script src="/vendor/html2canvas.min.js"></script>
+<script src="/vendor/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  var root = document.getElementById('tp-word-to-pdf');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var fileEl = root.querySelector('#tp-wp-file'),
+      pageEl = root.querySelector('#tp-wp-page'),
+      goBtn = root.querySelector('#tp-wp-go'),
+      statusEl = root.querySelector('#tp-wp-status'),
+      progressEl = root.querySelector('#tp-wp-progress'),
+      barEl = root.querySelector('#tp-wp-bar'),
+      resultEl = root.querySelector('#tp-wp-result'),
+      dlBtn = root.querySelector('#tp-wp-dl'),
+      pagesEl = root.querySelector('#tp-wp-pages'),
+      sizeEl = root.querySelector('#tp-wp-size');
+
+  var PAGE = { A4: [595.28, 841.89], Letter: [612, 792] };
+  var MARGIN = 56.7;      // 20 mm
+  var SCALE = 2;          // render twice the CSS size, so text stays sharp
+  var RTL = /[\u0590-\u05FF\u0600-\u06FF\u0700-\u074F\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+
+  var state = { file: null, blob: null, name: 'document.pdf', busy: false };
+  var worker = new Worker('word-to-pdf.worker.js');
+
+  function formatBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(0) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  function baseName(name) {
+    var i = name.lastIndexOf('.');
+    return i > 0 ? name.slice(0, i) : name;
+  }
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    if (isError) statusEl.classList.add('tp-status--error');
+    else statusEl.classList.remove('tp-status--error');
+  }
+  function setBar(done, total) {
+    progressEl.hidden = false;
+    barEl.style.width = total ? Math.round(done / total * 100) + '%' : '0%';
+  }
+  function tick() { return new Promise(function (r) { setTimeout(r, 0); }); }
+  function marginPt(el, side) {
+    var v = parseFloat(getComputedStyle(el)['margin' + side]);
+    return isNaN(v) ? 0 : v * 0.75;
+  }
+  function isEmpty(el) {
+    var text = (el.textContent || '').replace(/\s+/g, '');
+    return !text && !el.querySelector('img') && !el.querySelector('table');
+  }
+  // html2canvas draws text a little lower than the box it measured, so a block
+  // is rendered with extra room at the bottom and then trimmed to the ink.
+  async function renderBlock(el) {
+    var cs = getComputedStyle(el);
+    var fs = parseFloat(cs.fontSize) || 14.7;
+    var extra = Math.ceil(fs * 1.2);
+    var prevPad = el.style.paddingBottom;
+    el.style.paddingBottom = extra + 'px';
+    var canvas;
+    try {
+      canvas = await html2canvas(el, {
+        scale: SCALE,
+        backgroundColor: '#ffffff',
+        logging: false,
+        useCORS: false,
+        imageTimeout: 0
+      });
+    } finally {
+      el.style.paddingBottom = prevPad;
+    }
+    if (!canvas || !canvas.width || !canvas.height) return null;
+
+    var data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+    var first = -1, last = -1;
+    for (var y = 0; y < canvas.height; y++) {
+      var row = y * canvas.width * 4;
+      for (var x = 0; x < canvas.width; x += 2) {
+        var i = row + x * 4;
+        if (data[i] < 246 || data[i + 1] < 246 || data[i + 2] < 246) {
+          if (first < 0) first = y;
+          last = y;
+          break;
+        }
+      }
+    }
+    if (first < 0) { canvas.width = canvas.height = 0; return null; }
+
+    var pad = Math.round(fs * SCALE * 0.18);
+    var top = Math.max(0, first - pad);
+    var bottom = Math.min(canvas.height, last + pad + 1);
+    var trimmed = document.createElement('canvas');
+    trimmed.width = canvas.width;
+    trimmed.height = Math.max(1, bottom - top);
+    trimmed.getContext('2d').drawImage(canvas, 0, top, canvas.width, trimmed.height, 0, 0, canvas.width, trimmed.height);
+    canvas.width = canvas.height = 0;
+    return trimmed;
+  }
+
+  function crop(canvas, sy, sh) {
+    var c = document.createElement('canvas');
+    c.width = canvas.width;
+    c.height = sh;
+    c.getContext('2d').drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+    var url = c.toDataURL('image/jpeg', 0.85);
+    c.width = c.height = 0;
+    return url;
+  }
+
+  function fail(message) {
+    state.busy = false;
+    goBtn.disabled = !state.file;
+    fileEl.disabled = false;
+    progressEl.hidden = true;
+    setStatus(message || 'تم إيقاف التحويل.', true);
+  }
+
+  async function layout(html, warnings, imageSizes) {
+    var size = PAGE[pageEl.value] || PAGE.A4;
+    var contentW = size[0] - MARGIN * 2;
+    var contentH = size[1] - MARGIN * 2;
+
+    var sheet = document.createElement('div');
+    sheet.className = 'tp-doc';
+    sheet.style.width = (contentW * 96 / 72) + 'px';
+    sheet.innerHTML = html;
+    document.body.appendChild(sheet);
+
+    try {
+      // Pictures keep the size they had in Word (mammoth drops it).
+      var imgs = sheet.querySelectorAll('img');
+      if (imageSizes && imageSizes.length === imgs.length) {
+        for (var q = 0; q < imgs.length; q++) {
+          var wIn = imageSizes[q][0];
+          if (wIn > 0 && wIn < 30) imgs[q].style.width = wIn.toFixed(3) + 'in';
+        }
+      }
+
+      // Paragraphs holding Arabic or Hebrew read right to left.
+      var blocks = Array.prototype.slice.call(sheet.children);
+      for (var i = 0; i < blocks.length; i++) {
+        if (RTL.test(blocks[i].textContent || '')) blocks[i].setAttribute('dir', 'rtl');
+        var inner = blocks[i].querySelectorAll('p,li,td,th,h1,h2,h3,h4,h5,h6');
+        for (var k = 0; k < inner.length; k++) {
+          if (RTL.test(inner[k].textContent || '')) inner[k].setAttribute('dir', 'rtl');
+        }
+      }
+
+      var pdf = new window.jspdf.jsPDF({ unit: 'pt', format: [size[0], size[1]], compress: true });
+      var y = MARGIN;
+      var prevBottom = 0;
+      var placed = 0;
+      var total = blocks.length;
+
+      for (var b = 0; b < total; b++) {
+        var el = blocks[b];
+        setBar(b, total + 1);
+        setStatus('جارٍ ترتيب الجزء ' + (b + 1) + ' من ' + total + '\u2026');
+        await tick();
+        if (isEmpty(el)) continue;
+
+        var canvas;
+        try {
+          canvas = await renderBlock(el);
+        } catch (err) {
+          continue;
+        }
+        if (!canvas) continue;
+
+        var gap = Math.max(prevBottom, marginPt(el, 'أعلى'));
+        var hPt = canvas.height / SCALE * 0.75;
+        var wPt = Math.min(contentW, canvas.width / SCALE * 0.75);
+        prevBottom = marginPt(el, 'أسفل');
+
+        if (hPt <= contentH) {
+          if (y + gap + hPt > size[1] - MARGIN + 0.5) { pdf.addPage(); y = MARGIN; gap = 0; }
+          y += gap;
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', MARGIN, y, wPt, hPt);
+          y += hPt;
+          placed++;
+        } else {
+          var slices = Math.ceil(hPt / contentH);
+          var sliceHpt = hPt / slices;
+          var slicePx = Math.round(sliceHpt / 0.75 * SCALE);
+          for (var s = 0; s < slices; s++) {
+            var sy = s * slicePx;
+            var sh = Math.min(slicePx, canvas.height - sy);
+            if (sh <= 2) break;
+            var ph = sh / SCALE * 0.75;
+            if (y + ph > size[1] - MARGIN + 0.5) { pdf.addPage(); y = MARGIN; }
+            pdf.addImage(crop(canvas, sy, sh), 'JPEG', MARGIN, y, wPt, ph);
+            y += ph;
+            placed++;
+          }
+        }
+        canvas.width = canvas.height = 0;
+        await tick();
+      }
+
+      if (!placed) {
+        fail('لم يكن في هذا المستند ما يوضع على صفحة. تأكد من أن الملف ليس فارغًا.');
+        return;
+      }
+
+      setBar(total + 1, total + 1);
+      setStatus('Writing the PDF\u2026');
+      await tick();
+      var blob = pdf.output('blob');
+      state.blob = blob;
+      state.name = baseName(state.file.name) + '.pdf';
+      pagesEl.textContent = String(pdf.getNumberOfPages());
+      sizeEl.textContent = formatBytes(blob.size);
+      resultEl.hidden = false;
+      state.busy = false;
+      goBtn.disabled = false;
+      fileEl.disabled = false;
+      setStatus('تم. ' + pdf.getNumberOfPages() + (pdf.getNumberOfPages() === 1 ? ' صفحة' : ' صفحات') + ', ' + formatBytes(blob.size) + '.' +
+        (warnings && warnings.length ? ' بعض التنسيقات في المستند لم يُتعرَّف عليها فتُركت خارج الملف.' : ''));
+    } finally {
+      sheet.parentNode.removeChild(sheet);
+    }
+  }
+
+  worker.onmessage = function (e) {
+    var m = e.data || {};
+    if (m.type === 'html') {
+      if (!m.html || !m.html.trim()) {
+        fail('لا يوجد في هذا المستند نص أو صور لتحويلها.');
+        return;
+      }
+      setStatus('Laying the document out\u2026');
+      layout(m.html, m.warnings, m.imageSizes).catch(function () {
+        fail('تعذّر ترتيب المستند. جرّب ملفًا آخر.');
+      });
+    } else if (m.type === 'error') {
+      fail(m.message);
+    }
+  };
+  worker.onerror = function () {
+    fail('تعذّر تشغيل المعالجة في الخلفية، لذلك لا يمكن قراءة المستند في هذا المتصفح.');
+  };
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    if (!/\.docx$/i.test(file.name)) {
+      setStatus('اختر ملف .docx. أما ملف .doc القديم فيجب حفظه بصيغة .docx أولًا.', true);
+      state.file = null;
+      goBtn.disabled = true;
+      return;
+    }
+    state.file = file;
+    state.blob = null;
+    resultEl.hidden = true;
+    progressEl.hidden = true;
+    barEl.style.width = '0%';
+    goBtn.disabled = false;
+    setStatus(file.name + ' \u00b7 ' + formatBytes(file.size) + '. Press Convert to PDF.');
+  });
+
+  goBtn.addEventListener('click', function () {
+    if (!state.file || state.busy) return;
+    state.busy = true;
+    goBtn.disabled = true;
+    fileEl.disabled = true;
+    resultEl.hidden = true;
+    setBar(0, 1);
+    setStatus('Reading the document\u2026');
+    worker.postMessage({ type: 'parse', file: state.file });
+  });
+
+  dlBtn.addEventListener('click', function () {
+    if (!state.blob) return;
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(state.blob);
+    link.download = state.name;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 30000);
+    setStatus('بدأ التنزيل: ' + state.name + ' (' + formatBytes(state.blob.size) + ').');
+  });
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "هل أستطيع تحديد النص في ملف PDF؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تُرسم الصفحات كما تظهر على الشاشة، فيبدو ملف PDF صحيحًا لكن النص داخله صورة للكلمات. وإذا كنت تحتاج نصًا قابلًا للتحديد، فاحتفظ بملف .docx أو حوّل ببرنامج على الحاسوب."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل سيبدو مطابقًا تمامًا لـ Word؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "قريبًا، لا مطابقًا. تُطابَق الخطوط بما هو متاح على جهازك، فمستند بخط Calibri قد يخرج بخط مشابه. أما العناوين والقوائم والجداول والصور والمحاذاة فتبقى، بينما لا تنتقل عناصر مثل مربعات النص والحواشي والتعليقات والتغييرات المتعقّبة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يعمل مع العربية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. الفقرات التي تحتوي عربية أو عبرية تُرتَّب من اليمين إلى اليسار، وتتصل الحروف بشكل صحيح لأن المتصفح هو الذي يرسم النص."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا يُرفض ملف .doc؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "صيغة .doc صيغة أقدم ومختلفة لا يمكن قراءتها هنا. افتح الملف في Word أو LibreOffice أو Google Docs، واحفظه أو نزّله بصيغة .docx، ثم حوّل تلك النسخة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "وماذا عن الرؤوس والتذييلات وأرقام الصفحات؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا تنتقل. يُحوَّل متن المستند فقط، وتُضاف أرقام الصفحات من عارض PDF لا من المستند نفسه."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Word إلى PDF",
+  "url": "https://toolpickhq.github.io/ar/word-to-pdf/",
+  "description": "حوّل مستند Word إلى ملف PDF يفتحه أي جهاز دون رفعه إلى أي مكان. العناوين والقوائم والجداول والصور والنص العربي تحتفظ بتنسيقها.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

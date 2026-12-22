@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة المعدل التراكمي GPA — بمقياس 4.0 | ToolPick</title>
+<meta name="description" content="احسب معدلك الفصلي المرجّح بالساعات المعتمدة، ثم أضف الفصل إلى معدلك السابق لتعرف المعدل التراكمي الجديد.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/gpa-calculator/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/gpa-calculator/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/gpa-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/gpa-calculator.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="حاسبة المعدل التراكمي GPA — بمقياس 4.0 | ToolPick">
+<meta property="og:description" content="احسب معدلك الفصلي المرجّح بالساعات المعتمدة، ثم أضف الفصل إلى معدلك السابق لتعرف المعدل التراكمي الجديد.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/gpa-calculator/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/gpa-calculator.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حاسبة المعدل التراكمي — معدل الفصل والمعدل التراكمي بمقياس 4.0.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة المعدل التراكمي">
+<meta name="twitter:description" content="احسب معدلك الفصلي المرجّح بالساعات المعتمدة، ثم أضف الفصل إلى معدلك السابق لتعرف المعدل التراكمي الجديد.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/gpa-calculator.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+
+.tp-rows{display:grid;gap:.55rem;margin:0 0 .4rem}
+.tp-rowline{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:.5rem;align-items:center}
+.tp-rowline input,.tp-rowline select{min-height:44px}
+.tp-rowdel{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink-2);cursor:pointer;font:inherit;font-size:1.1rem;line-height:1}
+.tp-rowdel:hover{background:var(--surface-2);color:var(--bad)}
+.tp-rowhead{display:grid;grid-template-columns:1fr 110px 140px 44px;gap:.5rem;font-size:.75rem;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--ink-2);font-weight:600;margin-bottom:.1rem}
+@media (max-width:620px){
+  .tp-rowhead{display:none}
+  .tp-rowline{grid-template-columns:1fr 1fr;gap:.45rem;padding:.6rem;border:1px solid var(--line);border-radius:12px}
+  .tp-rowname{grid-column:1/-1}
+  .tp-rowline .tp-rowdel{grid-column:1/-1;width:100%}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/gpa-calculator/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/gpa-calculator.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">حاسبة المعدل التراكمي</span></li>
+      </ol>
+    </nav>
+
+    <h1>حاسبة المعدل التراكمي</h1>
+    <p class="page-head__lede">احسب معدل الفصل مرجّحًا بالساعات المعتمدة، ثم أضف الفصل إلى معدلك السابق لترى المعدل التراكمي الجديد.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+
+    <div class="tp" id="tp-gpa">
+      <div class="tp-panel">
+        <div class="tp-rowhead" aria-hidden="true"><span>المادة</span><span>الساعات</span><span>التقدير</span><span></span></div>
+        <div class="tp-rows" id="tp-gpa-rows"></div>
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--ghost" id="tp-gpa-add" type="button">أضف مادة</button>
+        </div>
+
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-gpa-value">—</b><span>المعدل</span></div>
+          <div class="tp-stat"><b id="tp-gpa-credits">—</b><span>إجمالي الساعات</span></div>
+          <div class="tp-stat"><b id="tp-gpa-points">—</b><span>نقاط الجودة</span></div>
+        </div>
+      </div>
+
+      <div class="tp-panel" style="margin-top:1.1rem">
+        <p class="tp-label">أضف هذا الفصل إلى معدل سابق (اختياري)</p>
+        <div class="tp-grid2">
+          <div class="tp-field">
+            <label for="tp-gpa-prior">المعدل حتى الآن</label>
+            <input id="tp-gpa-prior" type="number" inputmode="decimal" min="0" max="4.3" step="0.01" placeholder="مثل 3.2">
+          </div>
+          <div class="tp-field">
+            <label for="tp-gpa-prior-credits">الساعات المكتسبة</label>
+            <input id="tp-gpa-prior-credits" type="number" inputmode="numeric" min="0" step="1" placeholder="مثل 60">
+          </div>
+        </div>
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-gpa-cum">—</b><span>المعدل التراكمي</span></div>
+          <div class="tp-stat"><b id="tp-gpa-allcredits">—</b><span>كل الساعات</span></div>
+        </div>
+        <p class="tp-status" id="tp-gpa-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>أدخل عدد الساعات والتقدير الحرفي لكل مادة. واسم المادة اختياري، ويفيد فقط في تتبّع المواد.</li>
+        <li>أضف أو احذف صفوفًا بعدد موادك. ويتحدّث المعدل وإجمالي الساعات ونقاط الجودة أثناء الكتابة.</li>
+        <li>إذا كان لديك معدل سابق، فاكتبه مع ساعاته في اللوحة الثانية لترى المعدل التراكمي الجديد.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>لمعرفة معدل الفصل قبل إعلانه، أو لمعرفة التقديرات التي تحتاجها بعد، أو لترى كم يحرّك فصل واحد معدلك التراكمي.</p>
+      <p>الترجيح بالساعات صحيح تمامًا، فمادة من أربع ساعات تُحسب ضعف مادة من ساعتين، وهكذا تحسبها كل الجامعات تقريبًا.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>مرجّح بالساعات المعتمدة، لا متوسطًا بسيطًا للتقديرات.</li>
+        <li>أضف المواد واحذفها بحرية، فلا شيء ثابت.</li>
+        <li>تظهر نقاط الجودة إلى جانب المعدل، فيمكن التحقق من الحساب.</li>
+        <li>حساب المعدل التراكمي لمن لديه سجل سابق.</li>
+        <li>مقياس 4.0 المعتاد مع تقديرات الموجب والسالب. بلا حساب وبلا رفع.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>كيف يُحسب المعدل؟</h3>
+      <p>اضرب نقاط تقدير كل مادة في ساعاتها، واجمع النواتج، ثم اقسم على إجمالي الساعات. تقدير A في مادة من 3 ساعات يساوي 12 نقطة جودة.</p>
+      <h3>كم يساوي تقدير A-؟</h3>
+      <p>3.7 نقطة على مقياس 4.0 المعتاد. وB+ تساوي 3.3، وB تساوي 3.0، وC تساوي 2.0، وF تساوي صفرًا.</p>
+      <h3>كيف أضيف فصلًا إلى معدلي السابق؟</h3>
+      <p>اضرب المعدل القديم في ساعاته، وأضف نقاط الجودة الجديدة، ثم اقسم على مجموع الساعات كلها. واللوحة الثانية تفعل ذلك.</p>
+      <h3>وماذا لو كانت جامعتي تستخدم مقياسًا آخر؟</h3>
+      <p>بعض الجامعات تحسب A+ بـ 4.3، وبعضها لا يستخدم تقديرات السالب. هذه الصفحة تستخدم مقياس 4.0 الشائع، وإذا اختلف مقياسك فستظل نقاط الجودة توضح لك الحساب الذي تحتاجه.</p>
+      <h3>هل تُحسب مادة النجاح أو الرسوب؟</h3>
+      <p>لا تُحسب عادة. ساعات مواد النجاح/الرسوب تُحسب غالبًا نحو التخرّج لا نحو المعدل، فاترك تلك الصفوف خارج الحساب.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>الأرقام التي تكتبها تبقى في هذه الصفحة. لا خادم يجري الحساب، ولا حساب ولا ملف تعريف، ولا يُحفظ شيء بعد إغلاق التبويب.</p>
+      <p>هذه الصفحة بلا أي أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمَّل ورقة أنماط واحدة من الموقع نفسه، فبمجرد أن تُفتح الصفحة يستمر عمل الأداة حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/percentage-calculator/">حاسبة النسبة المئوية
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/age-calculator/">حاسبة العمر
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/unit-converter/">محوّل الوحدات
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/bmi-calculator/">حاسبة كتلة الجسم
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var root = document.getElementById('tp-gpa');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var rowsEl = root.querySelector('#tp-gpa-rows'),
+      addEl = root.querySelector('#tp-gpa-add'),
+      gpaEl = root.querySelector('#tp-gpa-value'),
+      credEl = root.querySelector('#tp-gpa-credits'),
+      ptsEl = root.querySelector('#tp-gpa-points'),
+      priorEl = root.querySelector('#tp-gpa-prior'),
+      priorCredEl = root.querySelector('#tp-gpa-prior-credits'),
+      cumEl = root.querySelector('#tp-gpa-cum'),
+      allCredEl = root.querySelector('#tp-gpa-allcredits'),
+      statusEl = root.querySelector('#tp-gpa-status');
+
+  var GRADES = [["4.0","A (4.0)"],["3.7","A-"],["3.3","B+"],["3.0","B"],["2.7","B-"],["2.3","C+"],["2.0","C"],["1.7","C-"],["1.3","D+"],["1.0","D"],["0","F"]];
+
+  function addRow(name, credits, grade) {
+    var line = document.createElement('div');
+    line.className = 'tp-rowline';
+    var opts = GRADES.map(function (g) { return '<option value="' + g[0] + '"' + (g[0] === grade ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('');
+    line.innerHTML =
+      '<input class="tp-rowname" type="text" placeholder="Course name (optional)" aria-label="Course name" value="' + (name || '') + '">' +
+      '<input class="tp-rownum" type="number" min="0" step="any" value="' + (credits || 3) + '" aria-label="الساعات">' +
+      '<select class="tp-rowgrade" aria-label="التقدير">' + opts + '</select>' +
+      '<button class="tp-rowdel" type="button" aria-label="Remove this course">×</button>';
+    rowsEl.appendChild(line);
+    line.addEventListener('input', update);
+    line.addEventListener('change', update);
+    line.querySelector('.tp-rowdel').addEventListener('click', function () {
+      line.remove();
+      update();
+    });
+  }
+
+  function update() {
+    var lines = [].slice.call(rowsEl.querySelectorAll('.tp-rowline'));
+    var credits = 0, points = 0;
+    lines.forEach(function (l) {
+      var c = parseFloat(l.querySelector('.tp-rownum').value);
+      var g = parseFloat(l.querySelector('.tp-rowgrade').value);
+      if (isFinite(c) && c > 0 && isFinite(g)) { credits += c; points += c * g; }
+    });
+    var gpa = credits > 0 ? points / credits : NaN;
+    gpaEl.textContent = isFinite(gpa) ? gpa.toFixed(2) : '—';
+    credEl.textContent = credits > 0 ? credits : '—';
+    ptsEl.textContent = credits > 0 ? (Math.round(points * 100) / 100) : '—';
+
+    var prior = parseFloat(priorEl.value), priorCredits = parseFloat(priorCredEl.value);
+    if (isFinite(prior) && isFinite(priorCredits) && priorCredits > 0 && credits > 0) {
+      var totalCredits = priorCredits + credits;
+      var cum = (prior * priorCredits + points) / totalCredits;
+      cumEl.textContent = cum.toFixed(2);
+      allCredEl.textContent = totalCredits;
+      statusEl.textContent = 'الفصل وحده بمعدل ' + gpa.toFixed(2) + ' على ' + credits +
+        ' ساعة معتمدة؛ وبإضافته إلى ' + priorCredits + ' ساعة عند ' + prior.toFixed(2) + ' يصبح المعدل التراكمي ' + cum.toFixed(2) + '.';
+    } else {
+      cumEl.textContent = '—';
+      allCredEl.textContent = '—';
+      statusEl.textContent = '';
+    }
+  }
+
+  addEl.addEventListener('click', function () { addRow('', 3, '3.0'); update(); });
+  [priorEl, priorCredEl].forEach(function (el) {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  addRow('', 3, '4.0');
+  addRow('', 4, '3.0');
+  addRow('', 3, '3.7');
+  update();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "كيف يُحسب المعدل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "اضرب نقاط تقدير كل مادة في ساعاتها، واجمع النواتج، ثم اقسم على إجمالي الساعات. تقدير A في مادة من 3 ساعات يساوي 12 نقطة جودة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كم يساوي تقدير A-؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3.7 نقطة على مقياس 4.0 المعتاد. وB+ تساوي 3.3، وB تساوي 3.0، وC تساوي 2.0، وF تساوي صفرًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كيف أضيف فصلًا إلى معدلي السابق؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "اضرب المعدل القديم في ساعاته، وأضف نقاط الجودة الجديدة، ثم اقسم على مجموع الساعات كلها. واللوحة الثانية تفعل ذلك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "وماذا لو كانت جامعتي تستخدم مقياسًا آخر؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بعض الجامعات تحسب A+ بـ 4.3، وبعضها لا يستخدم تقديرات السالب. هذه الصفحة تستخدم مقياس 4.0 الشائع، وإذا اختلف مقياسك فستظل نقاط الجودة توضح لك الحساب الذي تحتاجه."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تُحسب مادة النجاح أو الرسوب؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا تُحسب عادة. ساعات مواد النجاح/الرسوب تُحسب غالبًا نحو التخرّج لا نحو المعدل، فاترك تلك الصفوف خارج الحساب."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "حاسبة المعدل التراكمي",
+  "url": "https://toolpickhq.github.io/ar/gpa-calculator/",
+  "description": "احسب معدلك الفصلي المرجّح بالساعات المعتمدة، ثم أضف الفصل إلى معدلك السابق لتعرف المعدل التراكمي الجديد.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* ToolPick — Arabic pages.
+
+   Loaded after site.css on every /ar/ page. It does two things: it gives the
+   Arabic text a readable face and a comfortable line height, and it turns the
+   handful of places where site.css writes left/right by hand into right/left.
+
+   Fonts stay local: the stack below is what Windows, macOS, Android and Linux
+   already have. No web font, no external request. */
+
+html[lang="ar"] {
+  --font-sans: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, "Arabic Typesetting", Arial, sans-serif;
+  --lh-base: 1.75;
+  --ls-tight: 0;
+}
+
+html[lang="ar"] body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-align: right;
+}
+
+/* Arabic script does not want the tight tracking the Latin headings use. */
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .brand__name,
+html[lang="ar"] .hero h1,
+html[lang="ar"] .section-title {
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .page-head__lede,
+html[lang="ar"] .hero__lede,
+html[lang="ar"] .prose {
+  line-height: 1.85;
+}
+
+/* 1. Chrome ---------------------------------------------------------------- */
+
+[dir="rtl"] .search-field {
+  padding: 0 0.6875rem 0 var(--s-2);
+}
+
+[dir="rtl"] .search-results {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .skip-link {
+  left: auto;
+  right: var(--s-2);
+}
+
+[dir="rtl"] .breadcrumb li + li::before {
+  content: "\2039";
+}
+
+/* arrows in cards and related links point the other way */
+[dir="rtl"] .tool-card__cta svg,
+[dir="rtl"] .related a svg {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .prose ol,
+[dir="rtl"] .prose ul {
+  padding-left: 0;
+  padding-right: 1.35rem;
+}
+
+/* The language switch sits in the nav, last, and never wraps. */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lang-switch:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+
+@media (max-width: 899px) {
+  .lang-switch {
+    min-height: 34px;
+    padding: 0 var(--s-2);
+    font-size: 0.8125rem;
+  }
+}
+
+/* 2. Islands that stay left-to-right --------------------------------------- */
+
+[dir="rtl"] code,
+[dir="rtl"] pre,
+[dir="rtl"] .mono,
+[dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] input[type="password"] {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* Numbers inside Arabic sentences keep their own direction, so "1.2 MB" or a
+   date never jumps to the other end of the line. */
+[dir="rtl"] output,
+[dir="rtl"] .tp-stat b,
+[dir="rtl"] .tp-num,
+[dir="rtl"] .tp-result {
+  unicode-bidi: plaintext;
+}
+
+/* 3. Home page ------------------------------------------------------------- */
+
+.lang-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.lang-choice a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 42px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lang-choice a[aria-current="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lang-choice a:not([aria-current="true"]):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 4. Print ----------------------------------------------------------------- */
+
+@media print {
+  .lang-switch,
+  .lang-choice {
+    display: none;
+  }
+}
+
+/* A one-line note under the grid: the Arabic set is the top 20, the rest of the
+   catalogue is still English. */
+.catalog-note {
+  margin-top: var(--s-5);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}

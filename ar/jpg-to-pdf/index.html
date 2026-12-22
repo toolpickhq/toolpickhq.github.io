@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل JPG إلى PDF — اجمع صورك في ملف واحد | ToolPick</title>
+<meta name="description" content="حوّل صورك ومسوحاتك إلى ملف PDF واحد. اسحب الصور، رتّبها، اختر مقاس الصفحة، ثم نزّل الملف. لا يُرفع أي شيء.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/jpg-to-pdf/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/jpg-to-pdf/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/jpg-to-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/jpg-to-pdf.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="تحويل JPG إلى PDF — اجمع صورك في ملف واحد | ToolPick">
+<meta property="og:description" content="حوّل صورك ومسوحاتك إلى ملف PDF واحد. اسحب الصور، رتّبها، اختر مقاس الصفحة، ثم نزّل الملف. لا يُرفع أي شيء.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/jpg-to-pdf/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/jpg-to-pdf.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تحويل JPG إلى PDF — اجمع صورك في ملف PDF واحد دون رفعها.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JPG إلى PDF">
+<meta name="twitter:description" content="حوّل صورك ومسوحاتك إلى ملف PDF واحد. اسحب الصور، رتّبها، اختر مقاس الصفحة، ثم نزّل الملف. لا يُرفع أي شيء.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/jpg-to-pdf.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+@media (max-width:560px){.tp-grid2{grid-template-columns:1fr}.tp-btn{width:100%}}
+
+
+#tp-jpg-to-pdf .tp-list{list-style:none;margin:0 0 1rem;padding:0;display:flex;flex-direction:column;gap:.5rem}
+#tp-jpg-to-pdf .tp-item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:.7rem;align-items:center;
+  border:1px solid var(--line);border-radius:10px;padding:.5rem;background:var(--surface)}
+#tp-jpg-to-pdf .tp-thumb{width:56px;height:56px;object-fit:cover;border-radius:6px;background:var(--surface-2);display:block}
+#tp-jpg-to-pdf .tp-meta{min-width:0}
+#tp-jpg-to-pdf .tp-name{display:block;font-weight:600;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tp-jpg-to-pdf .tp-sub{display:block;font-size:.8rem;color:var(--tp-muted)}
+#tp-jpg-to-pdf .tp-actions{display:flex;gap:.3rem}
+#tp-jpg-to-pdf .tp-mini{width:34px;height:34px;min-height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1rem;line-height:1}
+#tp-jpg-to-pdf .tp-mini:hover{background:var(--tp-soft)}
+#tp-jpg-to-pdf .tp-mini[disabled]{opacity:.35;cursor:not-allowed}
+#tp-jpg-to-pdf .tp-list:empty{display:none}
+
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/jpg-to-pdf/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/jpg-to-pdf.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">JPG إلى PDF</span></li>
+      </ol>
+    </nav>
+
+    <h1>JPG إلى PDF</h1>
+    <p class="page-head__lede">اجمع صورك ومسوحاتك في ملف PDF واحد. اسحبها إلى الصفحة، واضبط الترتيب، واختر مقاس الصفحة، ثم نزّل الملف. لا يُرفع أي شيء.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+    <div class="tp" id="tp-jpg-to-pdf">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-j2p-files">صورك</label>
+          <input id="tp-j2p-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <p class="tp-help">JPG أو PNG أو WebP. أضف ما تحتاجه؛ كل صورة تصبح صفحة واحدة بالترتيب الظاهر بالأسفل.</p>
+        </div>
+
+        <p class="tp-note" id="tp-j2p-empty">لا توجد صور بعد.</p>
+        <ul class="tp-list" id="tp-j2p-list" aria-label="الصور في ملف PDF هذا"></ul>
+
+        <div class="tp-grid2">
+          <div class="tp-field">
+            <label for="tp-j2p-page">مقاس الصفحة</label>
+            <select id="tp-j2p-page">
+              <option value="a4" selected>A4 (210 × 297 مم)</option>
+              <option value="letter">US Letter (8.5 × 11 بوصة)</option>
+              <option value="image">مقاس الصورة</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-j2p-orient">اتجاه الصفحة</label>
+            <select id="tp-j2p-orient">
+              <option value="auto" selected>تلقائي (من كل صورة)</option>
+              <option value="portrait">طولي</option>
+              <option value="landscape">عرضي</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tp-grid2">
+          <div class="tp-field">
+            <label for="tp-j2p-margin">الهامش</label>
+            <select id="tp-j2p-margin">
+              <option value="0">بلا هامش</option>
+              <option value="18" selected>صغير (6 مم)</option>
+              <option value="36">عادي (13 مم)</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label for="tp-j2p-quality">جودة الصورة <span class="tp-note" id="tp-j2p-quality-out">85%</span></label>
+            <input id="tp-j2p-quality" type="range" min="50" max="95" step="5" value="85">
+          </div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-j2p-build" type="button" disabled>أنشئ ملف PDF</button>
+          <button class="tp-btn tp-btn--ghost" id="tp-j2p-clear" type="button" disabled>احذف الكل</button>
+        </div>
+        <p class="tp-status" id="tp-j2p-status" role="status" aria-live="polite">أضف صورة للبدء.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>اضغط على <strong>صورك</strong> واختر الصور أو المسوحات التي تريدها في ملف PDF. يمكنك اختيار عدة صور مرة واحدة، أو إضافة المزيد في مرة ثانية.</li>
+    <li>اسحب زرّي <strong>↑</strong> و <strong>↓</strong> لترتيب الصفحات، و <strong>×</strong> لحذف صورة.</li>
+    <li>اختر مقاس الصفحة واتجاهها والهامش وجودة الصورة. <strong>مقاس الصورة</strong> يجعل مقاس كل صفحة مطابقًا لصورةها.</li>
+    <li>اضغط <strong>أنشئ ملف PDF</strong>. ويُنزَّل الملف فورًا باسم images.pdf.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>استخدمه في كل ما يجب أن يصل ملفًا واحدًا: عقد موقّع صوّرته بهاتفك، أو مجموعة إيصالات لمطالبة مصاريف، أو أوراق هوية لطلب ما، أو صفحات واجب، أو مجموعة صور تريد إرسالها إلى شخص واحد بدلًا من اثني عشر مرفقًا.</p>
+      <p>يفيدك أيضًا حين لا يقبل النموذج إلا PDF وكل ما لديك صورة. حوّلها هنا، ثم ارفع ملف PDF حيث يُطلب.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>يأخذ JPG وPNG وWebP، عدة صور في المرة، ويضعها في ملف PDF واحد بالترتيب الذي تحدده.</li>
+        <li>مقاس الصفحة A4 أو US Letter أو مطابق لكل صورة، مع اتجاه طولي أو عرضي تلقائي.</li>
+        <li>ثلاثة هوامش وشريط لجودة الصورة، فتقايض الحدة بحجم أصغر.</li>
+        <li>يُبقي كل شيء داخل المتصفح: الصفحة نفسها تقرأ الصور، ولا تُرفع إلى أي خادم.</li>
+        <li>يعمل دون إنترنت بعد تحميل الصفحة، ويصل ملف PDF كتنزيل عادي يمكنك إرساله بالبريد أو رفعه.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>هل تُرفع صوري إلى أي مكان؟</h3>
+      <p>لا. يقرأ المتصفح كل ملف من جهازك، ويرسمه على لوحة رسم، ويكتب ملف PDF داخل الصفحة نفسها. لا تُرسل أي صورة عبر الشبكة، ولا يوجد حساب ولا تخزين عندنا.</p>
+      <h3>ما الفرق بين A4 وUS Letter وخيار «مقاس الصورة»؟</h3>
+      <p>‏A4 وUS Letter مقاسان ثابتان للورق، فتُقاس كل صورة لتناسب الصفحة مع الهامش الذي اخترته. أما «مقاس الصورة» فيجعل كل صفحة بالشكل نفسه للصورة، وهو الأنسب للمسوحات ولقطات الشاشة التي لا يجب أن تبقى لها حواف فارغة.</p>
+      <h3>هل يكون ملف PDF أصغر من صوري؟</h3>
+      <p>غالبًا نعم. تُعاد ترميز كل صورة بصيغة JPEG بالجودة التي تختارها، وتُصغَّر إلى 2400 بكسل كحد أقصى في الضلع الأطول. وبجودة 85٪ تأتي صورة الهاتف عادة بين 200 و600 كيلوبايت للصفحة. أنزل الجودة لملف أصغر، وارفعها لنص أوضح في المسح الضوئي.</p>
+      <h3>هل أستطيع تغيير ترتيب الصفحات؟</h3>
+      <p>نعم، بزرّي ↑ و↓ بجانب كل صورة قبل إنشاء ملف PDF. ترتيب القائمة هو ترتيب الصفحات.</p>
+      <h3>هل يحافظ على الشفافية في صور PNG؟</h3>
+      <p>لا، تصبح المناطق الشفافة بيضاء، لأن صفحات PDF هنا صور JPEG عادية. وهذا هو المطلوب في مستند، لأن المنطقة الشفافة تظهر عادة سوداء أو بمربعات عند الطباعة أو العرض في قارئ PDF.</p>
+      <h3>كم صورة أستطيع إضافتها؟</h3>
+      <p>بقدر ما يستطيع جهازك استيعابه في الذاكرة. تُعاد ترميز كل صورة عند إضافتها، فبضع مئات من صور الهاتف هي الحد العملي قبل أن يبطؤ التبويب.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>صورك لا تغادر جهازك أبدًا. تقرأ الصفحة كل ملف، وتعيد ترميزه في الذاكرة، وتكتبه في ملف PDF هناك؛ لا يُرفع شيء، ولا تُحفظ أي نسخة بعد إغلاق التبويب.</p>
+      <p>هذه الصفحة بلا أي أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمَّل ورقة أنماط واحدة من الموقع نفسه، فبمجرد أن تُفتح الصفحة يستمر عمل الأداة حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/merge-pdf/">دمج ملفات PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/compress-pdf/">ضغط PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/pdf-to-jpg/">PDF إلى JPG
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/image-resizer/">تصغير الصور
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-jpg-to-pdf');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var fileEl = root.querySelector('#tp-j2p-files'),
+      listEl = root.querySelector('#tp-j2p-list'),
+      emptyEl = root.querySelector('#tp-j2p-empty'),
+      pageEl = root.querySelector('#tp-j2p-page'),
+      orientEl = root.querySelector('#tp-j2p-orient'),
+      marginEl = root.querySelector('#tp-j2p-margin'),
+      qualityEl = root.querySelector('#tp-j2p-quality'),
+      qualityOut = root.querySelector('#tp-j2p-quality-out'),
+      buildBtn = root.querySelector('#tp-j2p-build'),
+      clearBtn = root.querySelector('#tp-j2p-clear'),
+      statusEl = root.querySelector('#tp-j2p-status');
+
+  var items = [];
+  var seq = 0;
+  var MAX_EDGE = 2400;
+
+  function setStatus(msg, tone) {
+    statusEl.textContent = msg;
+    if (tone) { statusEl.setAttribute('data-tone', tone); } else { statusEl.removeAttribute('data-tone'); }
+  }
+  function fmtBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return Math.round(n / 1024) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
+  }
+
+  function render() {
+    listEl.textContent = '';
+    items.forEach(function (it, i) {
+      var li = document.createElement('li');
+      li.className = 'tp-item';
+
+      var img = document.createElement('img');
+      img.className = 'tp-thumb';
+      img.src = it.thumb;
+      img.alt = '';
+
+      var meta = document.createElement('div');
+      meta.className = 'tp-meta';
+      var nm = document.createElement('span');
+      nm.className = 'tp-name';
+      nm.textContent = it.name;
+      var sub = document.createElement('span');
+      sub.className = 'tp-sub';
+      sub.textContent = 'صفحة ' + (i + 1) + ' · ' + it.w + ' × ' + it.h + ' بكسل · ' + fmtBytes(it.size);
+      meta.appendChild(nm);
+      meta.appendChild(sub);
+
+      var actions = document.createElement('div');
+      actions.className = 'tp-actions';
+
+      var up = document.createElement('button');
+      up.type = 'button'; up.className = 'tp-mini'; up.textContent = '↑';
+      up.setAttribute('aria-label', 'نقل ' + it.name + ' لأعلى');
+      up.disabled = i === 0;
+      up.addEventListener('click', function () { move(i, -1); });
+
+      var down = document.createElement('button');
+      down.type = 'button'; down.className = 'tp-mini'; down.textContent = '↓';
+      down.setAttribute('aria-label', 'نقل ' + it.name + ' لأسفل');
+      down.disabled = i === items.length - 1;
+      down.addEventListener('click', function () { move(i, 1); });
+
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'tp-mini'; rm.textContent = '×';
+      rm.setAttribute('aria-label', 'إزالة ' + it.name);
+      rm.addEventListener('click', function () { remove(i); });
+
+      actions.appendChild(up);
+      actions.appendChild(down);
+      actions.appendChild(rm);
+
+      li.appendChild(img);
+      li.appendChild(meta);
+      li.appendChild(actions);
+      listEl.appendChild(li);
+    });
+
+    var n = items.length;
+    emptyEl.hidden = n > 0;
+    buildBtn.disabled = n === 0;
+    clearBtn.disabled = n === 0;
+    if (n === 0) setStatus('أضف صورة للبدء.');
+    else setStatus(n === 1 ? 'صفحة واحدة جاهزة. أنشئ ملف PDF عندما تريد.' : n + ' صفحات جاهزة. أنشئ ملف PDF عندما تريد.');
+  }
+
+  function move(i, dir) {
+    var j = i + dir;
+    if (j < 0 || j >= items.length) return;
+    var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+    render();
+  }
+  function remove(i) {
+    items.splice(i, 1);
+    render();
+  }
+
+  function decode(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { resolve({ img: img, url: url }); };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error(file.name + ' ليس صورة يستطيع المتصفح قراءتها.'));
+      };
+      img.src = url;
+    });
+  }
+
+  function fitSize(img) {
+    var w = img.naturalWidth || img.width;
+    var h = img.naturalHeight || img.height;
+    if (!w || !h) return null;
+    var s = Math.min(1, MAX_EDGE / Math.max(w, h));
+    return { w: Math.max(1, Math.round(w * s)), h: Math.max(1, Math.round(h * s)) };
+  }
+
+  function drawTo(img, cw, ch) {
+    var canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return canvas;
+  }
+
+  function jpegBytes(canvas, quality) {
+    var dataUrl = canvas.toDataURL('image/jpeg', quality);
+    var base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+    var bin = atob(base64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function thumbOf(canvas) {
+    var s = Math.min(1, 112 / Math.max(canvas.width, canvas.height));
+    var t = document.createElement('canvas');
+    t.width = Math.max(1, Math.round(canvas.width * s));
+    t.height = Math.max(1, Math.round(canvas.height * s));
+    t.getContext('2d').drawImage(canvas, 0, 0, t.width, t.height);
+    return t.toDataURL('image/jpeg', 0.7);
+  }
+
+  async function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+      return /^image\//.test(f.type) || /\.(jpe?g|png|webp)$/i.test(f.name);
+    });
+    if (!files.length) { setStatus('هذه الملفات ليست صورًا. استخدم JPG أو PNG أو WebP.', 'bad'); return; }
+
+    setStatus('جارٍ قراءة ' + files.length + ' صورة' + (files.length === 1 ? '' : 's') + '…');
+    var loaded = [], failed = [];
+
+    for (var i = 0; i < files.length; i++) {
+      try {
+        var d = await decode(files[i]);
+        var size = fitSize(d.img);
+        if (!size) throw new Error(files[i].name + ' ليس له أبعاد.');
+        var canvas = drawTo(d.img, size.w, size.h);
+        loaded.push({ file: files[i], name: files[i].name, size: files[i].size, w: size.w, h: size.h, thumb: thumbOf(canvas) });
+        URL.revokeObjectURL(d.url);
+      } catch (e) {
+        failed.push(e.message);
+      }
+    }
+
+    loaded.forEach(function (it) { seq += 1; it.id = seq; items.push(it); });
+    render();
+    if (failed.length) setStatus(failed.join(' '), 'bad');
+  }
+
+  function num(n) { return (Math.round(n * 1000) / 1000).toString(); }
+
+  function pageSize(mode, iw, ih, orientation) {
+    var A4 = [595.276, 841.89];
+    var LETTER = [612, 792];
+    if (mode === 'image') return [iw * 0.75, ih * 0.75];
+    var base = mode === 'letter' ? LETTER : A4;
+    var w = base[0], h = base[1];
+    var landscape = orientation === 'landscape' || (orientation === 'auto' && iw > ih);
+    return landscape ? [h, w] : [w, h];
+  }
+
+  function buildPdf(pages) {
+    var enc = new TextEncoder();
+    var chunks = [];
+    var total = 0;
+    function put(data) {
+      var bytes = (typeof data === 'string') ? enc.encode(data) : data;
+      chunks.push(bytes);
+      total += bytes.length;
+    }
+
+    var n = pages.length;
+    var count = 2 + n * 3;
+    var offsets = new Array(count + 1);
+    function obj(num, body) { offsets[num] = total; put(num + ' 0 obj\n' + body + '\nendobj\n'); }
+
+    put('%PDF-1.4\n');
+    put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    var kids = [];
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>');
+
+    for (var p = 0; p < n; p++) {
+      var pg = pages[p];
+      var pageObj = 3 + p * 3, imgObj = pageObj + 1, contObj = pageObj + 2;
+
+      obj(pageObj, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + num(pg.pw) + ' ' + num(pg.ph) + ']'
+        + ' /Resources << /XObject << /Im0 ' + imgObj + ' 0 R >> >> /Contents ' + contObj + ' 0 R >>');
+
+      var head = '<< /Type /XObject /Subtype /Image /Width ' + pg.iw + ' /Height ' + pg.ih
+        + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + pg.jpeg.length + ' >>\nstream\n';
+      offsets[imgObj] = total;
+      put(imgObj + ' 0 obj\n');
+      put(head);
+      put(pg.jpeg);
+      put('\nendstream\nendobj\n');
+
+      var content = 'q\n' + num(pg.dw) + ' 0 0 ' + num(pg.dh) + ' ' + num(pg.x) + ' ' + num(pg.y) + ' cm\n/Im0 Do\nQ\n';
+      obj(contObj, '<< /Length ' + enc.encode(content).length + ' >>\nstream\n' + content + 'endstream');
+    }
+
+    var xrefAt = total;
+    var xref = 'xref\n0 ' + (count + 1) + '\n0000000000 65535 f \n';
+    for (var k = 1; k <= count; k++) {
+      var off = String(offsets[k] || 0);
+      while (off.length < 10) off = '0' + off;
+      xref += off + ' 00000 n \n';
+    }
+    xref += 'trailer\n<< /Size ' + (count + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefAt + '\n%%EOF\n';
+    put(xref);
+
+    var out = new Uint8Array(total);
+    var at = 0;
+    for (var c = 0; c < chunks.length; c++) { out.set(chunks[c], at); at += chunks[c].length; }
+    return out;
+  }
+
+  async function build() {
+    if (!items.length) return;
+    buildBtn.disabled = true;
+    clearBtn.disabled = true;
+
+    try {
+      var q = Number(qualityEl.value) / 100;
+      var mode = pageEl.value;
+      var orientation = orientEl.value;
+      var margin = Number(marginEl.value);
+      var pages = [];
+
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        setStatus('جارٍ تجهيز الصورة ' + (i + 1) + ' من ' + items.length + '…');
+        var d = await decode(it.file);
+        var canvas = drawTo(d.img, it.w, it.h);
+        var bytes = jpegBytes(canvas, q);
+        URL.revokeObjectURL(d.url);
+
+        var size = pageSize(mode, it.w, it.h, orientation);
+        var pw = size[0], ph = size[1];
+        var boxW = Math.max(1, pw - margin * 2);
+        var boxH = Math.max(1, ph - margin * 2);
+        var s = Math.min(boxW / it.w, boxH / it.h);
+        var dw = it.w * s, dh = it.h * s;
+        pages.push({ jpeg: bytes, iw: it.w, ih: it.h, pw: pw, ph: ph, dw: dw, dh: dh,
+                     x: (pw - dw) / 2, y: (ph - dh) / 2 });
+      }
+
+      setStatus('جارٍ كتابة ملف PDF…');
+      var pdf = buildPdf(pages);
+      var blob = new Blob([pdf], { type: 'application/pdf' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = items.length === 1 ? 'image.pdf' : 'images.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
+
+      setStatus('ملف PDF جاهز: ' + items.length + ' page' + (items.length === 1 ? '' : 's') + ', ' + fmtBytes(blob.size) + '. Check your downloads.', 'ok');
+    } catch (e) {
+      setStatus('تعذّر إنشاء ملف PDF: ' + (e && e.message ? e.message : 'unknown error'), 'bad');
+    }
+
+    buildBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+  }
+
+  fileEl.addEventListener('change', function () { addFiles(fileEl.files); fileEl.value = ''; });
+  qualityEl.addEventListener('input', function () { qualityOut.textContent = qualityEl.value + '%'; });
+  buildBtn.addEventListener('click', build);
+  clearBtn.addEventListener('click', function () { items = []; render(); });
+
+  render();
+})();
+
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "هل تُرفع صوري إلى أي مكان؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. يقرأ المتصفح كل ملف من جهازك، ويرسمه على لوحة رسم، ويكتب ملف PDF داخل الصفحة نفسها. لا تُرسل أي صورة عبر الشبكة، ولا يوجد حساب ولا تخزين عندنا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما الفرق بين A4 وUS Letter وخيار «مقاس الصورة»؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‏A4 وUS Letter مقاسان ثابتان للورق، فتُقاس كل صورة لتناسب الصفحة مع الهامش الذي اخترته. أما «مقاس الصورة» فيجعل كل صفحة بالشكل نفسه للصورة، وهو الأنسب للمسوحات ولقطات الشاشة التي لا يجب أن تبقى لها حواف فارغة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يكون ملف PDF أصغر من صوري؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "غالبًا نعم. تُعاد ترميز كل صورة بصيغة JPEG بالجودة التي تختارها، وتُصغَّر إلى 2400 بكسل كحد أقصى في الضلع الأطول. وبجودة 85٪ تأتي صورة الهاتف عادة بين 200 و600 كيلوبايت للصفحة. أنزل الجودة لملف أصغر، وارفعها لنص أوضح في المسح الضوئي."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل أستطيع تغيير ترتيب الصفحات؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، بزرّي ↑ و↓ بجانب كل صورة قبل إنشاء ملف PDF. ترتيب القائمة هو ترتيب الصفحات."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يحافظ على الشفافية في صور PNG؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا، تصبح المناطق الشفافة بيضاء، لأن صفحات PDF هنا صور JPEG عادية. وهذا هو المطلوب في مستند، لأن المنطقة الشفافة تظهر عادة سوداء أو بمربعات عند الطباعة أو العرض في قارئ PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كم صورة أستطيع إضافتها؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "بقدر ما يستطيع جهازك استيعابه في الذاكرة. تُعاد ترميز كل صورة عند إضافتها، فبضع مئات من صور الهاتف هي الحد العملي قبل أن يبطؤ التبويب."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JPG إلى PDF",
+  "url": "https://toolpickhq.github.io/ar/jpg-to-pdf/",
+  "description": "حوّل صورك ومسوحاتك إلى ملف PDF واحد. اسحب الصور، رتّبها، اختر مقاس الصفحة، ثم نزّل الملف. لا يُرفع أي شيء.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

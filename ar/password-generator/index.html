@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مولّد كلمات المرور — كلمة عشوائية قوية | ToolPick</title>
+<meta name="description" content="أنشئ كلمة مرور عشوائية قوية بالطول ونوع الأحرف الذي تريده. تُنشأ على جهازك ويمكنك نسخها بضغطة واحدة.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/password-generator/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/password-generator/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/password-generator.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/password-generator.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="مولّد كلمات المرور — كلمة عشوائية قوية | ToolPick">
+<meta property="og:description" content="أنشئ كلمة مرور عشوائية قوية بالطول ونوع الأحرف الذي تريده. تُنشأ على جهازك ويمكنك نسخها بضغطة واحدة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/password-generator/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/password-generator.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="مولّد كلمات المرور — كلمة مرور عشوائية قوية تُنشأ على جهازك.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مولّد كلمات المرور">
+<meta name="twitter:description" content="أنشئ كلمة مرور عشوائية قوية بالطول ونوع الأحرف الذي تريده. تُنشأ على جهازك ويمكنك نسخها بضغطة واحدة.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/password-generator.png">
+<style>
+#tp-password-generator{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-accent-dark:var(--accent-hover);
+  --tp-soft:var(--surface-2); --tp-ok:var(--ok); --tp-warn:var(--warn); --tp-bad:var(--bad);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-password-generator *,#tp-password-generator *::before,#tp-password-generator *::after{box-sizing:border-box}
+#tp-password-generator p{margin:0 0 1rem}
+#tp-password-generator .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-password-generator label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-password-generator .tp-out{
+  width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.05rem;
+  letter-spacing:.02em;color:var(--tp-ink);background:var(--tp-soft);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.8rem .85rem;min-height:52px;word-break:break-all;
+}
+#tp-password-generator :is(button,input):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-password-generator input[type=range]{width:100%;height:32px;accent-color:var(--tp-accent)}
+#tp-password-generator .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.55rem 1.1rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-password-generator .tp-btn:hover{background:var(--tp-accent-dark)}
+#tp-password-generator .tp-btn--ghost{background:var(--surface);border-color:var(--line-strong);color:var(--tp-ink)}
+#tp-password-generator .tp-btn--ghost:hover{background:var(--tp-soft)}
+#tp-password-generator .tp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;margin-top:.9rem}
+#tp-password-generator .tp-field{margin-bottom:1.1rem}
+#tp-password-generator .tp-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem;margin-top:.3rem}
+#tp-password-generator .tp-check{display:flex;align-items:center;gap:.55rem;font-weight:500;font-size:.95rem;
+  border:1px solid var(--tp-line);border-radius:10px;padding:.6rem .7rem;margin:0;cursor:pointer}
+#tp-password-generator .tp-check input{width:20px;height:20px;margin:0;accent-color:var(--tp-accent)}
+#tp-password-generator .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-password-generator .tp-meter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:1rem 0 .4rem}
+#tp-password-generator .tp-meter i{display:block;height:8px;border-radius:99px;background:var(--line)}
+#tp-password-generator .tp-meter i.on{background:var(--tp-ok)}
+#tp-password-generator .tp-meter i.on.warn{background:var(--tp-warn)}
+#tp-password-generator .tp-meter i.on.bad{background:var(--tp-bad)}
+#tp-password-generator .tp-strength{font-size:.9rem;color:var(--tp-muted);margin:0}
+#tp-password-generator .tp-strength b{color:var(--tp-ink)}
+#tp-password-generator .tp-status{font-size:.9rem;color:var(--tp-muted);margin:.9rem 0 0;min-height:1.5em}
+@media (max-width:520px){
+    #tp-password-generator .tp-panel{padding:1rem}
+  #tp-password-generator .tp-out{font-size:.95rem}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/password-generator/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/password-generator.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">مولّد كلمات المرور</span></li>
+      </ol>
+    </nav>
+
+    <h1>مولّد كلمات المرور</h1>
+    <p class="page-head__lede">أنشئ كلمة مرور عشوائية قوية بالطول ونوع الأحرف الذي تريده. تُصنع على جهازك، ويمكنك نسخها بضغطة واحدة.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+    <div id="tp-password-generator">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-pg-output">كلمة المرور الجديدة</label>
+          <input class="tp-out" id="tp-pg-output" type="text" readonly value="" spellcheck="false" autocomplete="off" aria-describedby="tp-pg-strength">
+          <div class="tp-meter" id="tp-pg-meter" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <p class="tp-strength" id="tp-pg-strength">القوة: <b id="tp-pg-strength-label">-</b> <span id="tp-pg-entropy"></span></p>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-pg-length">الطول: <span id="tp-pg-length-out">16</span> حرفًا</label>
+          <input id="tp-pg-length" type="range" min="8" max="64" step="1" value="16">
+        </div>
+
+        <div class="tp-field">
+          <span class="tp-label" id="tp-pg-types-label" style="display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem">تضمين</span>
+          <div class="tp-checks" role="group" aria-labelledby="tp-pg-types-label">
+            <label class="tp-check"><input type="checkbox" id="tp-pg-upper" checked> أحرف كبيرة (A-Z)</label>
+            <label class="tp-check"><input type="checkbox" id="tp-pg-lower" checked> أحرف صغيرة (a-z)</label>
+            <label class="tp-check"><input type="checkbox" id="tp-pg-numbers" checked> أرقام (0-9)</label>
+            <label class="tp-check"><input type="checkbox" id="tp-pg-symbols" checked> رموز (!@#$)</label>
+            <label class="tp-check"><input type="checkbox" id="tp-pg-avoid"> تجنّب الأحرف المتشابهة (l, 1, O, 0)</label>
+          </div>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn" id="tp-pg-generate" type="button">أنشئ كلمة مرور جديدة</button>
+          <button class="tp-btn tp-btn--ghost" id="tp-pg-copy" type="button">انسخ كلمة المرور</button>
+        </div>
+
+        <p class="tp-status" id="tp-pg-status" role="status" aria-live="polite">كلمة المرور جاهزة في الأعلى. غيّر الخيارات لإنشاء واحدة جديدة.</p>
+      </div>
+
+  
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>اضبط الطول واختر أنواع الأحرف التي تحتاجها. بعض المواقع ترفض الرموز، فأزلها إن كان موقعك كذلك.</li>
+    <li>اضغط <strong>أنشئ كلمة مرور جديدة</strong> حتى تعجبك واحدة، ثم اطّلع على مؤشر القوة.</li>
+    <li>اضغط <strong>انسخ كلمة المرور</strong> والصقها في الموقع، والأفضل أن تضعها في مدير كلمات مرور.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>استخدمه عندما يطلب منك موقع كلمة مرور جديدة، أو حين تلاحظ أنك تعيد استخدام كلمة قديمة. أنشئ كلمة، وانسخها، واحفظها في مدير كلمات المرور قبل أن تغلق التبويب.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>شريط لضبط الطول، وأربع مجموعات من الأحرف تشغّلها أو توقفها كل واحدة على حدة.</li>
+        <li>خيار تجنّب المتشابهات يستبعد الأحرف التي يسهل الخلط بينها: الحرف l الصغير، والرقم 1، والحرف O الكبير، والرقم 0.</li>
+        <li>مؤشر القوة يتحدّث مع كل تغيير، فترى ثمن إزالة أي نوع من الأحرف قبل أن تختاره.</li>
+        <li>الإنشاء من جديد يحتفظ بإعداداتك، وزر النسخ يضع كلمة المرور في الحافظة بضغطة واحدة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>كم يجب أن يكون طول كلمة المرور؟</h3>
+      <p>ستة عشر حرفًا أو أكثر لأي حساب يهمك. الطول يمنح أمانًا أكبر من مزيج ذكي من الرموز، فإذا كان الموقع يسمح بعشرين أو أربعة وعشرين حرفًا فاستخدمها.</p>
+      <h3>لماذا نتجنّب الأحرف المتشابهة؟</h3>
+      <p>هذا الخيار يستبعد الأحرف التي يخلط الناس بينها عند قراءة كلمة المرور من الشاشة أو نسخها يدويًا: الحرف l الصغير، والرقم 1، والحرف O الكبير، والرقم 0. يخسر القليل من العشوائية ويكسبك الكثير من محاولات الدخول الفاشلة.</p>
+      <h3>هل تُرسل كلمة المرور إلى أي مكان؟</h3>
+      <p>لا. تُبنى داخل الصفحة بمولّد الأرقام العشوائية الخاص بمتصفحك، وتُعرض مرة واحدة، ولا تُرسل ولا تُخزَّن. وإذا أغلقت التبويب دون حفظها فستفقدها.</p>
+      <h3>هل يعني مؤشر القوة أن كلمة المرور آمنة؟</h3>
+      <p>المؤشر يقدّر صعوبة تخمين كلمة المرور بالقوة الغاشمة، اعتمادًا على طولها وأنواع الأحرف التي اخترتها. لكنه لا يعرف ما إذا كان الموقع الذي تسجّل فيه قد تعرّض لاختراق، فاستخدم كلمة مرور مختلفة في كل موقع.</p>
+      <h3>هل أترك المتصفح يحفظها؟</h3>
+      <p>مدير كلمات المرور هو المكان الأفضل، لأنه يعمل على كل أجهزتك ويملأ كلمة المرور نيابة عنك. ومدير المتصفح نفسه مقبول إن لم يكن لديك غيره. وأي منهما أفضل بكثير من كلمة مرور واحدة تعيد استخدامها في كل مكان.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يعمل داخل متصفحك. كلمات المرور تأتي من مولّد الأرقام العشوائية في متصفحك، ولا تُرسل إلى أي خادم ولا تُخزَّن في أي مكان. لا حسابات ولا ملفات تعريف ولا تتبّع.</p>
+      <p>هذه الصفحة بلا أي أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمَّل ورقة أنماط واحدة من الموقع نفسه، فبمجرد أن تُفتح الصفحة يستمر عمل الأداة حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/qr-code-generator/">مولّد رمز QR
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/arabic-ocr/">التعرّف الضوئي العربي
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/word-counter/">عدّاد الكلمات والحروف
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/compress-pdf/">ضغط PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-password-generator');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var outEl = root.querySelector('#tp-pg-output'),
+      lengthEl = root.querySelector('#tp-pg-length'),
+      lengthOut = root.querySelector('#tp-pg-length-out'),
+      upperEl = root.querySelector('#tp-pg-upper'),
+      lowerEl = root.querySelector('#tp-pg-lower'),
+      numbersEl = root.querySelector('#tp-pg-numbers'),
+      symbolsEl = root.querySelector('#tp-pg-symbols'),
+      avoidEl = root.querySelector('#tp-pg-avoid'),
+      meterEl = root.querySelector('#tp-pg-meter'),
+      strengthLabel = root.querySelector('#tp-pg-strength-label'),
+      entropyEl = root.querySelector('#tp-pg-entropy'),
+      generateBtn = root.querySelector('#tp-pg-generate'),
+      copyBtn = root.querySelector('#tp-pg-copy'),
+      statusEl = root.querySelector('#tp-pg-status');
+
+  var SETS = {
+    upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    lower: 'abcdefghijklmnopqrstuvwxyz',
+    numbers: '0123456789',
+    symbols: '!@#$%^&*()-_=+[]{};:,.?/'
+  };
+  var AMBIGUOUS = /[lI1O0o]/g;
+
+  function randomInt(max) {
+    // Rejection sampling keeps every character equally likely.
+    var limit = Math.floor(4294967296 / max) * max;
+    var buf = new Uint32Array(1);
+    var value;
+    do {
+      crypto.getRandomValues(buf);
+      value = buf[0];
+    } while (value >= limit);
+    return value % max;
+  }
+
+  function chosenSets() {
+    var sets = [];
+    if (upperEl.checked) sets.push(SETS.upper);
+    if (lowerEl.checked) sets.push(SETS.lower);
+    if (numbersEl.checked) sets.push(SETS.numbers);
+    if (symbolsEl.checked) sets.push(SETS.symbols);
+    if (avoidEl.checked) {
+      sets = sets.map(function (s) { return s.replace(AMBIGUOUS, ''); });
+    }
+    return sets;
+  }
+
+  function shuffle(array) {
+    for (var i = array.length - 1; i > 0; i--) {
+      var j = randomInt(i + 1);
+      var tmp = array[i];
+      array[i] = array[j];
+      array[j] = tmp;
+    }
+    return array;
+  }
+
+  function buildPassword(length, sets) {
+    var pool = sets.join('');
+    var chars = [];
+    // One character from every selected set, so each type really appears.
+    for (var s = 0; s < sets.length && chars.length < length; s++) {
+      chars.push(sets[s].charAt(randomInt(sets[s].length)));
+    }
+    while (chars.length < length) {
+      chars.push(pool.charAt(randomInt(pool.length)));
+    }
+    return shuffle(chars).join('');
+  }
+
+  function strength(poolSize, length) {
+    var bits = Math.round(length * Math.log(poolSize) / Math.LN2);
+    var level, tone, segments;
+    if (bits < 40) { level = 'ضعيفة'; tone = 'bad'; segments = 1; }
+    else if (bits < 60) { level = 'مقبولة'; tone = 'warn'; segments = 2; }
+    else if (bits < 80) { level = 'جيدة'; tone = 'warn'; segments = 3; }
+    else if (bits < 100) { level = 'قوية'; tone = 'ok'; segments = 4; }
+    else { level = 'قوية جدًا'; tone = 'ok'; segments = 4; }
+    return { bits: bits, level: level, tone: tone, segments: segments };
+  }
+
+  function renderStrength(poolSize, length) {
+    var info = strength(poolSize, length);
+    var bars = meterEl.querySelectorAll('i');
+    for (var i = 0; i < bars.length; i++) {
+      bars[i].className = i < info.segments ? ('on ' + (info.tone === 'ok' ? '' : info.tone)) : '';
+    }
+    strengthLabel.textContent = info.level;
+    entropyEl.textContent = '(' + info.bits + ' بت من العشوائية)';
+    meterEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function generate(announce) {
+    var sets = chosenSets();
+    if (!sets.length) {
+      statusEl.textContent = 'اختر نوعًا واحدًا على الأقل من الأحرف أولًا.';
+      return;
+    }
+    var length = parseInt(lengthEl.value, 10);
+    var password = buildPassword(length, sets);
+    outEl.value = password;
+    renderStrength(sets.join('').length, length);
+    if (announce) {
+      statusEl.textContent = 'تم إنشاء كلمة مرور من ' + length + ' حرفًا. القوة: ' +
+        strengthLabel.textContent.toLowerCase() + '.';
+    }
+  }
+
+  function guardTypes(event) {
+    if (!chosenSets().length) {
+      event.target.checked = true;
+      statusEl.textContent = 'يجب الإبقاء على نوع واحد من الأحرف مختارًا على الأقل.';
+      return;
+    }
+    generate(true);
+  }
+
+  lengthEl.addEventListener('input', function () {
+    lengthOut.textContent = lengthEl.value;
+    generate(true);
+  });
+  [upperEl, lowerEl, numbersEl, symbolsEl].forEach(function (el) {
+    el.addEventListener('change', guardTypes);
+  });
+  avoidEl.addEventListener('change', function () { generate(true); });
+  generateBtn.addEventListener('click', function () { generate(true); });
+
+  copyBtn.addEventListener('click', function () {
+    var value = outEl.value;
+    if (!value) return;
+    function ok() { statusEl.textContent = 'تم نسخ كلمة المرور إلى الحافظة.'; }
+    function fail() {
+      outEl.focus();
+      outEl.select();
+      statusEl.textContent = 'النسخ محظور هنا. كلمة المرور محدَّدة بالفعل، فاضغط Ctrl+C أو Cmd+C.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(ok, fail);
+    } else {
+      fail();
+    }
+  });
+
+  generate(false);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "كم يجب أن يكون طول كلمة المرور؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ستة عشر حرفًا أو أكثر لأي حساب يهمك. الطول يمنح أمانًا أكبر من مزيج ذكي من الرموز، فإذا كان الموقع يسمح بعشرين أو أربعة وعشرين حرفًا فاستخدمها."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا نتجنّب الأحرف المتشابهة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "هذا الخيار يستبعد الأحرف التي يخلط الناس بينها عند قراءة كلمة المرور من الشاشة أو نسخها يدويًا: الحرف l الصغير، والرقم 1، والحرف O الكبير، والرقم 0. يخسر القليل من العشوائية ويكسبك الكثير من محاولات الدخول الفاشلة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تُرسل كلمة المرور إلى أي مكان؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تُبنى داخل الصفحة بمولّد الأرقام العشوائية الخاص بمتصفحك، وتُعرض مرة واحدة، ولا تُرسل ولا تُخزَّن. وإذا أغلقت التبويب دون حفظها فستفقدها."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يعني مؤشر القوة أن كلمة المرور آمنة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "المؤشر يقدّر صعوبة تخمين كلمة المرور بالقوة الغاشمة، اعتمادًا على طولها وأنواع الأحرف التي اخترتها. لكنه لا يعرف ما إذا كان الموقع الذي تسجّل فيه قد تعرّض لاختراق، فاستخدم كلمة مرور مختلفة في كل موقع."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل أترك المتصفح يحفظها؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "مدير كلمات المرور هو المكان الأفضل، لأنه يعمل على كل أجهزتك ويملأ كلمة المرور نيابة عنك. ومدير المتصفح نفسه مقبول إن لم يكن لديك غيره. وأي منهما أفضل بكثير من كلمة مرور واحدة تعيد استخدامها في كل مكان."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "مولّد كلمات المرور",
+  "url": "https://toolpickhq.github.io/ar/password-generator/",
+  "description": "أنشئ كلمة مرور عشوائية قوية بالطول ونوع الأحرف الذي تريده. تُنشأ على جهازك ويمكنك نسخها بضغطة واحدة.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

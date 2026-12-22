@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة النسبة المئوية — النسبة والتغيّر والزيادة | ToolPick</title>
+<meta name="description" content="احسب نسبة من رقم، أو نسبة رقم من إجمالي، أو مقدار التغيّر بين رقمين. أداة مجانية تعمل داخل متصفحك بلا تسجيل.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/percentage-calculator/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/percentage-calculator/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/percentage-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/percentage-calculator.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="حاسبة النسبة المئوية — النسبة والتغيّر والزيادة | ToolPick">
+<meta property="og:description" content="احسب نسبة من رقم، أو نسبة رقم من إجمالي، أو مقدار التغيّر بين رقمين. أداة مجانية تعمل داخل متصفحك بلا تسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/percentage-calculator/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/percentage-calculator.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حاسبة النسبة المئوية — نسبة من رقم، ونسبة رقم من إجمالي، والتغيّر بين رقمين.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة النسبة المئوية">
+<meta name="twitter:description" content="احسب نسبة من رقم، أو نسبة رقم من إجمالي، أو مقدار التغيّر بين رقمين. أداة مجانية تعمل داخل متصفحك بلا تسجيل.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/percentage-calculator.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+#tp-percent{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); max-width:none; margin:0; padding:0;
+}
+#tp-percent *,#tp-percent *::before,#tp-percent *::after{box-sizing:border-box}
+#tp-percent .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-percent .tp-block + .tp-block{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--tp-line)}
+#tp-percent .tp-q{font-weight:600;margin:0 0 .7rem;font-size:1rem}
+#tp-percent .tp-line{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:1rem}
+#tp-percent label{font-size:.9rem;color:var(--tp-muted)}
+#tp-percent input[type=text]{
+  width:8.5rem;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.5rem .6rem;min-height:44px;font-variant-numeric:tabular-nums;
+}
+#tp-percent :is(input,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-percent .tp-out{
+  display:block;margin-top:.8rem;background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem;
+  font-size:1.05rem;line-height:1.5;
+}
+#tp-percent .tp-out b{font-size:1.45rem;font-variant-numeric:tabular-nums}
+#tp-percent .tp-note{font-size:.82rem;color:var(--tp-muted);margin:.45rem 0 0}
+@media (max-width:520px){
+  #tp-percent .tp-panel{padding:1rem}
+  #tp-percent .tp-line{gap:.4rem}
+  #tp-percent input[type=text]{width:5.5rem}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/percentage-calculator/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/percentage-calculator.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">حاسبة النسبة المئوية</span></li>
+      </ol>
+    </nav>
+
+    <h1>حاسبة النسبة المئوية</h1>
+    <p class="page-head__lede">ثلاث عمليات سريعة في مكان واحد: نسبة من رقم، ونسبة رقم من إجمالي، ومقدار التغيّر بين قيمتين.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+    <div id="tp-percent">
+
+      <div class="tp-panel">
+
+        <div class="tp-block">
+          <p class="tp-q">كم يساوي <span aria-hidden="true">س٪</span> من <span aria-hidden="true">ص</span>؟</p>
+          <div class="tp-line">
+            <label for="tp-pc-a1">النسبة</label>
+            <input type="text" id="tp-pc-a1" value="15" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="النسبة">
+            <span>٪ من</span>
+            <input type="text" id="tp-pc-a2" value="200" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Total">
+          </div>
+          <output class="tp-out" id="tp-pc-out1" aria-live="polite">30</output>
+        </div>
+
+        <div class="tp-block">
+          <p class="tp-q">كم تبلغ نسبة رقم من الإجمالي؟</p>
+          <div class="tp-line">
+            <label for="tp-pc-b1">الرقم</label>
+            <input type="text" id="tp-pc-b1" value="50" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="الرقم">
+            <span>من أصل</span>
+            <input type="text" id="tp-pc-b2" value="200" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Total">
+          </div>
+          <output class="tp-out" id="tp-pc-out2" aria-live="polite">25%</output>
+        </div>
+
+        <div class="tp-block">
+          <p class="tp-q">نسبة التغيّر من رقم إلى آخر</p>
+          <div class="tp-line">
+            <label for="tp-pc-c1">من</label>
+            <input type="text" id="tp-pc-c1" value="120" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Starting number">
+            <span>إلى</span>
+            <input type="text" id="tp-pc-c2" value="150" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Ending number">
+          </div>
+          <output class="tp-out" id="tp-pc-out3" aria-live="polite">+25%</output>
+          <p class="tp-note">الزيادة تظهر بعلامة موجب، والنقصان بعلامة سالب.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>كل قسم يجيب عن سؤال واحد. اكتب الأرقام في الخانات وستتحدّث النتيجة أثناء الكتابة.</li>
+        <li>استخدم القسم الأول لحساب خصم أو أساس بقشيش: ١٥٪ من ٢٠٠ تساوي ٣٠.</li>
+        <li>استخدم القسم الثاني لمعرفة نسبة رقم من إجمالي، والثالث لمعرفة التغيّر بين رقمين، مثل سعر ينتقل من ١٢٠ إلى ١٥٠.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>استخدمها في أكثر ثلاث عمليات نسبة شيوعًا: خصم أو بقشيش، ونسبة رقم من إجمالي، والتغيّر بين رقمين مثل ارتفاع سعر.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>ثلاث عمليات منفصلة في صفحة واحدة، كل واحدة تجيب عن سؤالها بدل أن تتشارك خانة واحدة.</li>
+        <li>كل نتيجة تتحدّث أثناء الكتابة، فلا حاجة إلى زر «احسب».</li>
+        <li>تقبل الأرقام العربية الهندية وفواصل الآلاف، وهذا مفيد مع لوحة مفاتيح الهاتف المضبوطة على العربية.</li>
+        <li>إذا كان الإجمالي صفرًا أو كان رقم البداية صفرًا تظهر رسالة واضحة بدلًا من «ما لا نهاية» أو خطأ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>أي خانة أستخدم للخصم؟</h3>
+      <p>الخانة الأولى. ضع نسبة الخصم في خانة النسبة والسعر في الخانة الثانية: ١٥٪ من ٢٠٠ تساوي ٣٠، فيصبح السعر بعد الخصم ١٧٠. أما القسم الثاني فيجيب عن سؤال آخر، وهو نسبة رقم من رقم آخر.</p>
+      <h3>لماذا يظهر التغيّر بعلامة سالب؟</h3>
+      <p>الانخفاض يظهر برقم سالب. الانتقال من ١٥٠ إلى ١٢٠ انخفاض بنسبة ٢٠٪، ويظهر على هيئة ‎-20٪. أما الارتفاع فيأخذ علامة موجب، فلا يبقى اتجاه التغيّر غامضًا.</p>
+      <h3>هل أستطيع كتابة الأرقام العربية؟</h3>
+      <p>الخانات تقبل الأرقام العربية الهندية (١٥) كما تقبل الأرقام المعتادة من ٠ إلى ٩، وتتجاهل الفواصل في الأرقام الكبيرة. لذلك تعمل بسهولة مع لوحة مفاتيح الهاتف المضبوطة على العربية.</p>
+      <h3>وماذا لو كان الرقم صفرًا؟</h3>
+      <p>القسمة على صفر ليس لها ناتج، لذلك تقول الأداة إن الإجمالي لا يمكن أن يكون صفرًا بدلًا من عرض «ما لا نهاية». والأمر نفسه ينطبق على تغيّر يبدأ من صفر.</p>
+      <h3>هل تقرّب النتيجة؟</h3>
+      <p>النسبة والتغيّر يُقرَّبان إلى منزلتين عشريتين، أما النسبة المباشرة من رقم فتحتفظ بأربع منازل، لذلك يظهر ثلث النسبة على هيئة 33.3333 بدلًا من سلسلة طويلة من الأرقام.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يعمل داخل متصفحك. تُحسب الأرقام على جهازك بعمليات حسابية بسيطة ولا تُرسل إلى أي مكان. لا حسابات ولا ملفات تعريف ولا تتبّع.</p>
+      <p>هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة وسكربتًا واحدًا من الموقع نفسه، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/gpa-calculator/">حاسبة المعدل التراكمي
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/age-calculator/">حاسبة العمر
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/unit-converter/">محوّل الوحدات
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/currency-converter/">محوّل العملات
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-percent');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  // Accept Arabic-Indic and Eastern Arabic digits, the Arabic decimal
+  // separator, and thousands separators, so a phone keyboard can be used.
+  function normalize(raw) {
+    var s = String(raw);
+    s = s.replace(/[٠-٩]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); });
+    s = s.replace(/[۰-۹]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); });
+    s = s.replace(/٫/g, '.').replace(/٬/g, '');
+    s = s.replace(/[\s,]/g, '');
+    return s;
+  }
+
+  function num(el) {
+    var v = parseFloat(normalize(el.value));
+    return isFinite(v) ? v : null;
+  }
+
+  function round(v, places) {
+    var f = Math.pow(10, places);
+    var r = Math.round(v * f) / f;
+    return String(r);
+  }
+
+  var a1 = root.querySelector('#tp-pc-a1'), a2 = root.querySelector('#tp-pc-a2'),
+      b1 = root.querySelector('#tp-pc-b1'), b2 = root.querySelector('#tp-pc-b2'),
+      c1 = root.querySelector('#tp-pc-c1'), c2 = root.querySelector('#tp-pc-c2'),
+      o1 = root.querySelector('#tp-pc-out1'), o2 = root.querySelector('#tp-pc-out2'),
+      o3 = root.querySelector('#tp-pc-out3');
+
+  function setOut(el, value, suffix, lead) {
+    el.innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = lead + ' ';
+    var b = document.createElement('b');
+    b.textContent = value + suffix;
+    el.appendChild(span);
+    el.appendChild(b);
+  }
+
+  function update1() {
+    var p = num(a1), t = num(a2);
+    if (p === null || t === null) { o1.textContent = 'اكتب الرقمين معًا.'; return; }
+    setOut(o1, round(p * t / 100, 4), '', p + '٪ من ' + t + ' =');
+  }
+
+  function update2() {
+    var n = num(b1), t = num(b2);
+    if (n === null || t === null) { o2.textContent = 'اكتب الرقمين معًا.'; return; }
+    if (t === 0) { o2.textContent = 'الإجمالي لا يمكن أن يكون صفرًا.'; return; }
+    setOut(o2, round(n / t * 100, 2), '%', n + ' كنسبة من ' + t + ':');
+  }
+
+  function update3() {
+    var from = num(c1), to = num(c2);
+    if (from === null || to === null) { o3.textContent = 'اكتب الرقمين معًا.'; return; }
+    if (from === 0) { o3.textContent = 'رقم البداية لا يمكن أن يكون صفرًا.'; return; }
+    var change = (to - from) / Math.abs(from) * 100;
+    var word = change > 0 ? 'زيادة ' : (change < 0 ? 'نقصان ' : 'بلا تغيير، ');
+    var shown = (change > 0 ? '+' : '') + round(change, 2) + '%';
+    o3.innerHTML = '';
+    var lead = document.createElement('span');
+    lead.textContent = 'من ' + from + ' إلى ' + to + ' = ' + word;
+    var b = document.createElement('b');
+    b.textContent = shown;
+    o3.appendChild(lead);
+    o3.appendChild(b);
+  }
+
+  [a1, a2].forEach(function (el) { el.addEventListener('input', update1); });
+  [b1, b2].forEach(function (el) { el.addEventListener('input', update2); });
+  [c1, c2].forEach(function (el) { el.addEventListener('input', update3); });
+
+  update1(); update2(); update3();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "أي خانة أستخدم للخصم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الخانة الأولى. ضع نسبة الخصم في خانة النسبة والسعر في الخانة الثانية: ١٥٪ من ٢٠٠ تساوي ٣٠، فيصبح السعر بعد الخصم ١٧٠. أما القسم الثاني فيجيب عن سؤال آخر، وهو نسبة رقم من رقم آخر."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا يظهر التغيّر بعلامة سالب؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الانخفاض يظهر برقم سالب. الانتقال من ١٥٠ إلى ١٢٠ انخفاض بنسبة ٢٠٪، ويظهر على هيئة ‎-20٪. أما الارتفاع فيأخذ علامة موجب، فلا يبقى اتجاه التغيّر غامضًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل أستطيع كتابة الأرقام العربية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الخانات تقبل الأرقام العربية الهندية (١٥) كما تقبل الأرقام المعتادة من ٠ إلى ٩، وتتجاهل الفواصل في الأرقام الكبيرة. لذلك تعمل بسهولة مع لوحة مفاتيح الهاتف المضبوطة على العربية."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "وماذا لو كان الرقم صفرًا؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "القسمة على صفر ليس لها ناتج، لذلك تقول الأداة إن الإجمالي لا يمكن أن يكون صفرًا بدلًا من عرض «ما لا نهاية». والأمر نفسه ينطبق على تغيّر يبدأ من صفر."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تقرّب النتيجة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "النسبة والتغيّر يُقرَّبان إلى منزلتين عشريتين، أما النسبة المباشرة من رقم فتحتفظ بأربع منازل، لذلك يظهر ثلث النسبة على هيئة 33.3333 بدلًا من سلسلة طويلة من الأرقام."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "حاسبة النسبة المئوية",
+  "url": "https://toolpickhq.github.io/ar/percentage-calculator/",
+  "description": "احسب نسبة من رقم، أو نسبة رقم من إجمالي، أو مقدار التغيّر بين رقمين. أداة مجانية تعمل داخل متصفحك بلا تسجيل.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script>
+/* the inputs travel in the link, so a finished result can be sent as a URL */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.ToolPickLink) return;
+  ToolPickLink.mount({
+    fields: {
+      pct: { id: 'tp-pc-a1', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      total: { id: 'tp-pc-a2', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      part: { id: 'tp-pc-b1', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      whole: { id: 'tp-pc-b2', kind: 'text', pattern: '^[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      start: { id: 'tp-pc-c1', kind: 'text', pattern: '^-?[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 },
+      end: { id: 'tp-pc-c2', kind: 'text', pattern: '^-?[0-9]{1,12}([.,][0-9]{1,6})?$', maxLength: 20 }
+    },
+    order: ['pct', 'total', 'part', 'whole', 'start', 'end']
+  });
+});
+</script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

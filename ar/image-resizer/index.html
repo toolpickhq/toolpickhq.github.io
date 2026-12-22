@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصغير الصور — تغيير أبعاد الصورة | ToolPick</title>
+<meta name="description" content="غيّر عرض الصورة وارتفاعها واحفظ نسخة بصيغة JPEG أو PNG أو WebP. العمل يجري على جهازك، فلا تخرج الصورة من متصفحك.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/image-resizer/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/image-resizer/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/image-resizer.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/image-resizer.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="تصغير الصور — تغيير أبعاد الصورة | ToolPick">
+<meta property="og:description" content="غيّر عرض الصورة وارتفاعها واحفظ نسخة بصيغة JPEG أو PNG أو WebP. العمل يجري على جهازك، فلا تخرج الصورة من متصفحك.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/image-resizer/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/image-resizer.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تصغير الصور — اضبط العرض والارتفاع واحفظ نسخة جديدة على جهازك.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تصغير الصور">
+<meta name="twitter:description" content="غيّر عرض الصورة وارتفاعها واحفظ نسخة بصيغة JPEG أو PNG أو WebP. العمل يجري على جهازك، فلا تخرج الصورة من متصفحك.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/image-resizer.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+#tp-resize{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); max-width:none; margin:0; padding:0;
+}
+#tp-resize *,#tp-resize *::before,#tp-resize *::after{box-sizing:border-box}
+#tp-resize .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-resize label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-resize label.tp-label{display:block}
+#tp-resize input[type=file]{
+  display:block;width:100%;font:inherit;color:inherit;background:var(--surface);
+  border:1px dashed var(--line-strong);border-radius:10px;padding:.8rem;cursor:pointer;
+}
+#tp-resize input[type=file]::file-selector-button{
+  font:inherit;font-weight:600;margin-right:.8rem;padding:.45rem .9rem;border-radius:8px;
+  border:1px solid var(--line-strong);background:var(--tp-soft);color:var(--tp-ink);cursor:pointer;
+}
+#tp-resize :is(button,input,select,a):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-resize .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1.05rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;cursor:pointer;text-decoration:none;
+}
+#tp-resize .tp-btn:hover{background:var(--tp-soft)}
+#tp-resize .tp-btn--primary{background:var(--tp-accent);border-color:var(--tp-accent);color:#fff}
+#tp-resize .tp-btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+#tp-resize .tp-btn[disabled]{opacity:.55;cursor:not-allowed}
+#tp-resize [hidden]{display:none !important}
+#tp-resize .tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;align-items:center}
+#tp-resize .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.6rem 0 0}
+#tp-resize .tp-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-top:1rem}
+#tp-resize .tp-field label{font-size:.85rem;color:var(--tp-muted);font-weight:600}
+#tp-resize input[type=number],#tp-resize select{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .65rem;min-height:44px;
+}
+#tp-resize .tp-check{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;font-size:.92rem}
+#tp-resize .tp-check input{width:18px;height:18px}
+#tp-resize .tp-check label{margin:0;font-weight:500}
+#tp-resize .tp-preview{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.9rem}
+#tp-resize .tp-preview figure{margin:0;border:1px solid var(--tp-line);border-radius:12px;padding:.6rem;background:var(--tp-soft)}
+#tp-resize .tp-preview img{width:100%;height:auto;display:block;border-radius:6px;background:#fff}
+#tp-resize figcaption{font-size:.8rem;color:var(--tp-muted);margin-top:.45rem;font-variant-numeric:tabular-nums}
+#tp-resize .tp-status{font-size:.9rem;margin:.9rem 0 0}
+#tp-resize .tp-status--bad{color:var(--bad)}
+@media (max-width:520px){
+  #tp-resize .tp-panel{padding:1rem}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/image-resizer/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/image-resizer.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">تصغير الصور</span></li>
+      </ol>
+    </nav>
+
+    <h1>تصغير الصور</h1>
+    <p class="page-head__lede">غيّر عرض الصورة وارتفاعها واحفظ نسخة بصيغة JPEG أو PNG أو WebP. العمل يجري على جهازك، فلا تخرج الصورة من متصفحك.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+    <div id="tp-resize">
+
+      <div class="tp-panel">
+        <label for="tp-rs-file">الصورة</label>
+        <input type="file" id="tp-rs-file" accept="image/*">
+        <p class="tp-help">اختر صورة JPG أو PNG أو WebP أو GIF. يُقرأ الملف في هذا التبويب ولا يُرفع أبدًا.</p>
+
+        <div class="tp-fields">
+          <div class="tp-field">
+            <label for="tp-rs-width">العرض (بكسل)</label>
+            <input type="number" id="tp-rs-width" min="1" max="12000" step="1" value="800" inputmode="numeric">
+          </div>
+          <div class="tp-field">
+            <label for="tp-rs-height">الارتفاع (بكسل)</label>
+            <input type="number" id="tp-rs-height" min="1" max="12000" step="1" value="600" inputmode="numeric">
+          </div>
+          <div class="tp-field">
+            <label for="tp-rs-format">الصيغة</label>
+            <select id="tp-rs-format">
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tp-check">
+          <input type="checkbox" id="tp-rs-lock" checked>
+          <label for="tp-rs-lock">احفظ الشكل الأصلي (اربط العرض بالارتفاع)</label>
+        </div>
+
+        <div class="tp-row">
+          <button class="tp-btn tp-btn--primary" id="tp-rs-go" type="button" disabled>غيّر مقاس الصورة</button>
+          <a class="tp-btn" id="tp-rs-download" href="#" download hidden>نزّل الصورة الجديدة</a>
+        </div>
+
+        <div class="tp-preview">
+          <figure>
+            <img id="tp-rs-before" alt="الصورة التي اخترتها" hidden>
+            <figcaption id="tp-rs-before-cap">لم تُختر صورة بعد.</figcaption>
+          </figure>
+          <figure>
+            <img id="tp-rs-after" alt="الصورة بعد تغيير المقاس" hidden>
+            <figcaption id="tp-rs-after-cap">تظهر النسخة الجديدة هنا.</figcaption>
+          </figure>
+        </div>
+
+        <p class="tp-status" id="tp-rs-status" role="status" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>اختر صورة بزر الملفات، فيمتلئ الخانتان بعرضها وارتفاعها الحاليين.</li>
+        <li>اكتب العرض الذي تحتاجه. مع تفعيل القفل يتبع الارتفاع الشكل الأصلي؛ أزل علامة القفل لتضبط الرقمين بنفسك.</li>
+        <li>اختر JPEG أو PNG أو WebP واضغط <strong>غيّر مقاس الصورة</strong>، ثم نزّل النسخة. أما الملف الأصلي فيبقى كما هو.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>استخدمه عندما يطلب نموذج مقاسًا محددًا بالبكسل، أو تكون الصورة أكبر من أن تناسب شريحة عرض، أو تحتاج نسخة أصغر دون المساس بالملف الأصلي.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>خانتا العرض والارتفاع مع قفل يحفظ الشكل الأصلي أثناء الكتابة.</li>
+        <li>إخراج بصيغة JPEG أو PNG أو WebP، مع خلفية بيضاء في JPEG كي لا تتحول الشفافية إلى أسود.</li>
+        <li>تظهر الصورة الأصلية والنسخة الجديدة جنبًا إلى جنب مع أبعادهما بالبكسل وحجم الملف.</li>
+        <li>يُسمّى الملف المنزَّل بالأبعاد الجديدة مثل photo-320x240.jpg، فتبقى النسخ متمايزة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>كيف أمنع الصورة من التمدد؟</h3>
+      <p>اترك خيار «احفظ الشكل الأصلي» محددًا. اكتب العرض فيتبع الارتفاع، أو اكتب الارتفاع فيتبع العرض. وأزل العلامة فقط عندما تريد شكلًا مختلفًا عن قصد، مثل نسخة مربعة من صورة عرضية.</p>
+      <h3>أي صيغة أحفظ بها؟</h3>
+      <p>‏JPEG للصور، لأنه صغير ويفتحه كل تطبيق. وPNG للقطات الشاشة والشعارات وكل ما فيه شفافية. أما WebP فيعطي أصغر ملف بين الثلاثة، لكن ليس كل تطبيق قديم يقبله.</p>
+      <h3>وماذا عن الجودة؟</h3>
+      <p>تُعاد الصورة رسمًا بالمقاس الجديد مع تنعيم، ثم تُحفظ بجودة عالية. التصغير يبدو جيدًا عادة، أما التكبير الكبير فيبدو ضبابيًا لأن البكسلات لم تكن موجودة أصلًا.</p>
+      <h3>هل يقص الصورة؟</h3>
+      <p>لا. تُقاس الصورة كاملة إلى المقاس الذي تكتبه، فلا يتغيّر الشكل إلا إذا أزلت القفل. ولقطع جزء من صورة تحتاج أداة قص.</p>
+      <h3>هل تُرفع صورتي؟</h3>
+      <p>لا. تُقرأ من جهازك وتُعاد رسمها على لوحة رسم داخل هذه الصفحة. الملف الذي اخترته يبقى كما هو، والنسخة الجديدة تنزيل منفصل.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يعمل داخل متصفحك. تقرأ هذه الصفحة صورتك وترسمها وتعيد ترميزها على جهازك؛ لا يُرفع شيء ولا يوجد خادم في المنتصف. لا حسابات ولا ملفات تعريف ولا تتبّع.</p>
+      <p>هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة وسكربتًا واحدًا من الموقع نفسه، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/image-compressor/">ضغط الصور
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/jpg-to-pdf/">JPG إلى PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/pdf-to-jpg/">PDF إلى JPG
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/compress-pdf/">ضغط PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-resize');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var fileEl = root.querySelector('#tp-rs-file'),
+      wEl = root.querySelector('#tp-rs-width'),
+      hEl = root.querySelector('#tp-rs-height'),
+      fmtEl = root.querySelector('#tp-rs-format'),
+      lockEl = root.querySelector('#tp-rs-lock'),
+      goBtn = root.querySelector('#tp-rs-go'),
+      dlEl = root.querySelector('#tp-rs-download'),
+      beforeEl = root.querySelector('#tp-rs-before'),
+      beforeCap = root.querySelector('#tp-rs-before-cap'),
+      afterEl = root.querySelector('#tp-rs-after'),
+      afterCap = root.querySelector('#tp-rs-after-cap'),
+      statusEl = root.querySelector('#tp-rs-status');
+
+  var img = null, ratio = 1, outUrl = null;
+
+  function fmtBytes(bytes) {
+    if (!bytes && bytes !== 0) return '';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function clampNum(v, fallback) {
+    var n = parseInt(v, 10);
+    if (!isFinite(n) || n < 1) return fallback;
+    return Math.min(12000, n);
+  }
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+    dlEl.hidden = true;
+    afterEl.hidden = true;
+    afterCap.textContent = 'تظهر النسخة الجديدة هنا.';
+
+    var url = URL.createObjectURL(file);
+    var probe = new Image();
+    probe.onload = function () {
+      img = probe;
+      ratio = probe.naturalWidth / probe.naturalHeight;
+      wEl.value = probe.naturalWidth;
+      hEl.value = probe.naturalHeight;
+      beforeEl.src = url;
+      beforeEl.hidden = false;
+      beforeCap.textContent = 'الأصلية: ' + probe.naturalWidth + ' × ' + probe.naturalHeight + ' بكسل، ' + fmtBytes(file.size);
+      goBtn.disabled = false;
+      statusEl.className = 'tp-status';
+      statusEl.textContent = 'حدّد المقاس الذي تريده، ثم اضغط «غيّر مقاس الصورة».';
+    };
+    probe.onerror = function () {
+      URL.revokeObjectURL(url);
+      statusEl.className = 'tp-status tp-status--bad';
+      statusEl.textContent = 'تعذّر فتح هذا الملف كصورة. جرّب JPG أو PNG أو WebP.';
+    };
+    probe.src = url;
+  });
+
+  wEl.addEventListener('input', function () {
+    if (!img || !lockEl.checked) return;
+    var w = clampNum(wEl.value, 0);
+    if (w) hEl.value = Math.max(1, Math.round(w / ratio));
+  });
+
+  hEl.addEventListener('input', function () {
+    if (!img || !lockEl.checked) return;
+    var h = clampNum(hEl.value, 0);
+    if (h) wEl.value = Math.max(1, Math.round(h * ratio));
+  });
+
+  goBtn.addEventListener('click', function () {
+    if (!img) return;
+    var w = clampNum(wEl.value, img.naturalWidth);
+    var h = clampNum(hEl.value, img.naturalHeight);
+    var type = fmtEl.value;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    if (type === 'image/jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.drawImage(img, 0, 0, w, h);
+
+    canvas.toBlob(function (blob) {
+      if (!blob) {
+        statusEl.className = 'tp-status tp-status--bad';
+        statusEl.textContent = 'تعذّر على هذا المتصفح الحفظ بهذه الصيغة. جرّب JPEG أو PNG.';
+        return;
+      }
+      if (outUrl) URL.revokeObjectURL(outUrl);
+      outUrl = URL.createObjectURL(blob);
+      var ext = type === 'image/png' ? 'png' : (type === 'image/webp' ? 'webp' : 'jpg');
+      var base = (fileEl.files[0].name || 'image').replace(/\.[^.]+$/, '');
+      dlEl.href = outUrl;
+      dlEl.download = base + '-' + w + 'x' + h + '.' + ext;
+      dlEl.hidden = false;
+      afterEl.src = outUrl;
+      afterEl.hidden = false;
+      afterCap.textContent = 'المقاس الجديد: ' + w + ' × ' + h + ' بكسل، ' + fmtBytes(blob.size);
+      statusEl.className = 'tp-status';
+      statusEl.textContent = 'تم. ' + w + ' × ' + h + ' بكسل وجاهزة للتنزيل.';
+    }, type, 0.9);
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "كيف أمنع الصورة من التمدد؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "اترك خيار «احفظ الشكل الأصلي» محددًا. اكتب العرض فيتبع الارتفاع، أو اكتب الارتفاع فيتبع العرض. وأزل العلامة فقط عندما تريد شكلًا مختلفًا عن قصد، مثل نسخة مربعة من صورة عرضية."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "أي صيغة أحفظ بها؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‏JPEG للصور، لأنه صغير ويفتحه كل تطبيق. وPNG للقطات الشاشة والشعارات وكل ما فيه شفافية. أما WebP فيعطي أصغر ملف بين الثلاثة، لكن ليس كل تطبيق قديم يقبله."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "وماذا عن الجودة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "تُعاد الصورة رسمًا بالمقاس الجديد مع تنعيم، ثم تُحفظ بجودة عالية. التصغير يبدو جيدًا عادة، أما التكبير الكبير فيبدو ضبابيًا لأن البكسلات لم تكن موجودة أصلًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يقص الصورة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تُقاس الصورة كاملة إلى المقاس الذي تكتبه، فلا يتغيّر الشكل إلا إذا أزلت القفل. ولقطع جزء من صورة تحتاج أداة قص."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تُرفع صورتي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تُقرأ من جهازك وتُعاد رسمها على لوحة رسم داخل هذه الصفحة. الملف الذي اخترته يبقى كما هو، والنسخة الجديدة تنزيل منفصل."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "تصغير الصور",
+  "url": "https://toolpickhq.github.io/ar/image-resizer/",
+  "description": "غيّر عرض الصورة وارتفاعها واحفظ نسخة بصيغة JPEG أو PNG أو WebP. العمل يجري على جهازك، فلا تخرج الصورة من متصفحك.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

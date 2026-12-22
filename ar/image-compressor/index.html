@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط الصور — تصغير صور JPG وPNG بلا رفع | ToolPick</title>
+<meta name="description" content="اضغط صور JPG وPNG داخل متصفحك دون تثبيت تطبيق. اختر درجة الجودة فتُضغط الصورة على جهازك وتكون جاهزة للتنزيل.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/image-compressor/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/image-compressor/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/image-compressor.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/image-compressor.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="ضغط الصور — تصغير صور JPG وPNG بلا رفع | ToolPick">
+<meta property="og:description" content="اضغط صور JPG وPNG داخل متصفحك دون تثبيت تطبيق. اختر درجة الجودة فتُضغط الصورة على جهازك وتكون جاهزة للتنزيل.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/image-compressor/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/image-compressor.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ضغط الصور — صغّر صور JPG وPNG داخل متصفحك دون رفعها.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ضغط الصور">
+<meta name="twitter:description" content="اضغط صور JPG وPNG داخل متصفحك دون تثبيت تطبيق. اختر درجة الجودة فتُضغط الصورة على جهازك وتكون جاهزة للتنزيل.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/image-compressor.png">
+<style>
+#tp-image-compressor{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover); --tp-soft:var(--surface-2); --tp-radius:var(--r-lg);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+#tp-image-compressor *,#tp-image-compressor *::before,#tp-image-compressor *::after{box-sizing:border-box}
+#tp-image-compressor p{margin:0 0 1rem}
+#tp-image-compressor .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:1.25rem}
+#tp-image-compressor .tp-field{margin-bottom:1.1rem}
+#tp-image-compressor label,#tp-image-compressor .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+#tp-image-compressor input[type=file],#tp-image-compressor select{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px;
+}
+#tp-image-compressor input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+#tp-image-compressor :is(a,button,input,select,textarea):focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px;
+}
+#tp-image-compressor .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+#tp-image-compressor .tp-btn:hover{background:var(--tp-accent-dark)}
+#tp-image-compressor .tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+#tp-image-compressor .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+#tp-image-compressor .tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.5em}
+#tp-image-compressor .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+#tp-image-compressor .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+#tp-image-compressor .tp-stat b{display:block;font-size:1.2rem;line-height:1.25;font-variant-numeric:tabular-nums}
+#tp-image-compressor .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-image-compressor .tp-preview{display:block;width:100%;max-width:420px;height:auto;margin:1.1rem auto 0;
+  border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft)}
+@media (max-width:520px){
+    #tp-image-compressor .tp-panel{padding:1rem}
+  #tp-image-compressor .tp-btn{width:100%}
+}
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/image-compressor/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/image-compressor.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">ضغط الصور</span></li>
+      </ol>
+    </nav>
+
+    <h1>ضغط الصور</h1>
+    <p class="page-head__lede">صغّر صور JPG وPNG دون تثبيت أي تطبيق. اختر درجة الجودة، وتُضغط الصورة داخل متصفحك وتكون جاهزة للتنزيل.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+    <div id="tp-image-compressor">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-ic-file">صورتك (JPG أو PNG)</label>
+          <input id="tp-ic-file" type="file" accept="image/jpeg,image/png">
+          <p class="tp-help" id="tp-ic-file-help">لا يُرفع أي شيء. يبقى الملف على هذا الجهاز.</p>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-ic-quality">الجودة: <span id="tp-ic-quality-out">75</span>%</label>
+          <input id="tp-ic-quality" type="range" min="10" max="100" step="5" value="75">
+          <p class="tp-help">الجودة الأقل تعطي ملفًا أصغر. والقيمة بين 70 و80 تناسب معظم الصور.</p>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-ic-maxw">أقصى عرض</label>
+          <select id="tp-ic-maxw">
+            <option value="0">أبقِ العرض الأصلي</option>
+            <option value="1920">1920 بكسل (فل HD)</option>
+            <option value="1280">1280 بكسل</option>
+            <option value="800">800 بكسل</option>
+          </select>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-ic-format">صيغة الملف الناتج</label>
+          <select id="tp-ic-format">
+            <option value="image/jpeg">JPG (أصغر ملف)</option>
+            <option value="image/webp">WebP (الأصغر في المتصفحات الحديثة)</option>
+            <option value="image/png">PNG (بلا فقد، ويُتجاهل إعداد الجودة)</option>
+          </select>
+        </div>
+
+        <button class="tp-btn" id="tp-ic-dl" type="button" disabled>نزّل الصورة المضغوطة</button>
+
+        <p class="tp-status" id="tp-ic-status" role="status" aria-live="polite">اختر صورة للبدء.</p>
+
+        <div id="tp-ic-result" hidden>
+          <div class="tp-stats">
+            <div class="tp-stat"><b id="tp-ic-before">&ndash;</b><span>قبل</span></div>
+            <div class="tp-stat"><b id="tp-ic-after">&ndash;</b><span>بعد</span></div>
+            <div class="tp-stat"><b id="tp-ic-saving">&ndash;</b><span>التوفير</span></div>
+            <div class="tp-stat"><b id="tp-ic-dims">&ndash;</b><span>الحجم الجديد</span></div>
+          </div>
+          <img class="tp-preview" id="tp-ic-preview" alt="Preview of the compressed image" decoding="async">
+        </div>
+      </div>
+
+  
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+    <li>اختر صورة JPG أو PNG من جهازك.</li>
+    <li>حرّك شريط الجودة، أو اضبط أقصى عرض، حتى يصبح الملف بالحجم الذي تحتاجه.</li>
+    <li>قارن الحجم قبل وبعد، ثم اضغط <strong>نزّل الصورة المضغوطة</strong>.</li>
+  </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>استخدمه قبل إرسال صورة بالبريد، أو رفعها إلى نموذج له حد للحجم، أو وضعها في صفحة يجب أن تُفتح بسرعة. وهو أيضًا الطريقة السريعة لتصغير صورة هاتف كبيرة جدًا على المرفقات.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>شريط جودة من 0 إلى 100 مع عرض القيمة الحالية أثناء السحب.</li>
+        <li>عروض جاهزة بحد أقصى 1920 و1280 و800 بكسل، فتُقاس صورة الهاتف للبريد في خطوة واحدة.</li>
+        <li>إخراج بصيغة JPG أو WebP أو PNG، مع تجاهل إعداد الجودة في PNG لأنه بلا فقد.</li>
+        <li>يظهر الحجم قبل وبعد ونسبة التوفير جنبًا إلى جنب، وإذا خرج الملف الجديد أكبر فسيحتفظ التنزيل بملفك الأصلي.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>أي جودة أختار؟</h3>
+      <p>القيمة بين 70 و80 تناسب معظم الصور، وهي حيث يبدأ الشريط. وتحت 60 تبدأ في رؤية مربعات في السماء وعلى البشرة. وفوق 90 يكاد الملف لا يصغر. جرّب 75، وانظر إلى النتيجة، وانزل أكثر فقط إذا بقي الملف كبيرًا.</p>
+      <h3>لماذا لا يصغر ملف PNG؟</h3>
+      <p>‏PNG بلا فقد، لذلك لا ينطبق عليه شريط الجودة ويبقى الملف عادة بالحجم نفسه أو يكبر. استخدم JPG أو WebP للصور، وأبقِ PNG للقطات الشاشة والشعارات وكل ما فيه ألوان مسطّحة ونص حاد.</p>
+      <h3>هل يغيّر الصورة على جهازي؟</h3>
+      <p>لا. تقرأ الأداة الملف، وترسم نسخة جديدة على لوحة رسم، وتقدمها لك للتنزيل. ويبقى الأصل كما هو تمامًا، ولا يُرفع شيء.</p>
+      <h3>ما وظيفة «أقصى عرض»؟</h3>
+      <p>يحدد أقصى عرض للصورة المحفوظة. اختر 1920 لشاشة فل HD، أو 1280 لصفحة ويب، أو 800 لمرفق صغير، ويتبع الارتفاع شكل الصورة. واختيار العرض الأصلي يحفظ المقاس الذي بدأت به.</p>
+      <h3>هل تبقى بيانات الموقع في الصورة؟</h3>
+      <p>لا. تُعاد النسخة المحفوظة رسمًا من البكسلات، فتُحذف بيانات الكاميرا مثل موقع GPS وطراز الكاميرا وتاريخ التصوير. وهذا غالبًا ما تريده قبل نشر صورة في مكان عام.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يعمل داخل متصفحك. تُعالَج صورتك على جهازك بلوحة رسم المتصفح ولا تُرسل إلى أي خادم. لا حسابات ولا ملفات تعريف ولا تتبّع.</p>
+      <p>هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة من الموقع نفسه، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/image-resizer/">تصغير الصور
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/jpg-to-pdf/">JPG إلى PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/pdf-to-jpg/">PDF إلى JPG
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/compress-pdf/">ضغط PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-image-compressor');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var fileEl = root.querySelector('#tp-ic-file'),
+      qualityEl = root.querySelector('#tp-ic-quality'),
+      qualityOut = root.querySelector('#tp-ic-quality-out'),
+      maxwEl = root.querySelector('#tp-ic-maxw'),
+      formatEl = root.querySelector('#tp-ic-format'),
+      dlBtn = root.querySelector('#tp-ic-dl'),
+      statusEl = root.querySelector('#tp-ic-status'),
+      resultEl = root.querySelector('#tp-ic-result'),
+      beforeEl = root.querySelector('#tp-ic-before'),
+      afterEl = root.querySelector('#tp-ic-after'),
+      savingEl = root.querySelector('#tp-ic-saving'),
+      dimsEl = root.querySelector('#tp-ic-dims'),
+      previewEl = root.querySelector('#tp-ic-preview');
+
+  var state = { file: null, blob: null, outName: 'image-compressed.jpg', srcUrl: null, previewUrl: null };
+  var busy = false, queued = false;
+
+  function formatBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  function baseName(name) {
+    var i = name.lastIndexOf('.');
+    return i > 0 ? name.slice(0, i) : name;
+  }
+  function extFor(type) {
+    if (type === 'image/png') return 'png';
+    if (type === 'image/webp') return 'webp';
+    return 'jpg';
+  }
+  function setStatus(text) { statusEl.textContent = text; }
+
+  function compress() {
+    if (!state.file) return;
+    if (busy) { queued = true; return; }
+    busy = true;
+    dlBtn.disabled = true;
+    setStatus('جارٍ الضغط داخل متصفحك...');
+
+    var type = formatEl.value,
+        quality = parseInt(qualityEl.value, 10) / 100,
+        maxWidth = parseInt(maxwEl.value, 10) || 0,
+        srcUrl = URL.createObjectURL(state.file),
+        img = new Image();
+
+    function done(message) {
+      busy = false;
+      if (queued) { queued = false; compress(); return; }
+      setStatus(message);
+    }
+
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth || img.width,
+            h = img.naturalHeight || img.height;
+        if (maxWidth && w > maxWidth) {
+          h = Math.round(h * maxWidth / w);
+          w = maxWidth;
+        }
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        if (type !== 'image/png') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+        }
+        if (ctx.imageSmoothingQuality !== undefined) ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, w, h);
+
+        canvas.toBlob(function (blob) {
+          URL.revokeObjectURL(srcUrl);
+          if (!blob) {
+            done('عذرًا، تعذّر على هذا المتصفح ضغط الصورة. جرّب صيغة إخراج أخرى.');
+            return;
+          }
+          var original = state.file.size,
+              compressed = blob.size,
+              keptOriginal = compressed >= original,
+              resultBlob = keptOriginal ? state.file : blob,
+              savedBytes = original - resultBlob.size,
+              percent = original > 0 ? Math.max(0, Math.round(savedBytes / original * 100)) : 0;
+
+          state.blob = resultBlob;
+          state.outName = keptOriginal ? state.file.name : baseName(state.file.name) + '-مضغوطة.' + extFor(type);
+
+          beforeEl.textContent = formatBytes(original);
+          afterEl.textContent = formatBytes(resultBlob.size);
+          savingEl.textContent = savedBytes > 0 ? percent + '%' : '0%';
+          dimsEl.textContent = w + ' x ' + h;
+
+          if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+          state.previewUrl = URL.createObjectURL(resultBlob);
+          previewEl.src = state.previewUrl;
+          resultEl.hidden = false;
+          dlBtn.disabled = false;
+
+          done(keptOriginal
+            ? 'This photo is already well compressed. At these settings the browser produced a bigger file (' + formatBytes(compressed) + '), so the download keeps your original. Try a lower quality or a smaller width.'
+            : 'تم. ' + formatBytes(resultBlob.size) + ' بدلًا من ' + formatBytes(original) + '، أي نحو ' + percent + '٪ أصغر.');
+        }, type, quality);
+      } catch (err) {
+        URL.revokeObjectURL(srcUrl);
+        done('حدث خطأ مع هذه الصورة. جرّب ملفًا آخر.');
+      }
+    };
+
+    img.onerror = function () {
+      URL.revokeObjectURL(srcUrl);
+      done('تعذّرت قراءة هذا الملف كصورة. اختر ملف JPG أو PNG.');
+    };
+
+    img.src = srcUrl;
+  }
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    if (!/^image\/(jpeg|png)$/.test(file.type)) {
+      setStatus('اختر صورة JPG أو PNG.');
+      return;
+    }
+    state.file = file;
+    state.blob = null;
+    resultEl.hidden = true;
+    dlBtn.disabled = true;
+    compress();
+  });
+
+  qualityEl.addEventListener('input', function () {
+    qualityOut.textContent = qualityEl.value;
+    if (state.file) compress();
+  });
+  maxwEl.addEventListener('change', function () { if (state.file) compress(); });
+  formatEl.addEventListener('change', function () { if (state.file) compress(); });
+
+  dlBtn.addEventListener('click', function () {
+    if (!state.blob) return;
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(state.blob);
+    link.download = state.outName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 10000);
+    setStatus('بدأ التنزيل: ' + state.outName + ' (' + formatBytes(state.blob.size) + ').');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "أي جودة أختار؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "القيمة بين 70 و80 تناسب معظم الصور، وهي حيث يبدأ الشريط. وتحت 60 تبدأ في رؤية مربعات في السماء وعلى البشرة. وفوق 90 يكاد الملف لا يصغر. جرّب 75، وانظر إلى النتيجة، وانزل أكثر فقط إذا بقي الملف كبيرًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا لا يصغر ملف PNG؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‏PNG بلا فقد، لذلك لا ينطبق عليه شريط الجودة ويبقى الملف عادة بالحجم نفسه أو يكبر. استخدم JPG أو WebP للصور، وأبقِ PNG للقطات الشاشة والشعارات وكل ما فيه ألوان مسطّحة ونص حاد."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يغيّر الصورة على جهازي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تقرأ الأداة الملف، وترسم نسخة جديدة على لوحة رسم، وتقدمها لك للتنزيل. ويبقى الأصل كما هو تمامًا، ولا يُرفع شيء."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما وظيفة «أقصى عرض»؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "يحدد أقصى عرض للصورة المحفوظة. اختر 1920 لشاشة فل HD، أو 1280 لصفحة ويب، أو 800 لمرفق صغير، ويتبع الارتفاع شكل الصورة. واختيار العرض الأصلي يحفظ المقاس الذي بدأت به."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تبقى بيانات الموقع في الصورة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تُعاد النسخة المحفوظة رسمًا من البكسلات، فتُحذف بيانات الكاميرا مثل موقع GPS وطراز الكاميرا وتاريخ التصوير. وهذا غالبًا ما تريده قبل نشر صورة في مكان عام."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ضغط الصور",
+  "url": "https://toolpickhq.github.io/ar/image-compressor/",
+  "description": "اضغط صور JPG وPNG داخل متصفحك دون تثبيت تطبيق. اختر درجة الجودة فتُضغط الصورة على جهازك وتكون جاهزة للتنزيل.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

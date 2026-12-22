@@ -225,12 +225,37 @@ for m2 in entry_re.finditer(sm):
 
 valid_locs = {'https://toolpickhq.github.io/', 'https://toolpickhq.github.io/about.html'}
 valid_locs |= {'https://toolpickhq.github.io/%s.html' % s2 for s2 in slugs}
+
+# The Arabic edition: one folder per tool under ar/, each with its own index.html.
+AR_DIR = os.path.join(ROOT, 'ar')
+ar_slugs = []
+if os.path.isdir(AR_DIR):
+    ar_slugs = sorted(d for d in os.listdir(AR_DIR)
+                      if os.path.isfile(os.path.join(AR_DIR, d, 'index.html')))
+valid_locs |= {'https://toolpickhq.github.io/ar/'}
+valid_locs |= {'https://toolpickhq.github.io/ar/%s/' % a for a in ar_slugs}
 kept = [b for loc, b in existing_entries if loc in valid_locs]
 have_locs = {loc for loc, _ in existing_entries if loc in valid_locs}
 extra = []
+def loc_path(loc):
+    path = loc.split('github.io/', 1)[1]
+    if path == '':
+        return 'index.html'
+    if path.endswith('/'):
+        return path + 'index.html'
+    return path
+
+
 for loc in sorted(valid_locs - have_locs):
-    fn = 'index.html' if loc.endswith('github.io/') else loc.rsplit('/', 1)[1]
-    cf, pr = ('weekly', '1.0') if fn == 'index.html' else (('monthly', '0.5') if fn == 'about.html' else ('monthly', '0.8'))
+    fn = loc_path(loc)
+    if fn == 'index.html':
+        cf, pr = 'weekly', '1.0'
+    elif fn == 'about.html':
+        cf, pr = 'monthly', '0.5'
+    elif fn.startswith('ar/'):
+        cf, pr = 'monthly', ('0.8' if fn == 'ar/index.html' else '0.7')
+    else:
+        cf, pr = 'monthly', '0.8'
     extra.append('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>'
                  % (loc, lastmod(fn), cf, pr))
 new_sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -280,8 +305,13 @@ def build_id():
     # not change the cache name and the old copy would stay in front of visitors.
     h = hashlib.sha256()
     root_html = sorted(f for f in os.listdir(ROOT) if f.endswith('.html') and not is_dup(f))
+    ar_html = []
+    if os.path.isdir(AR_DIR):
+        ar_html = ['ar/index.html', 'ar/ar.css', 'ar/ar-tools.js']
+        for a in ar_slugs:
+            ar_html.append('ar/%s/index.html' % a)
     names = root_html + ['site.css', 'tools.js', 'pwa.js', 'palette.js', 'link-state.js', 'rates.js', 'manifest.webmanifest',
-                         'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'search.js', 'vendor/fuse.min.mjs']
+                         'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'search.js', 'vendor/fuse.min.mjs'] + ar_html
     for name in names:
         fn = name if '.' in name else name + '.html'
         try:

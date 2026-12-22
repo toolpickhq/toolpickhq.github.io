@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة العمر — عمرك بالسنوات والأيام | ToolPick</title>
+<meta name="description" content="احسب عمرك بالضبط من تاريخ ميلادك: سنوات وأشهر وأيام، مع إجمالي الأيام والعدّ التنازلي لعيد الميلاد القادم.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/age-calculator/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/age-calculator/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/age-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/age-calculator.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="حاسبة العمر — عمرك بالسنوات والأيام | ToolPick">
+<meta property="og:description" content="احسب عمرك بالضبط من تاريخ ميلادك: سنوات وأشهر وأيام، مع إجمالي الأيام والعدّ التنازلي لعيد الميلاد القادم.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/age-calculator/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/age-calculator.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="حاسبة العمر — عمرك بالسنوات والأشهر والأيام والعد التنازلي لعيد ميلادك.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة العمر">
+<meta name="twitter:description" content="احسب عمرك بالضبط من تاريخ ميلادك: سنوات وأشهر وأيام، مع إجمالي الأيام والعدّ التنازلي لعيد الميلاد القادم.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/age-calculator.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+#tp-age{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent); --tp-soft:var(--surface-2);
+  color:var(--tp-ink); max-width:none; margin:0; padding:0;
+}
+#tp-age *,#tp-age *::before,#tp-age *::after{box-sizing:border-box}
+#tp-age .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--r-lg);padding:clamp(1.25rem, 1rem + 1vw, 1.75rem)}
+#tp-age .tp-dates{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#tp-age .tp-date{border:1px solid var(--tp-line);border-radius:12px;padding:.85rem}
+#tp-age .tp-date__title{font-weight:600;font-size:.92rem;margin:0 0 .6rem}
+#tp-age .tp-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+#tp-age .tp-field label{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted);margin-bottom:.25rem}
+#tp-age input{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.45rem .5rem;min-height:44px;font-variant-numeric:tabular-nums;text-align:center;
+}
+#tp-age :is(input,button):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#tp-age .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:.4rem .8rem;margin-top:.6rem;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);
+  font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;
+}
+#tp-age .tp-btn:hover{background:var(--tp-soft)}
+#tp-age .tp-headline{display:block;margin:1.3rem 0 0;font-size:1.3rem;font-weight:650;line-height:1.4}
+#tp-age .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:.6rem;margin:1rem 0 0}
+#tp-age .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.75rem .85rem}
+#tp-age .tp-stat b{display:block;font-size:1.3rem;line-height:1.25;font-variant-numeric:tabular-nums}
+#tp-age .tp-stat span{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+#tp-age .tp-next{margin:1rem 0 0;font-size:.95rem}
+#tp-age .tp-status{font-size:.88rem;color:var(--tp-muted);margin:.6rem 0 0;min-height:1.3em}
+#tp-age .tp-status--bad{color:var(--bad)}
+#tp-age .tp-status--ok{color:var(--ok)}
+@media (max-width:640px){
+  #tp-age .tp-panel{padding:1rem}
+  #tp-age .tp-dates{grid-template-columns:1fr}
+  #tp-age .tp-headline{font-size:1.15rem}
+}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/age-calculator/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/age-calculator.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">حاسبة العمر</span></li>
+      </ol>
+    </nav>
+
+    <h1>حاسبة العمر</h1>
+    <p class="page-head__lede">احسب عمرك بدقة من تاريخ الميلاد: سنوات وأشهر وأيام، مع إجمالي الأيام والعدّ التنازلي لعيد الميلاد القادم.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+    <div id="tp-age">
+
+      <div class="tp-panel">
+        <div class="tp-dates">
+          <div class="tp-date">
+            <p class="tp-date__title">تاريخ الميلاد</p>
+            <div class="tp-fields">
+              <div class="tp-field">
+                <label for="tp-age-d">اليوم</label>
+                <input type="text" id="tp-age-d" inputmode="numeric" maxlength="2" value="15" autocomplete="off" aria-label="يوم الميلاد">
+              </div>
+              <div class="tp-field">
+                <label for="tp-age-m">الشهر</label>
+                <input type="text" id="tp-age-m" inputmode="numeric" maxlength="2" value="5" autocomplete="off" aria-label="شهر الميلاد">
+              </div>
+              <div class="tp-field">
+                <label for="tp-age-y">السنة</label>
+                <input type="text" id="tp-age-y" inputmode="numeric" maxlength="4" value="1990" autocomplete="off" aria-label="سنة الميلاد">
+              </div>
+            </div>
+          </div>
+
+          <div class="tp-date">
+            <p class="tp-date__title">العمر في هذا التاريخ</p>
+            <div class="tp-fields">
+              <div class="tp-field">
+                <label for="tp-age-rd">اليوم</label>
+                <input type="text" id="tp-age-rd" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="يوم تاريخ الحساب">
+              </div>
+              <div class="tp-field">
+                <label for="tp-age-rm">الشهر</label>
+                <input type="text" id="tp-age-rm" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="شهر تاريخ الحساب">
+              </div>
+              <div class="tp-field">
+                <label for="tp-age-ry">السنة</label>
+                <input type="text" id="tp-age-ry" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="سنة تاريخ الحساب">
+              </div>
+            </div>
+            <button class="tp-btn" id="tp-age-today" type="button">استخدم تاريخ اليوم</button>
+          </div>
+        </div>
+
+        <output class="tp-headline" id="tp-age-headline" aria-live="polite">أدخل تاريخ الميلاد لترى العمر.</output>
+
+        <div class="tp-stats">
+          <div class="tp-stat"><b id="tp-age-months">–</b><span>عمره بالأشهر</span></div>
+          <div class="tp-stat"><b id="tp-age-weeks">–</b><span>بالأسابيع</span></div>
+          <div class="tp-stat"><b id="tp-age-days">–</b><span>بالأيام</span></div>
+          <div class="tp-stat"><b id="tp-age-weekday">–</b><span>يوم الميلاد</span></div>
+        </div>
+
+        <p class="tp-next" id="tp-age-next"></p>
+        <p class="tp-status" id="tp-age-status" role="status" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>اكتب يوم وشهر وسنة ميلادك. يظهر العمر أثناء الكتابة.</li>
+        <li>غيّر التاريخ الثاني إذا أردت العمر في يوم آخر، أو اضغط <strong>استخدم تاريخ اليوم</strong> للعودة إلى تاريخ اليوم.</li>
+        <li>اقرأ الإجماليات تحت العنوان: العمر بالأشهر والأسابيع والأيام، ويوم الأسبوع الذي وُلدت فيه.</li>
+        <li>من وُلد في 29 فبراير يُحسب عيد ميلاده في 1 مارس في السنوات غير الكبيسة، لأن تلك السنوات لا تحتوي على 29 فبراير.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>استخدمها في نموذج يطلب عمرًا بالضبط، أو لعدّ الأيام حتى عيد الميلاد، أو لمعرفة السنوات والأشهر والأيام دون حساب على الأصابع.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>العمر بالسنوات والأشهر والأيام، ثم إجمالي الأشهر والأسابيع والأيام التي عشتها.</li>
+        <li>يوم الأسبوع الذي وُلدت فيه، محسوبًا من التاريخ نفسه.</li>
+        <li>عدّ تنازلي لعيد الميلاد القادم يوضح ذلك إن كان اليوم أو غدًا.</li>
+        <li>خانة تاريخ ثانية لحساب العمر في أي يوم، مع زر «استخدم تاريخ اليوم» لإرجاعها.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>كيف يُحسب العمر؟</h3>
+      <p>سنوات كاملة أولًا، ثم أشهر كاملة، ثم الأيام المتبقية. من 15 مايو 1990 إلى 19 ديسمبر 2026 يكون الناتج 36 سنة و7 أشهر و4 أيام، وهي الطريقة نفسها التي تتبعها معظم نماذج العمر والحاسبات.</p>
+      <h3>وماذا عن ميلاد في 29 فبراير؟</h3>
+      <p>في سنة لا يوجد فيها 29 فبراير يُحسب عيد الميلاد في 1 مارس. فمن وُلد في 29 فبراير 2000 يتم 26 سنة في 1 مارس 2026، ويظهر العدّ التنازلي «غدًا» في 28 فبراير.</p>
+      <h3>لماذا إجمالي الأيام أكثر من السنوات مضروبة في 365؟</h3>
+      <p>لأن السنوات الكبيسة تضيف يومًا. الإجمالي يحسب أيام التقويم الحقيقية، فيشمل كل 29 فبراير بين التاريخين، ولذلك يأتي أعلى قليلًا من 365 يومًا لكل سنة.</p>
+      <h3>هل أستطيع حساب العمر في تاريخ آخر؟</h3>
+      <p>نعم. غيّر التاريخ الثاني إلى اليوم الذي يهمك، مثل بداية عام دراسي أو تاريخ حدث ما. وزر «استخدم تاريخ اليوم» يعيده إلى التاريخ الحالي من ساعة جهازك.</p>
+      <h3>هل يُخزَّن تاريخ ميلادي؟</h3>
+      <p>لا. التواريخ تبقى في الصفحة، والحساب يجري على جهازك، ولا يُرسل شيء ولا يُحفظ. أغلق التبويب وتختفي.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يعمل داخل متصفحك. التواريخ التي تكتبها تُحسب على جهازك ولا تُرسل إلى أي مكان. لا حسابات ولا ملفات تعريف ولا تتبّع.</p>
+      <p>تاريخ اليوم يأتي من ساعة جهازك، لذلك تعمل الصفحة مع إيقاف الإنترنت. تُحمِّل ورقة أنماط واحدة وسكربتًا واحدًا من الموقع نفسه، بلا أدوات تحليل وبلا طلبات لمواقع خارجية.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/bmi-calculator/">حاسبة كتلة الجسم
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/percentage-calculator/">حاسبة النسبة المئوية
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/gpa-calculator/">حاسبة المعدل التراكمي
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/countdown-timer/">مؤقّت العد التنازلي
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.getElementById('tp-age');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var dEl = root.querySelector('#tp-age-d'), mEl = root.querySelector('#tp-age-m'), yEl = root.querySelector('#tp-age-y'),
+      rdEl = root.querySelector('#tp-age-rd'), rmEl = root.querySelector('#tp-age-rm'), ryEl = root.querySelector('#tp-age-ry'),
+      todayBtn = root.querySelector('#tp-age-today'),
+      headlineEl = root.querySelector('#tp-age-headline'),
+      monthsEl = root.querySelector('#tp-age-months'),
+      weeksEl = root.querySelector('#tp-age-weeks'),
+      daysEl = root.querySelector('#tp-age-days'),
+      weekdayEl = root.querySelector('#tp-age-weekday'),
+      nextEl = root.querySelector('#tp-age-next'),
+      statusEl = root.querySelector('#tp-age-status');
+
+  var DAY = 86400000;
+
+  // Digits typed on an Arabic phone keyboard are still digits.
+  function normalize(raw) {
+    var s = String(raw).trim();
+    s = s.replace(/[٠-٩]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); });
+    s = s.replace(/[۰-۹]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); });
+    return s.replace(/[^0-9]/g, '');
+  }
+
+  function readInt(el) {
+    var s = normalize(el.value);
+    if (s === '') return null;
+    var n = parseInt(s, 10);
+    return isFinite(n) ? n : null;
+  }
+
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+
+  function daysInMonth(y, m) {
+    return [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  }
+
+  function todayParts() {
+    var n = new Date();
+    return { y: n.getFullYear(), m: n.getMonth() + 1, d: n.getDate() };
+  }
+
+  function setFields(prefix, p) {
+    root.querySelector('#tp-age-' + prefix + 'd').value = p.d;
+    root.querySelector('#tp-age-' + prefix + 'm').value = p.m;
+    root.querySelector('#tp-age-' + prefix + 'y').value = p.y;
+  }
+
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+  // Whole years, then whole months, then days.
+  function ymd(from, to) {
+    var y = to.y - from.y, m = to.m - from.m, d = to.d - from.d;
+    if (d < 0) {
+      m -= 1;
+      var pm = to.m - 1, py = to.y;
+      if (pm < 1) { pm = 12; py -= 1; }
+      d += daysInMonth(py, pm);
+    }
+    if (m < 0) { m += 12; y -= 1; }
+    return { y: y, m: m, d: d };
+  }
+
+  function birthdayInYear(b, y) {
+    var m = b.m, d = b.d;
+    // 29 February birthdays land on 1 March in years that are not leap years.
+    if (m === 2 && d === 29 && !isLeap(y)) { m = 3; d = 1; }
+    return { y: y, m: m, d: d };
+  }
+
+  function validate(p, label) {
+    if (p.d === null || p.m === null || p.y === null) {
+      return 'أدخل اليوم والشهر والسنة لـ' + label + '.';
+    }
+    if (p.m < 1 || p.m > 12) return 'الشهر في ' + label + ' يجب أن يكون بين 1 و12.';
+    if (p.y < 1900 || p.y > 2200) return 'السنة في ' + label + ' يجب أن تكون بين 1900 و2200.';
+    if (p.d < 1 || p.d > daysInMonth(p.y, p.m)) {
+      return 'التاريخ ' + label + ' غير موجود: ' + p.d + '/' + p.m + '/' + p.y + ' is not a real date.';
+    }
+    return null;
+  }
+
+  function clearResults(message, bad) {
+    headlineEl.textContent = message;
+    monthsEl.textContent = '–';
+    weeksEl.textContent = '–';
+    daysEl.textContent = '–';
+    weekdayEl.textContent = '–';
+    nextEl.textContent = '';
+    statusEl.className = bad ? 'tp-status tp-status--bad' : 'tp-status';
+    statusEl.textContent = bad ? message : '';
+  }
+
+  function update() {
+    var birth = { d: readInt(dEl), m: readInt(mEl), y: readInt(yEl) };
+    var ref = { d: readInt(rdEl), m: readInt(rmEl), y: readInt(ryEl) };
+
+    var err = validate(birth, 'تاريخ الميلاد');
+    if (err) { clearResults(err, true); return; }
+    err = validate(ref, 'التاريخ الثاني');
+    if (err) { clearResults(err, true); return; }
+
+    var birthUTC = Date.UTC(birth.y, birth.m - 1, birth.d);
+    var refUTC = Date.UTC(ref.y, ref.m - 1, ref.d);
+
+    if (refUTC < birthUTC) { clearResults('التاريخ الثاني قبل تاريخ الميلاد.', true); return; }
+    if (refUTC === birthUTC) { clearResults('التاريخان في اليوم نفسه، فالعمر صفر.', false); return; }
+
+    var a = ymd(birth, ref);
+    var totalDays = Math.round((refUTC - birthUTC) / DAY);
+    var totalMonths = a.y * 12 + a.m;
+
+    var parts = [];
+    if (a.y) parts.push(plural(a.y, 'سنة', 'سنوات'));
+    if (a.m) parts.push(plural(a.m, 'شهر', 'أشهر'));
+    if (a.d || !parts.length) parts.push(plural(a.d, 'يوم', 'أيام'));
+    var headline = parts.length > 1
+      ? parts.slice(0, -1).join('، ') + ' و' + parts[parts.length - 1]
+      : parts[0];
+
+    headlineEl.textContent = headline + ' من العمر.';
+    monthsEl.textContent = totalMonths.toLocaleString('en-US');
+    weeksEl.textContent = Math.floor(totalDays / 7).toLocaleString('en-US');
+    daysEl.textContent = totalDays.toLocaleString('en-US');
+    weekdayEl.textContent = new Date(birthUTC).toLocaleDateString('ar-EG', { weekday: 'long', timeZone: 'UTC' });
+
+    var next = birthdayInYear(birth, ref.y);
+    var nextUTC = Date.UTC(next.y, next.m - 1, next.d);
+    if (nextUTC < refUTC) {
+      next = birthdayInYear(birth, ref.y + 1);
+      nextUTC = Date.UTC(next.y, next.m - 1, next.d);
+    }
+    var until = Math.round((nextUTC - refUTC) / DAY);
+
+    if (until === 0) {
+      nextEl.textContent = 'اليوم هو عيد الميلاد.';
+    } else if (until === 1) {
+      nextEl.textContent = 'عيد الميلاد القادم غدًا، ' + next.d + '/' + next.m + '/' + next.y + '.';
+    } else {
+      nextEl.textContent = 'عيد الميلاد القادم بعد ' + until + ' يومًا، في ' + next.d + '/' + next.m + '/' + next.y + '.';
+    }
+
+    statusEl.className = 'tp-status tp-status--ok';
+    statusEl.textContent = 'محسوب حتى ' + ref.d + '/' + ref.m + '/' + ref.y + '.';
+  }
+
+  [dEl, mEl, yEl, rdEl, rmEl, ryEl].forEach(function (el) {
+    el.addEventListener('input', update);
+    el.addEventListener('change', update);
+  });
+
+  todayBtn.addEventListener('click', function () {
+    setFields('r', todayParts());
+    update();
+  });
+
+  setFields('r', todayParts());
+  update();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "كيف يُحسب العمر؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "سنوات كاملة أولًا، ثم أشهر كاملة، ثم الأيام المتبقية. من 15 مايو 1990 إلى 19 ديسمبر 2026 يكون الناتج 36 سنة و7 أشهر و4 أيام، وهي الطريقة نفسها التي تتبعها معظم نماذج العمر والحاسبات."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "وماذا عن ميلاد في 29 فبراير؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "في سنة لا يوجد فيها 29 فبراير يُحسب عيد الميلاد في 1 مارس. فمن وُلد في 29 فبراير 2000 يتم 26 سنة في 1 مارس 2026، ويظهر العدّ التنازلي «غدًا» في 28 فبراير."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا إجمالي الأيام أكثر من السنوات مضروبة في 365؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لأن السنوات الكبيسة تضيف يومًا. الإجمالي يحسب أيام التقويم الحقيقية، فيشمل كل 29 فبراير بين التاريخين، ولذلك يأتي أعلى قليلًا من 365 يومًا لكل سنة."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل أستطيع حساب العمر في تاريخ آخر؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. غيّر التاريخ الثاني إلى اليوم الذي يهمك، مثل بداية عام دراسي أو تاريخ حدث ما. وزر «استخدم تاريخ اليوم» يعيده إلى التاريخ الحالي من ساعة جهازك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يُخزَّن تاريخ ميلادي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. التواريخ تبقى في الصفحة، والحساب يجري على جهازك، ولا يُرسل شيء ولا يُحفظ. أغلق التبويب وتختفي."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "حاسبة العمر",
+  "url": "https://toolpickhq.github.io/ar/age-calculator/",
+  "description": "احسب عمرك بالضبط من تاريخ ميلادك: سنوات وأشهر وأيام، مع إجمالي الأيام والعدّ التنازلي لعيد الميلاد القادم.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

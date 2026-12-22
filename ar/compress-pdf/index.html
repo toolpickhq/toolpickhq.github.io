@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضغط ملفات PDF — صغّر الملف قبل إرساله | ToolPick</title>
+<meta name="description" content="صغّر ملف PDF قبل إرساله. اختر قوة الضغط، وقارن الحجم قبل وبعد بالكيلوبايت، ثم نزّل النتيجة.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/compress-pdf/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/compress-pdf/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/compress-pdf.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/compress-pdf.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="ضغط ملفات PDF — صغّر الملف قبل إرساله | ToolPick">
+<meta property="og:description" content="صغّر ملف PDF قبل إرساله. اختر قوة الضغط، وقارن الحجم قبل وبعد بالكيلوبايت، ثم نزّل النتيجة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/compress-pdf/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/compress-pdf.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ضغط ملفات PDF — صغّر الملف داخل متصفحك دون رفعه إلى أي خادم.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ضغط PDF">
+<meta name="twitter:description" content="صغّر ملف PDF قبل إرساله. اختر قوة الضغط، وقارن الحجم قبل وبعد بالكيلوبايت، ثم نزّل النتيجة.">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/compress-pdf.png">
+
+<style>
+/* Shared chrome for the PDF tools. Everything is scoped under .tp-tool so the
+   four pages can use one set of controls without leaking into the site. */
+.tp-tool{
+  --tp-ink:var(--ink); --tp-muted:var(--ink-2); --tp-line:var(--line); --tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover); --tp-soft:var(--surface-2); --tp-radius:var(--r-lg);
+  color:var(--tp-ink); font-size:inherit; line-height:inherit; max-width:none; margin:0; padding:0;
+  -webkit-text-size-adjust:100%;
+}
+.tp-tool *,.tp-tool *::before,.tp-tool *::after{box-sizing:border-box}
+.tp-tool p{margin:0 0 1rem}
+.tp-tool .tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:1.25rem}
+.tp-tool .tp-field{margin-bottom:1.1rem}
+.tp-tool label,.tp-tool .tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp-tool input[type=file],.tp-tool input[type=number],.tp-tool select{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px;
+}
+.tp-tool input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp-tool :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-tool .tp-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer;
+}
+.tp-tool .tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-tool .tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-tool .tp-btn--ghost{background:transparent;color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-tool .tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-tool .tp-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-tool .tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.5em}
+.tp-tool .tp-status--error{color:var(--danger,#b3261e)}
+.tp-tool .tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-tool .tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-tool .tp-stat b{display:block;font-size:1.2rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-tool .tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-tool .tp-progress{height:8px;margin:1rem 0 0;border-radius:999px;background:var(--tp-soft);overflow:hidden}
+.tp-tool .tp-progress__bar{height:100%;width:0;border-radius:999px;background:var(--tp-accent);transition:width .18s ease}
+.tp-tool .tp-filelist{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.5rem}
+.tp-tool .tp-file{display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);flex-wrap:wrap}
+.tp-tool .tp-file__num{flex:none;width:1.6rem;height:1.6rem;border-radius:999px;background:var(--surface);border:1px solid var(--tp-line);display:grid;place-items:center;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__name{flex:1 1 12rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:.95rem}
+.tp-tool .tp-file__meta{flex:none;font-size:.82rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-tool .tp-file__ctrl{flex:none;display:flex;gap:.25rem}
+.tp-tool .tp-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:inherit;font:inherit;font-size:.95rem;cursor:pointer}
+.tp-tool .tp-icon:hover{background:var(--tp-soft)}
+.tp-tool .tp-icon[disabled]{opacity:.35;cursor:not-allowed}
+.tp-tool .tp-note{margin:1rem 0 0;padding:.75rem .9rem;border:1px solid var(--line);border-left:4px solid var(--tp-accent);border-radius:8px;background:var(--tp-soft);font-size:.9rem}
+.tp-tool .tp-note--warn{border-left-color:#b3261e}
+.tp-tool .tp-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.8rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.tp-tool .tp-thumb{border:1px solid var(--tp-line);border-radius:10px;background:var(--tp-soft);padding:.5rem;display:grid;gap:.4rem;justify-items:center}
+.tp-tool .tp-thumb img{display:block;width:100%;height:auto;border-radius:6px;background:#fff}
+.tp-tool .tp-thumb span{font-size:.8rem;color:var(--tp-muted)}
+.tp-tool .tp-thumb a{font-size:.85rem;font-weight:600}
+@media (max-width:520px){
+  .tp-tool .tp-panel{padding:1rem}
+  .tp-tool .tp-btn{width:100%}
+  .tp-tool .tp-actions{gap:.5rem}
+}
+/* Compress PDF page styles. */
+#tp-compress-pdf .tp-result-actions{margin-top:1rem}
+#tp-compress-pdf #tp-cp-strong[hidden]{display:none}
+</style>
+
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/ar/compress-pdf/" hreflang="ar" lang="ar" dir="rtl" aria-label="اقرأ هذه الصفحة بالعربية">العربية</a>
+      <a class="lang-switch" href="/compress-pdf.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">ضغط PDF</span></li>
+      </ol>
+    </nav>
+
+    <h1>اضغط ملف PDF دون رفعه</h1>
+    <p class="page-head__lede">صغّر ملف PDF قبل إرساله. اختر قوة الضغط، وشاهد الحجم قبل وبعد بالكيلوبايت، ثم نزّل النتيجة.</p>
+  </div>
+
+  <div class="container">
+    <p class="tp-privacy-badge">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 1.8 3 3.6v4.1c0 3 2.1 5.3 5 6.5 2.9-1.2 5-3.5 5-6.5V3.6L8 1.8Z"/><path d="M5.8 8.2 7.3 9.7l3-3"/></svg>
+      يعمل بالكامل على جهازك — ملفاتك وبياناتك لا تخرج من متصفحك.
+    </p>
+
+    <div class="tp-tool" id="tp-compress-pdf">
+
+      <div class="tp-panel">
+        <div class="tp-field">
+          <label for="tp-cp-file">ملف PDF الخاص بك</label>
+          <input id="tp-cp-file" type="file" accept="application/pdf,.pdf">
+          <p class="tp-help">ملف واحد في كل مرة. لا يوجد حد للحجم: يجري العمل في الخلفية صفحة بعد صفحة، فلا يُجمّد مستند طويل الصفحة.</p>
+        </div>
+
+        <div class="tp-field">
+          <label for="tp-cp-mode">قوة الضغط</label>
+          <select id="tp-cp-mode">
+            <option value="strong" selected>قوي — الصفحات تصبح صورًا، وأكبر توفير</option>
+            <option value="lossless">بلا فقد — يحافظ على النص، وتوفير قليل</option>
+          </select>
+          <p class="tp-help" id="tp-cp-mode-help">وضع «قوي» يعيد رسم كل صفحة كصورة بالمقاس الذي تختاره. يصبح الملف أصغر بكثير، لكن النص لم يعد قابلًا للتحديد أو البحث.</p>
+        </div>
+
+        <div id="tp-cp-strong">
+          <div class="tp-field">
+            <label for="tp-cp-dpi">مقاس الصورة</label>
+            <select id="tp-cp-dpi">
+              <option value="100">الأصغر — 100 نقطة/بوصة، كافٍ للقراءة على الهاتف</option>
+              <option value="150" selected>متوازن — 150 نقطة/بوصة، مناسب للبريد والشاشات</option>
+              <option value="200">أوضح — 200 نقطة/بوصة، للخطوط الصغيرة والمسح الضوئي</option>
+            </select>
+          </div>
+
+          <div class="tp-field">
+            <label for="tp-cp-quality">جودة الصورة: <span id="tp-cp-quality-out">65</span>%</label>
+            <input id="tp-cp-quality" type="range" min="40" max="85" step="5" value="65">
+            <p class="tp-help">القيمة 65 توازن جيد لصفحات النصوص والصور. انزل إلى 50 للصور التي تريد إلقاء نظرة سريعة عليها فقط.</p>
+          </div>
+        </div>
+
+        <div class="tp-actions">
+          <button class="tp-btn" id="tp-cp-go" type="button" disabled>ضغط PDF</button>
+        </div>
+
+        <div class="tp-progress" id="tp-cp-progress" hidden><div class="tp-progress__bar" id="tp-cp-bar"></div></div>
+        <p class="tp-status" id="tp-cp-status" role="status" aria-live="polite">اختر ملف PDF للبدء.</p>
+
+        <div id="tp-cp-result" hidden>
+          <div class="tp-stats">
+            <div class="tp-stat"><b id="tp-cp-before">&ndash;</b><span>قبل</span></div>
+            <div class="tp-stat"><b id="tp-cp-after">&ndash;</b><span>بعد</span></div>
+            <div class="tp-stat"><b id="tp-cp-saving">&ndash;</b><span>التوفير</span></div>
+            <div class="tp-stat"><b id="tp-cp-pages">&ndash;</b><span>الصفحات</span></div>
+          </div>
+          <div class="tp-actions">
+            <button class="tp-btn" id="tp-cp-dl" type="button">نزّل الملف المضغوط</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="container section" aria-labelledby="how-to-use">
+    <div class="section-head">
+      <h2 id="how-to-use" class="section-title">طريقة الاستخدام</h2>
+    </div>
+    <div class="prose">
+      <ol>
+        <li>اختر ملف PDF الذي حجمه كبير.</li>
+        <li>اتركه على <strong>قوي</strong> لأصغر ملف، أو بدّله إلى <strong>بلا فقد</strong> إذا كان النص يجب أن يبقى قابلًا للتحديد.</li>
+        <li>اضغط <strong>ضغط PDF</strong> وتابع عدّاد الصفحات، ثم قارن الحجم قبل وبعد.</li>
+        <li>اضغط <strong>نزّل الملف المضغوط</strong>. وإذا لم يكن الناتج أصغر، فسيبقى التنزيل على ملفك الأصلي.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="when-to-use">
+    <div class="section-head">
+      <h2 id="when-to-use" class="section-title">متى تحتاجه</h2>
+    </div>
+    <div class="prose">
+      <p>البريد الإلكتروني ونماذج التقديم لها حدود للحجم، وملف ممسوح من 30 صفحة يتجاوزها بسهولة. هذه هي الطريقة السريعة لإنزال مستند تحت الحد دون البحث عن برنامج على الحاسوب، ولتصغير مسح ورقي جُمع بحجم أكبر بكثير مما يحتاجه أحد.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="features">
+    <div class="section-head">
+      <h2 id="features" class="section-title">ما الذي يفعله</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>قوي</strong> يعيد رسم كل صفحة بدقة 100 أو 150 أو 200 نقطة في البوصة، ثم يبني ملف PDF من تلك الصور، ومن هنا يأتي التوفير الكبير في الملفات الممسوحة والمليئة بالصور.</li>
+        <li><strong>بلا فقد</strong> يعيد بناء بنية المستند بمسارات مضغوطة وينسخ كل صفحة كما هي، فيبقى النص نصًا.</li>
+        <li>يعرض الحجم قبل وبعد ونسبة التوفير، مع عدد صفحات الملف الناتج.</li>
+        <li>يحتفظ بملفك الأصلي إذا لم يكن الناتج أصغر، بدلًا من أن يعطيك ملفًا أكبر.</li>
+        <li>يعمل على المستند في معالجة خلفية مع عدّاد صفحات مباشر، فتبقى الصفحة قابلة للاستخدام مع ملف طويل.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <div class="section-head">
+      <h2 id="faq" class="section-title">أسئلة شائعة</h2>
+    </div>
+    <div class="prose">
+      <h3>هل يُرفع ملف PDF إلى أي مكان؟</h3>
+      <p>لا. يُفتح الملف ويُعاد كتابته في هذا التبويب، فلا يغادر جهازك أبدًا. لا خطوة رفع ولا خادم ولا تخزين: حين تغلق التبويب يختفي الملف من الأداة.</p>
+      <h3>أي وضع أختار؟</h3>
+      <p>اختر «قوي» إلا إذا كان أحدهم بحاجة إلى تحديد النص أو البحث فيه أو نسخه من الناتج. وضع «قوي» هو الذي يحوّل مسحًا بحجم 30 ميجابايت إلى بضعة ميجابايت. أما «بلا فقد» فيحافظ على النص لكنه يوفّر قليلًا عادةً، لأن الصفحات نفسها مضغوطة أصلًا.</p>
+      <h3>لماذا لم يصغر ملف PDF النصي إلا قليلًا؟</h3>
+      <p>ملف PDF النصي يتكوّن في معظمه من حدود الحروف وتوجيهات، لا من صور، فلا يوجد الكثير ليزيله. الضغط الإضافي يعني إعادة رسمه كصورة، وهذا ما يفعله وضع «قوي». وإذا لم يكن الناتج أصغر، تعيد الأداة ملفك الأصلي وتخبرك بذلك.</p>
+      <h3>هل يمكنني البحث في النص بعد الضغط بوضع «قوي»؟</h3>
+      <p>لا. تتحول كل صفحة إلى صورة واحدة، فيرى قارئ PDF صورة لا كلمات. استخدم «بلا فقد» إذا كان البحث أو النسخ مهمًا.</p>
+      <h3>هل هناك حد للحجم؟</h3>
+      <p>الأداة لا تضع حدًا للحجم. يجب أن يحتفظ المتصفح بالمستند وبالصفحات التي يرسمها في الذاكرة، لذلك قد ينفد المكان مع ملف كبير جدًا على جهاز صغير، والأداة تخبرك إن حدث ذلك.</p>
+      <h3>هل يحافظ على مقاس الصفحة؟</h3>
+      <p>نعم. تحتفظ كل صفحة بعرضها وارتفاعها الأصليين، فتخرج الصفحة المطبوعة بالشكل نفسه.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="privacy">
+    <div class="section-head">
+      <h2 id="privacy" class="section-title">الخصوصية</h2>
+    </div>
+    <div class="prose">
+      <p>يُفتح ملف PDF ويُعاد رسمه وبناؤه على جهازك. لا يُرفع شيء، والملف المضغوط موجود في هذا التبويب فقط حتى تنزّله.</p>
+      <p>هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة ونسخًا محلية من مكتبات PDF وملف معالجة، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="related">
+    <div class="section-head">
+      <h2 id="related" class="section-title">أدوات ذات صلة</h2>
+    </div>
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/merge-pdf/">دمج ملفات PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/pdf-to-jpg/">PDF إلى JPG
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/word-to-pdf/">Word إلى PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/jpg-to-pdf/">JPG إلى PDF
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var root = document.getElementById('tp-compress-pdf');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var fileEl = root.querySelector('#tp-cp-file'),
+      modeEl = root.querySelector('#tp-cp-mode'),
+      modeHelp = root.querySelector('#tp-cp-mode-help'),
+      strongBox = root.querySelector('#tp-cp-strong'),
+      dpiEl = root.querySelector('#tp-cp-dpi'),
+      qualityEl = root.querySelector('#tp-cp-quality'),
+      qualityOut = root.querySelector('#tp-cp-quality-out'),
+      goBtn = root.querySelector('#tp-cp-go'),
+      statusEl = root.querySelector('#tp-cp-status'),
+      progressEl = root.querySelector('#tp-cp-progress'),
+      barEl = root.querySelector('#tp-cp-bar'),
+      resultEl = root.querySelector('#tp-cp-result'),
+      dlBtn = root.querySelector('#tp-cp-dl'),
+      beforeEl = root.querySelector('#tp-cp-before'),
+      afterEl = root.querySelector('#tp-cp-after'),
+      savingEl = root.querySelector('#tp-cp-saving'),
+      pagesEl = root.querySelector('#tp-cp-pages');
+
+  var state = { file: null, blob: null, name: 'compressed.pdf', busy: false, originalSize: 0 };
+  var worker = new Worker('/compress-pdf.worker.js');
+
+  function formatBytes(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+  function baseName(name) {
+    var i = name.lastIndexOf('.');
+    return i > 0 ? name.slice(0, i) : name;
+  }
+  function setStatus(text, isError) {
+    statusEl.textContent = text;
+    if (isError) statusEl.classList.add('tp-status--error');
+    else statusEl.classList.remove('tp-status--error');
+  }
+  function setBar(done, total) {
+    progressEl.hidden = false;
+    barEl.style.width = total ? Math.round(done / total * 100) + '%' : '0%';
+  }
+  function resetOutput() {
+    state.blob = null;
+    resultEl.hidden = true;
+    progressEl.hidden = true;
+    barEl.style.width = '0%';
+  }
+
+  function syncMode() {
+    var strong = modeEl.value === 'strong';
+    strongBox.hidden = !strong;
+    modeHelp.textContent = strong
+      ? 'وضع «قوي» يعيد رسم كل صفحة كصورة بالمقاس الذي تختاره. يصبح الملف أصغر بكثير، لكن النص لم يعد قابلًا للتحديد أو البحث.'
+      : 'وضع «بلا فقد» يعيد بناء الملف بمسارات مضغوطة وينسخ كل صفحة دون تغيير. يبقى النص قابلًا للتحديد، لكن التوفير قليل عادةً.';
+  }
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+      setStatus('اختر ملف PDF أولًا.', true);
+      return;
+    }
+    state.file = file;
+    state.originalSize = file.size;
+    resetOutput();
+    goBtn.disabled = false;
+    setStatus(file.name + ' \u00b7 ' + formatBytes(file.size) + '. Press Compress PDF.');
+  });
+
+  modeEl.addEventListener('change', function () {
+    syncMode();
+    resetOutput();
+    if (state.file) setStatus('جاهز: ' + (modeEl.value === 'strong' ? 'ضغط قوي' : 'تنظيف بلا فقد') + '. Press Compress PDF.');
+  });
+  qualityEl.addEventListener('input', function () { qualityOut.textContent = qualityEl.value; });
+  dpiEl.addEventListener('change', function () { resetOutput(); });
+
+  goBtn.addEventListener('click', function () {
+    if (!state.file || state.busy) return;
+    state.busy = true;
+    goBtn.disabled = true;
+    fileEl.disabled = true;
+    resetOutput();
+    setBar(0, 1);
+    setStatus('Reading the PDF\u2026');
+    worker.postMessage({
+      type: 'start',
+      file: state.file,
+      mode: modeEl.value,
+      dpi: parseInt(dpiEl.value, 10),
+      quality: parseInt(qualityEl.value, 10) / 100
+    });
+  });
+
+  function finish(m) {
+    state.busy = false;
+    goBtn.disabled = false;
+    fileEl.disabled = false;
+    setBar(1, 1);
+
+    var produced = new Blob([m.buffer], { type: 'application/pdf' });
+    var original = state.originalSize;
+    var keptOriginal = produced.size >= original;
+    var outBlob = keptOriginal ? state.file : produced;
+
+    state.blob = outBlob;
+    state.name = keptOriginal ? state.file.name : baseName(state.file.name) + '-compressed.pdf';
+
+    beforeEl.textContent = formatBytes(original);
+    afterEl.textContent = formatBytes(outBlob.size);
+    savingEl.textContent = keptOriginal ? '0%' : Math.round((original - outBlob.size) / original * 100) + '%';
+    pagesEl.textContent = String(m.pages);
+    resultEl.hidden = false;
+
+    if (keptOriginal) {
+      setStatus('هذا الملف صغير تقريبًا إلى أقصى ما يسمح به هذا الإعداد: الناتج كان ' + formatBytes(produced.size) +
+        '، وهو ليس أفضل من الأصل، لذلك سيبقى التنزيل على ملفك الأصلي. جرّب مقاس صورة أو جودة أقل.');
+    } else {
+      setStatus('تم. ' + formatBytes(original) + ' وأصبح ' + formatBytes(outBlob.size) + '، أي نحو ' +
+        Math.round((original - outBlob.size) / original * 100) + '٪ أصغر.');
+    }
+  }
+
+  function fail(message) {
+    state.busy = false;
+    goBtn.disabled = !state.file;
+    fileEl.disabled = false;
+    progressEl.hidden = true;
+    setStatus(message || 'تم إيقاف الضغط.', true);
+  }
+
+  worker.onmessage = function (e) {
+    var m = e.data || {};
+    if (m.type === 'info') {
+      if (m.mode === 'strong' && m.pages) setStatus('جارٍ ضغط ' + m.pages + (m.pages === 1 ? ' صفحة' : ' صفحات') + '\u2026');
+      else setStatus('Working through the file\u2026');
+    } else if (m.type === 'progress') {
+      setBar(m.page - 1, m.total);
+      setStatus(m.label || ('صفحة ' + m.page + ' من ' + m.total + '\u2026'));
+    } else if (m.type === 'done') {
+      finish(m);
+    } else if (m.type === 'error') {
+      fail(m.message);
+    }
+  };
+  worker.onerror = function () {
+    fail('تعذّر تشغيل المعالجة في الخلفية، لذلك لا يمكن ضغط الملف في هذا المتصفح.');
+  };
+
+  dlBtn.addEventListener('click', function () {
+    if (!state.blob) return;
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(state.blob);
+    link.download = state.name;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 30000);
+    setStatus('بدأ التنزيل: ' + state.name + ' (' + formatBytes(state.blob.size) + ').');
+  });
+
+  syncMode();
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "أي وضع أختار؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "اختر «قوي» إلا إذا كان أحدهم بحاجة إلى تحديد النص أو البحث فيه أو نسخه من الناتج. وضع «قوي» هو الذي يحوّل مسحًا بحجم 30 ميجابايت إلى بضعة ميجابايت. أما «بلا فقد» فيحافظ على النص لكنه يوفّر قليلًا عادةً، لأن الصفحات نفسها مضغوطة أصلًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "لماذا لم يصغر ملف PDF النصي إلا قليلًا؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ملف PDF النصي يتكوّن في معظمه من حدود الحروف وتوجيهات، لا من صور، فلا يوجد الكثير ليزيله. الضغط الإضافي يعني إعادة رسمه كصورة، وهذا ما يفعله وضع «قوي». وإذا لم يكن الناتج أصغر، تعيد الأداة ملفك الأصلي وتخبرك بذلك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكنني البحث في النص بعد الضغط بوضع «قوي»؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لا. تتحول كل صفحة إلى صورة واحدة، فيرى قارئ PDF صورة لا كلمات. استخدم «بلا فقد» إذا كان البحث أو النسخ مهمًا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل هناك حد للحجم؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الأداة لا تضع حدًا للحجم. يجب أن يحتفظ المتصفح بالمستند وبالصفحات التي يرسمها في الذاكرة، لذلك قد ينفد المكان مع ملف كبير جدًا على جهاز صغير، والأداة تخبرك إن حدث ذلك."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يحافظ على مقاس الصفحة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. تحتفظ كل صفحة بعرضها وارتفاعها الأصليين، فتخرج الصفحة المطبوعة بالشكل نفسه."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ضغط PDF",
+  "url": "https://toolpickhq.github.io/ar/compress-pdf/",
+  "description": "صغّر ملف PDF قبل إرساله. اختر قوة الضغط، وقارن الحجم قبل وبعد بالكيلوبايت، ثم نزّل النتيجة.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any device with a modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script src="/pwa.js" defer></script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>
