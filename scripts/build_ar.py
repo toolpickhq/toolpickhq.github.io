@@ -191,6 +191,12 @@ def set_head(doc, slug, meta):
                            '\n<meta property="og:locale:alternate" content="en_US">' % ar, doc, count=1)
     doc = re.sub(r'(<meta property="og:image:alt" content=")[^"]*(")',
                  lambda m: m.group(1) + esc(meta.get('og_alt', desc)) + m.group(2), doc, count=1)
+    # the Arabic share card, drawn in the site's own colours and set in Arabic
+    card = '%s/og/ar/%s.png' % (BASE, slug)
+    doc = re.sub(r'(<meta property="og:image" content=")[^"]*(")',
+                 lambda m: m.group(1) + card + m.group(2), doc, count=1)
+    doc = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")',
+                 lambda m: m.group(1) + card + m.group(2), doc, count=1)
     # the Arabic page carries the site stylesheet plus the right-to-left rules
     doc = doc.replace('<link rel="stylesheet" href="site.css">',
                       '<link rel="stylesheet" href="/site.css">\n'

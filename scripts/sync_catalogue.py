@@ -341,6 +341,12 @@ for p in pages + ['index.html', 'about.html']:
         changed_ph.append(p)
         write(p, s2)
 
+# Keep the Arabic edition in step with the English pages: rebuild it here rather
+# than in the workflow file, so a change to an English page cannot leave /ar/ stale.
+ar_build = os.path.join(ROOT, 'scripts', 'build_ar.py')
+if os.path.exists(ar_build):
+    subprocess.run([sys.executable, ar_build], cwd=ROOT, check=False)
+
 write('tools.js', new_tools_js)
 write('index.html', ensure_pwa(new_idx))
 write('sitemap.xml', new_sm)
