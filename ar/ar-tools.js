@@ -7,6 +7,13 @@ window.TP_AR_TOOLS = [
   "k": "qr رمز كود باركود رابط رابط-قصير link url barcode scan مسح"
  },
  {
+  "s": "barcode-generator",
+  "n": "مولّد الباركود",
+  "e": "Barcode Generator",
+  "c": "مولّدات",
+  "k": "باركود barcode code128 ean13 ean8 upca upc ملصق منتج رقم صنف svg png مسح"
+ },
+ {
   "s": "password-generator",
   "n": "مولّد كلمات المرور",
   "e": "Password Generator",
@@ -143,7 +150,7 @@ window.TP_AR_TOOLS = [
 
 /* ToolPick — Arabic search.
    One box for the Arabic catalogue: it filters the cards on /ar/ and offers a
-   dropdown of matches on a tool page. The list is the 20 tools that have an
+   dropdown of matches on a tool page. The list is the 21 tools that have an
    Arabic page, written into ar-tools.js by scripts/build_ar.py.
 
    Matching is on the Arabic name, the English name and a short keyword list, so

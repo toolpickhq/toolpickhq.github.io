@@ -1,6 +1,6 @@
 /* ToolPick — Arabic search.
    One box for the Arabic catalogue: it filters the cards on /ar/ and offers a
-   dropdown of matches on a tool page. The list is the 20 tools that have an
+   dropdown of matches on a tool page. The list is the 21 tools that have an
    Arabic page, written into ar-tools.js by scripts/build_ar.py.
 
    Matching is on the Arabic name, the English name and a short keyword list, so

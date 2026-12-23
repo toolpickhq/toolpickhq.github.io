@@ -21,9 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://toolpickhq.github.io'
 STRINGS = os.path.join(ROOT, 'ar', 'strings')
 
-# The 20 tools that have an Arabic page, in catalogue order of importance.
+# The 21 tools that have an Arabic page, in catalogue order of importance.
 SLUGS = [
-    'qr-code-generator', 'password-generator', 'compress-pdf', 'merge-pdf', 'jpg-to-pdf',
+    'qr-code-generator', 'barcode-generator', 'password-generator', 'compress-pdf', 'merge-pdf', 'jpg-to-pdf',
     'currency-converter', 'scientific-calculator', 'pdf-to-jpg', 'countdown-timer',
     'word-counter', 'word-to-pdf', 'image-compressor', 'bmi-calculator',
     'percentage-calculator', 'image-resizer', 'age-calculator', 'unit-converter',
@@ -270,7 +270,7 @@ def strip_english_search(doc):
     doc = doc.replace('<script src="/palette.js" defer></script>\n', '')
     doc = doc.replace('<script src="/link-state.js" defer></script>\n', '')
     doc = doc.replace('</body>', '<script src="/ar/ar-tools.js" defer></script>\n</body>', 1)
-    doc = doc.replace('placeholder="Search 104 tools"', 'placeholder="ابحث في ٢٠ أداة"')
+    doc = doc.replace('placeholder="Search 104 tools"', 'placeholder="ابحث في ٢١ أداة"')
     return doc
 
 
@@ -403,13 +403,13 @@ def build_home(pages):
             desc=esc(meta.get('card', '')),
         ))
     title = 'أدوات مجانية تعمل داخل متصفحك | ToolPick بالعربية'
-    desc = ('عشرون أداة مجانية بالعربية تعمل داخل متصفحك: ضغط الصور وملفات PDF، ورمز QR، '
-            'وحاسبة النسبة المئوية والعمر والوحدات، واستخراج النص العربي من الصور وملفات PDF. بلا تسجيل.')
+    desc = ('واحد وعشرون أداة مجانية بالعربية تعمل داخل متصفحك: ضغط الصور وملفات PDF، ورمز QR '
+            'والباركود، وحاسبة النسبة المئوية والعمر والوحدات، واستخراج النص العربي من الصور وملفات PDF. بلا تسجيل.')
     home = read('ar/home.template.html')
     home = (home.replace('{{TITLE}}', esc(title))
                 .replace('{{DESC}}', esc(desc))
                 .replace('{{CARDS}}', '\n\n'.join(cards))
-                .replace('{{COUNT}}', '٢٠'))
+                .replace('{{COUNT}}', '٢١'))
     write('ar/index.html', home)
 
 
