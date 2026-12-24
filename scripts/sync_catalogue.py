@@ -211,15 +211,15 @@ def lastmod(fn):
     except Exception:
         return '2026-12-21T00:00:00+02:00'
 
+# <loc> and <lastmod> only. Google ignores <priority> and <changefreq>, so the
+# pattern still reads old entries that carry them and writes them back without.
 entry_re = re.compile(r'  <url>\s*<loc>(.*?)</loc>\s*(?:<lastmod>(.*?)</lastmod>\s*)?'
-                      r'(?:<changefreq>(.*?)</changefreq>\s*)?(?:<priority>(.*?)</priority>\s*)?</url>')
+                      r'(?:<changefreq>.*?</changefreq>\s*)?(?:<priority>.*?</priority>\s*)?</url>')
 existing_entries = []
 for m2 in entry_re.finditer(sm):
-    loc, lm, cf, pr = m2.group(1), m2.group(2), m2.group(3), m2.group(4)
+    loc, lm = m2.group(1), m2.group(2)
     block = '  <url>\n    <loc>%s</loc>\n' % loc
     if lm: block += '    <lastmod>%s</lastmod>\n' % lm
-    if cf: block += '    <changefreq>%s</changefreq>\n' % cf
-    if pr: block += '    <priority>%s</priority>\n' % pr
     block += '  </url>'
     existing_entries.append((loc, block))
 
@@ -248,16 +248,8 @@ def loc_path(loc):
 
 for loc in sorted(valid_locs - have_locs):
     fn = loc_path(loc)
-    if fn == 'index.html':
-        cf, pr = 'weekly', '1.0'
-    elif fn == 'about.html':
-        cf, pr = 'monthly', '0.5'
-    elif fn.startswith('ar/'):
-        cf, pr = 'monthly', ('0.8' if fn == 'ar/index.html' else '0.7')
-    else:
-        cf, pr = 'monthly', '0.8'
-    extra.append('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>'
-                 % (loc, lastmod(fn), cf, pr))
+    extra.append('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>'
+                 % (loc, lastmod(fn)))
 new_sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + '\n'.join(kept + extra) + '\n</urlset>\n')
 sitemap_urls_count = len(kept) + len(extra)

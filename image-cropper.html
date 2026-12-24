@@ -413,6 +413,9 @@
     var url = URL.createObjectURL(file);
     var probe = new Image();
     probe.onload = function () {
+      // The real pixel size, on the element, before the stage is revealed.
+      imgEl.width = probe.naturalWidth;
+      imgEl.height = probe.naturalHeight;
       imgEl.onload = function () {
         natW = probe.naturalWidth; natH = probe.naturalHeight;
         stage.hidden = false;
