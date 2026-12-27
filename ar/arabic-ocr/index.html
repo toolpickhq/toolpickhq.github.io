@@ -758,8 +758,8 @@
     outEl.dir = 'auto';
     confEl.textContent = Math.round(res.data.confidence || 0) + '%';
     finish(started, 0);
-    var fixedNote = (enhEl && enhEl.checked) ? 'The light was evened before reading. ' : '';
-    setStatus(fixedNote + (outEl.value ? 'تم. صحّح ما يبدو خطأ، ثم انسخ.' : 'لم يُعثر على نص في هذه الصورة. جرّب صورة أكثر استقامة وإضاءة.'));
+    var fixedNote = (enhEl && enhEl.checked) ? 'النور اتسوّى قبل القراءة. ' : '';
+    setStatus(fixedNote + (fixedNote ? ' ' : '') + (outEl.value ? 'تم. صحّح ما يبدو خطأ، ثم انسخ.' : 'لم يُعثر على نص في هذه الصورة. جرّب صورة أكثر استقامة وإضاءة.'));
   }
 
   async function runPdf() {

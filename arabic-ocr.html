@@ -754,8 +754,8 @@
     outEl.dir = 'auto';
     confEl.textContent = Math.round(res.data.confidence || 0) + '%';
     finish(started, 0);
-    var fixedNote = (enhEl && enhEl.checked) ? 'The light was evened before reading. ' : '';
-    setStatus(fixedNote + (outEl.value ? 'Done. Fix anything that looks wrong, then copy.' : 'No text found in that picture. Try a straighter, brighter image.'));
+    var fixedNote = (enhEl && enhEl.checked) ? 'The light was evened before reading.' : '';
+    setStatus(fixedNote + (fixedNote ? ' ' : '') + (outEl.value ? 'Done. Fix anything that looks wrong, then copy.' : 'No text found in that picture. Try a straighter, brighter image.'));
   }
 
   async function runPdf() {
