@@ -101,7 +101,8 @@
     "The model is Tesseract 5 with the fast Arabic data, 1.43 MB, running in WebAssembly inside this tab. One model, one pass, no cleanup afterwards. The Arabic OCR page carries the measured numbers for this same engine, and the same limits apply here: printed text reads well, Arabic-Indic digits and handwriting do not.": "النموذج هو Tesseract 5 بملف العربية السريع، 1.43 ميجابايت، يعمل في WebAssembly داخل هذا التبويب. نموذج واحد، مرور واحد، وبلا تنقية بعده. صفحة OCR العربي تحمل الأرقام المقاسة لهذا المحرك نفسه، والحدود نفسها تنطبق هنا: النص المطبوع يُقرأ جيدًا، والأرقام الهندية والخط اليدوي لا.",
     "How the AI reads a page": "كيف يقرأ الذكاء الاصطناعي الصفحة",
     "Why it gets Arabic wrong": "لماذا يخطئ في العربية",
-    "How the AI reads a PDF": "كيف يقرأ الذكاء الاصطناعي ملف PDF"
+    "How the AI reads a PDF": "كيف يقرأ الذكاء الاصطناعي ملف PDF",
+    "so the same letter has one shape at the start of a word, another in the middle and another at the end, and the model has to learn all of those shapes from the pixels around them.": "فالحرف الواحد له شكل في أول الكلمة، وشكل آخر في وسطها، وشكل ثالث في آخرها، وعلى النموذج أن يتعلّم كل هذه الأشكال من البكسلات المحيطة بها."
   },
   "js": {
     " could not be loaded": " تعذّر تحميله",
