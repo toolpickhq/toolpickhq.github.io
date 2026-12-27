@@ -291,7 +291,7 @@
       <h2 id="measured" class="section-title">How accurate is it, measured</h2>
     </div>
     <div class="prose">
-      <p>Plenty of OCR pages promise "high accuracy" and stop there. These numbers come from running this page on five images we made ourselves, on 27 December 2026, in Chrome, with the Arabic model the page ships (Tesseract 5.1.1, <code>ara</code> fast data). Accuracy counts characters: one minus the edit distance between what came back and the text that was in the picture, divided by the length of the longer string. One pass per image, nothing corrected by hand, and no image dropped after seeing its result.</p>
+      <p>Plenty of OCR pages promise "high accuracy" and stop there. These numbers come from running this page on five images we made ourselves, on 27 December 2026, in Chrome, with the Arabic model the page ships (Tesseract 5.1.1, ara fast data). Accuracy counts characters: one minus the edit distance between what came back and the text that was in the picture, divided by the length of the longer string. One pass per image, nothing corrected by hand, and no image dropped after seeing its result.</p>
     </div>
     <div class="tp-scroll">
       <table class="tp-table">
@@ -312,8 +312,8 @@
       <div class="tp-sample-row"><p class="tp-sample-l">What came back</p><p dir="rtl" lang="ar">رجا بك فيتول بيك. هزه أوا لقراءة النص العربي من الصور.</p></div>
     </div>
     <div class="prose">
-      <p><strong>Character accuracy flatters handwriting.</strong> The Nastaliq sample scores 86.4%, yet two of its nine words are gone. A score hides a lost word, so read handwritten output line by line instead of trusting the number.</p>
-      <p><strong>Arabic-Indic digits are the weak spot.</strong> 74.2% on the invoice line means about one character in four is wrong, and the wrong ones are the numbers you would copy into a document: 456 came back as 601. Type amounts, dates and reference numbers yourself, and check every figure the page gives you.</p>
+      <p>Character accuracy flatters handwriting. The Nastaliq sample scores 86.4%, yet two of its nine words are gone. A score hides a lost word, so read handwritten output line by line instead of trusting the number.</p>
+      <p>Arabic-Indic digits are the weak spot. 74.2% on the invoice line means about one character in four is wrong, and the wrong ones are the numbers you would copy into a document: 456 came back as 601. Type amounts, dates and reference numbers yourself, and check every figure the page gives you.</p>
       <p>Five images and three sentences is a small sample, and it is small on purpose: anyone can re-run every number with the same pictures, and this page has not changed since the run. Printed Arabic is what the tool does well. Anything the model was not trained on, such as handwriting or heavy calligraphy, comes out as a draft you have to correct.</p>
     </div>
   </section>
