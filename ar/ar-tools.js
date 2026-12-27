@@ -141,7 +141,7 @@ window.TP_AR_TOOLS = [
  },
  {
   "s": "arabic-pdf-to-text",
-  "n": "PDF عربي إلى نص بالذكاء الاصطناعي (AI)",
+  "n": "PDF عربي إلى نص بالذكاء الاصطناعي",
   "e": "Arabic PDF to Text",
   "c": "ملفات PDF",
   "k": "استخراج نص pdf عربي تحويل تفريغ وورد ocr نص من ملف arabic text extract"
