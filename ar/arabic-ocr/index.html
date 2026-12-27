@@ -276,6 +276,23 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="how-ai">
+    <div class="section-head">
+      <h2 id="how-ai" class="section-title">كيف يقرأ الذكاء الاصطناعي الصفحة</h2>
+    </div>
+    <div class="prose">
+      <p>The recogniser is Tesseract 5, a neural network of the LSTM kind: it reads a line as a sequence of thin vertical slices and predicts the characters those slices make. Arabic is hard for a reason that has nothing to do with model size. Most Arabic letters change shape with their neighbours, so the same letter has one shape at the start of a word, another in the middle and another at the end, and the model has to learn all of those shapes from the pixels around them.</p>
+      <p>ثلاثة أشياء تحدث داخل التبويب، ولا واحد منها يلمس خادمًا:</p>
+      <ol>
+        <li>تُرسم الصورة على canvas، وتُصغَّر إلى 2000 بكسل عرضًا كحد أقصى، وتُحوَّل إلى تدرّج رمادي.</li>
+        <li>يجد المحرك السطور والكلمات، ثم يشغّل نموذج العربية على كل سطر. وهو WebAssembly، فالشيفرة نفسها تعمل على الهاتف وعلى الحاسوب.</li>
+        <li>كل حرف يعود بدرجة ثقة. والدرجات المنخفضة تكون عادةً في الحروف المتشابهة الهيكل، مثل ٤ و٣، أو ٦ و٧.</li>
+      </ol>
+      <p>نموذج العربية حجمه 1.43 ميجابايت، والمحرك حوله نحو 3.9 ميجابايت، وكلاهما يُقدَّم من هذا الموقع ويحتفظ به المتصفح بعد أول قراءة. لهذا تعمل الصفحة دون اتصال، وهو أوضح دليل على أن الصورة لا تذهب إلى أي مكان: لا يوجد مكان تذهب إليه.</p>
+      <p>ماذا يكسب هذا وماذا يكلّف: لا رفع، ولا حساب، ولا حدّ لعدد الصفحات في الصورة، والنتيجة نفسها دون اتصال. لكنه نموذج واحد على جهازك، بلا رأي ثانٍ: الخدمات السحابية تستطيع تشغيل نموذج أكبر أو تنقية النتيجة بنموذج لغوي بعدها، وهذه الصفحة لا تفعل ذلك. تعرض لك درجة الثقة بدلًا منه.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="measured">
     <div class="section-head">
       <h2 id="measured" class="section-title">How accurate is it, measured</h2>
@@ -305,6 +322,21 @@
       <p><strong>Character accuracy flatters handwriting.</strong> The Nastaliq sample scores 86.4%, yet two of its nine words are gone. A score hides a lost word, so read handwritten output line by line instead of trusting the number.</p>
       <p><strong>Arabic-Indic digits are the weak spot.</strong> 74.2% on the invoice line means about one character in four is wrong, and the wrong ones are the numbers you would copy into a document: 456 came back as 601. Type amounts, dates and reference numbers yourself, and check every figure the page gives you.</p>
       <p>Five images and three sentences is a small sample, and it is small on purpose: anyone can re-run every number with the same pictures, and this page has not changed since the run. Printed Arabic is what the tool does well. Anything the model was not trained on, such as handwriting or heavy calligraphy, comes out as a draft you have to correct.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="why-wrong">
+    <div class="section-head">
+      <h2 id="why-wrong" class="section-title">لماذا يخطئ في العربية</h2>
+    </div>
+    <div class="prose">
+      <ul>
+        <li>الحروف المتصلة تشبه بعضها. داخل الكلمة لا يفترق ب ت ث ن إلا بالنقاط، وضباب يأكل نقطة واحدة يحوّل حرفًا إلى حرف. عيّنة الصورة الفوتوغرافية عندنا نجحت 100% رغم ميل 1.4 درجة وضباب وجودة JPEG 62، فالأمر يحتاج أكثر من لين بسيط ليكسر سطرًا، لكن النقاط أول ما يضيع.</li>
+        <li>الأرقام الهندية تتشابه. ٤ و٣ يفترقان بخط واحد، وكذلك ٦ و٧. في سطر الفاتورة قرأ النموذج ٤٥٦ على أنها 601 و١٤٠ على أنها 141، ومن هنا جاءت نسبة 74.2%.</li>
+        <li>الخط اليدوي خارج ما دُرّب عليه النموذج. عيّنة النستعليق سجّلت 86.4% ومع ذلك ضاعت منها كلمتان من تسع، لأن نسبة الحروف تحسب ما أصابته ولا تحسب الكلمات التي اختفت.</li>
+        <li>الخط الصغير يفقد النقاط أولًا. نسختنا المصغّرة إلى 45% قُرئت كما هي، لكن ارتفاع حروفها بقي نحو 40 بكسل. إيصال مصوّر من آخر الغرفة لا يمنح النموذج ذلك.</li>
+      </ul>
+      <p>إعادة القراءة لا تنفع: الصورة نفسها تعطي الجواب نفسه، لأنه لا شيء عشوائي في القراءة. الذي ينفع في الصورة: اقتطع السطور التي تحتاجها، وعدّل ميل الصفحة، وكبّرها. أو في القراءة: اكتب الأرقام بنفسك.</p>
     </div>
   </section>
 
