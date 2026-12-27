@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "التعرّف الضوئي على العربية — صورة إلى نص | ToolPick",
-    "short": "التعرّف الضوئي العربي",
+    "title": "OCR عربي بالذكاء الاصطناعي (AI) — صورة إلى نص | ToolPick",
+    "short": "OCR عربي بالذكاء الاصطناعي (AI)",
     "en": "Arabic OCR",
     "cat": "images",
     "cat_ar": "صور",
     "keywords": "استخراج نص عربي صورة لقطة شاشة ocr تفريغ تحويل صورة الى نص arabic ocr image to text",
-    "desc": "اقرأ النص العربي من لقطة شاشة أو صورة أو ملف PDF حتى 30 صفحة. القراءة تجري داخل متصفحك بترتيب القراءة ومن اليمين إلى اليسار، ولا يُرفع أي شيء.",
+    "desc": "اقرأ النص العربي من لقطة شاشة أو صورة أو ملف PDF حتى 30 صفحة، بشبكة عصبية للقراءة تعمل داخل متصفحك. لا رفع ولا حساب ولا ملفات تخرج من جهازك.",
     "og_alt": "التعرّف الضوئي على العربية — حوّل صورة أو لقطة شاشة إلى نص عربي قابل للتعديل.",
     "card": "اقرأ النص العربي من صورة أو لقطة شاشة أو PDF داخل متصفحك."
   },
@@ -64,7 +64,7 @@
     "Editable output: the recognised text lands in a plain box you can correct before copying.": "ناتج قابل للتعديل: يصل النص المتعرَّف عليه في مربع بسيط تصحّحه قبل النسخ.",
     "English as a second language, alone or together with Arabic for mixed pages.": "الإنجليزية كلغة ثانية، وحدها أو مع العربية للصفحات المختلطة.",
     "Paste, drop or choose a file: an image, or a PDF read page by page up to 30 pages. Anything wider than 2000 pixels is shrunk in the page before reading.": "الصق أو أفلت أو اختر ملفًا: صورة، أو ملف PDF يُقرأ صفحة بصفحة حتى 30 صفحة. وكل ما يزيد عرضه على 2000 بكسل يُصغَّر داخل الصفحة قبل القراءة.",
-    "Nothing is uploaded. The reader is Tesseract compiled to WebAssembly, served from this site, and the language data stays on your device after the first read.": "لا يُرفع شيء. القارئ هو Tesseract مترجمًا إلى WebAssembly، يُقدَّم من هذا الموقع، وبيانات اللغة تبقى على جهازك بعد أول قراءة.",
+    "Nothing is uploaded. The reader is Tesseract compiled to WebAssembly, served from this site, and the language data stays on your device after the first read.": "لا يُرفع شيء. القارئ هو Tesseract، شبكة عصبية (LSTM) مدرّبة على النص المطبوع، مترجمة إلى WebAssembly وتُقدَّم من هذا الموقع، وبيانات اللغة تبقى على جهازك بعد أول قراءة.",
     "Printed Arabic is what it does best. Arabic-Indic digits and handwriting are not reliable: read the numbers back before you use them.": "النص العربي المطبوع هو أفضل ما يفعله. أما الأرقام العربية الهندية والخط اليدوي فغير موثوقين: راجع الأرقام قبل استخدامها.",
     "How accurate is the Arabic text?": "ما مدى دقة النص العربي؟",
     "On a clean screenshot of ordinary printed Arabic the tool returns the words exactly. On a phone photo of a page it usually gets most words and some letters wrong, because Arabic letters change shape when they join and a small blur merges them. Read the result before you rely on it, and treat names, numbers and dates as unverified. Arabic-Indic digits (٤٥٦) are the weakest part: in testing they came back as Latin digits or the wrong digit, so check every number by hand.": "في لقطة شاشة نظيفة لنص عربي مطبوع عادي تعيد الأداة الكلمات كما هي. أما في صورة صفحة بكاميرا الهاتف فتُخطئ عادة في بعض الكلمات وبعض الحروف، لأن الحروف العربية تتغيّر أشكالها عند الاتصال وضباب صغير يدمجها. اقرأ النتيجة قبل الاعتماد عليها، وتعامل مع الأسماء والأرقام والتواريخ كغير مؤكدة. والأرقام العربية الهندية (٤٥٦) أضعف جزء: في الاختبار عادت بأرقام لاتينية أو برقم خطأ، فافحص كل رقم يدويًا.",

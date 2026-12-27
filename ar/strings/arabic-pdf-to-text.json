@@ -1,16 +1,21 @@
 {
   "meta": {
-    "title": "تحويل PDF عربي إلى نص — استخراج النص | ToolPick",
-    "short": "PDF عربي إلى نص",
+    "title": "تحويل PDF عربي إلى نص بالذكاء الاصطناعي (AI) | ToolPick",
+    "short": "PDF عربي إلى نص بالذكاء الاصطناعي",
     "en": "Arabic PDF to Text",
     "cat": "documents",
     "cat_ar": "ملفات PDF",
     "keywords": "استخراج نص pdf عربي تحويل تفريغ وورد ocr نص من ملف arabic text extract",
-    "desc": "استخرج النص العربي من ملف PDF دون إرسال الملف إلى أي مكان. الصفحات النصية تُنسخ كما هي، والصفحات المصوّرة تُقرأ بالتعرّف الضوئي مع بيان الطريقة لكل صفحة.",
+    "desc": "استخرج النص العربي من PDF: الصفحات النصية تُنسخ كما هي، والممسوحة تمرّ على OCR بالذكاء الاصطناعي. الملف لا يُرسل إلى أي مكان، حتى 30 صفحة.",
     "og_alt": "تحويل PDF عربي إلى نص — استخراج النص داخل متصفحك دون رفع الملف.",
     "card": "استخرج النص العربي من ملف PDF داخل متصفحك دون رفعه."
   },
-  "related": ["arabic-ocr", "pdf-to-jpg", "merge-pdf", "compress-pdf"],
+  "related": [
+    "arabic-ocr",
+    "pdf-to-jpg",
+    "merge-pdf",
+    "compress-pdf"
+  ],
   "strings": {
     "Arabic PDF to Text": "PDF عربي إلى نص",
     "Get the Arabic text out of a PDF without sending the file anywhere. If the PDF already holds selectable text it is copied straight out; pages that are really a scan are read with OCR, and the page tells you which method produced each result.": "استخرج النص العربي من ملف PDF دون إرسال الملف إلى أي مكان. إذا كان الملف يحتوي نصًا قابلًا للتحديد يُنسخ مباشرة، أما الصفحات التي هي صور فيُقرأ نصها بالتعرّف الضوئي، وتخبرك الصفحة بالطريقة التي أنتجت كل نتيجة.",
@@ -19,7 +24,7 @@
     "Stop": "إيقاف",
     "Copy all text": "انسخ النص كله",
     "Drop the PDF on the box, or choose it from your files. The file is opened in this tab and never sent anywhere.": "أفلت ملف PDF في الخانة، أو اختره من ملفاتك. يُفتح الملف في هذا التبويب ولا يُرسل إلى أي مكان.",
-    "Wait while the pages are read. Each page is checked first for a real text layer, and only the pages that are a picture are sent through OCR. The bar shows which page is being read and how many are left, and Stop ends the run at any point.": "انتظر حتى تُقرأ الصفحات. يُفحص كل صفحة أولًا بحثًا عن طبقة نص حقيقية، ولا تمرّ عبر التعرّف الضوئي إلا الصفحات التي هي صورة. ويعرض الشريط الصفحة التي تُقرأ الآن وعدد المتبقي، وزر الإيقاف ينهي العمل في أي لحظة.",
+    "Wait while the pages are read. Each page is checked first for a real text layer, and only the pages that are a picture are sent through OCR. The bar shows which page is being read and how many are left, and Stop ends the run at any point.": "انتظر حتى تُقرأ الصفحات. يُفحص كل صفحة أولًا بحثًا عن طبقة نص حقيقية، ولا تمرّ عبر التعرّف الضوئي إلا الصفحات التي هي صورة: محرك Tesseract، شبكة عصبية (LSTM) مدرّبة على النص المطبوع، تعمل داخل التبويب.",
     "Edit anything that came out wrong, then copy a single page or all of it. Each page is labelled with the method that read it.": "صحّح ما جاء خطأ، ثم انسخ صفحة واحدة أو النص كله. وكل صفحة تحمل اسم الطريقة التي قرأتها.",
     "Why the text layer comes first": "لماذا تأتي طبقة النص أولًا",
     "Most PDFs made from a word processor already contain the text: the file stores the words and the shapes separately. Reading those words takes a moment and gives them back exactly as they were typed, so there is no reason to run OCR over them. OCR is slower and can only ever guess at letters it sees as pixels.": "معظم ملفات PDF المصنوعة من برنامج معالجة نصوص تحتوي النص أصلًا: الملف يخزّن الكلمات والأشكال منفصلة. وقراءة تلك الكلمات تستغرق لحظة وتعيدها كما كُتبت بالضبط، فلا داعي لتشغيل التعرّف الضوئي عليها. أما التعرّف الضوئي فأبطأ، ولا يستطيع إلا تخمين الحروف التي يراها بكسلات.",

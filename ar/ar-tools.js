@@ -134,14 +134,14 @@ window.TP_AR_TOOLS = [
  },
  {
   "s": "arabic-ocr",
-  "n": "التعرّف الضوئي العربي",
+  "n": "OCR عربي بالذكاء الاصطناعي (AI)",
   "e": "Arabic OCR",
   "c": "صور",
   "k": "استخراج نص عربي صورة لقطة شاشة ocr تفريغ تحويل صورة الى نص arabic ocr image to text"
  },
  {
   "s": "arabic-pdf-to-text",
-  "n": "PDF عربي إلى نص",
+  "n": "PDF عربي إلى نص بالذكاء الاصطناعي (AI)",
   "e": "Arabic PDF to Text",
   "c": "ملفات PDF",
   "k": "استخراج نص pdf عربي تحويل تفريغ وورد ocr نص من ملف arabic text extract"
