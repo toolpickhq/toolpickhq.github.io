@@ -187,6 +187,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
         <div class="tp-actions">
           <button class="tp-btn tp-btn--ghost" type="button" id="tp-pdf-stop" hidden>إيقاف</button>
           <button class="tp-btn tp-btn--ghost" type="button" id="tp-pdf-copy" hidden>انسخ النص كله</button>
+          <button class="tp-btn tp-btn--ghost" type="button" id="tp-pdf-spdf" hidden>Download searchable PDF</button>
         </div>
 
         <div id="tp-pdf-out"></div>
@@ -204,6 +205,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
         <li>أفلت ملف PDF في الخانة، أو اختره من ملفاتك. يُفتح الملف في هذا التبويب ولا يُرسل إلى أي مكان.</li>
         <li>انتظر حتى تُقرأ الصفحات. يُفحص كل صفحة أولًا بحثًا عن طبقة نص حقيقية، ولا تمرّ عبر التعرّف الضوئي إلا الصفحات التي هي صورة: محرك Tesseract، شبكة عصبية (LSTM) مدرّبة على العربية المطبوعة، تعمل داخل التبويب. ويعرض الشريط الصفحة التي تُقرأ الآن وعدد المتبقي، وزر الإيقاف ينهي العمل في أي لحظة.</li>
         <li>صحّح ما جاء خطأ، ثم انسخ صفحة واحدة أو النص كله. وكل صفحة تحمل اسم الطريقة التي قرأتها.</li>
+        <li>إذا أردت أن يبقى الملف نفسه قابلًا للبحث، اضغط Download searchable PDF. كل صفحة تحتفظ بالصورة التي تراها ويحمل النص تحتها، فيجد البحث في أي عارض الكلمات. الصور هي ما يجعل الملف كبيرًا، والنص تحتها ليس أدق من القراءة نفسها.</li>
       </ol>
     </div>
   </section>
@@ -253,6 +255,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     <div class="prose">
       <h3>هل يُرفع ملف PDF؟</h3>
       <p>لا. يُقرأ الملف في هذا التبويب بقارئ PDF يأتي مع الموقع. لا خطوة رفع ولا خادم ولا تخزين؛ وإغلاق التبويب ينهي الأمر.</p>
+      <h3>ما معنى ملف PDF قابل للبحث؟</h3>
+      <p>هو الصفحات التي تراها والنص مخفي تحت كل واحدة منها. البحث يجد الصفحة التي تقع فيها الكلمة، والنسخ يعطيك الكلمات. وتُبنى الطبقة من القراءة نفسها، فالكلمة التي أخطأ فيها القارئ تبقى خاطئة في البحث: راجع الأرقام على الصورة، فالأرقام الهندية أضعف نقطة في هذا المحرك. ولا يُرفع شيء لبنائه، وحجم الملف يقارب حجم صور صفحاته.</p>
       <h3>لماذا استغرقت صفحة ثانية وأخرى خمسًا؟</h3>
       <p>الصفحات السريعة كانت تحتوي طبقة نص فنسخت. والبطيئة كانت صورًا فوجب رسمها وقراءتها بالتعرّف الضوئي. والملصق على كل صفحة يوضح ما حدث.</p>
       <h3>لماذا يكون نص الصفحة الممسوحة خطأ أحيانًا؟</h3>
@@ -324,11 +328,14 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       statusEl = root.querySelector('#tp-pdf-status'),
       outEl = root.querySelector('#tp-pdf-out'),
       stopEl = root.querySelector('#tp-pdf-stop'),
-      copyEl = root.querySelector('#tp-pdf-copy');
+      copyEl = root.querySelector('#tp-pdf-copy'),
+      spdfEl = root.querySelector('#tp-pdf-spdf');
 
   var stopped = false;
   var running = false;
   var results = [];
+  var pages = [];       /* one entry per page: canvas picture + text runs */
+  var fileName = '';
   var worker = null;
   var workerLang = '';
 
@@ -364,6 +371,168 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     return letters >= OCR_MIN_CHARS ? text : '';
   }
 
+  function loadLib(src, globalName) {
+    return new Promise(function (resolve, reject) {
+      if (window[globalName]) return resolve(window[globalName]);
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(window[globalName]); };
+      s.onerror = function () { reject(new Error('Could not load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  /* Where the text goes on the page image, in points from the top left.
+     Text-layer pages give exact positions from pdf.js; scanned pages use the
+     word boxes the reader reports, one run per line so copying a line gives a
+     sentence rather than one word per line. */
+  function runsFromItems(items, viewport) {
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it || !it.str || !it.str.trim()) continue;
+      var tx = pdfjsLib.Util.transform(viewport.transform, it.transform);
+      var size = Math.hypot(tx[2], tx[3]) || 10;
+      out.push({ text: it.str, x: tx[4] / 2, y: tx[5] / 2, size: size / 2 });
+    }
+    return out;
+  }
+
+  function runsFromBlocks(blocks) {
+    /* One run per word at the word's own box, and a run holding a single space
+       between neighbours. A word run carries no trailing space because the PDF
+       writer trims it, and a long line drawn as one run loses its beginning in
+       some extractors. */
+    var out = [];
+    (blocks || []).forEach(function (b) {
+      (b.paragraphs || []).forEach(function (pa) {
+        (pa.lines || []).forEach(function (ln) {
+          var words = (ln.words || []).filter(function (w) {
+            return w.text && w.text.trim() && w.confidence >= 30;
+          });
+          if (!words.length) return;
+          var lh = ln.bbox.y1 - ln.bbox.y0;
+          var y = (ln.bbox.y1 - lh * 0.18) / 2;
+          var size = Math.max(4, lh * 0.7) / 2;
+          words.forEach(function (w) {
+            /* The trailing space is what keeps two neighbouring words apart in
+               the extracted text; the writer keeps it. */
+            out.push({ text: w.text.trim() + ' ', x: w.bbox.x0 / 2, y: y, size: size });
+          });
+        });
+      });
+    });
+    return out;
+  }
+
+  /* The PDF writer maps every glyph it draws back to the codepoint it found in
+     the font. Arabic fonts carry the shaped forms too, so the map comes out as
+     presentation forms and a search for the plain letters misses. Rewrite those
+     entries to the base letter. The map keeps its exact byte length, so the
+     stream length recorded in the file stays correct. */
+  function patchToUnicode(bytes) {
+    var enc = new TextEncoder();
+    var dec = new TextDecoder('latin1');
+    function find(needle, from) {
+      outer:
+      for (var i = from || 0; i <= bytes.length - needle.length; i++) {
+        for (var j = 0; j < needle.length; j++) if (bytes[i + j] !== needle[j]) continue outer;
+        return i;
+      }
+      return -1;
+    }
+    var start = find(enc.encode('begincmap'));
+    if (start < 0) return bytes;
+    var endTag = enc.encode('endcmap');
+    var end = find(endTag, start);
+    if (end < 0) return bytes;
+    var slice = bytes.subarray(start, end + endTag.length);
+    var txt = dec.decode(slice);
+    var changed = txt.replace(/<([0-9A-Fa-f]{4})><([0-9A-Fa-f]{4})>/g, function (m, gid, cp) {
+      var ch = String.fromCharCode(parseInt(cp, 16));
+      var base = ch.normalize('NFKC');
+      if (!base || base === ch) return m;
+      return '<' + gid + '><' + ('0000' + base.charCodeAt(0).toString(16)).slice(-4) + '>';
+    });
+    if (changed === txt) return bytes;
+    var out = enc.encode(changed);
+    if (out.length !== slice.length) return bytes;
+    var res = new Uint8Array(bytes.length);
+    res.set(bytes.subarray(0, start), 0);
+    res.set(out, start);
+    res.set(bytes.subarray(end + endTag.length), start + out.length);
+    return res;
+  }
+
+  /* The Arabic font carries the Arabic block and the shaped forms, not Latin
+     letters or Western digits, so a line is split at script boundaries and each
+     piece is drawn in the font that has it. Positions are estimated with the
+     width of what came before; the text is invisible, so only the order and the
+     characters matter. */
+  var AR_CHAR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u200C-\u200F\u061C]/;
+
+  function drawRun(doc, text, x, y, size) {
+    /* One font per run, chosen by the script of the run itself. Splitting a
+       run at every space and digit means estimating widths, and an estimate
+       that drifts puts a number under the wrong word. The Arabic font is added
+       to the file the first time a run needs it, so a Latin-only document does
+       not carry an unused Arabic font. */
+    var ar = AR_CHAR.test(text);
+    if (ar && !doc.__notoAdded && window.TP_CV_FONT) {
+      doc.addFileToVFS('noto.ttf', window.TP_CV_FONT.b64);
+      doc.addFont('noto.ttf', 'NotoNaskh', 'normal');
+      doc.__notoAdded = true;
+    }
+    if (ar && !doc.__notoAdded) return;
+    doc.setFont(ar ? 'NotoNaskh' : 'helvetica', 'normal');
+    doc.setFontSize(size);
+    try {
+      doc.text(text, x, y, { renderingMode: 'invisible', baseline: 'alphabetic' });
+      (window.__spdfLog = window.__spdfLog || []).push({ t: text.slice(0, 24), x: Math.round(x), y: Math.round(y), s: Math.round(size * 10) / 10, ok: 1 });
+    } catch (e) {
+      (window.__spdfLog = window.__spdfLog || []).push({ t: text.slice(0, 24), x: Math.round(x), y: Math.round(y), s: Math.round(size * 10) / 10, ok: 0, err: String(e).slice(0, 60) });
+    }
+  }
+
+  async function buildSearchablePdf() {
+    if (!pages.length) return;
+    spdfEl.disabled = true;
+    setStatus('Building the searchable PDF in this tab…');
+    try {
+      var JS = await loadLib('vendor/jspdf.umd.min.js', 'jspdf');
+      await loadLib('vendor/cv-arabic-font.js', 'TP_CV_FONT');
+      var doc = null;
+      for (var i = 0; i < pages.length; i++) {
+        var pg = pages[i];
+        var w = pg.canvas.width / 2, h = pg.canvas.height / 2;
+        var orient = w > h ? 'landscape' : 'portrait';
+        if (!doc) {
+          doc = new JS.jsPDF({ unit: 'pt', format: [w, h], orientation: orient, compress: false });
+        } else {
+          doc.addPage([w, h], orient);
+        }
+        doc.addImage(pg.canvas.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, w, h);
+        for (var k = 0; k < pg.runs.length; k++) {
+          var r = pg.runs[k];
+          if (!r.text || !r.text.trim()) continue;
+          drawRun(doc, r.text, r.x, r.y, r.size);
+        }
+      }
+      var bytes = patchToUnicode(new Uint8Array(doc.output('arraybuffer')));
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = (fileName ? fileName.replace(/\.pdf$/i, '') : 'document') + '-searchable.pdf';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      setStatus('Searchable PDF downloaded. Every page is the picture you saw, with the text underneath it, so search and copy work in any viewer.');
+    } catch (e) {
+      setStatus('The searchable PDF could not be built in this browser. The text above is unaffected.', true);
+    }
+    spdfEl.disabled = false;
+  }
+
   async function getWorker() {
     var T = await loadScript('vendor/tesseract/tesseract.min.js');
     if (!worker) {
@@ -389,7 +558,10 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
   var pageSlice = 5;
 
   function renderPage(page, scale) {
-    var viewport = page.getViewport({ scale: scale });
+    return renderViewport(page, page.getViewport({ scale: scale }));
+  }
+
+  function renderViewport(page, viewport) {
     var canvas = document.createElement('canvas');
     canvas.width = Math.round(viewport.width);
     canvas.height = Math.round(viewport.height);
@@ -428,6 +600,9 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     stopped = false;
     running = true;
     results = [];
+    pages = [];
+    fileName = file.name || '';
+    spdfEl.hidden = true;
     outEl.innerHTML = '';
     copyEl.hidden = true;
     stopEl.hidden = false;
@@ -470,11 +645,19 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       setBar(prevPagePct);
       setStatus('صفحة ' + n + ' من ' + total + ' — جارٍ فحص طبقة النص…');
       var page = await pdf.getPage(n);
+      var viewport = page.getViewport({ scale: 2 });
       var content = await page.getTextContent();
       var text = pageHasText(content);
+      var canvas = null;
+      try {
+        canvas = await renderViewport(page, viewport);
+      } catch (e) {
+        canvas = null;
+      }
 
       if (text) {
         addPageResult(n, 'text', text);
+        if (canvas) pages.push({ canvas: canvas, runs: runsFromItems(content.items, viewport) });
         textUsed++;
         setStatus('صفحة ' + n + ' من ' + total + ' — نُسخ من طبقة النص. ' + (total - n) + ' متبقية.');
         continue;
@@ -482,23 +665,21 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
 
       if (stopped) break;
       setStatus('صفحة ' + n + ' من ' + total + ' — صورة، جارٍ قراءتها بالتعرّف الضوئي… ' + (total - n) + ' متبقية.');
-      var canvas;
-      try {
-        canvas = await renderPage(page, 2);
-      } catch (e) {
+      if (!canvas) {
         addPageResult(n, 'ocr', '');
         continue;
       }
       var rec;
       try {
         var w = await getWorker();
-        rec = await w.recognize(canvas);
+        rec = await w.recognize(canvas, {}, { blocks: true, text: true });
       } catch (e) {
         setStatus('توقف محرّك التعرّف الضوئي عند الصفحة ' + n + '.', true);
         break;
       }
       var arabic = (rec && rec.data && rec.data.text ? rec.data.text : '').replace(/\n{3,}/g, '\n\n').trim();
       addPageResult(n, 'ocr', arabic);
+      pages.push({ canvas: canvas, runs: runsFromBlocks(rec && rec.data ? rec.data.blocks : null) });
       ocrUsed++;
       setBar(2 + n * pageSlice);
     }
@@ -512,6 +693,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       setBar(100);
       setStatus('تم: ' + total + ' صفحة' + (total === 1 ? '' : 's') + ' — ' + textUsed + ' from a text layer, ' + ocrUsed + ' read with OCR. Check numbers and names before you rely on them.');
       copyEl.hidden = results.length === 0;
+      spdfEl.hidden = pages.length === 0;
     }
   }
 
@@ -535,6 +717,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     setStatus('سيتوقف بعد هذه الصفحة…');
   });
 
+  spdfEl.addEventListener('click', buildSearchablePdf);
   copyEl.addEventListener('click', function () {
     var text = results.map(function (r) {
       return '— Page ' + r.page + ' (' + (r.method === 'ocr' ? 'OCR' : 'طبقة النص') + ') —\n' + r.text;
