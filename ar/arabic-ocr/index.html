@@ -298,7 +298,7 @@
       <h2 id="measured" class="section-title">دقة القراءة، مقاسة</h2>
     </div>
     <div class="prose">
-      <p>Plenty of OCR pages promise "high accuracy" and stop there. These numbers come from running this page on five images we made ourselves, on 27 December 2026, in Chrome, with the Arabic model the page ships (Tesseract 5.1.1, <code>ara</code> fast data). Accuracy counts characters: one minus the edit distance between what came back and the text that was in the picture, divided by the length of the longer string. One pass per image, nothing corrected by hand, and no image dropped after seeing its result.</p>
+      <p>كثير من صفحات التعرّف الضوئي تَعِد بـ«دقة عالية» وتقف عند هذا الحد. هذه الأرقام من تشغيل الصفحة على خمس صور صنعناها بأنفسنا، في 27 ديسمبر 2026، على Chrome، بنموذج العربية الذي تُنزّله الصفحة (Tesseract 5.1.1 بملف العربية السريع). الدقة تُحسب بالحرف: واحد ناقص مسافة التعديل بين ما رجع وما كان في الصورة، مقسومة على طول النص الأطول. محاولة واحدة لكل صورة، دون أي تصحيح يدوي، ودون حذف أي صورة بعد رؤية نتيجتها.</p>
     </div>
     <div class="tp-scroll">
       <table class="tp-table">
@@ -319,8 +319,8 @@
       <div class="tp-sample-row"><p class="tp-sample-l">ما رجع</p><p dir="rtl" lang="ar">رجا بك فيتول بيك. هزه أوا لقراءة النص العربي من الصور.</p></div>
     </div>
     <div class="prose">
-      <p><strong>Character accuracy flatters handwriting.</strong> The Nastaliq sample scores 86.4%, yet two of its nine words are gone. A score hides a lost word, so read handwritten output line by line instead of trusting the number.</p>
-      <p><strong>Arabic-Indic digits are the weak spot.</strong> 74.2% on the invoice line means about one character in four is wrong, and the wrong ones are the numbers you would copy into a document: 456 came back as 601. Type amounts, dates and reference numbers yourself, and check every figure the page gives you.</p>
+      <p>نسبة الحروف تُجمّل الخط اليدوي. عيّنة النستعليق سجّلت 86.4%، ومع ذلك غابت كلمتان من تسع. النسبة تُخفي الكلمة الضائعة، فاقرأ ناتج الخط اليدوي سطرًا سطرًا بدل الوثوق بالرقم.</p>
+      <p>الأرقام الهندية أضعف نقطة. 74.2% في سطر الفاتورة تعني أن حرفًا من كل أربعة تقريبًا خطأ، والخطأ في الأرقام التي ستنقلها إلى مستند: 456 رجعت 601. اكتب المبالغ والتواريخ وأرقام المستندات بنفسك، وراجع كل رقم تعطيه الصفحة.</p>
       <p>خمس صور وثلاث جمل عيّنة صغيرة، وهي صغيرة بقصد: يمكن لأي أحد إعادة كل رقم بالصور نفسها، وهذه الصفحة لم تتغيّر منذ التشغيل. النص العربي المطبوع هو ما تجيده الأداة. وكل ما لم يُدرَّب عليه النموذج، مثل الخط اليدوي أو التنسيق الثقيل، يخرج مسودة تحتاج تصحيحًا.</p>
     </div>
   </section>
