@@ -55,7 +55,8 @@
     "No. The pages cannot be drawn without the password. Open the file in a PDF reader, save an unprotected copy, and convert that.": "لا. لا يمكن رسم الصفحات دون كلمة المرور. افتح الملف في قارئ PDF، واحفظ نسخة غير محمية، ثم حوّل تلك النسخة.",
     "The PDF is read and drawn on your own device. Nothing is uploaded, and the images exist only in this tab until you download them.": "يُقرأ ملف PDF ويُرسم على جهازك. لا يُرفع شيء، والصور موجودة في هذا التبويب فقط حتى تنزّلها.",
     "This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, a local copy of the PDF renderer and a local worker file, so once the page is open the tool keeps working with the network switched off.": "هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة ونسخة محلية من محرّك عرض PDF وملف معالجة، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.",
-    "Compress PDF": "ضغط PDF"
+    "Compress PDF": "ضغط PDF",
+    ". Press Convert to JPG.": ". اضغط حوّل إلى JPG."
   },
   "js": {
     "Download": "تنزيل",
@@ -73,6 +74,7 @@
     "The background worker could not start, so the PDF cannot be rendered in this browser.": "تعذّر تشغيل المعالجة في الخلفية، لذلك لا يمكن رسم الملف في هذا المتصفح.",
     "Please choose a PDF file.": "اختر ملف PDF أولًا.",
     "Download started: ": "بدأ التنزيل: ",
-    "The ZIP could not be built. Download the pages one by one instead.": "تعذّر إنشاء ملف ZIP. نزّل الصفحات واحدة تلو الأخرى."
+    "The ZIP could not be built. Download the pages one by one instead.": "تعذّر إنشاء ملف ZIP. نزّل الصفحات واحدة تلو الأخرى.",
+    ". Press Convert to JPG.": ". اضغط حوّل إلى JPG."
   }
 }

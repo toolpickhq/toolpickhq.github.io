@@ -481,7 +481,7 @@
     if (secs > 0) {
       total = secs;
       remaining = secs;
-      statusEl.textContent = 'جاهز: ' + format(secs) + '. Press Start.';
+      statusEl.textContent = 'جاهز: ' + format(secs) + '. اضغط ابدأ.';
       statusEl.removeAttribute('data-tone');
       paint();
     }
@@ -503,7 +503,7 @@
       plusBtn.disabled = false;
       startBtn.textContent = 'ابدأ';
       setInputs(secs);
-      statusEl.textContent = 'جاهز: ' + format(secs) + '. Press Start.';
+      statusEl.textContent = 'جاهز: ' + format(secs) + '. اضغط ابدأ.';
       statusEl.removeAttribute('data-tone');
       paint();
     });

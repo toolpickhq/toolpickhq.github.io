@@ -156,6 +156,9 @@ def localise_links(doc, slug, ar_slugs):
     # literals, not attributes: on a page two folders deep they would resolve
     # under /ar/<slug>/ and 404. Anchor them to the site root.
     doc = re.sub(r"(['\"])vendor/", r"\1/vendor/", doc)
+    # Web Workers are started from a string literal too: a relative worker file
+    # 404s from a page two folders deep and the tool fails without a message.
+    doc = re.sub(r"(['\"])([a-z0-9-]+\.worker\.js)\1", lambda m: m.group(1) + '/' + m.group(2) + m.group(1), doc)
     return doc
 
 

@@ -352,7 +352,7 @@
   var RTL = /[\u0590-\u05FF\u0600-\u06FF\u0700-\u074F\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
 
   var state = { file: null, blob: null, name: 'document.pdf', busy: false };
-  var worker = new Worker('word-to-pdf.worker.js');
+  var worker = new Worker('/word-to-pdf.worker.js');
 
   function formatBytes(n) {
     if (n < 1024) return n + ' B';
@@ -597,7 +597,7 @@
     fileEl.disabled = true;
     resultEl.hidden = true;
     setBar(0, 1);
-    setStatus('Reading the document\u2026');
+    setStatus('جارٍ قراءة المستند…');
     worker.postMessage({ type: 'parse', file: state.file });
   });
 

@@ -50,7 +50,8 @@
     "What about headers, footers and page numbers?": "وماذا عن الرؤوس والتذييلات وأرقام الصفحات؟",
     "They are not carried over. The body of the document is converted, with page numbers added by the PDF viewer rather than by the document.": "لا تنتقل. يُحوَّل متن المستند فقط، وتُضاف أرقام الصفحات من عارض PDF لا من المستند نفسه.",
     "Your document is read and laid out on your own device. Nothing is uploaded, nothing is stored, and the PDF exists only in this tab until you download it.": "يُقرأ مستندك ويُرتَّب على جهازك. لا يُرفع شيء ولا يُخزَّن شيء، وملف PDF موجود في هذا التبويب فقط حتى تنزّله.",
-    "This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, local copies of the libraries it uses and a local worker file, so once the page is open the tool keeps working with the network switched off.": "هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة ونسخًا محلية من المكتبات التي تستخدمها وملف معالجة، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت."
+    "This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, local copies of the libraries it uses and a local worker file, so once the page is open the tool keeps working with the network switched off.": "هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة ونسخًا محلية من المكتبات التي تستخدمها وملف معالجة، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.",
+    "Reading the document\\u2026": "جارٍ قراءة المستند…"
   },
   "js": {
     "The conversion stopped.": "تم إيقاف التحويل.",
@@ -68,6 +69,7 @@
     "The background worker could not start, so the document cannot be read in this browser.": "تعذّر تشغيل المعالجة في الخلفية، لذلك لا يمكن قراءة المستند في هذا المتصفح.",
     "Please choose a .docx file. An old .doc has to be saved as .docx first.": "اختر ملف .docx. أما ملف .doc القديم فيجب حفظه بصيغة .docx أولًا.",
     "Download started: ": "بدأ التنزيل: ",
-    " Some formatting in the document was not recognised and was left out.": " بعض التنسيقات في المستند لم يُتعرَّف عليها فتُركت خارج الملف."
+    " Some formatting in the document was not recognised and was left out.": " بعض التنسيقات في المستند لم يُتعرَّف عليها فتُركت خارج الملف.",
+    "Reading the document\\u2026": "جارٍ قراءة المستند…"
   }
 }

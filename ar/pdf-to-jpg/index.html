@@ -411,7 +411,7 @@
 
   function ensureWorker() {
     if (worker) return worker;
-    worker = new Worker('pdf-to-jpg.worker.js');
+    worker = new Worker('/pdf-to-jpg.worker.js');
     worker.onmessage = function (e) {
       var m = e.data || {};
       if (m.type === 'info') {
@@ -444,7 +444,7 @@
     state.base = baseName(file.name);
     clearResults();
     goBtn.disabled = false;
-    setStatus(file.name + ' \u00b7 ' + formatBytes(file.size) + '. Press Convert to JPG.');
+    setStatus(file.name + ' \u00b7 ' + formatBytes(file.size) + '. اضغط حوّل إلى JPG.');
   });
 
   qualityEl.addEventListener('input', function () {

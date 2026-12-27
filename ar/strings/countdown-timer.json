@@ -60,7 +60,8 @@
     "Yes, open the page in another tab. Each tab keeps its own countdown.": "نعم، افتح الصفحة في تبويب آخر. لكل تبويب عدّه الخاص.",
     "Does it work offline?": "هل يعمل دون إنترنت؟",
     "Yes. Everything is in the page, including the beep, which the browser synthesises. There is no account and nothing is stored.": "نعم. كل شيء داخل الصفحة، بما في ذلك صوت التنبيه الذي يصنعه المتصفح. لا حساب ولا تخزين.",
-    "The countdown runs in your browser and nothing is sent anywhere. No account, no cookie, and no record of the times you set.": "يجري العد التنازلي داخل متصفحك ولا يُرسل شيء إلى أي مكان. لا حساب ولا ملف تعريف ولا سجل للأوقات التي ضبطتها."
+    "The countdown runs in your browser and nothing is sent anywhere. No account, no cookie, and no record of the times you set.": "يجري العد التنازلي داخل متصفحك ولا يُرسل شيء إلى أي مكان. لا حساب ولا ملف تعريف ولا سجل للأوقات التي ضبطتها.",
+    ". Press Start.": ". اضغط ابدأ."
   },
   "js": {
     " · Countdown Timer": " · مؤقّت العد التنازلي",
@@ -74,6 +75,7 @@
     "Paused at ": "متوقف عند ",
     "Reset to ": "أُعيد الضبط إلى ",
     "One minute added.": "أُضيفت دقيقة.",
-    "Ready: ": "جاهز: "
+    "Ready: ": "جاهز: ",
+    ". Press Start.": ". اضغط ابدأ."
   }
 }
