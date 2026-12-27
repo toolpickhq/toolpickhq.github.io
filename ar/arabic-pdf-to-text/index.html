@@ -187,7 +187,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
         <div class="tp-actions">
           <button class="tp-btn tp-btn--ghost" type="button" id="tp-pdf-stop" hidden>إيقاف</button>
           <button class="tp-btn tp-btn--ghost" type="button" id="tp-pdf-copy" hidden>انسخ النص كله</button>
-          <button class="tp-btn tp-btn--ghost" type="button" id="tp-pdf-spdf" hidden>Download searchable PDF</button>
+          <button class="tp-btn tp-btn--ghost" type="button" id="tp-pdf-spdf" hidden>نزّل PDF قابلًا للبحث</button>
         </div>
 
         <div id="tp-pdf-out"></div>
@@ -497,7 +497,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
   async function buildSearchablePdf() {
     if (!pages.length) return;
     spdfEl.disabled = true;
-    setStatus('Building the searchable PDF in this tab…');
+    setStatus('جارٍ بناء ملف PDF القابل للبحث داخل هذا التبويب…');
     try {
       var JS = await loadLib('vendor/jspdf.umd.min.js', 'jspdf');
       await loadLib('vendor/cv-arabic-font.js', 'TP_CV_FONT');
@@ -526,9 +526,9 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       a.download = (fileName ? fileName.replace(/\.pdf$/i, '') : 'document') + '-searchable.pdf';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-      setStatus('Searchable PDF downloaded. Every page is the picture you saw, with the text underneath it, so search and copy work in any viewer.');
+      setStatus('تم تنزيل ملف PDF القابل للبحث. كل صفحة هي الصورة التي رأيتها، والنص تحتها، فيعمل البحث والنسخ في أي عارض.');
     } catch (e) {
-      setStatus('The searchable PDF could not be built in this browser. The text above is unaffected.', true);
+      setStatus('تعذّر بناء ملف PDF القابل للبحث في هذا المتصفح. النص أعلاه لم يتأثر.', true);
     }
     spdfEl.disabled = false;
   }
