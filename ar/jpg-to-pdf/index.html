@@ -605,7 +605,8 @@
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
 
-      setStatus('ملف PDF جاهز: ' + items.length + ' page' + (items.length === 1 ? '' : 's') + ', ' + fmtBytes(blob.size) + '. Check your downloads.', 'ok');
+      var pageWord = items.length === 1 ? 'صفحة' : 'صفحات';
+      setStatus('ملف PDF جاهز: ' + items.length + ' ' + pageWord + ', ' + fmtBytes(blob.size) + '. راجع التنزيلات.', 'ok');
     } catch (e) {
       setStatus('تعذّر إنشاء ملف PDF: ' + (e && e.message ? e.message : 'unknown error'), 'bad');
     }

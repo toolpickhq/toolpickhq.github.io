@@ -67,7 +67,11 @@
     "How many images can I add?": "كم صورة أستطيع إضافتها؟",
     "As many as your device can hold in memory. Each one is re-encoded when you add it, so a few hundred phone photos is the practical limit before the tab gets slow.": "بقدر ما يستطيع جهازك استيعابه في الذاكرة. تُعاد ترميز كل صورة عند إضافتها، فبضع مئات من صور الهاتف هي الحد العملي قبل أن يبطؤ التبويب.",
     "Your images never leave your device. Each file is read by the page, re-encoded in memory and written into a PDF there; nothing is uploaded, and no copy is kept after you close the tab.": "صورك لا تغادر جهازك أبدًا. تقرأ الصفحة كل ملف، وتعيد ترميزه في الذاكرة، وتكتبه في ملف PDF هناك؛ لا يُرفع شيء، ولا تُحفظ أي نسخة بعد إغلاق التبويب.",
-    "Images in this PDF": "الصور في ملف PDF هذا"
+    "Images in this PDF": "الصور في ملف PDF هذا",
+    "page": "صفحة",
+    "pages": "صفحات",
+    "PDF ready: ": "ملف PDF جاهز: ",
+    ". Check your downloads.": ". راجع التنزيلات."
   },
   "js": {
     "Page ": "صفحة ",
@@ -87,6 +91,9 @@
     " of ": " من ",
     "Writing the PDF…": "جارٍ كتابة ملف PDF…",
     "PDF ready: ": "ملف PDF جاهز: ",
-    "Could not build the PDF: ": "تعذّر إنشاء ملف PDF: "
+    "Could not build the PDF: ": "تعذّر إنشاء ملف PDF: ",
+    "page": "صفحة",
+    "pages": "صفحات",
+    ". Check your downloads.": ". راجع التنزيلات."
   }
 }

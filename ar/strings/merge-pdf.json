@@ -10,7 +10,12 @@
     "og_alt": "دمج ملفات PDF — اجمع عدة ملفات في ملف واحد بالترتيب الذي تختاره.",
     "card": "اجمع عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره."
   },
-  "related": ["compress-pdf", "jpg-to-pdf", "pdf-to-jpg", "word-to-pdf"],
+  "related": [
+    "compress-pdf",
+    "jpg-to-pdf",
+    "pdf-to-jpg",
+    "word-to-pdf"
+  ],
   "strings": {
     "Merge PDF": "دمج ملفات PDF",
     "Put several PDFs together into one file, in the order you choose. Add the files, move them up or down, merge, download. Everything happens in your browser.": "اجمع عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره. أضف الملفات، وحرّكها لأعلى أو لأسفل، ثم ادمجها ونزّلها. كل ذلك يحدث داخل متصفحك.",
@@ -44,7 +49,10 @@
     "Can I take only some pages from a file?": "هل أستطيع أخذ بعض الصفحات فقط من ملف؟",
     "Not yet. This tool joins whole documents. If you need a page range, split the file first and add the part you want.": "ليس بعد. هذه الأداة تضم مستندات كاملة. إن كنت تحتاج نطاقًا من الصفحات، فقسّم الملف أولًا ثم أضف الجزء الذي تريده.",
     "Your files are opened and joined on your own device. Nothing is uploaded, nothing is stored, and the merged file exists only in this tab until you download it.": "تُفتح ملفاتك وتُضم على جهازك. لا يُرفع شيء ولا يُخزَّن شيء، والملف المدمج موجود في هذا التبويب فقط حتى تنزّله.",
-    "This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, a local PDF library and a local worker file, so once the page is open the tool keeps working with the network switched off.": "هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة ومكتبة PDF وملف معالجة، كلها من الموقع نفسه، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت."
+    "This page has no analytics, no tracking scripts and no third-party requests. It loads one local stylesheet, a local PDF library and a local worker file, so once the page is open the tool keeps working with the network switched off.": "هذه الصفحة بلا أدوات تحليل أو تتبّع أو طلبات لمواقع خارجية. تُحمِّل ورقة أنماط واحدة ومكتبة PDF وملف معالجة، كلها من الموقع نفسه، فبمجرد أن تُفتح الصفحة تستمر الأداة في العمل حتى مع إيقاف الإنترنت.",
+    "Ready to merge ": "جاهز للدمج: ",
+    " file.": " ملف",
+    " files.": " ملفات"
   },
   "js": {
     "Move ": "نقل ",
@@ -64,8 +72,9 @@
     " files joined into ": " ملفات ضُمّت في ",
     "The merge did not finish. Please try again.": "لم يكتمل الدمج. حاول مرة أخرى.",
     "Ready to merge ": "جاهز للدمج: ",
-    " files.": " ملفات.",
+    " files.": " ملفات",
     "The background worker could not start, so the merge cannot run in this browser.": "تعذّر تشغيل المعالجة في الخلفية، لذلك لا يمكن تنفيذ الدمج في هذا المتصفح.",
-    "Download started: ": "بدأ التنزيل: "
+    "Download started: ": "بدأ التنزيل: ",
+    " file.": " ملف"
   }
 }

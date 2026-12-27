@@ -598,7 +598,8 @@
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 20000);
 
-      setStatus('PDF ready: ' + items.length + ' page' + (items.length === 1 ? '' : 's') + ', ' + fmtBytes(blob.size) + '. Check your downloads.', 'ok');
+      var pageWord = items.length === 1 ? 'page' : 'pages';
+      setStatus('PDF ready: ' + items.length + ' ' + pageWord + ', ' + fmtBytes(blob.size) + '. Check your downloads.', 'ok');
     } catch (e) {
       setStatus('Could not build the PDF: ' + (e && e.message ? e.message : 'unknown error'), 'bad');
     }

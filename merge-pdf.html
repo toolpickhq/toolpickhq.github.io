@@ -518,7 +518,7 @@
       render();
       updateSummary();
       if (!busy && items.every(function (x) { return x.pages !== null || x.error; })) {
-        setStatus('Ready to merge ' + items.length + ' files.');
+        setStatus('Ready to merge ' + items.length + (items.length === 1 ? ' file.' : ' files.'));
       }
     } else if (m.type === 'failed') {
       var bad = find(m.id);

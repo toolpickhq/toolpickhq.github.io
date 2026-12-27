@@ -525,7 +525,7 @@
       render();
       updateSummary();
       if (!busy && items.every(function (x) { return x.pages !== null || x.error; })) {
-        setStatus('جاهز للدمج: ' + items.length + ' ملفات.');
+        setStatus('جاهز للدمج: ' + items.length + (items.length === 1 ? ' ملف' : ' ملفات'));
       }
     } else if (m.type === 'failed') {
       var bad = find(m.id);
