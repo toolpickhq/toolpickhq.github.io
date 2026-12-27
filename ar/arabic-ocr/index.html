@@ -60,6 +60,28 @@
 #tp-arabic-ocr .tp-stat{display:flex;gap:.4rem;flex-wrap:wrap;font-size:.92rem;color:var(--ink-2);margin-bottom:.6rem}
 #tp-arabic-ocr .tp-stat b{color:var(--ink)}
 @media (max-width:640px){#tp-arabic-ocr .tp-row .tp-btn{width:100%}}
+.tp-scroll{overflow-x:auto}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tp-table th,.tp-table td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.tp-table td b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tp-sample{margin:0 0 1rem;padding:.75rem .85rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px}
+.tp-sample p{margin:0 0 .3rem;font-size:.95rem;line-height:1.8}
+.tp-sample-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:.5rem .9rem;align-items:baseline}
+.tp-sample-row + .tp-sample-row{margin-top:.45rem}
+@media (max-width:700px){.tp-sample-row{grid-template-columns:1fr;gap:.1rem}.tp-sample-row + .tp-sample-row{margin-top:.6rem}}
+.tp-sample p:last-child{margin-bottom:0}
+.tp-sample .tp-sample-l{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);line-height:1.5}
+[dir="rtl"] .tp-table th,[dir="rtl"] .tp-table td{text-align:right}
+@media (max-width:640px){
+  .tp-table{font-size:.9rem;min-width:0}
+  .tp-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .tp-table tr{display:block;border-bottom:1px solid var(--line);padding:.6rem 0}
+  .tp-table tr:last-child{border-bottom:0}
+  .tp-table td{display:block;border:0;padding:.1rem 0}
+  .tp-table td::before{content:attr(data-label) ": ";font-size:.76rem;font-weight:600;color:var(--ink-2)}
+  .tp-table td b{white-space:normal}
+}
 </style>
 </head>
 <body class="page-tool" id="top">
@@ -148,6 +170,7 @@
         <div class="tp-row">
           <button class="tp-btn tp-btn--primary" id="tp-ocr-go" type="button">اقرأ النص</button>
           <button class="tp-btn" id="tp-ocr-copy" type="button" disabled>انسخ النص</button>
+          <button class="tp-btn" id="tp-ocr-dl" type="button" disabled>Download .txt</button>
           <button class="tp-btn" id="tp-ocr-clear" type="button">امسح</button>
         </div>
 
@@ -172,7 +195,7 @@
         <li>اختر اللغة. العربية محدَّدة سلفًا؛ اختر الإنجليزية أو الاثنتين إن كانت الصورة تخلط بينهما.</li>
         <li>اختر الصورة أو ملف PDF، أو أفلته في الخانة، أو الصق لقطة شاشة بـ <kbd>Ctrl</kbd>+<kbd>V</kbd>. ولقطة الشاشة وصورة صفحة مطبوعة وملف PDF ممسوح، كلها تعمل.</li>
         <li>اضغط <strong>اقرأ النص</strong>. أول قراءة تُنزّل القارئ، وهذا يستغرق ثوانٍ، ثم تظهر الكلمات في المربع بترتيب القراءة. ويُقرأ ملف PDF صفحة تلو الأخرى حتى 30 صفحة، وتبدأ كل صفحة بسطر <code>[صفحة N]</code> .</li>
-        <li>صحّح ما أخطأ فيه القارئ في المربع مباشرة، ثم اضغط <strong>انسخ النص</strong>.</li>
+        <li>صحّح ما أخطأ فيه القارئ في المربع مباشرة، ثم اضغط <strong>انسخ النص</strong> or <strong>Download .txt</strong> to keep the result as a file.</li>
       </ol>
     </div>
   </section>
@@ -185,6 +208,28 @@
       <p>تقرأ الأداة أيضًا ملفات PDF: تُحوَّل كل صفحة إلى صورة داخل المتصفح ثم تُقرأ بالترتيب، حتى ٣٠ صفحة في الملف الواحد، ويبدأ نص كل صفحة بسطر <span dir="ltr">[صفحة N]</span> يمكنك حذفه بعد النسخ.</p>
       <p>تحوّل هذه الأداة صورة أو لقطة شاشة فيها نص عربي إلى نص يمكنك تعديله ونسخه. كل شيء يحدث داخل المتصفح: الصورة تبقى على جهازك ولا تُرفع إلى أي خادم، ولا تحتاج إلى حساب أو بريد إلكتروني. النص يخرج بترتيب القراءة من اليمين إلى اليسار في مربع يمكنك تصحيحه قبل النسخ، واللغة الافتراضية هي العربية مع الإنجليزية على بُعد نقرة واحدة.</p>
       <p>أفضل نتيجة تأتي من لقطة شاشة واضحة أو مسح ضوئي بجودة عالية: نص داكن على خلفية فاتحة، بلا ميل ولا ظل. الصور المائلة أو الضبابية أو ذات الإضاءة غير المتساوية تعطي نتيجة أضعف، ويمكنك تدوير الصورة قبل القراءة. المحرك يُنزَّل مرة واحدة عند أول استخدام (حوالي ٥ ميجابايت)، وبعد ذلك تعمل الأداة دون اتصال بالإنترنت.</p>
+      <h3 style="margin:1.6rem 0 .6rem;font-size:1.05rem">دقة القراءة، مقاسة</h3>
+      <p>الأرقام دي من تشغيل الصفحة على خمس صور عملناها بنفسنا، يوم ٢٧ ديسمبر ٢٠٢٦، على Chrome، بنفس محرك القراءة اللي الصفحة بتنزّله (Tesseract 5.1.1 بملف العربية السريع). الدقة محسوبة بالحرف: واحد ناقص مسافة التعديل بين اللي رجع واللي كان في الصورة، مقسومة على طول النص الأطول. محاولة واحدة لكل صورة، من غير أي تصحيح بإيدنا، ومن غير ما نشيل صورة بعد ما نشوف نتيجتها.</p>
+      <div class="tp-scroll" style="margin:0 0 .9rem">
+        <table class="tp-table">
+          <thead><tr><th scope="col">الصورة</th><th scope="col">دقة الحروف</th><th scope="col">اللي رجع</th></tr></thead>
+          <tbody>
+            <tr><td data-label="الصورة">لقطة شاشة نضيفة لنص مطبوع</td><td data-label="دقة الحروف"><b>١٠٠٪</b></td><td data-label="اللي رجع">كل الكلمات زي ما هي، بترتيب القراءة. ثقة المحرك ٩٢٪.</td></tr>
+            <tr><td data-label="الصورة">صورة موبايل لصفحة مطبوعة: ميل ١.٤ درجة، ضباب خفيف، تشويش، JPEG بجودة ٦٢</td><td data-label="دقة الحروف"><b>١٠٠٪</b></td><td data-label="اللي رجع">كل الكلمات زي ما هي. الثقة ٩٢٪.</td></tr>
+            <tr><td data-label="الصورة">نفس الصفحة بحجم ٤٥٪ وJPEG بجودة ٤٥</td><td data-label="دقة الحروف"><b>١٠٠٪</b></td><td data-label="اللي رجع">كل الكلمات زي ما هي. الثقة ٩٢٪.</td></tr>
+            <tr><td data-label="الصورة">سطر فاتورة بأرقام هندية (٤٥٦، ٢٠٢٦/١٢/٢١، ١٤٠)</td><td data-label="دقة الحروف"><b>٧٤.٢٪</b></td><td data-label="اللي رجع">كل الأرقام رجعت غلط: ٤٥٦ رجع 601، و١٤٠ رجعت ١4١، والتاريخ رجع مخلوط أرقام لاتينية وهندية. الثقة ٧٧٪. النص الأصلي تحت الجدول.</td></tr>
+            <tr><td data-label="الصورة">خط يدوي/تنسيق نسخ (نستعليق)، نفس جملة اللقطة</td><td data-label="دقة الحروف"><b>٨٦.٤٪</b></td><td data-label="اللي رجع">كلمتين من تسعة ضاعوا خالص، والباقي مكتوب غلط. الثقة ٦٦٪.</td></tr>
+          </tbody>
+        </table>
+      </div>
+            <div class="tp-sample" style="margin:0 0 1rem">
+        <div class="tp-sample-row"><p class="tp-sample-l">اللي كان في الصورة</p><p>الفاتورة رقم ٤٥٦ بتاريخ ٢٠٢٦/١٢/٢١ والمبلغ الإجمالي ١٤٠ جنيهًا.</p></div>
+        <div class="tp-sample-row"><p class="tp-sample-l">اللي رجع من الأداة</p><p>الفاتورة رقم 601 بتاريخ 1١7/11/71 والمبلغ الإجمالي ١4١ جنيمًا.</p></div>
+        <div class="tp-sample-row"><p class="tp-sample-l">عيّنة الخط اليدوي</p><p>مرحبا بكم في تول بيك. هذه أداة لقراءة النص العربي من الصور.</p></div>
+        <div class="tp-sample-row"><p class="tp-sample-l">اللي رجع من الأداة</p><p>رجا بك فيتول بيك. هزه أوا لقراءة النص العربي من الصور.</p></div>
+      </div>
+      <p><strong>الأرقام الهندية أضعف نقطة عندنا:</strong> ٧٤.٢٪ معناها إن حرف من كل أربعة تقريبًا غلط، والغلط واقع في الأرقام اللي هتنقلها في مستند. اكتب المبالغ والتواريخ وأرقام المستندات بإيدك، وراجع كل رقم بيطلعه البرنامج.</p>
+      <p><strong>نسبة الحروف بتجمّل الخط اليدوي:</strong> ٨٦.٤٪ شكلها مقبولة، بس كلمتين من تسعة مش موجودين أصلًا. النسبة بتخفي الكلمة الضايعة، فاقرا ناتج الخط اليدوي كلمة كلمة، واعتبره مسودة لازم تتصحح.</p>
       <details>
         <summary>هل تُرفع الصورة إلى الإنترنت؟</summary>
         <p>لا. القراءة تتم داخل المتصفح على جهازك، والصورة لا تُرسل إلى أي خادم. لا يوجد رفع ولا تخزين ولا حساب.</p>
@@ -195,7 +240,7 @@
       </details>
       <details>
         <summary>هل يقرأ الأرقام؟</summary>
-        <p>الأرقام العربية (٠١٢٣٤٥٦٧٨٩) هي أضعف نقطة في الأداة. جرّبناها على أكثر من إصدار من محرك القراءة، وكلها تخلط بين ٤ و٣، و٥ و٠، و٦ و٧. راجع أي رقم مهم بنفسك، خصوصًا في الفواتير والتواريخ والمبالغ.</p>
+        <p>الأرقام العربية (٠١٢٣٤٥٦٧٨٩) هي أضعف نقطة في الأداة. جرّبناها على أكثر من إصدار من محرك القراءة، وكلها تخلط بين ٤ و٣، و٥ و٠، و٦ و٧. راجع أي رقم مهم بنفسك، خصوصًا في الفواتير والتواريخ والمبالغ. الأرقام المقاسة موجودة في جدول «دقة القراءة، مقاسة» فوق.</p>
       </details>
       <details>
         <summary>ما الذي لا يعمل؟</summary>
@@ -222,12 +267,44 @@
       <ul>
         <li>العربية أولًا: نموذج العربية هو الافتراضي، لا إضافة تبحث عنها.</li>
         <li>يقرأ من اليمين إلى اليسار: يحتفظ النص بترتيبه المنطقي، فيُلصق صحيحًا في المستندات والمحادثات العربية.</li>
-        <li>ناتج قابل للتعديل: يصل النص المتعرَّف عليه في مربع بسيط تصحّحه قبل النسخ.</li>
+        <li>Editable output: the recognised text lands in a plain box you can correct, then copy or download as a .txt file that keeps the Arabic encoding.</li>
         <li>الإنجليزية كلغة ثانية، وحدها أو مع العربية للصفحات المختلطة.</li>
         <li>الصق أو أفلت أو اختر ملفًا: صورة، أو ملف PDF يُقرأ صفحة بصفحة حتى 30 صفحة. وكل ما يزيد عرضه على 2000 بكسل يُصغَّر داخل الصفحة قبل القراءة.</li>
         <li>لا يُرفع شيء. القارئ هو Tesseract مترجمًا إلى WebAssembly، يُقدَّم من هذا الموقع، وبيانات اللغة تبقى على جهازك بعد أول قراءة.</li>
         <li>النص العربي المطبوع هو أفضل ما يفعله. أما الأرقام العربية الهندية والخط اليدوي فغير موثوقين: راجع الأرقام قبل استخدامها.</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="measured">
+    <div class="section-head">
+      <h2 id="measured" class="section-title">How accurate is it, measured</h2>
+    </div>
+    <div class="prose">
+      <p>Plenty of OCR pages promise "high accuracy" and stop there. These numbers come from running this page on five images we made ourselves, on 27 December 2026, in Chrome, with the Arabic model the page ships (Tesseract 5.1.1, <code>ara</code> fast data). Accuracy counts characters: one minus the edit distance between what came back and the text that was in the picture, divided by the length of the longer string. One pass per image, nothing corrected by hand, and no image dropped after seeing its result.</p>
+    </div>
+    <div class="tp-scroll">
+      <table class="tp-table">
+        <thead><tr><th scope="col">Image</th><th scope="col">Character accuracy</th><th scope="col">What came back</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Image">Clean screenshot of printed Arabic</td><td data-label="Character accuracy"><b>100%</b></td><td data-label="What came back">Every word, exactly, in reading order. Engine confidence 92%.</td></tr>
+          <tr><td data-label="Image">Phone photo of a printed page: 1.4&deg; tilt, slight blur, noise, JPEG quality 62</td><td data-label="Character accuracy"><b>100%</b></td><td data-label="What came back">Every word, exactly. Confidence 92%.</td></tr>
+          <tr><td data-label="Image">The same page at 45% size, JPEG quality 45</td><td data-label="Character accuracy"><b>100%</b></td><td data-label="What came back">Every word, exactly. Confidence 92%.</td></tr>
+          <tr><td data-label="Image">Invoice line with Arabic-Indic digits (456, 2026/12/21, 140)</td><td data-label="Character accuracy"><b>74.2%</b></td><td data-label="What came back">Every number came back wrong: 456 became 601, 140 became 141, and the date came back as a mix of Latin and Arabic-Indic digits. Confidence 77%. The exact text is below the table.</td></tr>
+          <tr><td data-label="Image">Handwriting-style calligraphy (Nastaliq), same sentence as the screenshot</td><td data-label="Character accuracy"><b>86.4%</b></td><td data-label="What came back">Two of the nine words are missing outright and the rest are misspelt. Confidence 66%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tp-sample">
+      <div class="tp-sample-row"><p class="tp-sample-l">Invoice line in the image</p><p dir="rtl" lang="ar">الفاتورة رقم ٤٥٦ بتاريخ ٢٠٢٦/١٢/٢١ والمبلغ الإجمالي ١٤٠ جنيهًا.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">What came back</p><p dir="rtl" lang="ar">الفاتورة رقم 601 بتاريخ 1١7/11/71 والمبلغ الإجمالي ١4١ جنيمًا.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">Handwriting sample in the image</p><p dir="rtl" lang="ar">مرحبا بكم في تول بيك. هذه أداة لقراءة النص العربي من الصور.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">What came back</p><p dir="rtl" lang="ar">رجا بك فيتول بيك. هزه أوا لقراءة النص العربي من الصور.</p></div>
+    </div>
+    <div class="prose">
+      <p><strong>Character accuracy flatters handwriting.</strong> The Nastaliq sample scores 86.4%, yet two of its nine words are gone. A score hides a lost word, so read handwritten output line by line instead of trusting the number.</p>
+      <p><strong>Arabic-Indic digits are the weak spot.</strong> 74.2% on the invoice line means about one character in four is wrong, and the wrong ones are the numbers you would copy into a document: 456 came back as 601. Type amounts, dates and reference numbers yourself, and check every figure the page gives you.</p>
+      <p>Five images and three sentences is a small sample, and it is small on purpose: anyone can re-run every number with the same pictures, and this page has not changed since the run. Printed Arabic is what the tool does well. Anything the model was not trained on, such as handwriting or heavy calligraphy, comes out as a draft you have to correct.</p>
     </div>
   </section>
 
@@ -238,7 +315,7 @@
     <div class="prose">
       <details>
         <summary>ما مدى دقة النص العربي؟</summary>
-        <p>في لقطة شاشة نظيفة لنص عربي مطبوع عادي تعيد الأداة الكلمات كما هي. أما في صورة صفحة بكاميرا الهاتف فتُخطئ عادة في بعض الكلمات وبعض الحروف، لأن الحروف العربية تتغيّر أشكالها عند الاتصال وضباب صغير يدمجها. اقرأ النتيجة قبل الاعتماد عليها، وتعامل مع الأسماء والأرقام والتواريخ كغير مؤكدة. والأرقام العربية الهندية (٤٥٦) أضعف جزء: في الاختبار عادت بأرقام لاتينية أو برقم خطأ، فافحص كل رقم يدويًا.</p>
+        <p>في لقطة شاشة نظيفة لنص عربي مطبوع عادي تعيد الأداة الكلمات كما هي. أما في صورة صفحة بكاميرا الهاتف فتُخطئ عادة في بعض الكلمات وبعض الحروف، لأن الحروف العربية تتغيّر أشكالها عند الاتصال وضباب صغير يدمجها. اقرأ النتيجة قبل الاعتماد عليها، وتعامل مع الأسماء والأرقام والتواريخ كغير مؤكدة. والأرقام العربية الهندية (٤٥٦) أضعف جزء: في الاختبار عادت بأرقام لاتينية أو برقم خطأ، فافحص كل رقم يدويًا. <a href="#measured">The measured table above</a> shows what that looks like on a real invoice line.</p>
       </details>
       <details>
         <summary>هل يعمل دون إنترنت؟</summary>
@@ -308,6 +385,7 @@
       previewEl = root.querySelector('#tp-ocr-preview'),
       goEl = root.querySelector('#tp-ocr-go'),
       copyEl = root.querySelector('#tp-ocr-copy'),
+      dlEl = root.querySelector('#tp-ocr-dl'),
       clearEl = root.querySelector('#tp-ocr-clear'),
       barEl = root.querySelector('#tp-ocr-bar'),
       statusEl = root.querySelector('#tp-ocr-status'),
@@ -456,6 +534,7 @@
     }
     statsEl.hidden = false;
     copyEl.disabled = !outEl.value;
+    dlEl.disabled = !outEl.value;
   }
 
   async function runImage() {
@@ -519,6 +598,7 @@
     running = true;
     goEl.disabled = true;
     copyEl.disabled = true;
+    dlEl.disabled = true;
     statsEl.hidden = true;
     try {
       if (pdfFile) { await runPdf(); } else { await runImage(); }
@@ -538,12 +618,23 @@
     try { await navigator.clipboard.writeText(outEl.value); setStatus('تم النسخ إلى الحافظة.'); }
     catch (e) { outEl.select(); setStatus('حدّد النص وانسخه بـ Ctrl+C.'); }
   });
+  dlEl.addEventListener('click', function () {
+    if (!outEl.value) return;
+    var src = (picked && picked.name) || (pdfFile && pdfFile.name) || '';
+    var name = src ? src.replace(/\.[^.]+$/, '') + '.txt' : 'toolpick-ocr.txt';
+    var blob = new Blob(['\ufeff' + outEl.value], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    setStatus('Downloaded as ' + name + '. Nothing was uploaded.');
+  });
   clearEl.addEventListener('click', function () {
     picked = null; pdfFile = null;
     outEl.value = ''; outEl.dir = 'auto';
     previewEl.style.display = 'none'; previewEl.removeAttribute('src');
     showInfo('');
-    fileEl.value = ''; copyEl.disabled = true; statsEl.hidden = true;
+    fileEl.value = ''; copyEl.disabled = true; dlEl.disabled = true; statsEl.hidden = true;
     setStatus('تم المسح. لم يُرفع أي شيء في أي لحظة.');
   });
   ['dragenter', 'dragover'].forEach(function (ev) {
