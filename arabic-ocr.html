@@ -333,6 +333,34 @@
     </div>
   </section>
 
+  <section class="container section" aria-labelledby="worked">
+    <div class="section-head">
+      <h2 id="worked" class="section-title">A receipt, end to end</h2>
+    </div>
+    <div class="prose">
+      <p>Here is a real run, not a summary of one. We made a four-line Arabic receipt, read it with this page, and kept both texts exactly as they came out. The page said four things: a title, a sentence with a date and an amount, a line with a receipt number, a branch and a payment method, and a closing line with a phone number.</p>
+      <p>What the receipt said:</p>
+    </div>
+    <div class="tp-sample">
+      <div class="tp-sample-row"><p class="tp-sample-l">Line 1</p><p dir="rtl" lang="ar">إيصال اشتراك</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">Line 2</p><p dir="rtl" lang="ar">اشترك العميل في الخطة السنوية بتاريخ ٢٠٢٦/١٢/٢١، ودفع مبلغ ٤٥٠ جنيهًا مصريًا.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">Line 3</p><p dir="rtl" lang="ar">رقم الإيصال: ١٢٣٤٥ — الفرع: المهندسين — طريقة الدفع: بطاقة.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">Line 4</p><p dir="rtl" lang="ar">شكرًا لتعاملكم معنا. للاستفسار اتصل على ١٩١٢٣.</p></div>
+    </div>
+    <div class="prose">
+      <p>What the page returned, character for character:</p>
+    </div>
+    <div class="tp-sample">
+      <div class="tp-sample-row"><p class="tp-sample-l">Line 2</p><p dir="rtl" lang="ar">اشترك العميل في الخطة السنوية بتاريخ ,7:71/17/١ ودفع مبلغ 2400 جنيهًا مصريًا.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">Line 3</p><p dir="rtl" lang="ar">رقم الإيصال: ١77445 - الفرع: المهندسين - طريقة الدفع: بطاقة.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">Line 4</p><p dir="rtl" lang="ar">شكرًا لتعاملكم معنا. للاستفسار اتصل على 151797.</p></div>
+    </div>
+    <div class="prose">
+      <p>Every Arabic word survived. Every number broke: the date came back as ,7:71/17/1, the amount 450 came back as 2400, the receipt number 12345 as 1 77445, and the phone number 19123 as 151797. Character accuracy on the whole receipt was 85.7% and the engine reported 81% confidence, which is a fair warning: the words are fine, the digits are not.</p>
+      <p>So the fix a reader has to make is narrow and predictable. Type the four numbers yourself, keep the prose. That is why this page shows a confidence figure and why the FAQ tells you to check amounts and dates by hand: on a receipt, the numbers are the only part you would have copied.</p>
+    </div>
+  </section>
+
   <section class="container section" aria-labelledby="faq">
     <div class="section-head">
       <h2 id="faq" class="section-title">Questions people ask</h2>

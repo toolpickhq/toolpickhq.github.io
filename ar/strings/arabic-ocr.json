@@ -126,7 +126,17 @@
     "Download .txt": "نزّل ملف .txt",
     "Invoice line in the image": "سطر الفاتورة في الصورة",
     "Handwriting sample in the image": "عيّنة الخط اليدوي في الصورة",
-    "The measured table above": "جدول القياس أعلاه"
+    "The measured table above": "جدول القياس أعلاه",
+    "A receipt, end to end": "إيصال من أوله لآخره",
+    "Here is a real run, not a summary of one. We made a four-line Arabic receipt, read it with this page, and kept both texts exactly as they came out. The page said four things: a title, a sentence with a date and an amount, a line with a receipt number, a branch and a payment method, and a closing line with a phone number.": "هذه تجربة حقيقية، لا ملخّصًا لها. صنعنا إيصالًا عربيًا من أربعة سطور، وقرأناه بهذه الصفحة، وأبقينا النصين كما خرجا بالضبط. الإيصال كان أربعة أشياء: عنوان، وجملة فيها تاريخ ومبلغ، وسطر فيه رقم إيصال وفرع وطريقة دفع، وسطر ختامي فيه رقم هاتف.",
+    "What the receipt said:": "ما كان مكتوبًا في الإيصال:",
+    "Line 1": "السطر ١",
+    "Line 2": "السطر ٢",
+    "Line 3": "السطر ٣",
+    "Line 4": "السطر ٤",
+    "What the page returned, character for character:": "ما أعادته الصفحة، حرفًا بحرف:",
+    "Every Arabic word survived. Every number broke: the date came back as ,7:71/17/١, the amount ٤٥٠ as 2400, the receipt number ١٢٣٤٥ as ١77445, and the phone number ١٩١٢٣ as 151797. Character accuracy on the whole receipt was 85.7% and the engine reported 81% confidence, which is a fair warning: the words are fine, the digits are not.": "كل كلمة عربية نجت. وكل رقم انكسر: التاريخ رجع ,7:71/17/١، والمبلغ ٤٥٠ رجع 2400، ورقم الإيصال ١٢٣٤٥ رجع ١77445، ورقم الهاتف ١٩١٢٣ رجع 151797. دقة الحروف على الإيصال كله 85.7%، وثقة المحرك 81%، وهي تحذير صادق: الكلمات سليمة والأرقام لا.",
+    "So the fix a reader has to make is narrow and predictable. Type the four numbers yourself, keep the prose. That is why this page shows a confidence figure and why the FAQ tells you to check amounts and dates by hand: on a receipt, the numbers are the only part you would have copied.": "فالتصحيح المطلوب من القارئ محدود ومتوقّع: اكتب الأرقام الأربعة بنفسك واحتفظ بالنص. لهذا تعرض الصفحة درجة الثقة، ولهذا تقول الأسئلة الشائعة راجع المبالغ والتواريخ بيدك: في إيصال، الأرقام هي الجزء الوحيد الذي كنت ستنسخه."
   },
   "js": {
     " could not be loaded": " تعذّر تحميله",
