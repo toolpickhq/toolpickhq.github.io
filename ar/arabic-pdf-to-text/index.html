@@ -205,7 +205,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
         <li>أفلت ملف PDF في الخانة، أو اختره من ملفاتك. يُفتح الملف في هذا التبويب ولا يُرسل إلى أي مكان.</li>
         <li>انتظر حتى تُقرأ الصفحات. يُفحص كل صفحة أولًا بحثًا عن طبقة نص حقيقية، ولا تمرّ عبر التعرّف الضوئي إلا الصفحات التي هي صورة: محرك Tesseract، شبكة عصبية (LSTM) مدرّبة على العربية المطبوعة، تعمل داخل التبويب. ويعرض الشريط الصفحة التي تُقرأ الآن وعدد المتبقي، وزر الإيقاف ينهي العمل في أي لحظة.</li>
         <li>صحّح ما جاء خطأ، ثم انسخ صفحة واحدة أو النص كله. وكل صفحة تحمل اسم الطريقة التي قرأتها.</li>
-        <li>إذا أردت أن يبقى الملف نفسه قابلًا للبحث، اضغط Download searchable PDF. كل صفحة تحتفظ بالصورة التي تراها ويحمل النص تحتها، فيجد البحث في أي عارض الكلمات. الصور هي ما يجعل الملف كبيرًا، والنص تحتها ليس أدق من القراءة نفسها.</li>
+        <li>إذا أردت أن يبقى الملف نفسه قابلًا للبحث، اضغط زر «نزّل PDF قابلًا للبحث». كل صفحة تحتفظ بالصورة التي تراها ويحمل النص تحتها، فيجد البحث في أي عارض الكلمات. الصور هي ما يجعل الملف كبيرًا، والنص تحتها ليس أدق من القراءة نفسها.</li>
       </ol>
     </div>
   </section>
@@ -499,8 +499,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     spdfEl.disabled = true;
     setStatus('جارٍ بناء ملف PDF القابل للبحث داخل هذا التبويب…');
     try {
-      var JS = await loadLib('vendor/jspdf.umd.min.js', 'jspdf');
-      await loadLib('vendor/cv-arabic-font.js', 'TP_CV_FONT');
+      var JS = await loadLib('/vendor/jspdf.umd.min.js', 'jspdf');
+      await loadLib('/vendor/cv-arabic-font.js', 'TP_CV_FONT');
       var doc = null;
       for (var i = 0; i < pages.length; i++) {
         var pg = pages[i];
@@ -534,13 +534,13 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
   }
 
   async function getWorker() {
-    var T = await loadScript('vendor/tesseract/tesseract.min.js');
+    var T = await loadScript('/vendor/tesseract/tesseract.min.js');
     if (!worker) {
       setStatus('Loading the Arabic reader. This happens once; it is cached afterwards.');
       worker = await T.createWorker('ara', 1, {
-        workerPath: 'vendor/tesseract/worker.min.js',
-        corePath: 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
-        langPath: 'vendor/tesseract/',
+        workerPath: '/vendor/tesseract/worker.min.js',
+        corePath: '/vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
+        langPath: '/vendor/tesseract/',
         gzip: false,
         cacheMethod: 'none',
         logger: function (m) {
@@ -621,7 +621,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     try {
       pdf = await pdfjsLib.getDocument({
         data: buffer,
-        standardFontDataUrl: 'vendor/pdfjs/standard_fonts/',
+        standardFontDataUrl: '/vendor/pdfjs/standard_fonts/',
         isEvalSupported: false
       }).promise;
     } catch (e) {
@@ -691,7 +691,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       setBar(2 + results.length * pageSlice);
     } else {
       setBar(100);
-      setStatus('تم: ' + total + ' صفحة' + (total === 1 ? '' : 's') + ' — ' + textUsed + ' from a text layer, ' + ocrUsed + ' read with OCR. Check numbers and names before you rely on them.');
+      var pageWord = total === 1 ? 'صفحة' : 'صفحات';
+      setStatus('تم: ' + total + ' ' + pageWord + ' — ' + textUsed + ' من طبقة نص، ' + ocrUsed + ' قُرئت بالتعرّف الضوئي. راجع الأرقام والأسماء قبل الاعتماد عليها.');
       copyEl.hidden = results.length === 0;
       spdfEl.hidden = pages.length === 0;
     }

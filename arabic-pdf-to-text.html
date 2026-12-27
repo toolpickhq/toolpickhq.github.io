@@ -685,7 +685,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       setBar(2 + results.length * pageSlice);
     } else {
       setBar(100);
-      setStatus('Done: ' + total + ' page' + (total === 1 ? '' : 's') + ' — ' + textUsed + ' from a text layer, ' + ocrUsed + ' read with OCR. Check numbers and names before you rely on them.');
+      var pageWord = total === 1 ? 'page' : 'pages';
+      setStatus('Done: ' + total + ' ' + pageWord + ' — ' + textUsed + ' from a text layer, ' + ocrUsed + ' read with OCR. Check numbers and names before you rely on them.');
       copyEl.hidden = results.length === 0;
       spdfEl.hidden = pages.length === 0;
     }

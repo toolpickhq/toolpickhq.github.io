@@ -123,7 +123,10 @@
     "Arabic-Indic digits are the weak spot. 74.2% on the invoice line means about one character in four is wrong, and the wrong ones are the numbers you would copy into a document: 456 came back as 601. Type amounts, dates and reference numbers yourself, and check every figure the page gives you.": "الأرقام الهندية أضعف نقطة. 74.2% في سطر الفاتورة تعني أن حرفًا من كل أربعة تقريبًا خطأ، والخطأ في الأرقام التي ستنقلها إلى مستند: 456 رجعت 601. اكتب المبالغ والتواريخ وأرقام المستندات بنفسك، وراجع كل رقم تعطيه الصفحة.",
     "Five images and three sentences is a small sample, and it is small on purpose: anyone can re-run every number with the same pictures, and this page has not changed since the run. Printed Arabic is what the tool does well. Anything the model was not trained on, such as handwriting or heavy calligraphy, comes out as a draft you have to correct.": "خمس صور وثلاث جمل عيّنة صغيرة، وهي صغيرة بقصد: يمكن لأي أحد إعادة كل رقم بالصور نفسها، وهذه الصفحة لم تتغيّر منذ التشغيل. النص العربي المطبوع هو ما تجيده الأداة. وكل ما لم يُدرَّب عليه النموذج، مثل الخط اليدوي أو التنسيق الثقيل، يخرج مسودة تحتاج تصحيحًا.",
     "How accurate is it, measured": "دقة القراءة، مقاسة",
-    "Download .txt": "نزّل ملف .txt"
+    "Download .txt": "نزّل ملف .txt",
+    "Invoice line in the image": "سطر الفاتورة في الصورة",
+    "Handwriting sample in the image": "عيّنة الخط اليدوي في الصورة",
+    "The measured table above": "جدول القياس أعلاه"
   },
   "js": {
     " could not be loaded": " تعذّر تحميله",
@@ -156,6 +159,8 @@
     "unknown error": "خطأ غير معروف",
     "Cleared. Nothing was uploaded at any point.": "تم المسح. لم يُرفع أي شيء في أي لحظة.",
     "Copied to the clipboard.": "تم النسخ إلى الحافظة.",
-    "Select the text and copy it with Ctrl+C.": "حدّد النص وانسخه بـ Ctrl+C."
+    "Select the text and copy it with Ctrl+C.": "حدّد النص وانسخه بـ Ctrl+C.",
+    "Downloaded as ": "تم تنزيل الملف باسم ",
+    ". Nothing was uploaded.": ". ولم يُرفع أي شيء."
   }
 }

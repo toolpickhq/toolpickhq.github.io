@@ -313,9 +313,9 @@
       </table>
     </div>
     <div class="tp-sample">
-      <div class="tp-sample-row"><p class="tp-sample-l">Invoice line in the image</p><p dir="rtl" lang="ar">الفاتورة رقم ٤٥٦ بتاريخ ٢٠٢٦/١٢/٢١ والمبلغ الإجمالي ١٤٠ جنيهًا.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">سطر الفاتورة في الصورة</p><p dir="rtl" lang="ar">الفاتورة رقم ٤٥٦ بتاريخ ٢٠٢٦/١٢/٢١ والمبلغ الإجمالي ١٤٠ جنيهًا.</p></div>
       <div class="tp-sample-row"><p class="tp-sample-l">ما رجع</p><p dir="rtl" lang="ar">الفاتورة رقم 601 بتاريخ 1١7/11/71 والمبلغ الإجمالي ١4١ جنيمًا.</p></div>
-      <div class="tp-sample-row"><p class="tp-sample-l">Handwriting sample in the image</p><p dir="rtl" lang="ar">مرحبا بكم في تول بيك. هذه أداة لقراءة النص العربي من الصور.</p></div>
+      <div class="tp-sample-row"><p class="tp-sample-l">عيّنة الخط اليدوي في الصورة</p><p dir="rtl" lang="ar">مرحبا بكم في تول بيك. هذه أداة لقراءة النص العربي من الصور.</p></div>
       <div class="tp-sample-row"><p class="tp-sample-l">ما رجع</p><p dir="rtl" lang="ar">رجا بك فيتول بيك. هزه أوا لقراءة النص العربي من الصور.</p></div>
     </div>
     <div class="prose">
@@ -347,7 +347,7 @@
     <div class="prose">
       <details>
         <summary>ما مدى دقة النص العربي؟</summary>
-        <p>في لقطة شاشة نظيفة لنص عربي مطبوع عادي تعيد الأداة الكلمات كما هي. أما في صورة صفحة بكاميرا الهاتف فتُخطئ عادة في بعض الكلمات وبعض الحروف، لأن الحروف العربية تتغيّر أشكالها عند الاتصال وضباب صغير يدمجها. اقرأ النتيجة قبل الاعتماد عليها، وتعامل مع الأسماء والأرقام والتواريخ كغير مؤكدة. والأرقام العربية الهندية (٤٥٦) أضعف جزء: في الاختبار عادت بأرقام لاتينية أو برقم خطأ، فافحص كل رقم يدويًا. <a href="#measured">The measured table above</a> shows what that looks like on a real invoice line.</p>
+        <p>في لقطة شاشة نظيفة لنص عربي مطبوع عادي تعيد الأداة الكلمات كما هي. أما في صورة صفحة بكاميرا الهاتف فتُخطئ عادة في بعض الكلمات وبعض الحروف، لأن الحروف العربية تتغيّر أشكالها عند الاتصال وضباب صغير يدمجها. اقرأ النتيجة قبل الاعتماد عليها، وتعامل مع الأسماء والأرقام والتواريخ كغير مؤكدة. والأرقام العربية الهندية (٤٥٦) أضعف جزء: في الاختبار عادت بأرقام لاتينية أو برقم خطأ، فافحص كل رقم يدويًا. <a href="#measured">جدول القياس أعلاه</a> shows what that looks like on a real invoice line.</p>
       </details>
       <details>
         <summary>هل يعمل دون إنترنت؟</summary>
@@ -458,12 +458,12 @@
   }
 
   function loadLib() {
-    if (!libPromise) libPromise = loadScript('vendor/tesseract/tesseract.min.js', 'Tesseract');
+    if (!libPromise) libPromise = loadScript('/vendor/tesseract/tesseract.min.js', 'Tesseract');
     return libPromise;
   }
 
   function loadPdfLib() {
-    if (!pdfLibPromise) pdfLibPromise = loadScript('vendor/pdfjs/pdf.min.js', 'pdfjsLib');
+    if (!pdfLibPromise) pdfLibPromise = loadScript('/vendor/pdfjs/pdf.min.js', 'pdfjsLib');
     return pdfLibPromise;
   }
 
@@ -473,9 +473,9 @@
     if (worker) { try { await worker.terminate(); } catch (e) {} }
     setStatus('جارٍ تحميل القارئ. أول قراءة تستغرق ثوانٍ.');
     worker = await T.createWorker(lang, 1, {
-      workerPath: 'vendor/tesseract/worker.min.js',
-      corePath: 'vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
-      langPath: 'vendor/tesseract/',
+      workerPath: '/vendor/tesseract/worker.min.js',
+      corePath: '/vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
+      langPath: '/vendor/tesseract/',
       gzip: false,
       cacheMethod: 'none',
       logger: function (m) {
@@ -592,7 +592,7 @@
     var buffer = await pdfFile.arrayBuffer();
     var pdf = await pdfjsLib.getDocument({
       data: buffer,
-      standardFontDataUrl: 'vendor/pdfjs/standard_fonts/',
+      standardFontDataUrl: '/vendor/pdfjs/standard_fonts/',
       isEvalSupported: false
     }).promise;
     var total = pdf.numPages;
@@ -659,7 +659,7 @@
     var a = document.createElement('a');
     a.href = url; a.download = name; a.click();
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-    setStatus('Downloaded as ' + name + '. Nothing was uploaded.');
+    setStatus('تم تنزيل الملف باسم ' + name + '. ولم يُرفع أي شيء.');
   });
   clearEl.addEventListener('click', function () {
     picked = null; pdfFile = null;

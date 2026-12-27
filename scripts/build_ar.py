@@ -152,6 +152,10 @@ def localise_links(doc, slug, ar_slugs):
     for asset in ('compress-pdf.worker.js', 'merge-pdf.worker.js', 'rates.js', 'cv-builder.js'):
         doc = doc.replace("'" + asset + "'", "'/" + asset + "'")
         doc = doc.replace('"' + asset + '"', '"/' + asset + '"')
+    # Inside the tool scripts the paths to the vendored engines are string
+    # literals, not attributes: on a page two folders deep they would resolve
+    # under /ar/<slug>/ and 404. Anchor them to the site root.
+    doc = re.sub(r"(['\"])vendor/", r"\1/vendor/", doc)
     return doc
 
 
