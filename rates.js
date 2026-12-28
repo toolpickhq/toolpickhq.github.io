@@ -5,7 +5,7 @@ window.TOOLPICK_RATES = {
  "date": "2026-12-24",
  "source": "European Central Bank",
  "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
- "fetched": "2026-12-28T06:13:44Z",
+ "fetched": "2026-12-28T09:11:12Z",
  "base": "EUR",
  "rates": {
   "AUD": 1.6412,
