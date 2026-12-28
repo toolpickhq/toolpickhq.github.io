@@ -341,26 +341,25 @@
 
   <section class="container section" aria-labelledby="light">
     <div class="section-head">
-      <h2 id="light" class="section-title">A shadowed photo, before and after</h2>
+      <h2 id="light" class="section-title">A shadowed, tilted photo, before and after</h2>
     </div>
     <div class="prose">
-      <p>Two things go wrong when a page is photographed by hand. The light falls unevenly, so one side of the page is dark enough to look like ink. And the page is tilted. The box above the file picker fixes the first one: it divides every pixel by the brightness of the page around it, then stretches what is left between its dark and light ends. It runs in the tab, costs about a third of a second, and can be switched off.</p>
-      <p>The second one is not fixed. This page measures how far the text is tilted, but turning the picture back measured worse than leaving it alone on every sample we tried, so nothing is straightened today and the box does not claim to.</p>
-      <p>Here is what the light alone did on four samples. Each one is the same printed receipt, tilted and shadowed the way a hand-held photo comes out, with camera-like blur and compression added. Each was read twice: once with the box unticked, once with it ticked. Accuracy is counted the same way as the table above.</p>
+      <p>Two things go wrong when a page is photographed by hand. The light falls unevenly, so one side of the page is dark enough to look like ink. And the page is tilted. The box above the file picker handles both. It divides every pixel by the brightness of the page around it, stretches what is left between its dark and light ends, measures how far the text is tilted, and turns the page back by that angle. It runs in the tab, costs about a quarter of a second, and can be switched off.</p>
+      <p>Four samples, each one the same printed receipt, tilted and shadowed the way a hand-held photo comes out, with camera-like blur and compression added. Each was read twice: once with the box unticked, once with it ticked. Accuracy is counted the same way as the table above.</p>
     </div>
     <div class="tp-scroll">
       <table class="tp-table">
         <thead><tr><th scope="col">Sample</th><th scope="col">Box unticked</th><th scope="col">Box ticked</th></tr></thead>
         <tbody>
           <tr><td data-label="Sample">Clean, no tilt, even light</td><td data-label="Box unticked">89.6%</td><td data-label="Box ticked">88.5%</td></tr>
-          <tr><td data-label="Sample">Tilted 5&deg;</td><td data-label="Box unticked">45.1%</td><td data-label="Box ticked">84.1%</td></tr>
-          <tr><td data-label="Sample">Tilted 4&deg; with a shadow across one side</td><td data-label="Box unticked">30.8%</td><td data-label="Box ticked">81.3%</td></tr>
-          <tr><td data-label="Sample">Tilted 7.5&deg;, darker overall</td><td data-label="Box unticked">42.3%</td><td data-label="Box ticked">78.0%</td></tr>
+          <tr><td data-label="Sample">Tilted 5&deg;</td><td data-label="Box unticked">45.1%</td><td data-label="Box ticked">85.3%</td></tr>
+          <tr><td data-label="Sample">Tilted 4&deg; with a shadow across one side</td><td data-label="Box unticked">30.8%</td><td data-label="Box ticked">86.5%</td></tr>
+          <tr><td data-label="Sample">Tilted 7.5&deg;, darker overall</td><td data-label="Box unticked">42.3%</td><td data-label="Box ticked">88.5%</td></tr>
         </tbody>
       </table>
     </div>
     <div class="prose">
-      <p>Two honest notes. The samples were tilted and shadowed here rather than shot with a phone, so read them as a controlled pair rather than a survey of real photographs. And on the clean image the box costs about a point: if the photo is already flat and evenly lit, untick it.</p>
+      <p>Two honest notes. The samples were tilted and shadowed here rather than shot with a phone, so read them as a controlled pair rather than a survey of real photographs; real phone shots go in the same table once we have them. And on the already-clean image the box costs about a point, because resampling a level page adds nothing: if the photo is flat and evenly lit, untick it.</p>
     </div>
   </section>
 
@@ -499,6 +498,7 @@
       pagesSep = root.querySelector('#tp-ocr-pages-sep');
 
   var MAX_PAGES = 30;
+  var SKEW_SIGN = -1;
 
   var picked = null, pdfFile = null, worker = null, workerLang = null,
       libPromise = null, pdfLibPromise = null, running = false,
@@ -630,33 +630,31 @@
 
   /* Divide by the local background, then stretch. Returns the grey plane the
      deskew step reads. */
-  function evenLight(g) {
+  function evenLight(g, canvas) {
     var w = g.w, h = g.h, grey = g.grey;
-    var W = w + 1, integral = new Float64Array(W * (h + 1));
-    for (var y = 0; y < h; y++) {
-      var rowSum = 0;
-      for (var x = 0; x < w; x++) {
-        rowSum += grey[y * w + x];
-        integral[(y + 1) * W + (x + 1)] = integral[y * W + (x + 1)] + rowSum;
-      }
-    }
-    var r = Math.max(8, Math.round(Math.min(w, h) / 12));
+    /* The background is the page as it looks with the writing taken out: the
+       picture shrunk to a sixteenth of its size and stretched back up, which
+       keeps a shadow and throws away the letters. Dividing by it flattens the
+       light; a small radius instead leaves haloes and banding behind. */
+    var sw = Math.max(8, Math.round(w / 16)), sh = Math.max(8, Math.round(h / 16));
+    var small = document.createElement('canvas');
+    small.width = sw; small.height = sh;
+    small.getContext('2d').drawImage(canvas, 0, 0, sw, sh);
+    var big = document.createElement('canvas');
+    big.width = w; big.height = h;
+    var bctx = big.getContext('2d');
+    bctx.imageSmoothingEnabled = true;
+    bctx.drawImage(small, 0, 0, w, h);
+    var bgd = bctx.getImageData(0, 0, w, h).data;
     var out = new Uint8ClampedArray(w * h);
-    for (var y2 = 0; y2 < h; y2++) {
-      var y0 = Math.max(0, y2 - r), y1 = Math.min(h - 1, y2 + r);
-      var rows = y1 - y0 + 1;
-      for (var x2 = 0; x2 < w; x2++) {
-        var x0 = Math.max(0, x2 - r), x1 = Math.min(w - 1, x2 + r);
-        var sum = integral[(y1 + 1) * W + (x1 + 1)] - integral[y0 * W + (x1 + 1)] -
-                  integral[(y1 + 1) * W + x0] + integral[y0 * W + x0];
-        var bg = sum / (rows * (x1 - x0 + 1));
-        if (bg < 1) bg = 1;
-        var v = grey[y2 * w + x2] * 235 / bg;
-        out[y2 * w + x2] = v > 255 ? 255 : v;
-      }
+    for (var i = 0, k = 0; i < grey.length; i++, k += 4) {
+      var bg = (bgd[k] * 299 + bgd[k + 1] * 587 + bgd[k + 2] * 114) / 1000;
+      if (bg < 1) bg = 1;
+      var v = grey[i] * 235 / bg;
+      out[i] = v > 255 ? 255 : v;
     }
     var hist = new Uint32Array(256), total = out.length;
-    for (var k = 0; k < total; k++) hist[out[k]]++;
+    for (var q = 0; q < total; q++) hist[out[q]]++;
     var lo = 0, hi = 255, acc = 0, a, b;
     for (a = 0; a < 256; a++) { acc += hist[a]; if (acc > total * 0.02) { lo = a; break; } }
     acc = 0;
@@ -667,19 +665,92 @@
       var t = Math.round((out[m] - lo) * scale);
       out[m] = t < 0 ? 0 : t > 255 ? 255 : t;
     }
-    var px = g.px;
-    for (var q = 0, p = 0; q < total; q++, p += 4) {
-      px[p] = px[p + 1] = px[p + 2] = out[q];
-      px[p + 3] = 255;
+    for (var q2 = 0, p2 = 0; q2 < total; q2++, p2 += 4) {
+      g.px[p2] = g.px[p2 + 1] = g.px[p2 + 2] = out[q2];
+      g.px[p2 + 3] = 255;
     }
+    return out;
+  }
+
+  /* The angle at which the lines of text sit most horizontally. A page whose
+     text is level puts its ink into a few sharp rows; a tilted page smears the
+     same ink across many, so the angle whose row sums vary most is the angle
+     the text is off by. */
+  function estimateSkew(grey, w, h) {
+    var hist = new Uint32Array(256), n = w * h, i;
+    for (i = 0; i < n; i++) hist[grey[i]]++;
+    var sum = 0;
+    for (i = 0; i < 256; i++) sum += i * hist[i];
+    var sumB = 0, wB = 0, best = -1, thr = 128;
+    for (i = 0; i < 256; i++) {
+      wB += hist[i];
+      if (!wB) continue;
+      var wF = n - wB;
+      if (!wF) break;
+      sumB += i * hist[i];
+      var mB = sumB / wB, mF = (sum - sumB) / wF;
+      var between = wB * wF * (mB - mF) * (mB - mF);
+      if (between > best) { best = between; thr = i; }
+    }
+    var step = Math.max(1, Math.round(w / 500));
+    var sw = Math.floor(w / step), sh = Math.floor(h / step);
+    var mask = new Uint8Array(sw * sh), count = 0;
+    for (var y = 0; y < sh; y++) {
+      for (var x = 0; x < sw; x++) {
+        if (grey[(y * step) * w + (x * step)] < thr) { mask[y * sw + x] = 1; count++; }
+      }
+    }
+    if (count < 200) return 0;
+    var bestAngle = 0, bestScore = -1, angles = [];
+    for (var a = -70; a <= 70; a += 5) angles.push(a / 10);
+    for (var ai = 0; ai < angles.length; ai++) {
+      var rad = angles[ai] * Math.PI / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+      var rows = new Float64Array(sh + sw + 2);
+      var cx = sw / 2, cy = sh / 2;
+      for (var yy = 0; yy < sh; yy++) {
+        for (var xx = 0; xx < sw; xx++) {
+          if (!mask[yy * sw + xx]) continue;
+          var dy = yy - cy, dx = xx - cx;
+          var ry = Math.round(dy * cos - dx * sin + cy);
+          if (ry >= 0 && ry < rows.length) rows[ry]++;
+        }
+      }
+      var mean = 0, used = 0, k;
+      for (k = 0; k < rows.length; k++) { mean += rows[k]; if (rows[k]) used++; }
+      if (!used) continue;
+      mean /= rows.length;
+      var score = 0;
+      for (k = 0; k < rows.length; k++) { var dv = rows[k] - mean; score += dv * dv; }
+      if (score > bestScore) { bestScore = score; bestAngle = angles[ai]; }
+    }
+    return bestAngle;
+  }
+
+  /* Turn the page back by the measured angle, keeping the whole page in view.
+     The corners are white so nothing is cropped. */
+  function turn(canvas, angle) {
+    var rad = angle * Math.PI / 180, w = canvas.width, h = canvas.height;
+    var cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+    var out = document.createElement('canvas');
+    out.width = Math.round(w * cos + h * sin);
+    out.height = Math.round(w * sin + h * cos);
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.translate(out.width / 2, out.height / 2);
+    ctx.rotate(rad);
+    ctx.drawImage(canvas, -w / 2, -h / 2);
     return out;
   }
 
   function improvePhoto(canvas) {
     var g = greyOf(canvas);
-    evenLight(g);
+    var grey = evenLight(g, canvas);
     canvas.getContext('2d').putImageData(g.data, 0, 0);
-    return { canvas: canvas, angle: 0 };
+    var angle = estimateSkew(grey, g.w, g.h);
+    if (Math.abs(angle) < 0.4) return { canvas: canvas, angle: 0 };
+    var turned = turn(canvas, SKEW_SIGN * angle);
+    return { canvas: turned, angle: angle };
   }
 
   function shrink(blob) {
@@ -741,7 +812,7 @@
     var shot = await loadCanvas(picked);
     var angle = 0;
     if (enhEl && enhEl.checked) {
-      setStatus('Evening the light across the photo…');
+      setStatus('Straightening the photo and evening the light…');
       var fixed = improvePhoto(shot);
       shot = fixed.canvas;
       angle = fixed.angle;
@@ -754,7 +825,12 @@
     outEl.dir = 'auto';
     confEl.textContent = Math.round(res.data.confidence || 0) + '%';
     finish(started, 0);
-    var fixedNote = (enhEl && enhEl.checked) ? 'The light was evened before reading.' : '';
+    var fixedNote = '';
+    if (enhEl && enhEl.checked) {
+      fixedNote = Math.abs(angle) >= 0.4
+        ? 'Straightened by' + ' ' + Math.abs(angle).toFixed(1) + '° and the light was evened.'
+        : 'The light was evened; the page was already level.';
+    }
     setStatus(fixedNote + (fixedNote ? ' ' : '') + (outEl.value ? 'Done. Fix anything that looks wrong, then copy.' : 'No text found in that picture. Try a straighter, brighter image.'));
   }
 

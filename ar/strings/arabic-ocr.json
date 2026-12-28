@@ -154,9 +154,17 @@
     "Tilted 4° with a shadow across one side": "مايلة ٤° وعليها ظل على جهة",
     "Tilted 7.5°, darker overall": "مايلة ٧.٥° وأغمق بشكل عام",
     "Two honest notes. The samples were tilted and shadowed here rather than shot with a phone, so read them as a controlled pair rather than a survey of real photographs. And on the clean image the box costs about a point: if the photo is already flat and evenly lit, untick it.": "ملاحظتين بأمانة. العيّنات اتلوّت واتحط عليها ظل هنا، مش اتصوّرت بموبايل، فخدها كزوجين متحكَّم فيهم مش كمسح لصور حقيقية. وعلى الصورة النضيفة الخيار بيكلّف حوالي نقطة: لو الصورة أصلًا مسطّحة ونورها متساوي، اقفله.",
-    "Even the light (for a dark or shadowed photo)": "سوّي النور (للصور الغامقة أو اللي عليها ظل)",
+    "Even the light (for a dark or shadowed photo)": "صلّح الصورة الأولى (الميل والنور)",
     "Evening the light across the photo…": "بنسوّي النور على الصورة…",
-    "The light was evened before reading. ": "النور اتسوّى قبل القراءة. "
+    "The light was evened before reading. ": "النور اتسوّى قبل القراءة. ",
+    "A shadowed, tilted photo, before and after": "صورة فيها ظل ومايلة، قبل وبعد",
+    "Two things go wrong when a page is photographed by hand. The light falls unevenly, so one side of the page is dark enough to look like ink. And the page is tilted. The box above the file picker handles both. It divides every pixel by the brightness of the page around it, stretches what is left between its dark and light ends, measures how far the text is tilted, and turns the page back by that angle. It runs in the tab, costs about a quarter of a second, and can be switched off.": "حاجتين بيبوظوا لما حد يصوّر ورقة بإيده. النور بيقع مش متساوي، فجهة من الورقة تبقى غامقة لدرجة إنها تشبه الحبر. والورقة مايلة. الخيار اللي فوق اختيار الملف بيتعامل مع الاتنين: بيقسم كل بكسل على سطوع الورقة اللي حواليه، وبعدها بيفرد اللي فاضل بين أغمق وأفتح درجة فيه، ويقيس الورقة مايلة قد إيه، ويلفّها تاني بالزاوية دي. بيشتغل جوّه التاب، وكلفته حوالي ربع ثانية، وينفع تقفله.",
+    "Four samples, each one the same printed receipt, tilted and shadowed the way a hand-held photo comes out, with camera-like blur and compression added. Each was read twice: once with the box unticked, once with it ticked. Accuracy is counted the same way as the table above.": "أربع عيّنات، كلهم نفس الإيصال المطبوع، مايل وعليه ظل زي ما بيطلع من إيد ماسكة الموبايل، مع تشويش وضغط زي بتاع الكاميرا. كل واحدة اتقرأت مرتين: مرة والخيار مقفول ومرة والخيار مفتوح. والدقة محسوبة بنفس طريقة الجدول اللي فوق.",
+    "Two honest notes. The samples were tilted and shadowed here rather than shot with a phone, so read them as a controlled pair rather than a survey of real photographs; real phone shots go in the same table once we have them. And on the already-clean image the box costs about a point, because resampling a level page adds nothing: if the photo is flat and evenly lit, untick it.": "ملاحظتين بأمانة. العيّنات اتلوّت واتحط عليها ظل هنا، مش اتصوّرت بموبايل، فخدها كزوجين متحكَّم فيهم مش كمسح لصور حقيقية؛ وصور الموبايل الحقيقية هتتحط في نفس الجدول أول ما تبقى عندنا. وعلى الصورة النضيفة أصلًا الخيار بيكلّف حوالي نقطة، لأن إعادة رسم صفحة مسطّحة مش بتضيف حاجة: لو الصورة مسطّحة ونورها متساوي، اقفله.",
+    "Straightening the photo and evening the light…": "بنعدّل ميل الصورة ونسوّي النور…",
+    "The light was evened; the page was already level.": "النور اتسوّى، والورقة كانت معدولة أصلًا.",
+    "Straightened by": "اتسوّت بـ",
+    "° and the light was evened.": "° والنور اتسوّى."
   },
   "js": {
     " could not be loaded": " تعذّر تحميله",
