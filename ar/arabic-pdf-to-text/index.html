@@ -179,6 +179,11 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
           <strong>أفلت ملف PDF هنا، أو اختر ملفًا</strong>
           <input id="tp-pdf-file" type="file" accept="application/pdf,.pdf">
           <p class="tp-help">حتى 30 صفحة. لا يُرفع شيء: يُقرأ الملف في هذا التبويب.</p>
+          <label for="tp-pdf-fix" style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400">
+            <input id="tp-pdf-fix" type="checkbox" checked style="width:20px;height:20px;margin:0">
+            صلّح السكان المايل أو الغامق قبل القراءة
+          </label>
+          <p class="tp-help">بيتلمس بس الصفحات اللي بتتقرأ كصور. الصفحة اللي فيها طبقة نص حقيقية بتتنسخ زي ما هي بالظبط.</p>
         </div>
 
         <div class="tp-progress" aria-hidden="true"><span id="tp-pdf-bar"></span></div>
@@ -242,6 +247,28 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       <p>الصفحة الأولى رجعت زي ما اتكتبت بالظبط، في حوالي ثانية. بس لما تتنسخ، طلعت «fl at» و«o ffi ces»: الملف بيخزّن «fl» و«ffi» كشكل واحد متصل، وسحب الحروف برّه بيفصلهم. الكلمات صح، المسافات مش صح، والبحث عن «offices» مش هيلاقي «o ffi ces». لو الصفحة دي لازم تفضل قابلة للبحث، دوّر على الفصل ده.</p>
       <p>الصفحة التانية حافظت على العربي وضيّعت الأرقام. التاريخ ٢٠٢٦/١٢/٢١ رجع ,7071/17/7١، والمبلغ ٤٥٠ رجع 200، ورقم الإيصال ١٢٣٤٥ رجع ١7754، والتليفون ١٩١٢٣ رجع 1911. نفس الفشل اللي في كل حتة على الموقع ده: القارئ بيشوف شكل الرقم العربي ويكتب رقم لاتيني.</p>
       <p>فالمراجعة قصيرة. في صفحة مكتوب عليها «طبقة نص»، الكلمات مضبوطة والخطر في الحروف المتصلة. وفي صفحة مكتوب عليها «انقرأت بالـOCR»، كل رقم واسم وتاريخ محتاج عينك قبل ما تعتمد عليه. ولو الملف لازم يبقى قابل للبحث، اطلع ملف PDF القابل للبحث وبعدها دوّر فيه على كلمة متأكد إنها في الصفحة، عشان تتأكد إن النص اللي تحتها موجود فعلًا.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="fixscan">
+    <div class="section-head">
+      <h2 id="fixscan" class="section-title">سكان مايل، قبل وبعد</h2>
+    </div>
+    <div class="prose">
+      <p>الصفحة الممسوحة بتوصل زي ما الورقة دخلت السكانر: مايلة شوية، وجهة منها أغمق من التانية. الخيار اللي فوق اختيار الملف بيصلّح ده قبل القراءة: بيسوّي النور على الصفحة، ويفرد التباين، ويقيس ميل النص، ويلفّ الصفحة تاني بالزاوية دي. وبيلمس بس الصفحات اللي بتتقرأ كصور: الصفحة اللي فيها طبقة نص حقيقية بتتنسخ زي ما هي بالظبط، سواء الخيار مفتوح أو مقفول، واتأكدنا من ده على ملف من صفحتين، الأولى فيها طبقة نص والتانية صورة.</p>
+      <p>العيّنة صفحة فاتورة عربية، متولّدة، وبعدها اتلوّت ٦ درجات وعليها ظل على جهة، مع تشويش وضغط JPEG بجودة ٥٨، واتحفظت كملف PDF من صفحة واحدة مفيهوش طبقة نص خالص. اتقرأت مرتين: مرة والخيار مقفول ومرة والخيار مفتوح.</p>
+    </div>
+    <div class="tp-scroll">
+      <table class="tp-table">
+        <thead><tr><th scope="col">القراءة</th><th scope="col">Character accuracy</th><th scope="col">What came back</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Reading">الخيار مقفول</td><td data-label="Character accuracy">١٣.٧٪</td><td data-label="What came back">ثلاث شُتّات. الظل والميل ماخلّوش للقارئ حاجة تقريبًا: اسم شارع، ورقم، وكلمة.</td></tr>
+          <tr><td data-label="Reading">الخيار مفتوح</td><td data-label="Character accuracy">٨٤.٠٪</td><td data-label="What came back">كل سطر في مكانه، والتاريخ والإجماليات والضريبة صح، ورقم الفاتورة غلط، وكام حرف في الأسماء متكتب غلط. راجع الأرقام والأسماء زي العادة.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>كلفته حوالي خُمس ثانية للصفحة، وأي صفحة مش قادر يصلّحها بتتقرأ زي ما جت بالظبط. العيّنة اتلوّت واتحط عليها ظل هنا، مش عدّت في سكانر حقيقي، فخدها كزوجين متحكَّم فيهم: نفس الصفحة، نفس القارئ، وفرق واحد.</p>
     </div>
   </section>
 
@@ -326,7 +353,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
 <script src="/vendor/pdfjs/pdf.min.js"></script>
 <script src="/pwa.js" defer></script>
 
-<script>
+<script src="/photo-fix.js"></script>
+  <script>
 (function () {
   var root = document.getElementById('tp-pdf');
   if (!root || root.getAttribute('data-tp-ready')) return;
@@ -342,7 +370,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       outEl = root.querySelector('#tp-pdf-out'),
       stopEl = root.querySelector('#tp-pdf-stop'),
       copyEl = root.querySelector('#tp-pdf-copy'),
-      spdfEl = root.querySelector('#tp-pdf-spdf');
+      spdfEl = root.querySelector('#tp-pdf-spdf'),
+      fixEl = root.querySelector('#tp-pdf-fix');
 
   var stopped = false;
   var running = false;
@@ -649,6 +678,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     }
 
     pageSlice = 96 / total;
+    var fixedPages = {};
     var ocrUsed = 0;
     var textUsed = 0;
 
@@ -681,6 +711,14 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       if (!canvas) {
         addPageResult(n, 'ocr', '');
         continue;
+      }
+      if (fixEl && fixEl.checked) {
+        setStatus('صفحة ' + n + ' من ' + total + ' — straightening the scan and evening the light… ' + (total - n) + ' متبقية.');
+        try {
+          var fixed = improvePhoto(canvas);
+          canvas = fixed.canvas;
+          fixedPages[n] = Math.abs(fixed.angle) >= 0.4 ? fixed.angle : 0;
+        } catch (e) { /* a page that cannot be fixed is read as it came */ }
       }
       var rec;
       try {

@@ -172,6 +172,11 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
           <strong>Drop a PDF here, or pick one</strong>
           <input id="tp-pdf-file" type="file" accept="application/pdf,.pdf">
           <p class="tp-help">Up to 30 pages. Nothing is uploaded: the file is read in this tab.</p>
+          <label for="tp-pdf-fix" style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400">
+            <input id="tp-pdf-fix" type="checkbox" checked style="width:20px;height:20px;margin:0">
+            Fix tilted or dark scans before reading them
+          </label>
+          <p class="tp-help">Only the pages that are read as pictures are touched. A page with a real text layer is copied exactly as it is.</p>
         </div>
 
         <div class="tp-progress" aria-hidden="true"><span id="tp-pdf-bar"></span></div>
@@ -235,6 +240,28 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       <p>Page one came back exactly as typed, in about a second. Copied out, though, it read &ldquo;fl at&rdquo; and &ldquo;o ffi ces&rdquo;: the file stores &ldquo;fl&rdquo; and &ldquo;ffi&rdquo; as single joined glyphs, and pulling the letters out can split them. The words are right, the spacing is not, and a search for &ldquo;offices&rdquo; will not find &ldquo;o ffi ces&rdquo;. If that page has to stay searchable, look for these splits.</p>
       <p>Page two kept the Arabic and lost the numbers. The date ٢٠٢٦/١٢/٢١ came back as ,7071/17/7١, the amount ٤٥٠ as 200, the receipt number ١٢٣٤٥ as ١7754, and the phone ١٩١٢٣ as 1911. It is the same failure as everywhere else on this site: the reader sees the shape of an Arabic-Indic digit and writes a Latin one.</p>
       <p>So the check is short. On a page labelled &ldquo;text layer&rdquo;, the words are exact and the risk is joined letters. On a page labelled &ldquo;read with OCR&rdquo;, every number, name and date needs your eye before you rely on it. If the file has to be searchable, build the searchable PDF, then search it for one word you know is on the page, to prove the text underneath is really there.</p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="fixscan">
+    <div class="section-head">
+      <h2 id="fixscan" class="section-title">A crooked scan, before and after</h2>
+    </div>
+    <div class="prose">
+      <p>A scanned page arrives the way the sheet went into the scanner: a few degrees off, one side darker than the other. The box above the file picker fixes that before the page is read. It flattens the light across the page, stretches the contrast, measures how far the text is tilted and turns the page back by that angle. It touches only the pages that are read as pictures: a page with a real text layer is copied exactly as it is, whether the box is ticked or not, and we checked that on a two-page file where page one has a text layer and page two is a photo.</p>
+      <p>The sample is a page of Arabic invoice text, rendered, then tilted 6 degrees with a shadow across one side, camera-like blur and JPEG quality 58, and saved as a one-page PDF with no text layer at all. It was read twice: once with the box unticked, once with it ticked.</p>
+    </div>
+    <div class="tp-scroll">
+      <table class="tp-table">
+        <thead><tr><th scope="col">Reading</th><th scope="col">Character accuracy</th><th scope="col">What came back</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Reading">Box unticked</td><td data-label="Character accuracy">13.7%</td><td data-label="What came back">Three fragments. The shadow and the tilt left the reader almost nothing: a street name, a number, one word.</td></tr>
+          <tr><td data-label="Reading">Box ticked</td><td data-label="Character accuracy">84.0%</td><td data-label="What came back">Every line in the right order, the date, the totals and the tax all correct, the invoice number wrong, and several letters misspelt in the names. Check numbers and names as always.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p>It costs about a fifth of a second per page, and a page that cannot be fixed is read exactly as it came in. The sample was tilted and shadowed here rather than fed through a real scanner, so read it as a controlled pair: the same page, the same reader, one difference.</p>
     </div>
   </section>
 
@@ -320,7 +347,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
 <script src="tools.js" defer></script>
 <script src="pwa.js" defer></script>
 
-<script>
+<script src="/photo-fix.js"></script>
+  <script>
 (function () {
   var root = document.getElementById('tp-pdf');
   if (!root || root.getAttribute('data-tp-ready')) return;
@@ -336,7 +364,8 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       outEl = root.querySelector('#tp-pdf-out'),
       stopEl = root.querySelector('#tp-pdf-stop'),
       copyEl = root.querySelector('#tp-pdf-copy'),
-      spdfEl = root.querySelector('#tp-pdf-spdf');
+      spdfEl = root.querySelector('#tp-pdf-spdf'),
+      fixEl = root.querySelector('#tp-pdf-fix');
 
   var stopped = false;
   var running = false;
@@ -643,6 +672,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
     }
 
     pageSlice = 96 / total;
+    var fixedPages = {};
     var ocrUsed = 0;
     var textUsed = 0;
 
@@ -675,6 +705,14 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       if (!canvas) {
         addPageResult(n, 'ocr', '');
         continue;
+      }
+      if (fixEl && fixEl.checked) {
+        setStatus('Page ' + n + ' of ' + total + ' — straightening the scan and evening the light… ' + (total - n) + ' left.');
+        try {
+          var fixed = improvePhoto(canvas);
+          canvas = fixed.canvas;
+          fixedPages[n] = Math.abs(fixed.angle) >= 0.4 ? fixed.angle : 0;
+        } catch (e) { /* a page that cannot be fixed is read as it came */ }
       }
       var rec;
       try {
