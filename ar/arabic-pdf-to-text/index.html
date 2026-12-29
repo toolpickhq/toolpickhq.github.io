@@ -99,7 +99,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
 <style>
 #tp-pdf .tp-drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:1.2rem;text-align:center;background:var(--surface-2);margin-bottom:1rem}
 #tp-pdf .tp-drop.is-over{border-color:var(--accent);background:var(--accent-soft)}
-#tp-pdf .tp-drop strong{display:block;margin-bottom:.35rem}
+#tp-pdf .tp-drop strong,#tp-pdf .tp-drop .tp-drop-label{display:block;margin-bottom:.35rem;font-weight:700}
 #tp-pdf .tp-progress{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:.2rem 0 .6rem}
 #tp-pdf .tp-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
 #tp-pdf .tp-page{border:1px solid var(--line);border-radius:10px;padding:.8rem;margin-bottom:.9rem;background:var(--surface)}
@@ -176,7 +176,7 @@ input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
       <div class="tp-panel">
 
         <div class="tp-drop" id="tp-pdf-drop">
-          <strong>أفلت ملف PDF هنا، أو اختر ملفًا</strong>
+          <label class="tp-drop-label" for="tp-pdf-file">أفلت ملف PDF هنا، أو اختر ملفًا</label>
           <input id="tp-pdf-file" type="file" accept="application/pdf,.pdf">
           <p class="tp-help">حتى 30 صفحة. لا يُرفع شيء: يُقرأ الملف في هذا التبويب.</p>
           <label for="tp-pdf-fix" style="display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:400">
