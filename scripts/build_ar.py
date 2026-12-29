@@ -30,7 +30,7 @@ SLUGS = [
     'gpa-calculator', 'arabic-ocr', 'arabic-pdf-to-text',
 ]
 
-TEXT_ATTRS = ('placeholder', 'aria-label', 'title', 'alt')
+TEXT_ATTRS = ('placeholder', 'aria-label', 'title', 'alt', 'data-label')
 
 
 def read(path):
