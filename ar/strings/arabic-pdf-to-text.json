@@ -14,7 +14,8 @@
     "arabic-ocr",
     "pdf-to-jpg",
     "merge-pdf",
-    "compress-pdf"
+    "compress-pdf",
+    "arabic-ocr-compared"
   ],
   "strings": {
     "Arabic PDF to Text": "PDF عربي إلى نص",
@@ -98,7 +99,10 @@
     "Fix tilted or dark scans before reading them": "صلّح السكان المايل أو الغامق قبل القراءة",
     "Only the pages that are read as pictures are touched. A page with a real text layer is copied exactly as it is.": "بيتلمس بس الصفحات اللي بتتقرأ كصور. الصفحة اللي فيها طبقة نص حقيقية بتتنسخ زي ما هي بالظبط.",
     "Character accuracy": "دقة الحروف",
-    "What came back": "اللي رجع"
+    "What came back": "اللي رجع",
+    "The OCR page measures the same engine on its own samples, and Arabic OCR compared, by the numbers puts those numbers next to a published outside benchmark.": "صفحة OCR بتقيس نفس المحرك على عيّناتها، و«أفضل أدوات OCR العربي: مقارنة بالأرقام» بتحط الأرقام دي جنب مقارنة منشورة من برّه.",
+    "The OCR page measures the same engine on its own samples, and the comparison page, linked below, puts those numbers next to a published outside benchmark.": "صفحة OCR بتقيس نفس المحرك على عيّناتها، وصفحة المقارنة اللي رابطها تحت بتحط الأرقام دي جنب مقارنة منشورة من برّه.",
+    "Arabic OCR compared, by the numbers": "مقارنة OCR العربي بالأرقام"
   },
   "js": {
     "The OCR engine could not be loaded.": "تعذّر تحميل محرّك التعرّف الضوئي.",

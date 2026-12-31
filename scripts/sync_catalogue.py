@@ -15,7 +15,7 @@ import os, re, sys, glob, subprocess, json, html, hashlib
 
 WRITE = True
 ROOT = os.getcwd()
-SKIP = {'index.html', 'about.html', '404.html'}
+SKIP = {'index.html', 'about.html', '404.html', 'arabic-ocr-compared.html'}
 
 def is_dup(fn):
     return bool(re.search(r' \(\d+\)\.html$', fn))
@@ -225,6 +225,7 @@ for m2 in entry_re.finditer(sm):
 
 valid_locs = {'https://toolpickhq.github.io/', 'https://toolpickhq.github.io/about.html'}
 valid_locs |= {'https://toolpickhq.github.io/%s.html' % s2 for s2 in slugs}
+valid_locs.add('https://toolpickhq.github.io/arabic-ocr-compared.html')
 
 # The Arabic edition: one folder per tool under ar/, each with its own index.html.
 AR_DIR = os.path.join(ROOT, 'ar')

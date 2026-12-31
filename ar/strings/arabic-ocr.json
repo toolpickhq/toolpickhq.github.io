@@ -14,7 +14,8 @@
     "arabic-pdf-to-text",
     "pdf-to-jpg",
     "image-resizer",
-    "image-compressor"
+    "image-compressor",
+    "arabic-ocr-compared"
   ],
   "strings": {
     "Arabic OCR": "التعرّف الضوئي على العربية",
@@ -164,7 +165,13 @@
     "Straightening the photo and evening the light…": "بنعدّل ميل الصورة ونسوّي النور…",
     "The light was evened; the page was already level.": "النور اتسوّى، والورقة كانت معدولة أصلًا.",
     "Straightened by": "اتسوّت بـ",
-    "° and the light was evened.": "° والنور اتسوّى."
+    "° and the light was evened.": "° والنور اتسوّى.",
+    "The numbers on this page, a published outside benchmark and what other Arabic OCR tools do that this one does not are laid side by side on Arabic OCR compared, by the numbers.": "أرقام الصفحة دي، ومقارنة منشورة من برّه، واللي أدوات OCR عربية تانية بتعمله وإحنا لأ — كلهم جنب بعض في «أفضل أدوات OCR العربي: مقارنة بالأرقام».",
+    "The numbers on this page, a published outside benchmark, and what other Arabic OCR tools do that this one does not are laid side by side on the comparison page, linked below.": "أرقام الصفحة دي، ومقارنة منشورة من برّه، واللي أدوات OCR عربية تانية بتعمله وإحنا لأ — كلهم جنب بعض في صفحة المقارنة اللي رابطها تحت.",
+    "Arabic OCR compared, by the numbers": "مقارنة OCR العربي بالأرقام",
+    "shows what that looks like on a real invoice line.": "وده اللي بيحصل بالظبط على سطر فاتورة حقيقي.",
+    "to keep the result as a file.": "عشان تحتفظ بالنتيجة في ملف.",
+    "or": "أو"
   },
   "js": {
     " could not be loaded": " تعذّر تحميله",

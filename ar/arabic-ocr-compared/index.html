@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أفضل أدوات OCR العربي: مقارنة بالأرقام | ToolPick</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1016" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%231a4ed8'/%3E%3Crect x='4' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='4' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='4' y='11' width='5' height='5' rx='1.5' fill='%23fff' opacity='.55'/%3E%3Crect x='11' y='11' width='5' height='5' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/ar/ar.css">
+<link rel="canonical" href="https://toolpickhq.github.io/ar/arabic-ocr-compared/">
+<link rel="alternate" hreflang="ar" href="https://toolpickhq.github.io/ar/arabic-ocr-compared/">
+<link rel="alternate" hreflang="en" href="https://toolpickhq.github.io/arabic-ocr-compared.html">
+<link rel="alternate" hreflang="x-default" href="https://toolpickhq.github.io/arabic-ocr-compared.html">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="أفضل أدوات OCR العربي: مقارنة بالأرقام | ToolPick">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolpickhq.github.io/ar/arabic-ocr-compared/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="ToolPick">
+<meta property="og:image" content="https://toolpickhq.github.io/og/ar/arabic-ocr-compared.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مقارنة أدوات OCR العربي بالأرقام">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="https://toolpickhq.github.io/og/ar/arabic-ocr-compared.png">
+<style>
+.tp-privacy-badge{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 1rem;padding:.4rem .72rem;border:1px solid var(--accent-line);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.35}
+.tp-privacy-badge svg{flex:none;color:var(--ok)}
+@media (max-width:520px){.tp-privacy-badge{font-size:.78rem;align-items:flex-start}}
+
+/* shared tool chrome */
+.tp{--tp-ink:var(--ink);--tp-muted:var(--ink-2);--tp-line:var(--line);--tp-accent:var(--accent);
+  --tp-accent-dark:var(--accent-hover);--tp-soft:var(--surface-2);--tp-radius:var(--r-lg);
+  color:var(--tp-ink);font-size:inherit;line-height:inherit;max-width:none;margin:0;padding:0;-webkit-text-size-adjust:100%}
+.tp *,.tp *::before,.tp *::after{box-sizing:border-box}
+.tp p{margin:0 0 1rem}
+.tp-panel{box-shadow:var(--shadow-sm);background:var(--surface);border:1px solid var(--tp-line);border-radius:var(--tp-radius);padding:clamp(1.1rem,1rem + .6vw,1.6rem)}
+.tp-field{margin-bottom:1.1rem}
+.tp-field:last-child{margin-bottom:0}
+.tp label,.tp-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.tp input[type=text],.tp input[type=number],.tp input[type=date],.tp input[type=time],.tp input[type=file],.tp select,.tp textarea{
+  width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:10px;padding:.55rem .7rem;min-height:44px}
+.tp textarea{resize:vertical;line-height:1.6}
+.tp input[type=range]{width:100%;height:32px;margin:.1rem 0 0;accent-color:var(--tp-accent)}
+.tp :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.15rem;
+  border:1px solid transparent;border-radius:10px;background:var(--tp-accent);color:var(--accent-ink);
+  font:inherit;font-weight:600;cursor:pointer}
+.tp-btn:hover{background:var(--tp-accent-dark)}
+.tp-btn[disabled]{opacity:.45;cursor:not-allowed;background:var(--ink-3)}
+.tp-btn--ghost{background:var(--surface);color:var(--tp-ink);border-color:var(--line-strong)}
+.tp-btn--ghost:hover{background:var(--tp-soft)}
+.tp-help{font-size:.85rem;color:var(--tp-muted);margin:.4rem 0 0}
+.tp-status{margin:1rem 0 0;font-size:.95rem;color:var(--tp-muted);min-height:1.4em}
+.tp-status[data-tone=bad]{color:var(--bad)}
+.tp-status[data-tone=ok]{color:var(--ok)}
+.tp-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.tp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem}
+.tp-grid2 .tp-field{margin-bottom:0}
+.tp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.1rem}
+.tp-grid3 .tp-field{margin-bottom:0}
+.tp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem;margin:1.1rem 0 0}
+.tp-stat{background:var(--tp-soft);border-radius:10px;padding:.7rem .8rem}
+.tp-stat b{display:block;font-size:1.35rem;line-height:1.25;font-variant-numeric:tabular-nums}
+.tp-stat span{font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tp-muted)}
+.tp-note{font-size:.85rem;color:var(--tp-muted)}
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--tp-line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-muted);font-weight:600}
+.tp-table td:last-child,.tp-table th:last-child{text-align:right}
+.tp-out{display:block;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--tp-soft);font-size:1.25rem;font-weight:650;line-height:1.4;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tp-conv{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:end}
+.tp-conv .tp-field{margin-bottom:0}
+.tp-conv input{margin-bottom:.5rem}
+.tp-conv .tp-swap{padding-bottom:.35rem}
+.tp-mini{width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--tp-ink);cursor:pointer;font:inherit;font-size:1.15rem;line-height:1}
+.tp-mini:hover{background:var(--tp-soft)}
+.tp-rate{margin:1rem 0 0;font-size:.9rem;color:var(--tp-muted);font-variant-numeric:tabular-nums}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tp-grid2,.tp-grid3{grid-template-columns:1fr}.tp-btn{width:100%}}
+@media (max-width:640px){.tp-conv{grid-template-columns:1fr}.tp-conv .tp-swap{padding:0}.tp-mini{width:100%}}
+.tp-status.tp-error{border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;border-radius:8px;padding:.6rem .7rem;margin-top:.9rem}
+input[aria-invalid="true"]{border-color:#fca5a5;background:#fef2f2}
+</style>
+<style>
+#tp-pdf .tp-drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:1.2rem;text-align:center;background:var(--surface-2);margin-bottom:1rem}
+#tp-pdf .tp-drop.is-over{border-color:var(--accent);background:var(--accent-soft)}
+#tp-pdf .tp-drop strong,#tp-pdf .tp-drop .tp-drop-label{display:block;margin-bottom:.35rem;font-weight:700}
+#tp-pdf .tp-progress{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:.2rem 0 .6rem}
+#tp-pdf .tp-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s ease}
+#tp-pdf .tp-page{border:1px solid var(--line);border-radius:10px;padding:.8rem;margin-bottom:.9rem;background:var(--surface)}
+#tp-pdf .tp-page h3{margin:0 0 .5rem;font-size:.95rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#tp-pdf .tp-method{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .45rem;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-weight:600}
+#tp-pdf .tp-method[data-kind=ocr]{border-color:#f0c48a;background:#fdf3e3;color:#8a4b00}
+#tp-pdf textarea{width:100%;min-height:110px;font:inherit;line-height:1.7;direction:rtl;text-align:right}
+#tp-pdf .tp-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:.2rem 0 1rem}
+</style>
+<style>
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+.tp-table th{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.tp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+</style>
+</head>
+<body class="page-tool" id="top">
+
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ ToolPick">
+      <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <rect x=".5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y=".5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x=".5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor" opacity=".4"/>
+        <rect x="11.5" y="11.5" width="8" height="8" rx="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">ToolPick</span>
+    </a>
+
+    <form class="header-search" role="search" action="/ar/" method="get">
+      <label class="visually-hidden" for="tp-search">ابحث في الأدوات</label>
+      <div class="search-field">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="7" cy="7" r="4.6"/>
+            <path d="M10.4 10.4 14 14"/>
+          </svg>
+        <input id="tp-search" name="q" type="search" placeholder="ابحث في الأدوات" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="false" aria-controls="tp-search-results" aria-autocomplete="list"
+               aria-describedby="tp-search-hint">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <span id="tp-search-hint" class="visually-hidden">اكتب لتصفية الأدوات. اضغط Enter لفتح أول نتيجة.</span>
+      <ul class="search-results" id="tp-search-results" role="listbox" aria-label="أدوات مطابقة" hidden></ul>
+    </form>
+
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a class="lang-switch" href="/arabic-ocr-compared.html" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="container page-head">
+    <nav class="breadcrumb" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="/ar/">الرئيسية</a></li>
+        <li><a href="/ar/#tools">الأدوات</a></li>
+        <li><span aria-current="page">مقارنة OCR العربي</span></li>
+      </ol>
+    </nav>
+
+    <h1>أفضل أدوات OCR العربي: مقارنة بالأرقام</h1>
+    <p class="page-head__lede">مفيش حد بيبيع OCR عربي بينشر رقم دقة. الصفحة دي بتحط الأرقام اللي قسناها جنب مقارنة منشورة من برّه، وتقول بصراحة محرّكنا واقف فين على صفحات حد تاني أصعب، وتعدّ اللي أدوات تانية بتعمله وإحنا لأ.</p>
+  </div>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="section-title">إيه اللي الصفحة دي بتقيسه وإيه اللي لأ</h2>
+    </div>
+  
+  <div class="prose"><p>كل رقم هنا هو دقة الحروف: واحد ناقص مسافة التحرير بين اللي رجع والنص اللي كان في الصورة، مقسوم على طول الأطول. قراءة واحدة، من غير تصحيح بإيد، ومفيش صورة اتشالت بعد ما شفنا نتيجتها. أرقامنا من صور عملناها بنفسنا، مش من مجموعة بيانات عامة، والطريقة مكتوبة على صفحة كل أداة عشان تقدر تعيدها.</p></div>
+  <div class="prose"><p>الرقم بيعتمد على الصورة مش على الأداة لوحدها. سكرين شوت نضيف بيتقرا ١٠٠٪، وصورة ماسكها بإيدك وعليها ظل مش هتوصل لكده قبل ما الصفحة تتعدّل والنور يتسوّى.</p></div></section>
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="section-title">أرقامنا على خمس صور</h2>
+    </div>
+  
+  <div class="tp-scroll"><table class="tp-table"><thead><tr><th scope="col">الصورة</th><th scope="col">دقة الحروف</th><th scope="col">اللي حصل</th></tr></thead><tbody><tr><td>سكرين شوت نضيف لنص عربي مطبوع</td><td>١٠٠٪</td><td>كل كلمة زي ما هي. ثقة ٩٢٪.</td></tr><tr><td>صورة موبايل: ميل ١.٤° وتشويش وضوضاء وJPEG ٦٢</td><td>١٠٠٪</td><td>كل كلمة زي ما هي.</td></tr><tr><td>نفس الصفحة بـ٤٥٪ من حجمها وJPEG ٤٥</td><td>١٠٠٪</td><td>كل كلمة زي ما هي.</td></tr><tr><td>سطر فاتورة بأرقام هندية (٤٥٦، ٢٠٢٦/١٢/٢١، ١٤٠)</td><td>٧٤.٢٪</td><td>كل رقم رجع غلط: ٤٥٦ بقت ٦٠١ و١٤٠ بقت ١٤١.</td></tr><tr><td>خط نستعليق، نفس الجملة</td><td>٨٦.٤٪</td><td>كلمتين من التسعة ضاعوا والباقي متكتب غلط.</td></tr></tbody></table></div></section>
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="section-title">وبعد ما الصورة تتصلّح</h2>
+    </div>
+  
+  <div class="prose"><p>الميل والنور الغير متساوي هما الحاجتين اللي بيكسّروا صورة الموبايل، والاتنين حساب على البكسلات. الأربع عيّنات دي نفس الإيصال، مايل وعليه ظل زي ما بيطلع من الموبايل، واتقرأ مرتين: مرة زي ما وصل، ومرة بعد ما الصفحة اتعدّلت والنور اتسوّى.</p></div>
+  <div class="tp-scroll"><table class="tp-table"><thead><tr><th scope="col">العيّنة</th><th scope="col">زي ما وصلت</th><th scope="col">بعد التعديل</th></tr></thead><tbody><tr><td>نضيفة، مش مايلة، ونور متساوي</td><td>٨٩.٦٪</td><td>٨٨.٥٪</td></tr><tr><td>مايلة ٥°</td><td>٤٥.١٪</td><td>٨٥.٣٪</td></tr><tr><td>مايلة ٤° وعليها ظل على جهة</td><td>٣٠.٨٪</td><td>٨٦.٥٪</td></tr><tr><td>مايلة ٧.٥° وأغمق بشكل عام</td><td>٤٢.٣٪</td><td>٨٨.٥٪</td></tr></tbody></table></div>
+  <div class="prose"><p>وصفحة ممسوحة جوّه PDF بتتحرك بنفس الشكل: صفحة مفيهاش طبقة نص، مايلة ٦ درجات وعليها ظل، طلعت من ١٣.٧٪ لـ٨٤.٠٪.</p></div></section>
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="section-title">اللي غيرنا بينشره</h2>
+    </div>
+  
+  <div class="prose"><p>في مقارنة عربية منشورة واحدة قدرنا نتأكد منها: ١٩ نظام على مجموعة اختبار واحدة فيها صفحات عربية ومختلطة، ونتايجها بتاريخ ٤ أكتوبر ٢٠٢٦. دي مش مجموعتنا، فأرقامها مينفعش تتحط جنب أرقامنا سطر بسطر؛ موجودة هنا عشان تشوف محرّكنا واقف فين على صفحات حد تاني أصعب.</p></div>
+  <div class="tp-scroll"><table class="tp-table"><thead><tr><th scope="col">النظام</th><th scope="col">دقة النص على صفحاتهم</th><th scope="col">ثانية للصفحة</th></tr></thead><tbody><tr><td>alOCR 2.0</td><td>٩٦.١٪</td><td>٠.١٢</td></tr><tr><td>GPT Sol</td><td>٩٥.٩٪</td><td>١٠.٦</td></tr><tr><td>Surya OCR 2</td><td>٩٣.٤٪</td><td>٢.٨</td></tr><tr><td>Gemini 3.8 Flash</td><td>٨٩.٤٪</td><td>٦.٤</td></tr><tr><td>Tesseract 5 — المحرك اللي الموقع ده بيستخدمه</td><td>٧٧.٥٪</td><td>٢.٠</td></tr><tr><td>EasyOCR</td><td>٦١.٤٪</td><td>—</td></tr><tr><td>PaddleOCR PP-OCRv5</td><td>٤٥.٤٪</td><td>—</td></tr></tbody></table></div>
+  <div class="prose"><p>اقرا السطر التالت بصراحة: محرّكنا هو Tesseract 5 ببيانات العربية السريعة، وعلى المجموعة الأصعب دي واقف في نص الجدول. الأنظمة اللي فوقه بتقرا الصفحات دي أحسن مننا. أرقامنا الأعلى جاية من عيّناتنا إحنا، وهي أنضف، ومن خطوة تعديل الصورة، اللي بتشتغل على الصورة مش على القراءة.</p></div>
+  <div class="prose"><p>OOCR (oocr.app) مش بينشر رقم دقة خالص، فمفيش حاجة نقارن بيها ومش هنجمّن. اللي بينشره إن عنده تلات نماذج: ٦ و٣١ و١٣٩ ميجا، مقابل نموذج واحد هنا بحجم ١.٤٣ ميجا. النموذج الأكبر هو الطريقة الصح لقراءة نص صغير أو مشوّش، واحنا مجرّبناش واحد.</p></div></section>
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="section-title">حاجات أدوات تانية بتعملها وإحنا لأ</h2>
+    </div>
+  
+  <div class="prose"><p>المقارنة اللي بتعدّ اللي إحنا كسبانينه بس إعلان. على oocr.app تقدر تختار نموذج أكبر، وتحدد منطقة من الصورة قبل القراءة، وترفع ملفات لحد ٢٥ ميجا بصيغ AVIF وGIF جنب الصيغ المعتادة. مفيش حاجة من دي هنا: نموذج واحد، والصفحة كلها، صور وPDF.</p></div>
+  <div class="prose"><p>واللي موجود هنا ومش هناك: العربي هو الافتراضي مش سكربت بتختاره، وملف PDF بيتقرا صفحة صفحة وكل صفحة مكتوب عليها جت من طبقة نص ولا من قراءة صورة، وملف الـPDF القابل للبحث بيحتفظ بالصورة والنص تحتها.</p></div></section>
+  <section class="container section">
+    <div class="section-head">
+      <h2 class="section-title">إزاي تحكم بنفسك</h2>
+    </div>
+  </section>
+  <section class="container section"><div class="prose"><p>هات صفحة من شغلك، أصعب واحدة عندك: صورة موبايل عليها ظل، أو فاتورة بأرقام هندية. اقرا النص بعينك، وبعدين عدّي الصفحة على أداتين وقارن اللي رجع. الرقم الوحيد اللي يهم هو اللي تقيسه على مستندك إنت، ومفيش صفحة — ولا دي — تقدر تديهولك.</p></div></section>
+  <section class="container section"><div class="prose"><p>الأداتين اللي ورا الأرقام دي: صفحة OCR العربي بتقرا صورة، وصفحة PDF العربي بتقرا ملف صفحة صفحة.</p></div></section>
+
+  <section class="container section">
+    <nav class="related" aria-label="أدوات ذات صلة">
+      <a href="/ar/arabic-ocr/">OCR عربي بالذكاء الاصطناعي (AI)
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+      <a href="/ar/arabic-pdf-to-text/">PDF عربي إلى نص بالذكاء الاصطناعي
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-note"><strong>ToolPick</strong>. أدوات مجانية تعمل في المتصفح. لا يُرفع أي ملف، ولا حاجة إلى تسجيل.</p>
+    <nav class="footer-links" aria-label="تذييل الصفحة">
+      <a href="/ar/#tools">الأدوات</a>
+      <a href="/ar/#about">عن الموقع</a>
+      <a href="#top">أعلى الصفحة</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/vendor/pdfjs/pdf.min.js"></script>
+<script src="/pwa.js" defer></script>
+
+<script src="/photo-fix.js"></script>
+  <script>
+(function () {
+  var root = document.getElementById('tp-pdf');
+  if (!root || root.getAttribute('data-tp-ready')) return;
+  root.setAttribute('data-tp-ready', '1');
+
+  var LIMIT = 30;
+  var OCR_MIN_CHARS = 40;          // below this a page is treated as a picture, not text
+
+  var dropEl = root.querySelector('#tp-pdf-drop'),
+      fileEl = root.querySelector('#tp-pdf-file'),
+      barEl = root.querySelector('#tp-pdf-bar'),
+      statusEl = root.querySelector('#tp-pdf-status'),
+      outEl = root.querySelector('#tp-pdf-out'),
+      stopEl = root.querySelector('#tp-pdf-stop'),
+      copyEl = root.querySelector('#tp-pdf-copy'),
+      spdfEl = root.querySelector('#tp-pdf-spdf'),
+      fixEl = root.querySelector('#tp-pdf-fix');
+
+  var stopped = false;
+  var running = false;
+  var results = [];
+  var pages = [];       /* one entry per page: canvas picture + text runs */
+  var fileName = '';
+  var worker = null;
+  var workerLang = '';
+
+  function setStatus(text, bad) {
+    statusEl.textContent = text || '';
+    statusEl.classList.toggle('tp-error', !!bad);
+  }
+  function setBar(pct) { barEl.style.width = Math.max(0, Math.min(100, pct)) + '%'; }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      if (window.Tesseract) return resolve(window.Tesseract);
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(window.Tesseract); };
+      s.onerror = function () { reject(new Error('The OCR engine could not be loaded.')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  /* Some PDFs store Arabic as presentation forms in visual order (each letter
+     shaped and reversed). Reading those back gives mangled text, so a page like
+     that is handed to OCR instead of being shown as if it were exact. */
+  function pageHasText(content) {
+    var text = '';
+    for (var i = 0; i < content.items.length; i++) {
+      var item = content.items[i];
+      if (item && item.str) text += item.str + ' ';
+    }
+    text = text.replace(/[ \t]+/g, ' ').trim();
+    if (/[\uFB50-\uFDFF\uFE70-\uFEFF]/.test(text)) return '';
+    var letters = (text.match(/[\u0600-\u06FF\u0750-\u077F A-Za-z]/g) || []).length;
+    return letters >= OCR_MIN_CHARS ? text : '';
+  }
+
+  function loadLib(src, globalName) {
+    return new Promise(function (resolve, reject) {
+      if (window[globalName]) return resolve(window[globalName]);
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(window[globalName]); };
+      s.onerror = function () { reject(new Error('Could not load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  /* Where the text goes on the page image, in points from the top left.
+     Text-layer pages give exact positions from pdf.js; scanned pages use the
+     word boxes the reader reports, one run per line so copying a line gives a
+     sentence rather than one word per line. */
+  function runsFromItems(items, viewport) {
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it || !it.str || !it.str.trim()) continue;
+      var tx = pdfjsLib.Util.transform(viewport.transform, it.transform);
+      var size = Math.hypot(tx[2], tx[3]) || 10;
+      out.push({ text: it.str, x: tx[4] / 2, y: tx[5] / 2, size: size / 2 });
+    }
+    return out;
+  }
+
+  function runsFromBlocks(blocks) {
+    /* One run per word at the word's own box, and a run holding a single space
+       between neighbours. A word run carries no trailing space because the PDF
+       writer trims it, and a long line drawn as one run loses its beginning in
+       some extractors. */
+    var out = [];
+    (blocks || []).forEach(function (b) {
+      (b.paragraphs || []).forEach(function (pa) {
+        (pa.lines || []).forEach(function (ln) {
+          var words = (ln.words || []).filter(function (w) {
+            return w.text && w.text.trim() && w.confidence >= 30;
+          });
+          if (!words.length) return;
+          var lh = ln.bbox.y1 - ln.bbox.y0;
+          var y = (ln.bbox.y1 - lh * 0.18) / 2;
+          var size = Math.max(4, lh * 0.7) / 2;
+          words.forEach(function (w) {
+            /* The trailing space is what keeps two neighbouring words apart in
+               the extracted text; the writer keeps it. */
+            out.push({ text: w.text.trim() + ' ', x: w.bbox.x0 / 2, y: y, size: size });
+          });
+        });
+      });
+    });
+    return out;
+  }
+
+  /* The PDF writer maps every glyph it draws back to the codepoint it found in
+     the font. Arabic fonts carry the shaped forms too, so the map comes out as
+     presentation forms and a search for the plain letters misses. Rewrite those
+     entries to the base letter. The map keeps its exact byte length, so the
+     stream length recorded in the file stays correct. */
+  function patchToUnicode(bytes) {
+    var enc = new TextEncoder();
+    var dec = new TextDecoder('latin1');
+    function find(needle, from) {
+      outer:
+      for (var i = from || 0; i <= bytes.length - needle.length; i++) {
+        for (var j = 0; j < needle.length; j++) if (bytes[i + j] !== needle[j]) continue outer;
+        return i;
+      }
+      return -1;
+    }
+    var start = find(enc.encode('begincmap'));
+    if (start < 0) return bytes;
+    var endTag = enc.encode('endcmap');
+    var end = find(endTag, start);
+    if (end < 0) return bytes;
+    var slice = bytes.subarray(start, end + endTag.length);
+    var txt = dec.decode(slice);
+    var changed = txt.replace(/<([0-9A-Fa-f]{4})><([0-9A-Fa-f]{4})>/g, function (m, gid, cp) {
+      var ch = String.fromCharCode(parseInt(cp, 16));
+      var base = ch.normalize('NFKC');
+      if (!base || base === ch) return m;
+      return '<' + gid + '><' + ('0000' + base.charCodeAt(0).toString(16)).slice(-4) + '>';
+    });
+    if (changed === txt) return bytes;
+    var out = enc.encode(changed);
+    if (out.length !== slice.length) return bytes;
+    var res = new Uint8Array(bytes.length);
+    res.set(bytes.subarray(0, start), 0);
+    res.set(out, start);
+    res.set(bytes.subarray(end + endTag.length), start + out.length);
+    return res;
+  }
+
+  /* The Arabic font carries the Arabic block and the shaped forms, not Latin
+     letters or Western digits, so a line is split at script boundaries and each
+     piece is drawn in the font that has it. Positions are estimated with the
+     width of what came before; the text is invisible, so only the order and the
+     characters matter. */
+  var AR_CHAR = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\u200C-\u200F\u061C]/;
+
+  function drawRun(doc, text, x, y, size) {
+    /* One font per run, chosen by the script of the run itself. Splitting a
+       run at every space and digit means estimating widths, and an estimate
+       that drifts puts a number under the wrong word. The Arabic font is added
+       to the file the first time a run needs it, so a Latin-only document does
+       not carry an unused Arabic font. */
+    var ar = AR_CHAR.test(text);
+    if (ar && !doc.__notoAdded && window.TP_CV_FONT) {
+      doc.addFileToVFS('noto.ttf', window.TP_CV_FONT.b64);
+      doc.addFont('noto.ttf', 'NotoNaskh', 'normal');
+      doc.__notoAdded = true;
+    }
+    if (ar && !doc.__notoAdded) return;
+    doc.setFont(ar ? 'NotoNaskh' : 'helvetica', 'normal');
+    doc.setFontSize(size);
+    try {
+      doc.text(text, x, y, { renderingMode: 'invisible', baseline: 'alphabetic' });
+      (window.__spdfLog = window.__spdfLog || []).push({ t: text.slice(0, 24), x: Math.round(x), y: Math.round(y), s: Math.round(size * 10) / 10, ok: 1 });
+    } catch (e) {
+      (window.__spdfLog = window.__spdfLog || []).push({ t: text.slice(0, 24), x: Math.round(x), y: Math.round(y), s: Math.round(size * 10) / 10, ok: 0, err: String(e).slice(0, 60) });
+    }
+  }
+
+  async function buildSearchablePdf() {
+    if (!pages.length) return;
+    spdfEl.disabled = true;
+    setStatus('Building the searchable PDF in this tab…');
+    try {
+      var JS = await loadLib('/vendor/jspdf.umd.min.js', 'jspdf');
+      await loadLib('/vendor/cv-arabic-font.js', 'TP_CV_FONT');
+      var doc = null;
+      for (var i = 0; i < pages.length; i++) {
+        var pg = pages[i];
+        var w = pg.canvas.width / 2, h = pg.canvas.height / 2;
+        var orient = w > h ? 'landscape' : 'portrait';
+        if (!doc) {
+          doc = new JS.jsPDF({ unit: 'pt', format: [w, h], orientation: orient, compress: false });
+        } else {
+          doc.addPage([w, h], orient);
+        }
+        doc.addImage(pg.canvas.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, w, h);
+        for (var k = 0; k < pg.runs.length; k++) {
+          var r = pg.runs[k];
+          if (!r.text || !r.text.trim()) continue;
+          drawRun(doc, r.text, r.x, r.y, r.size);
+        }
+      }
+      var bytes = patchToUnicode(new Uint8Array(doc.output('arraybuffer')));
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = (fileName ? fileName.replace(/\.pdf$/i, '') : 'document') + '-searchable.pdf';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      setStatus('Searchable PDF downloaded. Every page is the picture you saw, with the text underneath it, so search and copy work in any viewer.');
+    } catch (e) {
+      setStatus('The searchable PDF could not be built in this browser. The text above is unaffected.', true);
+    }
+    spdfEl.disabled = false;
+  }
+
+  async function getWorker() {
+    var T = await loadScript('/vendor/tesseract/tesseract.min.js');
+    if (!worker) {
+      setStatus('Loading the Arabic reader. This happens once; it is cached afterwards.');
+      worker = await T.createWorker('ara', 1, {
+        workerPath: '/vendor/tesseract/worker.min.js',
+        corePath: '/vendor/tesseract/tesseract-core-simd-lstm.wasm.js',
+        langPath: '/vendor/tesseract/',
+        gzip: false,
+        cacheMethod: 'none',
+        logger: function (m) {
+          if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+            setBar(prevPagePct + m.progress * pageSlice);
+          }
+        }
+      });
+      workerLang = 'ara';
+    }
+    return worker;
+  }
+
+  var prevPagePct = 0;
+  var pageSlice = 5;
+
+  function renderPage(page, scale) {
+    return renderViewport(page, page.getViewport({ scale: scale }));
+  }
+
+  function renderViewport(page, viewport) {
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+      return canvas;
+    });
+  }
+
+  function addPageResult(number, method, text) {
+    var box = document.createElement('div');
+    box.className = 'tp-page';
+    var head = document.createElement('h3');
+    head.appendChild(document.createTextNode('Page ' + number));
+    var tag = document.createElement('span');
+    tag.className = 'tp-method';
+    tag.setAttribute('data-kind', method === 'ocr' ? 'ocr' : 'text');
+    tag.textContent = method === 'ocr' ? 'read with OCR' : 'text layer';
+    head.appendChild(tag);
+    box.appendChild(head);
+    var ta = document.createElement('textarea');
+    ta.dir = 'auto';
+    ta.value = text;
+    ta.setAttribute('aria-label', 'Text of page ' + number);
+    box.appendChild(ta);
+    outEl.appendChild(box);
+    results.push({ page: number, method: method, text: text });
+  }
+
+  async function readPdf(file) {
+    if (!file) return;
+    if (!/pdf$/i.test(file.name) && file.type !== 'application/pdf') {
+      setStatus('That is not a PDF. Choose a .pdf file.', true);
+      return;
+    }
+    stopped = false;
+    running = true;
+    results = [];
+    pages = [];
+    fileName = file.name || '';
+    spdfEl.hidden = true;
+    outEl.innerHTML = '';
+    copyEl.hidden = true;
+    stopEl.hidden = false;
+    setBar(2);
+    setStatus('Opening the file…');
+
+    var buffer;
+    try {
+      buffer = await file.arrayBuffer();
+    } catch (e) {
+      setStatus('The file could not be read from your device.', true);
+      running = false; stopEl.hidden = true; return;
+    }
+
+    var pdf;
+    try {
+      pdf = await pdfjsLib.getDocument({
+        data: buffer,
+        standardFontDataUrl: '/vendor/pdfjs/standard_fonts/',
+        isEvalSupported: false
+      }).promise;
+    } catch (e) {
+      setStatus('This PDF could not be opened. It may be damaged, or protected by a password.', true);
+      setBar(0); running = false; stopEl.hidden = true; return;
+    }
+
+    var total = pdf.numPages;
+    if (total > LIMIT) {
+      setStatus('This PDF has ' + total + ' pages. The limit is ' + LIMIT + ' pages, because a scanned page takes two or three seconds and a longer file would tie up the tab. Split it first, or use a desktop OCR program.', true);
+      setBar(0); running = false; stopEl.hidden = true; return;
+    }
+
+    pageSlice = 96 / total;
+    var fixedPages = {};
+    var ocrUsed = 0;
+    var textUsed = 0;
+
+    for (var n = 1; n <= total; n++) {
+      if (stopped) break;
+      prevPagePct = 2 + (n - 1) * pageSlice;
+      setBar(prevPagePct);
+      setStatus('Page ' + n + ' of ' + total + ' — checking for a text layer…');
+      var page = await pdf.getPage(n);
+      var viewport = page.getViewport({ scale: 2 });
+      var content = await page.getTextContent();
+      var text = pageHasText(content);
+      var canvas = null;
+      try {
+        canvas = await renderViewport(page, viewport);
+      } catch (e) {
+        canvas = null;
+      }
+
+      if (text) {
+        addPageResult(n, 'text', text);
+        if (canvas) pages.push({ canvas: canvas, runs: runsFromItems(content.items, viewport) });
+        textUsed++;
+        setStatus('Page ' + n + ' of ' + total + ' — copied from the text layer. ' + (total - n) + ' left.');
+        continue;
+      }
+
+      if (stopped) break;
+      setStatus('Page ' + n + ' of ' + total + ' — a picture, reading it with OCR… ' + (total - n) + ' left.');
+      if (!canvas) {
+        addPageResult(n, 'ocr', '');
+        continue;
+      }
+      if (fixEl && fixEl.checked) {
+        setStatus('Page ' + n + ' of ' + total + ' — straightening the scan and evening the light… ' + (total - n) + ' left.');
+        try {
+          var fixed = improvePhoto(canvas);
+          canvas = fixed.canvas;
+          fixedPages[n] = Math.abs(fixed.angle) >= 0.4 ? fixed.angle : 0;
+        } catch (e) { /* a page that cannot be fixed is read as it came */ }
+      }
+      var rec;
+      try {
+        var w = await getWorker();
+        rec = await w.recognize(canvas, {}, { blocks: true, text: true });
+      } catch (e) {
+        setStatus('The OCR engine stopped working on page ' + n + '.', true);
+        break;
+      }
+      var arabic = (rec && rec.data && rec.data.text ? rec.data.text : '').replace(/\n{3,}/g, '\n\n').trim();
+      addPageResult(n, 'ocr', arabic);
+      pages.push({ canvas: canvas, runs: runsFromBlocks(rec && rec.data ? rec.data.blocks : null) });
+      ocrUsed++;
+      setBar(2 + n * pageSlice);
+    }
+
+    running = false;
+    stopEl.hidden = true;
+    if (stopped) {
+      setStatus('Stopped after ' + results.length + ' of ' + total + ' pages. The text that was read is above.');
+      setBar(2 + results.length * pageSlice);
+    } else {
+      setBar(100);
+      var pageWord = total === 1 ? 'page' : 'pages';
+      setStatus('Done: ' + total + ' ' + pageWord + ' — ' + textUsed + ' from a text layer, ' + ocrUsed + ' read with OCR. Check numbers and names before you rely on them.');
+      copyEl.hidden = results.length === 0;
+      spdfEl.hidden = pages.length === 0;
+    }
+  }
+
+  fileEl.addEventListener('change', function () {
+    readPdf(fileEl.files && fileEl.files[0]);
+  });
+
+  ['dragenter', 'dragover'].forEach(function (name) {
+    dropEl.addEventListener(name, function (e) { e.preventDefault(); dropEl.classList.add('is-over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (name) {
+    dropEl.addEventListener(name, function (e) { e.preventDefault(); dropEl.classList.remove('is-over'); });
+  });
+  dropEl.addEventListener('drop', function (e) {
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) readPdf(file);
+  });
+
+  stopEl.addEventListener('click', function () {
+    stopped = true;
+    setStatus('Stopping after this page…');
+  });
+
+  spdfEl.addEventListener('click', buildSearchablePdf);
+  copyEl.addEventListener('click', function () {
+    var text = results.map(function (r) {
+      return '— Page ' + r.page + ' (' + (r.method === 'ocr' ? 'OCR' : 'text layer') + ') —\n' + r.text;
+    }).join('\n\n');
+    var done = function (ok) {
+      copyEl.textContent = ok ? 'Copied' : 'Copy failed';
+      setTimeout(function () { copyEl.textContent = 'Copy all text'; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "مقارنة أدوات OCR العربي بالأرقام",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "url": "https://toolpickhq.github.io/ar/arabic-ocr-compared/",
+  "description": "Pull the Arabic text out of a PDF in your browser: selectable text is copied straight out, scanned pages are read with OCR. Nothing is uploaded, 30 pages at a time.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "ar"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my PDF uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The file is read in the tab with a PDF reader that ships with the site. There is no upload step, no server and no storage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is one page fast and another slow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pages that already contain a text layer are copied out in a moment. Pages that are a picture have to be rendered and read with OCR, which takes two or three seconds each. Each page is labelled with the method that read it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it read Arabic-Indic digits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not reliably. In testing, ٤, ٥ and ٦ were often confused with ٣, ٠ and ٧, so every amount and date has to be checked against the original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a page limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "30 pages per file. A scanned page takes two or three seconds, so thirty pages is about a minute and a half. Longer documents belong in a desktop OCR program."
+      }
+    }
+  ],
+  "inLanguage": "ar"
+}
+</script>
+<script src="/ar/ar-tools.js" defer></script>
+</body>
+</html>

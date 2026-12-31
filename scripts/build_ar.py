@@ -27,7 +27,7 @@ SLUGS = [
     'currency-converter', 'scientific-calculator', 'pdf-to-jpg', 'countdown-timer',
     'word-counter', 'word-to-pdf', 'image-compressor', 'bmi-calculator',
     'percentage-calculator', 'image-resizer', 'age-calculator', 'unit-converter',
-    'gpa-calculator', 'arabic-ocr', 'arabic-pdf-to-text',
+    'gpa-calculator', 'arabic-ocr', 'arabic-pdf-to-text', 'arabic-ocr-compared',
 ]
 
 TEXT_ATTRS = ('placeholder', 'aria-label', 'title', 'alt', 'data-label')

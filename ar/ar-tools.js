@@ -145,6 +145,13 @@ window.TP_AR_TOOLS = [
   "e": "Arabic PDF to Text",
   "c": "ملفات PDF",
   "k": "استخراج نص pdf عربي تحويل تفريغ وورد ocr نص من ملف arabic text extract"
+ },
+ {
+  "s": "arabic-ocr-compared",
+  "n": "مقارنة أدوات OCR العربي بالأرقام",
+  "e": "Arabic OCR compared",
+  "c": "مستندات",
+  "k": "مقارنة ocr عربي دقة قراءة النص العربي أفضل أداة تحويل صورة الى نص"
  }
 ];
 
