@@ -24,6 +24,11 @@
   "sig": "495682aa495dd92a",
   "title": "Arabic OCR"
  },
+ "arabic-ocr-compared": {
+  "category": "calculators",
+  "sig": "754ac2f6f0798e88",
+  "title": "Arabic OCR Compared"
+ },
  "arabic-pdf-to-text": {
   "category": "documents",
   "sig": "6a7de893c333071c",
