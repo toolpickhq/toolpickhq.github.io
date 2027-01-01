@@ -81,7 +81,13 @@
     "Nobody selling Arabic OCR publishes an accuracy figure. This page puts the numbers we measured next to a published outside benchmark, says plainly where our engine sits on somebody else's harder pages, and lists what other tools do that this one does not.": "مفيش حد بيبيع OCR عربي بينشر رقم دقة. الصفحة دي بتحط الأرقام اللي قسناها جنب مقارنة منشورة من برّه، وتقول بصراحة محرّكنا واقف فين على صفحات حد تاني أصعب، وتعدّ اللي أدوات تانية بتعمله وإحنا لأ.",
     "Arabic OCR compared": "مقارنة OCR العربي",
     "Arabic OCR — read text from an image": "OCR عربي — اقرا النص من صورة",
-    "Arabic PDF to Text": "تحويل PDF عربي إلى نص"
+    "Arabic PDF to Text": "تحويل PDF عربي إلى نص",
+    "alOCR 1.0": "alOCR 1.0",
+    "92.4%": "٩٢.٤٪",
+    "10.6*": "١٠.٦*",
+    "6.4*": "٦.٤*",
+    "A star marks a hosted system, where the source measured the request to the provider's interface rather than their own hardware; the two kinds of timing are not comparable, and the accuracy column is.": "النجمة معناها نظام مستضاف عند مزوّده، والمصدر قاس زمن الطلب لواجهة المزوّد مش عتاده هو؛ النوعين مش بيتقارنوا، لكن عمود الدقة بيتقارن.",
+    "Read the Tesseract row honestly: our engine is Tesseract 5 with the fast Arabic data, and on that harder set it lands in the middle of the table. The systems above it read those pages better than we do. Our higher numbers come from our own samples, which are cleaner, and from the straightening step, which works on the picture rather than on the reading.": "اقرا سطر Tesseract بصراحة: محرّكنا هو Tesseract 5 ببيانات العربية السريعة، وعلى المجموعة الأصعب دي واقف في نص الجدول. الأنظمة اللي فوقه بتقرا الصفحات دي أحسن مننا. أرقامنا الأعلى جاية من عيّناتنا إحنا، وهي أنضف، ومن خطوة تعديل الصورة، اللي بتشتغل على الصورة مش على القراءة."
   },
   "js": {},
   "related": [
